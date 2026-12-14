@@ -38,6 +38,7 @@ import {
   type WeeklyScheduleLessonStatus,
   type WeeklyScheduleOverride,
 } from "@/components/staff/class-management/weekly-schedule/weeklyScheduleState";
+import { openDatePicker } from "@/utils/datePicker";
 
 const DEFAULT_PERIOD_COLORS: Record<(typeof DISPLAY_PERIODS)[number], string> = {
   1: colors.noticeSoft,
@@ -217,7 +218,8 @@ function ScheduleTable({
                   const firstStatusOverride = [...overrides.values()].find(
                     (override) => override.status,
                   );
-                  const hasRegisteredSubject = cellSubjects.length > 0;
+                  // 과목 기간이 바뀌어도 그날 수업 기록이 있으면 그 교사·과목으로 그린다
+                  const hasRegisteredSubject = cellSubjects.length > 0 || overrides.size > 0;
                   const hasTeacher = hasAssignedTeacher(cellSubjects, firstOverride);
                   const firstExchangeDate =
                     firstStatusOverride?.lessonStatus === "EXCHANGED" ||
@@ -363,15 +365,6 @@ export default function MobileWeeklySchedulePage() {
     isAuthLoading || (isAuthenticated && (classroomsQuery.isLoading || subjectsQuery.isLoading));
   const isBaseError = isAuthenticated && (classroomsQuery.isError || subjectsQuery.isError);
 
-  const openDatePicker = () => {
-    const input = datePickerRef.current;
-    if (!input) return;
-    if ("showPicker" in input && typeof input.showPicker === "function") {
-      input.showPicker();
-      return;
-    }
-    input.click();
-  };
 
   return (
     <MobileRequestShell backHref="/" title="시간표">
@@ -402,18 +395,20 @@ export default function MobileWeeklySchedulePage() {
                   {weekRange.from} ~ {weekRange.to}
                 </Description>
               </HeaderCopy>
-              <CalendarButton type="button" aria-label="날짜 선택" onClick={openDatePicker}>
-                <IconCalendarMonth size={18} stroke={1.8} />
-              </CalendarButton>
-              <HiddenDateInput
-                ref={datePickerRef}
-                type="date"
-                value={dayjs(anchorDate).format("YYYY-MM-DD")}
-                onChange={(event) => {
-                  if (!event.target.value) return;
-                  setAnchorDate(dayjs(event.target.value).toDate());
-                }}
-              />
+              <DatePickerWrap>
+                <CalendarButton type="button" aria-label="날짜 선택" onClick={() => openDatePicker(datePickerRef.current)}>
+                  <IconCalendarMonth size={18} stroke={1.8} />
+                </CalendarButton>
+                <HiddenDateInput
+                  ref={datePickerRef}
+                  type="date"
+                  value={dayjs(anchorDate).format("YYYY-MM-DD")}
+                  onChange={(event) => {
+                    if (!event.target.value) return;
+                    setAnchorDate(dayjs(event.target.value).toDate());
+                  }}
+                />
+              </DatePickerWrap>
             </HeaderTopRow>
             <HeaderBottomRow>
               <WeekNavigator>
@@ -625,6 +620,12 @@ const WeekNavigatorLabel = styled.button`
   font-weight: 800;
 `;
 
+const DatePickerWrap = styled.span`
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+`;
+
 const CalendarButton = styled.button`
   display: inline-flex;
   align-items: center;
@@ -639,10 +640,17 @@ const CalendarButton = styled.button`
 
 const HiddenDateInput = styled.input`
   position: absolute;
-  width: 0;
-  height: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
-  pointer-events: none;
+  pointer-events: none; /* 마우스: showPicker 흐름 유지 */
+
+  @media (pointer: coarse), (hover: none) {
+    pointer-events: auto; /* 터치: 날짜 input이 탭을 직접 받음 */
+    z-index: 1;
+    font-size: 16px; /* iOS 포커스 시 자동 확대 방지 */
+  }
 `;
 
 const TableBlock = styled.section`
