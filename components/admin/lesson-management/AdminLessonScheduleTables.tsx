@@ -6,7 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import dayjs from "dayjs";
 import { toast } from "react-toastify";
 import styled from "styled-components";
-import { IconChevronLeft, IconChevronRight, IconSettings } from "@tabler/icons-react";
+import { IconArrowBackUp, IconChevronLeft, IconChevronRight, IconSettings } from "@tabler/icons-react";
 import { getClassrooms } from "@/api/classroom/classroom.api";
 import type { ClassroomListItemDto, ClassroomType } from "@/api/classroom/classroom.dto";
 import {
@@ -344,7 +344,7 @@ export function AdminLessonScheduleTables() {
   const [formError, setFormError] = useState<string | null>(null);
   const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
   const [periodColors, setPeriodColors] = useState<PeriodColorMap>(() => readStoredPeriodColors());
-  const [isColorSettingsOpen, setIsColorSettingsOpen] = useState(false);
+  const [settingsModal, setSettingsModal] = useState<"settings" | "colors" | "copy" | null>(null);
   // 열 때의 원본 달·과목을 고정해 둔다 (모달이 열린 채 배경에서 달을 바꿔도 대상이 바뀌지 않게)
   const [copyTarget, setCopyTarget] = useState<{
     sourceLabel: string;
@@ -608,7 +608,7 @@ export function AdminLessonScheduleTables() {
     (cellForm.startAt !== originalPeriod.startAt || cellForm.endAt !== originalPeriod.endAt);
   const moveMonth = (offset: number) => setMonthStart((current) => current.add(offset, "month"));
 
-  // 다음 달로 복사: 선택한 달에 걸친 과목을 새 기간으로 한 번에 복사한다 (실패하면 아무것도 저장되지 않음)
+  // 시간표 복사: 선택한 달에 걸친 과목을 새 기간으로 한 번에 복사한다 (실패하면 아무것도 저장되지 않음)
   const displayedCells = [
     ...weekdayClassrooms.flatMap((classroom) =>
       WEEKDAY_COLUMNS.map((column) => ({
@@ -625,6 +625,7 @@ export function AdminLessonScheduleTables() {
   ];
   const copySourceIds = getCopySourceSubjectIds(subjects, monthRange, displayedCells);
   const openCopyModal = () => {
+    setSettingsModal("copy");
     setCopyFailures([]);
     setCopyError(null);
     setCopyTarget({
@@ -634,6 +635,7 @@ export function AdminLessonScheduleTables() {
     });
   };
   const closeCopyModal = () => {
+    setSettingsModal(null);
     setCopyTarget(null);
     setCopyFailures([]);
     setCopyError(null);
@@ -667,7 +669,7 @@ export function AdminLessonScheduleTables() {
   });
 
   useEffect(() => {
-    if (!selectedCell && !isColorSettingsOpen && !copyTarget) return;
+    if (!selectedCell && !settingsModal && !copyTarget) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       if (copyTarget) {
@@ -677,16 +679,32 @@ export function AdminLessonScheduleTables() {
       } else if (selectedCell) {
         if (!isMutating) closeModal();
       } else {
-        setIsColorSettingsOpen(false);
+        setSettingsModal(null);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   });
 
+  const backToSettingsButton = (
+    <IconButton
+      type="button"
+      aria-label="이전"
+      title="시간표 설정으로 돌아가기"
+      autoFocus
+      disabled={copyMutation.isPending}
+      onClick={() => {
+        if (copyTarget) closeCopyModal();
+        setSettingsModal("settings");
+      }}
+    >
+      <IconArrowBackUp aria-hidden="true" />
+    </IconButton>
+  );
+
   return (
-    <SectionCard>
-      <ScheduleHeaderRow>
+    <ScheduleCard>
+      <ScheduleHeaderRow inert={settingsModal !== null || selectedCell !== null}>
         <SectionTitle>시간표</SectionTitle>
         <MonthNav aria-label="시간표 기준 월">
           <IconButton type="button" aria-label="이전 달" onClick={() => moveMonth(-1)}>
@@ -696,26 +714,35 @@ export function AdminLessonScheduleTables() {
           <IconButton type="button" aria-label="다음 달" onClick={() => moveMonth(1)}>
             <IconChevronRight aria-hidden="true" />
           </IconButton>
-          <SmallButton
-            type="button"
-            disabled={isCurrentMonth}
-            onClick={() => setMonthStart(dayjs().startOf("month"))}
-          >
-            이번 달
-          </SmallButton>
-          <SmallButton type="button" disabled={copySourceIds.length === 0} onClick={openCopyModal}>
-            다음 달로 복사
-          </SmallButton>
         </MonthNav>
-        <SettingsButton
-          type="button"
-          aria-label="교시별 색상 설정"
-          onClick={() => setIsColorSettingsOpen(true)}
-        >
-          <IconSettings aria-hidden="true" />
-        </SettingsButton>
+        <HeaderActions>
+          {!isCurrentMonth && (
+            <IconButton
+              type="button"
+              aria-label="이번 달로 돌아가기"
+              title="이번 달로 돌아가기"
+              onClick={() => setMonthStart(dayjs().startOf("month"))}
+            >
+              <IconArrowBackUp aria-hidden="true" />
+            </IconButton>
+          )}
+          <IconButton
+            type="button"
+            aria-label="시간표 설정"
+            title="시간표 설정"
+            aria-haspopup="dialog"
+            onClick={() => setSettingsModal("settings")}
+          >
+            <IconSettings aria-hidden="true" />
+          </IconButton>
+        </HeaderActions>
       </ScheduleHeaderRow>
-      <ScheduleContentArea>
+      <ScheduleContentArea
+        role="region"
+        aria-label="주중·주말 시간표"
+        tabIndex={0}
+        inert={settingsModal !== null || selectedCell !== null}
+      >
         <DataState
           isLoading={classroomsQuery.isLoading || subjectsQuery.isLoading}
           isError={classroomsQuery.isError || subjectsQuery.isError}
@@ -749,7 +776,7 @@ export function AdminLessonScheduleTables() {
 
       {selectedCell ? (
         <ModalBackdrop onMouseDown={requestCloseModal}>
-          <ModalDialog
+          <CellModalDialog
             role="dialog"
             aria-modal="true"
             aria-labelledby="schedule-cell-modal-title"
@@ -776,6 +803,9 @@ export function AdminLessonScheduleTables() {
                 >
                   초기화
                 </DangerButton>
+                <SmallButton type="button" disabled={isMutating} onClick={requestCloseModal}>
+                  닫기
+                </SmallButton>
               </ButtonRow>
             </ModalHeader>
 
@@ -917,7 +947,7 @@ export function AdminLessonScheduleTables() {
                 </LessonActionButton>
               </ButtonRow>
             </ModalActions>
-          </ModalDialog>
+          </CellModalDialog>
         </ModalBackdrop>
       ) : null}
 
@@ -935,7 +965,43 @@ export function AdminLessonScheduleTables() {
         onConfirm={() => resetCellMutation.mutate()}
       />
 
-      {copyTarget ? (
+      {settingsModal === "settings" ? (
+        <ModalBackdrop onMouseDown={() => setSettingsModal(null)}>
+          <ColorModalDialog
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="schedule-settings-modal-title"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <ModalHeader>
+              <ModalTitle id="schedule-settings-modal-title">시간표 설정</ModalTitle>
+              <SmallButton type="button" onClick={() => setSettingsModal(null)}>
+                닫기
+              </SmallButton>
+            </ModalHeader>
+            <ColorSettingsList>
+              <SettingsMenuButton
+                type="button"
+                autoFocus
+                onClick={() => setSettingsModal("colors")}
+              >
+                교시별 색상 설정
+                <IconChevronRight size={20} aria-hidden="true" />
+              </SettingsMenuButton>
+              <SettingsMenuButton
+                type="button"
+                disabled={copySourceIds.length === 0}
+                onClick={openCopyModal}
+              >
+                시간표 복사
+                <IconChevronRight size={20} aria-hidden="true" />
+              </SettingsMenuButton>
+            </ColorSettingsList>
+          </ColorModalDialog>
+        </ModalBackdrop>
+      ) : null}
+
+      {settingsModal === "copy" && copyTarget ? (
         <ModalBackdrop onMouseDown={() => !copyMutation.isPending && closeCopyModal()}>
           <ColorModalDialog
             role="dialog"
@@ -943,23 +1009,23 @@ export function AdminLessonScheduleTables() {
             aria-labelledby="schedule-copy-modal-title"
             onMouseDown={(event) => event.stopPropagation()}
           >
-            <ModalHeader>
-              <div>
-                <ModalTitle id="schedule-copy-modal-title">다음 달로 복사</ModalTitle>
-                <ModalDescription>
-                  {copyTarget.sourceLabel} 시간표에 보이는 과목 {copyTarget.sourceIds.length}개를 새
-                  기간으로 복사합니다. 원본은 바뀌지 않고, 하나라도 복사할 수 없으면 아무것도
-                  저장하지 않습니다.
-                </ModalDescription>
-              </div>
-            </ModalHeader>
+            <div>
+              <SettingsDetailHeader>
+                <ModalTitle id="schedule-copy-modal-title">시간표 복사</ModalTitle>
+                {backToSettingsButton}
+              </SettingsDetailHeader>
+              <ModalDescription>
+                {copyTarget.sourceLabel} 시간표를 담당 교원 배정과 함께 새로운 기간으로 복사합니다.
+                기존 시간표는 그대로 유지되며, 복사 대상 기간에 이미 등록된 시간표와 충돌하는 경우
+                전체 복사가 취소됩니다.
+              </ModalDescription>
+            </div>
             <DateFields>
               <Label>
                 시작일
                 <TextInput
                   type="date"
                   value={copyTarget.from}
-                  autoFocus
                   disabled={copyMutation.isPending}
                   onChange={(event) => setCopyTarget({ ...copyTarget, from: event.target.value })}
                 />
@@ -1005,7 +1071,7 @@ export function AdminLessonScheduleTables() {
                     copyMutation.mutate(copyTarget);
                   }}
                 >
-                  {copyMutation.isPending ? "복사 중..." : `${copyTarget.sourceIds.length}개 복사`}
+                  {copyMutation.isPending ? "복사 중..." : "복사"}
                 </LessonActionButton>
               </ButtonRow>
             </ModalActions>
@@ -1013,23 +1079,21 @@ export function AdminLessonScheduleTables() {
         </ModalBackdrop>
       ) : null}
 
-      {isColorSettingsOpen ? (
-        <ModalBackdrop onMouseDown={() => setIsColorSettingsOpen(false)}>
+      {settingsModal === "colors" ? (
+        <ModalBackdrop onMouseDown={() => setSettingsModal(null)}>
           <ColorModalDialog
             role="dialog"
             aria-modal="true"
             aria-labelledby="period-color-modal-title"
             onMouseDown={(event) => event.stopPropagation()}
           >
-            <ModalHeader>
-              <div>
+            <div>
+              <SettingsDetailHeader>
                 <ModalTitle id="period-color-modal-title">교시별 색상 설정</ModalTitle>
-                <ModalDescription>설정한 색상은 시간표 과목 배지에 적용됩니다.</ModalDescription>
-              </div>
-              <SmallButton type="button" onClick={() => setIsColorSettingsOpen(false)}>
-                닫기
-              </SmallButton>
-            </ModalHeader>
+                {backToSettingsButton}
+              </SettingsDetailHeader>
+              <ModalDescription>설정한 색상은 시간표 과목 배지에 적용됩니다.</ModalDescription>
+            </div>
             <ColorSettingsList>
               {DISPLAY_PERIODS.map((period) => (
                 <ColorSettingRow key={period}>
@@ -1056,7 +1120,7 @@ export function AdminLessonScheduleTables() {
                 <SmallButton type="button" onClick={() => setPeriodColors(DEFAULT_PERIOD_COLORS)}>
                   기본값
                 </SmallButton>
-                <LessonActionButton type="button" onClick={() => setIsColorSettingsOpen(false)}>
+                <LessonActionButton type="button" onClick={() => setSettingsModal(null)}>
                   적용
                 </LessonActionButton>
               </ButtonRow>
@@ -1064,9 +1128,13 @@ export function AdminLessonScheduleTables() {
           </ColorModalDialog>
         </ModalBackdrop>
       ) : null}
-    </SectionCard>
+    </ScheduleCard>
   );
 }
+
+const ScheduleCard = styled(SectionCard)`
+  padding-top: 0;
+`;
 
 const ScheduleStack = styled.div`
   display: flex;
@@ -1080,14 +1148,30 @@ const ScheduleStack = styled.div`
 const ScheduleContentArea = styled.div`
   min-width: 0;
   overflow: hidden;
+  padding-top: ${spacing.space12};
+
+  &:focus-visible {
+    outline: 2px solid ${colors.point};
+    outline-offset: 2px;
+  }
 `;
 
 const ScheduleHeaderRow = styled.div`
+  min-height: calc(2.25rem + ${spacing.space32} + 1px);
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: ${spacing.space12};
-  margin-top: 0.4rem;
+  padding: ${spacing.space16} 0;
+  border-bottom: 1px solid ${colors.border};
+  background-color: ${colors.white};
+
+  ${SectionTitle} {
+    margin: 0;
+  }
 `;
 
 const MonthNav = styled.div`
@@ -1143,7 +1227,10 @@ const IconButton = styled.button`
   }
 `;
 
-const SettingsButton = styled(IconButton)`
+const HeaderActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${spacing.space4};
   margin-left: auto;
 `;
 
@@ -1413,6 +1500,10 @@ const ModalHeader = styled.div`
   gap: ${spacing.space16};
 `;
 
+const SettingsDetailHeader = styled(ModalHeader)`
+  align-items: center;
+`;
+
 const ModalTitle = styled.h3`
   margin: 0;
   color: #050505;
@@ -1540,6 +1631,10 @@ const LessonActionButton = styled.button.attrs<{ type?: "button" | "submit" | "r
   }
 `;
 
+const CellModalDialog = styled(ModalDialog)`
+  overscroll-behavior-y: contain;
+`;
+
 const ColorModalDialog = styled(ModalDialog)`
   width: min(100%, 25rem);
 `;
@@ -1580,4 +1675,24 @@ const ColorInput = styled.input`
   border-radius: 0.375rem;
   background-color: ${colors.white};
   cursor: pointer;
+`;
+
+const SettingsMenuButton = styled(SmallButton)`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: ${spacing.space16};
+  gap: ${spacing.space16};
+  text-align: left;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${colors.point};
+    outline-offset: 2px;
+  }
 `;
