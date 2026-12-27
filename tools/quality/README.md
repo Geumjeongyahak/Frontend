@@ -35,7 +35,19 @@ does not alter application code or erase existing quality debt.
 Run `node --test tools/quality/tests/*.test.cjs` to verify the tooling logic.
 The full service checks require installing the root lockfile and running them
 in the documented Node environment. The GitHub runner is the CI authority.
-Run npm run hooks once per developer clone to enable Husky. The hook checks staged code with ESLint and Prettier without rewriting files. Docker and CI do not install Git hooks.
+
+## Coverage
+
+Run `npm run test:coverage` (V8), then
+`node tools/quality/scripts/validate-coverage.cjs v8`. The validator checks the
+tracked production scope, per-file statement/function/branch/line hit-map counts,
+and the aggregate. Failed tests, missing files or inconsistent reports must not
+be represented as measured coverage. The report input is independent of the
+ordinary Vitest invocation; no threshold is imposed while acquiring the baseline.
+
+Both providers are locked to Vitest 4.1.4. Set QUALITY_COVERAGE_PROVIDER=istanbul to run Istanbul and pass istanbul to the validator.
+
+Run npm run hooks once per developer clone to enable Husky. Docker and CI do not install hooks.
 
 ### Measurement policy
 

@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { evaluate } = require('../scripts/verify-gate.cjs');
 
-const clean = ['scope', 'lint', 'typecheck', 'test', 'build']
+const clean = ['scope', 'lint', 'typecheck', 'test', 'coverage-v8', 'coverage-v8-validation', 'coverage-istanbul', 'coverage-istanbul-validation', 'build']
   .map(name => `${name}\t0`).join('\n');
 
 test('accepts a complete run and enforces format on PRs', () => {
