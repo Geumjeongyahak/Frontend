@@ -66,3 +66,16 @@ forward measured, not-applicable and not-measured outcomes; it rejects a source
 universe that disagrees with the TypeScript program. Verification artifacts
 must not be promoted to branch history. The Sonar collector and complete
 provider verification remain separate setup steps.
+
+## SonarQube
+
+The CI script starts the previously verified Community Build server digest with
+its own ephemeral PostgreSQL database and generated credentials. The runner
+binds the Sonar HTTP port to loopback; PostgreSQL is not published. The scanner
+receives exactly the tracked TypeScript/TSX source list, mounts the checkout
+read-only, and uses a disposable working directory. The converter checks file
+scope and duplication evidence. No production Sonar project or database is used.
+
+The PostgreSQL 16 and scanner image tags are provisional during verification;
+their actual digests are recorded and must be pinned before the official
+baseline. This initial CI must be verified before publishing any history.
