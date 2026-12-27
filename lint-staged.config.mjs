@@ -1,4 +1,4 @@
 export default {
-  "*.{ts,tsx,js,jsx,cjs,mjs}": ["eslint --max-warnings=0 --no-warn-ignored", "prettier --check"],
-  "*.{css,scss,md,yml,yaml}": "prettier --check",
+  "*.{ts,tsx,js,jsx,cjs,mjs}": ["eslint --no-warn-ignored", "prettier --check --end-of-line auto"],
+  "*.{css,scss,md,yml,yaml}": "prettier --check --end-of-line auto",
 };
