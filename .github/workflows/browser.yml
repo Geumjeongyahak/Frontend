@@ -1,0 +1,79 @@
+name: Browser verification
+on:
+  pull_request:
+    branches: [dev, "chore/quality-infrastructure", "migration/**"]
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:18080
+      NEXT_PUBLIC_DEPLOY_TARGET: CI
+      NEXT_TELEMETRY_DISABLED: "1"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Build the standalone server with local API settings
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          cp -R public .next/standalone/
+          cp -R .next/static .next/standalone/.next/
+      - name: Read the official visual baseline when published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref=$(git ls-remote origin refs/heads/quality-history)
+          if [[ -z "$ref" ]]; then
+            echo "No quality history yet. Capturing screenshots only."
+            exit 0
+          fi
+          sha=${ref%%[[:space:]]*}
+          tree=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/$sha" --jq '.tree[] | select(.path == "baseline") | .sha')
+          if [[ -z "$tree" ]]; then
+            echo "No baseline yet. Capturing screenshots only."
+            exit 0
+          fi
+          mkdir -p .quality-results/baseline
+          for screen in login classroom; do
+            endpoint="repos/$GITHUB_REPOSITORY/contents/baseline/$screen.png?ref=$sha"
+            gh api -H 'Accept: application/vnd.github.raw+json' "$endpoint" > ".quality-results/baseline/$screen.png"
+            test -s ".quality-results/baseline/$screen.png"
+          done
+          echo "COMPARE_BASELINE=1" >> "$GITHUB_ENV"
+          echo "BASELINE_SHA=$sha" >> "$GITHUB_ENV"
+      - run: npx playwright install --with-deps chromium
+      - uses: actions/checkout@v4
+        with:
+          repository: Geumjeongyahak/Backend
+          ref: dc1f48003764a26f3fe2ac5cbca865990228073d
+          path: .browser-backend
+          persist-credentials: false
+      - run: bash scripts/browser-e2e.sh up
+        working-directory: .browser-backend
+      - run: npx playwright test --config=tools/quality/browser/playwright.config.ts
+      - if: always()
+        run: bash scripts/browser-e2e.sh down
+        working-directory: .browser-backend
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .quality-results/browser/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
