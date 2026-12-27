@@ -20,18 +20,14 @@ describe("getPermissionDescription", () => {
       getPermissionDescription(
         "user:manage:15",
         [{ resourceCode: "user", actionCode: "manage", label: "사용자 관리" }],
-        { permissionCode: "user:manage:15", description: "사용자 계정 전체를 관리할 수 있습니다." },
+        { description: "사용자 계정 전체를 관리할 수 있습니다." },
       ),
     ).toBe("사용자 관리 (ID: 15)");
   });
 
   it("creates an understandable fallback for a permission code", () => {
-    expect(getPermissionDescription("user:manage:*")).toBe(
-      "전체 사용자 관리",
-    );
-    expect(getPermissionDescription("department:read:3")).toBe(
-      "부서 조회 (ID: 3)",
-    );
+    expect(getPermissionDescription("user:manage:*")).toBe("전체 사용자 관리");
+    expect(getPermissionDescription("department:read:3")).toBe("부서 조회 (ID: 3)");
   });
 
   it("uses registry resource and action labels when a description is unavailable", () => {
@@ -56,9 +52,7 @@ describe("getPermissionDescription", () => {
   });
 
   it("labels global and target grant permissions consistently", () => {
-    expect(getPermissionDescription("department:grant:*")).toBe(
-      "전체 부서 권한 부여 또는 변경",
-    );
+    expect(getPermissionDescription("department:grant:*")).toBe("전체 부서 권한 부여 또는 변경");
     expect(getPermissionDescription("department:grant:10")).toBe(
       "부서 권한 부여 또는 변경 (ID: 10)",
     );
