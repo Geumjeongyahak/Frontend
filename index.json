@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "analysis",
+  "branches": [
+    {
+      "name": "dev",
+      "id": "ef260e9aa3c673af240d17a2660480361a8e081d1ffeca2a5ed0e3219fc18567",
+      "createdAt": "2026-12-27T18:52:25Z",
+      "reports": [
+        {
+          "id": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
+          "commit": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
+          "date": "2026-12-27T18:52:25Z",
+          "file": "branches/ef260e9aa3c673af240d17a2660480361a8e081d1ffeca2a5ed0e3219fc18567/reports/edd4595e32b454a8990449cdbcd4d2d5499dbb36.json",
+          "pr": 236,
+          "title": "품질 검사 10 | FE 품질 대시보드와 첫 공식 기준선 구축"
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36"
+}
