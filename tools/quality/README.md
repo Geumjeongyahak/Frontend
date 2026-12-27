@@ -48,3 +48,11 @@ ordinary Vitest invocation; no threshold is imposed while acquiring the baseline
 Both providers are locked to Vitest 4.1.4. Set QUALITY_COVERAGE_PROVIDER=istanbul to run Istanbul and pass istanbul to the validator.
 
 Run npm run hooks once per developer clone to enable Husky. Docker and CI do not install hooks.
+
+### Measurement policy
+
+ESLint rule violations are reported in full, without a numeric merge threshold.
+The raw exit code is preserved as eslint-raw. The lint check requires a complete
+report, matching counts, no fatal parse errors and a valid tool exit status.
+Unit tests, build, type checks, changed-file formatting and evidence checks
+remain blocking. No hosting or repository protection settings are changed.
