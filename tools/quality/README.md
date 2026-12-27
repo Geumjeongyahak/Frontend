@@ -36,3 +36,11 @@ Run `node --test tools/quality/tests/*.test.cjs` to verify the tooling logic.
 The full service checks require installing the root lockfile and running them
 in the documented Node environment. The GitHub runner is the CI authority.
 Run npm run hooks once per developer clone to enable Husky. The hook checks staged code with ESLint and Prettier without rewriting files. Docker and CI do not install Git hooks.
+
+### Measurement policy
+
+ESLint rule violations are reported in full, without a numeric merge threshold.
+The raw exit code is preserved as eslint-raw. The lint check requires a complete
+report, matching counts, no fatal parse errors and a valid tool exit status.
+Unit tests, build, type checks, changed-file formatting and evidence checks
+remain blocking. No hosting or repository protection settings are changed.
