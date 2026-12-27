@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 
-const required = ['scope', 'lint', 'typecheck', 'test', 'coverage-v8', 'coverage-v8-validation', 'build'];
+const required = ['scope', 'lint', 'typecheck', 'test', 'coverage-v8', 'coverage-v8-validation', 'coverage-istanbul', 'coverage-istanbul-validation', 'build'];
 
 function evaluate(text, requireFormat) {
   const rows = text.trim().split(/\r?\n/).filter(Boolean).map(row => row.split('\t'));

@@ -47,6 +47,7 @@ jobs:
           path: |
             .quality-results/verify/
             .quality-results/coverage-v8/
+            .quality-results/coverage-istanbul/
           if-no-files-found: warn
           include-hidden-files: true
           retention-days: 14
