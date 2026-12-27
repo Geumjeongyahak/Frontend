@@ -49,7 +49,12 @@ test("admin login and classroom roster", async ({ page, context }) => {
   }
 
   await page.goto(site + "/admin/login");
-  await expect(page).toHaveURL(site + "/login?returnTo=/admin");
+  await expect(page).toHaveURL(
+    (url) =>
+      url.origin === site &&
+      url.pathname === "/login" &&
+      url.searchParams.get("returnTo") === "/admin",
+  );
   const form = page.getByRole("form", { name: "로그인 폼" });
   await expect(form).toBeVisible();
   await capture("login");
