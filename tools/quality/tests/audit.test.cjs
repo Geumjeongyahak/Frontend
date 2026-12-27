@@ -68,3 +68,22 @@ test("Playwright summary rejects skipped and retried tests and excludes logs", (
   report.stats.skipped = 1;
   assert.equal(summarizeBrowser(report), null);
 });
+
+test("the coverage audit distinguishes documented empty scopes from missing results", () => {
+  const metric = {
+    status: "not_applicable",
+    value: null,
+    inputs: { covered: 0, total: 0, nonExecutable: ["api/model.ts"] },
+    evidence: [],
+  };
+  const scope = {
+    id: "file:api/model.ts",
+    paths: ["api/model.ts"],
+    coverage: {
+      istanbul: { lines: metric, statements: metric, branches: metric, functions: metric },
+    },
+  };
+  auditCoverage(scope, "istanbul", new Map());
+  metric.inputs.nonExecutable = [];
+  assert.throws(() => auditCoverage(scope, "istanbul", new Map()), /unexplained/);
+});

@@ -21,7 +21,12 @@ function auditCoverage(s, provider, summaries) {
     const m = s.coverage[provider][key];
     if (m.status === "not_measured") continue;
     const ctx = s.id + "/" + provider + "/" + key;
-    const rows = s.paths.map((p) => summaries.get(p)?.[key]);
+    const nonExecutable = s.paths.filter((p) => !summaries.has(p));
+    check(
+      isDeepStrictEqual(nonExecutable, m.inputs.nonExecutable ?? []),
+      ctx + " unexplained provider exclusion",
+    );
+    const rows = s.paths.filter((p) => summaries.has(p)).map((p) => summaries.get(p)?.[key]);
     check(
       rows.every(Boolean) && m.evidence.length === rows.length,
       ctx + " missing coverage evidence",
