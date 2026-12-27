@@ -20,7 +20,8 @@ check() {
 }
 
 check scope node --test tools/quality/tests/*.test.cjs
-check lint npm run lint -- . --format json --output-file "$out/eslint.json"
+check eslint-raw npm run lint -- . --format json --output-file "$out/eslint.json"
+check lint node tools/quality/scripts/validate-lint.cjs "$(awk '$1=="eslint-raw"{print $2}' "$codes")"
 check typecheck npm run typecheck
 check test npm run test -- --reporter=json --outputFile="$out/vitest.json"
 check build npm run build
