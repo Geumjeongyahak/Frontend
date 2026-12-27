@@ -158,7 +158,7 @@ export function buildVariables(
     const f = fileIndex.get(p);
     return file(
       p,
-      f?.source === undefined ? "파일 위치" : "소스 원문",
+      f && (f.source !== undefined || s.analysis.mode === "analysis") ? "소스 원문" : "파일 위치",
       f ? count(fileLines(f), "줄") : undefined,
     );
   });
