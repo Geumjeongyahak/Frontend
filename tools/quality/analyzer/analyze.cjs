@@ -66,12 +66,13 @@ async function main(){
  const files=program.getSourceFiles().filter(f=>!f.isDeclarationFile&&inScope(rel(f.fileName))).sort((a,b)=>rel(a.fileName).localeCompare(rel(b.fileName)));
  const paths=files.map(f=>rel(f.fileName)),fileSet=new Set(paths),funcs=[],classes=[],nodes=new Map(),classNodes=new Map(),calls=[],classEdges=[],unresolved=[],imports=[];
  if(!tracked.size||paths.length!==tracked.size)throw Error('TypeScript program does not match tracked production scope: '+[...tracked].filter(p=>!fileSet.has(p)).join(', '));
+ const propertyHeads=new Map();
  const isFunction=n=>!!n.body&&(ts.isFunctionDeclaration(n)||ts.isFunctionExpression(n)||ts.isArrowFunction(n)||ts.isMethodDeclaration(n)||ts.isConstructorDeclaration(n)||ts.isGetAccessorDeclaration(n)||ts.isSetAccessorDeclaration(n));
  const ancestor=(n,pred)=>{for(let x=n.parent;x;x=x.parent)if(pred(x))return x;return null;};
  const name=n=>n.name?.getText(n.getSourceFile())??(ts.isConstructorDeclaration(n)?'constructor':n.parent?.name?.getText(n.getSourceFile())??'(anonymous)');
  for(const f of files){function visit(n){
    if(ts.isClassDeclaration(n)||ts.isClassExpression(n)){let location=loc(f,n),id=location.path+':'+location.startLine+':'+location.startColumn+':class';let x={id,name:name(n),location,methods:[]};classes.push(x);classNodes.set(n,x)}
-   if(isFunction(n)){const location=loc(f,n),id=location.path+':'+location.startLine+':'+location.startColumn+':function';let owner=classNodes.get(ancestor(n,x=>classNodes.has(x)));const method=ts.isMethodDeclaration(n)&&owner&&n.parent===ancestor(n,x=>classNodes.has(x));let x={id,name:name(n),location,owner:owner?.id??null,method:!!method,parameters:n.parameters.length,lines:location.endLine-location.startLine+1,nesting:0,fieldSymbols:[],controlLocations:[],cc:null,cog:null,complexityEvidence:{}};funcs.push(x);nodes.set(n,x);if(method)owner.methods.push(id)}
+   if(isFunction(n)){const location=loc(f,n),id=location.path+':'+location.startLine+':'+location.startColumn+':function';let owner=classNodes.get(ancestor(n,x=>classNodes.has(x)));const method=ts.isMethodDeclaration(n)&&owner&&n.parent===ancestor(n,x=>classNodes.has(x));let x={id,name:name(n),location,owner:owner?.id??null,method:!!method,parameters:n.parameters.length,lines:location.endLine-location.startLine+1,nesting:0,fieldSymbols:[],controlLocations:[],cc:null,cog:null,complexityEvidence:{}};if(ts.isPropertyAssignment(n.parent)&&n.parent.initializer===n)propertyHeads.set(x.id,loc(f,n.parent));funcs.push(x);nodes.set(n,x);if(method)owner.methods.push(id)}
    ts.forEachChild(n,visit);
  }visit(f)}
  const fields=new Map(),fieldId=s=>{const d=s?.valueDeclaration||s?.declarations?.[0];if(!d)return null;return rel(d.getSourceFile().fileName)+':'+d.getStart()+':'+s.getName()};
@@ -113,7 +114,7 @@ async function main(){
     if(key==='cc'&&/^(class field initializer|class static block)\b/i.test(m.message))continue;
     const match=key==='cc'?m.message.match(/complexity of (\d+)/i):m.message.match(/complexity from (\d+) to/i);
     if(!match){unmapped.push({path:f,...m});continue}
-    const candidates=local.filter(x=>contains(x.location,m)).sort((a,b)=>a.lines-b.lines||(a.location.endColumn-a.location.startColumn)-(b.location.endColumn-b.location.startColumn));
+    const candidates=local.filter(x=>contains(key==='cc'&&propertyHeads.has(x.id)?propertyHeads.get(x.id):x.location,m)).sort((a,b)=>a.lines-b.lines||(a.location.endColumn-a.location.startColumn)-(b.location.endColumn-b.location.startColumn));
     if(!candidates.length){unmapped.push({path:f,...m});continue}
     const fn=candidates[0];
     if(fn[key]!==null){unmapped.push({path:f,...m,reason:'multiple findings mapped to one function'});continue}

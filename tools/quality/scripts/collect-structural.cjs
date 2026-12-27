@@ -52,7 +52,10 @@ for(const provider of ['v8','istanbul']){
   copy(path.join(folder,'validation.json'),`coverage-${provider}-validation.json`);
 }
 run('typescript',process.execPath,[path.join(__dirname,'collect-typescript.cjs'),path.join(out,'typescript.json')],'typescript-stdout.log');
-run('dependency-cruiser',process.execPath,[bin('dependency-cruiser','depcruise'),'--config','tools/quality/config/dependency-cruiser.cjs','--output-type','json',...paths],'dependencies.json');
+// Picomatch treats Next dynamic route segments as globs. Give the crawler
+// literal roots and retain tracked production endpoints in the converter.
+const roots=[...new Set(paths.map(p=>p.split('/')[0]))];
+run('dependency-cruiser',process.execPath,[bin('dependency-cruiser','depcruise'),'--config','tools/quality/config/dependency-cruiser.cjs','--output-type','json',...roots],'dependencies.json');
 run('knip',process.execPath,[bin('knip','knip'),'--config','tools/quality/config/knip.json','--reporter','json'],'knip.json');
 fs.writeFileSync(path.join(out,'exit-codes.txt'),Object.entries(codes).map(([k,v])=>`${k}=${v}`).join('\n')+'\n');
 console.log(codes);
