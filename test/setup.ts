@@ -32,16 +32,15 @@ if (typeof Blob.prototype.stream !== "function") {
   Object.defineProperty(Blob.prototype, "stream", {
     configurable: true,
     value(this: Blob) {
-      const blob = this;
       return new ReadableStream({
-        start(controller) {
+        start: (controller) => {
           const reader = new FileReader();
           reader.onload = () => {
             controller.enqueue(new Uint8Array(reader.result as ArrayBuffer));
             controller.close();
           };
           reader.onerror = () => controller.error(reader.error);
-          reader.readAsArrayBuffer(blob);
+          reader.readAsArrayBuffer(this);
         },
       });
     },
