@@ -83,6 +83,10 @@ async function main(){
    const from=nodes.get(ancestor(n,x=>nodes.has(x))),fromClass=classNodes.get(ancestor(n,x=>classNodes.has(x))),location=loc(f,n);
    if(ts.isImportDeclaration(n)||ts.isExportDeclaration(n)&&n.moduleSpecifier){const spec=n.moduleSpecifier;if(spec&&ts.isStringLiteralLike(spec))imports.push({path:rel(f.fileName),specifier:spec.text,location})}
    if(ts.isCallExpression(n)){
+    if(n.expression.kind===ts.SyntaxKind.ImportKeyword||ts.isIdentifier(n.expression)&&n.expression.text==='require'){
+      const spec=n.arguments[0];
+      if(spec&&ts.isStringLiteralLike(spec))imports.push({path:rel(f.fileName),specifier:spec.text,location});
+    }
     const to=targetFunc(n);if(from&&to)calls.push(edge(from.id,to.id,location,'resolved-call'));
     else if(from){const d=checker.getResolvedSignature(n)?.declaration;unresolved.push({from:from.id,location,expression:n.expression.getText(f),reason:d&&d.getSourceFile().isDeclarationFile?'external_or_declaration':'no_internal_body_resolved'})}
     if(fromClass&&to?.owner&&to.owner!==fromClass.id)classEdges.push(edge(fromClass.id,to.owner,location,'method-call'))
@@ -119,6 +123,7 @@ async function main(){
    // ordinary function-like bodies in successfully parsed files with no ambiguous finding.
    if(!unmapped.some(x=>x.path===f))for(const fn of local)if(fn.cog===null&&fn.cc!==null){fn.cog=0;fn.complexityEvidence.cog={...fn.location,rule:'sonarjs/cognitive-complexity',message:'No positive score reported at threshold 0; function identified by separate complexity rule'}}
  }
+ if(unmapped.length||funcs.some(f=>f.cc===null||f.cog===null))health('complexity',false,'Incomplete mapping between ESLint findings and TypeScript functions');
  const dep=read('dependencies.json',x=>Array.isArray(x.modules)&&x.modules.every(m=>Array.isArray(m.dependencies)),{modules:[]});
  const lint=read('eslint.json',x=>Array.isArray(x)&&x.every(f=>Array.isArray(f.messages)),[]);
  const knip=read('knip.json',x=>Array.isArray(x.files)&&Array.isArray(x.issues),{files:[],issues:[]});
@@ -131,7 +136,9 @@ async function main(){
  health('eslint',!errors['eslint.json']&&okayExit('eslint',[0,1])&&paths.every(p=>lint.some(f=>rel(f.filePath)===p))&&!lint.some(f=>f.fatalErrorCount>0||f.messages.some(m=>m.fatal)),'ESLint output incomplete or parser failed');
  health('knip',!errors['knip.json']&&okayExit('knip',[0,1]),'Knip report missing or command failed');
  health('typescript',!errors['typescript.json']&&okayExit('typescript',[0])&&paths.every(p=>diag.files.some(f=>rel(f.file)===p))&&!diag.diagnostics.some(d=>d.category==='Error'&&!d.file),'TypeScript program incomplete or global configuration error');
- const depEdges=pairs(dep.modules.filter(m=>fileSet.has(rel(m.source))).flatMap(m=>m.dependencies.filter(d=>fileSet.has(rel(d.resolved))).map(d=>edge(rel(m.source),rel(d.resolved),imports.find(i=>i.path===rel(m.source)&&i.specifier===d.module)?.location??null,'import'))));
+ const importLocations=new Map(imports.map(i=>[JSON.stringify([i.path,i.specifier]),i.location]));
+ const depEdges=pairs(dep.modules.filter(m=>fileSet.has(rel(m.source))).flatMap(m=>m.dependencies.filter(d=>fileSet.has(rel(d.resolved))).map(d=>edge(rel(m.source),rel(d.resolved),importLocations.get(JSON.stringify([rel(m.source),d.module]))??null,'import'))));
+ if(depEdges.some(e=>!e.location))health('dependencies',false,'Missing local import position');
  const cycles=scc(paths,depEdges).filter(g=>g.length>1||depEdges.some(e=>e.from===g[0]&&e.to===g[0]));
  const measureMap=arr=>Object.fromEntries(arr.filter(x=>x.value!==undefined&&Number.isFinite(Number(x.value))).map(x=>[x.metric,Number(x.value)]));
  const projectSonar=measureMap(sonar.component.measures);const sonarByFile=new Map(sonarComponents.components.filter(x=>x.qualifier==='FIL').map(x=>[x.path,measureMap(x.measures||[])]));
@@ -193,7 +200,8 @@ async function main(){
  const symbols=new Map([...classes,...funcs].map(x=>[x.id,x]));
  const symbolKey=x=>{const owner=x.owner?symbols.get(x.owner)?.name+':':'';return x.location.path+':'+owner+x.name};
  for(const sc of scopes){sc.historyKey=sc.kind==='class'||sc.kind==='fn'?sc.kind+':'+symbolKey(symbols.get(sc.id)):sc.id;}
- const keys=scopes.map(s=>s.historyKey);for(const sc of scopes)if(keys.filter(k=>k===sc.historyKey).length>1||sc.name==='(anonymous)')sc.historyKey=null;
+ const keyCounts=new Map();for(const sc of scopes)keyCounts.set(sc.historyKey,(keyCounts.get(sc.historyKey)??0)+1);
+ for(const sc of scopes)if(keyCounts.get(sc.historyKey)>1||sc.name==='(anonymous)')sc.historyKey=null;
  const bundle={schemaVersion:'1.0.0',analysis:{commit:meta.commit??head,branch:meta.branch??null,runId:meta.runId??null,conversionRunId:process.env.GITHUB_RUN_ID??null,measuredAt:meta.generatedAt??new Date().toISOString(),generatedAt:new Date().toISOString(),mode:options.mode==='verification'?'verification':'analysis',scope:policy.version,measurementPolicy:policy.version,versions:read('npm-versions.json'),sonarVersion:read('sonar/system-status.json')?.version??null,sonarProfile:read('sonar/profile-create.json')?.profile?.name??null,sonarDigests:read('sonar/image-digests.json'),coverageProviders:['v8','istanbul'],tools:toolStatus,limitations:['Static calls/classes are lower bounds, not runtime call graph','Missing or ambiguous scores are not measured','Complexity rule reports function position and score; individual increments are not asserted','Scope uses tracked first-party TypeScript/TSX files; unresolved dynamic calls excluded',...(options.mode==='verification'?['Verification data is not production history']:[])]},scopes,files:paths.map(p=>({path:p,source:source[p]})),graph:{fileEdges:depEdges,cycles,calls,classEdges,unresolvedCalls:unresolved},functions:funcs,classes,issues:{typeErrors:diagnostics,lint:lintItems,unused,sonar:issues.issues},sonar:{project:projectSonar,files:Object.fromEntries(sonarByFile),duplicateBlocks:dupBlocks,duplicateGroups:normalizedDupGroups},coverageDetails:{v8:Object.fromEntries(Object.entries(coverageDetails.v8).map(([p,v])=>[rel(p),{...v,path:rel(p)}])),istanbul:Object.fromEntries(Object.entries(coverageDetails.istanbul).map(([p,v])=>[rel(p),{...v,path:rel(p)}]))},unmappedComplexity:unmapped};
  const {validateSnapshot}=require('./contract.cjs');validateSnapshot(bundle);
  const dest=path.resolve(typeof options.output==='string'?options.output:path.join(output,'dashboard-snapshot.json'));
