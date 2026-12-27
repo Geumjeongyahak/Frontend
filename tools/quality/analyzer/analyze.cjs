@@ -60,7 +60,7 @@ function modularity(ids,edges){
 async function main(){
  const c=ts.readConfigFile(path.join(fixture,'tsconfig.json'),ts.sys.readFile);
  if(c.error)throw Error(ts.flattenDiagnosticMessageText(c.error.messageText,'\n'));
- const p=ts.parseJsonConfigFileContent(c.config,ts.sys,fixture);
+ const p=ts.parseJsonConfigFileContent(c.config,ts.sys,fixture,undefined,path.join(fixture,'tsconfig.json'));
  if(p.errors.length)throw Error(p.errors.map(x=>ts.flattenDiagnosticMessageText(x.messageText,'\n')).join('\n'));
  const program=ts.createProgram(p.fileNames,p.options),checker=program.getTypeChecker();
  const files=program.getSourceFiles().filter(f=>!f.isDeclarationFile&&inScope(rel(f.fileName))).sort((a,b)=>rel(a.fileName).localeCompare(rel(b.fileName)));

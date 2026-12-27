@@ -7,7 +7,7 @@ function collect(root) {
   const ts = createRequire(path.join(root,'package.json'))('typescript');
   const c = ts.readConfigFile(path.join(root,'tsconfig.json'), ts.sys.readFile);
   if (c.error) throw Error(ts.flattenDiagnosticMessageText(c.error.messageText,'\n'));
-  const p = ts.parseJsonConfigFileContent(c.config, ts.sys, root);
+  const p = ts.parseJsonConfigFileContent(c.config, ts.sys, root, undefined, path.join(root,'tsconfig.json'));
   if (p.errors.length) throw Error(p.errors.map(d=>ts.flattenDiagnosticMessageText(d.messageText,'\n')).join('\n'));
   const program = ts.createProgram(p.fileNames, p.options);
   const scope = new Set(trackedSources(root));
