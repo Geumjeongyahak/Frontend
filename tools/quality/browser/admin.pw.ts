@@ -37,6 +37,16 @@ test("admin login and classroom roster", async ({ page, context }) => {
     await page.mouse.move(0, 0);
     await page.evaluate(async () => {
       await document.fonts.ready;
+      // A screenshot can otherwise capture the classroom drawer halfway through its slide.
+      await Promise.allSettled(
+        document
+          .getAnimations()
+          .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime))
+          .map((animation) => animation.finished),
+      );
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
     });
     const settings = { animations: "disabled" as const, caret: "hide" as const };
     const actual = await page.screenshot({
