@@ -1,0 +1,47 @@
+{
+  "version": "fe-production-ts-v1",
+  "includeRoots": [
+    "app",
+    "api",
+    "components",
+    "config",
+    "hooks",
+    "lib",
+    "pwa",
+    "styles",
+    "types",
+    "utils",
+    "src",
+    "pages",
+    "widgets",
+    "features",
+    "entities",
+    "shared"
+  ],
+  "rootFiles": [
+    "middleware.ts",
+    "proxy.ts",
+    "instrumentation.ts",
+    "instrumentation-client.ts"
+  ],
+  "extensions": [
+    ".ts",
+    ".tsx"
+  ],
+  "excludeDirectories": [
+    "node_modules",
+    ".next",
+    "dist",
+    "build",
+    "out",
+    "coverage",
+    "mocks",
+    "test",
+    "tests",
+    "e2e",
+    "__tests__",
+    "__mocks__",
+    "tools"
+  ],
+  "excludeFilePattern": "(?:\\.(?:test|spec|stories)\\.[^/]+|\\.d\\.ts)$"
+}
