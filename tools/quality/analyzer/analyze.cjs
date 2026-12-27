@@ -14,7 +14,8 @@ const errors={}; const toolStatus={};
 function read(file,validate=x=>x!=null,fallback=null){try{const data=JSON.parse(fs.readFileSync(path.join(output,file),'utf8'));if(!validate(data))throw Error('Invalid or incomplete payload');return data;}catch(e){errors[file]=e.message;return fallback;}}
 const meta=read('metadata.json')||{};
 const head=require('node:child_process').execFileSync('git',['rev-parse','HEAD'],{cwd:fixture,encoding:'utf8'}).trim();
-if(options.mode!=='verification'&&(meta.commit!==head||meta.measurementPolicy!==policy.version||!meta.branch||!meta.runId||!Number.isFinite(Date.parse(meta.generatedAt))))throw Error('Missing or mismatched measurement identity');
+if(!['verification','analysis'].includes(options.mode))throw Error('Specify --mode verification or --mode analysis');
+if(options.mode==='analysis'&&(meta.mode!=='analysis'||meta.commit!==head||meta.measurementPolicy!==policy.version||!meta.branch||!meta.runId||!Number.isFinite(Date.parse(meta.generatedAt))))throw Error('Missing or mismatched measurement identity');
 const exits=Object.fromEntries((fs.existsSync(path.join(output,'exit-codes.txt'))?fs.readFileSync(path.join(output,'exit-codes.txt'),'utf8'):'').trim().split(/\r?\n/).filter(Boolean).map(l=>l.split('=').map(x=>x.trim())));
 const health=(key,ok,reason='')=>{toolStatus[key]={status:ok?'success':'failed',reason:ok?null:reason||'Missing, incomplete or invalid tool result'};return ok};
 const okayExit=(name,allowed)=>exits[name]!==undefined&&allowed.includes(Number(exits[name]));
@@ -24,6 +25,7 @@ const unique = a => [...new Set(a)];
 const slash = p => p.replaceAll('\\','/');
 const rel = p => typeof p==='string'?slash(path.relative(fixture,path.resolve(fixture,p))):'';
 const tracked=new Set(trackedSources(fixture));
+if(options.mode==='analysis'&&(!Array.isArray(meta.scope)||meta.scope.length!==tracked.size||[...tracked].some(p=>!meta.scope.includes(p))))throw Error('Measurement source scope differs from checkout');
 const inScope = p => tracked.has(p);
 const divide = (n,d) => d? n/d : null;
 
@@ -143,8 +145,9 @@ async function main(){
  const cycles=scc(paths,depEdges).filter(g=>g.length>1||depEdges.some(e=>e.from===g[0]&&e.to===g[0]));
  const measureMap=arr=>Object.fromEntries(arr.filter(x=>x.value!==undefined&&Number.isFinite(Number(x.value))).map(x=>[x.metric,Number(x.value)]));
  const projectSonar=measureMap(sonar.component.measures);const sonarByFile=new Map(sonarComponents.components.filter(x=>x.qualifier==='FIL').map(x=>[x.path,measureMap(x.measures||[])]));
- health('sonar',!errors['sonar/measures.json']&&!errors['sonar/components.json']&&sonarByFile.size===paths.length&&paths.every(p=>sonarByFile.has(p))&&Number.isFinite(projectSonar.duplicated_lines_density),'Sonar measures or paginated components missing, or scope differs');
- health('sonarIssues',!errors['sonar/issues.json'],'Sonar issue pages incomplete');
+ health('sonar',!errors['sonar/measures.json']&&!errors['sonar/components.json']&&sonarByFile.size===paths.length&&paths.every(p=>sonarByFile.has(p))&&Number.isFinite(projectSonar.duplicated_lines_density)&&['lines','duplicated_lines'].every(k=>[...sonarByFile.values()].every(row=>Number.isInteger(row[k])&&row[k]>=0)&&[...sonarByFile.values()].reduce((sum,row)=>sum+row[k],0)===projectSonar[k]),'Sonar measures or paginated components missing, or scope differs');
+ const sonarPaths=new Map(sonarComponents.components.map(c=>[c.key,c.path]));
+ health('sonarIssues',!errors['sonar/issues.json']&&issues.issues.every(i=>fileSet.has(sonarPaths.get(i.component))&&Number.isInteger(i.line)&&i.line>0),'Sonar issue pages incomplete');
  const allDup=read('sonar/duplications-all.json',x=>Array.isArray(x.groups)&&Array.isArray(x.requested)&&Array.isArray(x.failed));
  const legacyDup=allDup?null:read('sonar/duplications.json',x=>Array.isArray(x.duplications)&&x.files);
  const dupGroups=allDup?allDup.groups:legacyDup?legacyDup.duplications.map(g=>g.blocks.map(b=>({path:legacyDup.files[b._ref]?.name,startLine:b.from,endLine:b.from+b.size-1}))):[];
@@ -152,7 +155,7 @@ async function main(){
  const normalizedDupGroups=[...new Map(dupGroups.map(g=>[...new Map(g.filter(b=>typeof b.path==='string'&&Number.isInteger(b.startLine)&&Number.isInteger(b.endLine)&&b.startLine>0&&b.endLine>=b.startLine).map(b=>[JSON.stringify([b.path,b.startLine,b.endLine]),{path:b.path,startLine:b.startLine,endLine:b.endLine}])).values()].sort((a,b)=>a.path.localeCompare(b.path)||a.startLine-b.startLine||a.endLine-b.endLine)).filter(g=>g.length>0).map(g=>[JSON.stringify(g),g])).values()];
  const dupBlocks=[...new Map(normalizedDupGroups.flat().filter(b=>fileSet.has(b.path)).map(b=>[JSON.stringify(b),b])).values()];
  const duplicateFiles=paths.filter(p=>(sonarByFile.get(p)?.duplicated_lines??0)>0);
- const duplicateCoverage=duplicateFiles.every(p=>{const lines=new Set();for(const b of dupBlocks.filter(b=>b.path===p))for(let i=b.startLine;i<=b.endLine;i++)lines.add(i);return lines.size===sonarByFile.get(p)?.duplicated_lines;});
+ const duplicateCoverage=paths.every(p=>{const lines=new Set();for(const b of dupBlocks.filter(b=>b.path===p))for(let i=b.startLine;i<=b.endLine;i++)lines.add(i);return lines.size===sonarByFile.get(p)?.duplicated_lines;});
  health('sonarDuplicationEvidence',toolStatus.sonar.status==='success'&&duplicateCoverage&&(allDup?!allDup.failed.length&&duplicateFiles.every(p=>allDup.requested.includes(p)):!!legacyDup),'Not all duplicate line ranges available');
  const source=Object.fromEntries(files.map(f=>[rel(f.fileName),f.text]));const lineCount=s=>s.length?s.replace(/\r\n/g,'\n').split('\n').length-(s.endsWith('\n')?1:0):0;
  const diagnostics=diag.diagnostics.filter(x=>x.category==='Error'&&x.file&&fileSet.has(rel(x.file))).map(x=>({...x,file:rel(x.file),path:rel(x.file),startLine:x.line,startColumn:x.column}));
@@ -218,10 +221,13 @@ async function main(){
  for(const sc of scopes){sc.historyKey=sc.kind==='class'||sc.kind==='fn'?sc.kind+':'+symbolKey(symbols.get(sc.id)):sc.id;}
  const keyCounts=new Map();for(const sc of scopes)keyCounts.set(sc.historyKey,(keyCounts.get(sc.historyKey)??0)+1);
  for(const sc of scopes)if(keyCounts.get(sc.historyKey)>1||sc.name==='(anonymous)')sc.historyKey=null;
- const bundle={schemaVersion:'1.0.0',analysis:{commit:meta.commit??head,branch:meta.branch??null,runId:meta.runId??null,conversionRunId:process.env.GITHUB_RUN_ID??null,measuredAt:meta.generatedAt??new Date().toISOString(),generatedAt:new Date().toISOString(),mode:options.mode==='verification'?'verification':'analysis',scope:policy.version,measurementPolicy:policy.version,versions:read('npm-versions.json'),sonarVersion:read('sonar/system-status.json')?.version??null,sonarProfile:read('sonar/profile-create.json')?.profile?.name??null,sonarDigests:read('sonar/image-digests.json'),coverageProviders:['v8','istanbul'],tools:toolStatus,limitations:['Static calls/classes are lower bounds, not runtime call graph','Missing or ambiguous scores are not measured','Complexity rule reports function position and score; individual increments are not asserted','Scope uses tracked first-party TypeScript/TSX files; unresolved dynamic calls excluded',...(options.mode==='verification'?['Verification data is not production history']:[])]},scopes,files:paths.map(p=>({path:p,source:source[p]})),graph:{fileEdges:depEdges,cycles,calls,classEdges,unresolvedCalls:unresolved},functions:funcs,classes,issues:{typeErrors:diagnostics,lint:lintItems,unused,sonar:issues.issues},sonar:{project:projectSonar,files:Object.fromEntries(sonarByFile),duplicateBlocks:dupBlocks,duplicateGroups:normalizedDupGroups},coverageDetails:{v8:Object.fromEntries(Object.entries(coverageDetails.v8).map(([p,v])=>[rel(p),{...v,path:rel(p)}])),istanbul:Object.fromEntries(Object.entries(coverageDetails.istanbul).map(([p,v])=>[rel(p),{...v,path:rel(p)}]))},unmappedComplexity:unmapped};
+ const {summarizeBrowser}=require('./browser.cjs');
+ const browser=summarizeBrowser(read('../browser/results.json'));
+ if(options.mode==='analysis'||browser)health('playwright',!!browser,'Missing, incomplete or failed browser test report');
+ const bundle={schemaVersion:'1.0.0',analysis:{browser,commit:meta.commit??head,branch:meta.branch??null,runId:meta.runId??null,conversionRunId:process.env.GITHUB_RUN_ID??null,measuredAt:meta.generatedAt??new Date().toISOString(),generatedAt:new Date().toISOString(),mode:options.mode==='verification'?'verification':'analysis',scope:policy.version,measurementPolicy:policy.version,versions:read('npm-versions.json'),sonarVersion:read('sonar/system-status.json')?.version??null,sonarProfile:read('sonar/profile-create.json')?.profile?.name??null,sonarDigests:read('sonar/image-digests.json'),coverageProviders:['v8','istanbul'],tools:toolStatus,limitations:['Static calls/classes are lower bounds, not runtime call graph','Missing or ambiguous scores are not measured','Complexity rule reports function position and score; individual increments are not asserted','Scope uses tracked first-party TypeScript/TSX files; unresolved dynamic calls excluded',...(options.mode==='verification'?['Verification data is not production history']:[])]},scopes,files:paths.map(p=>({path:p,source:source[p]})),graph:{fileEdges:depEdges,cycles,calls,classEdges,unresolvedCalls:unresolved},functions:funcs,classes,issues:{typeErrors:diagnostics,lint:lintItems,unused,sonar:issues.issues},sonar:{project:projectSonar,files:Object.fromEntries(sonarByFile),duplicateBlocks:dupBlocks,duplicateGroups:normalizedDupGroups},coverageDetails:{v8:Object.fromEntries(Object.entries(coverageDetails.v8).map(([p,v])=>[rel(p),{...v,path:rel(p)}])),istanbul:Object.fromEntries(Object.entries(coverageDetails.istanbul).map(([p,v])=>[rel(p),{...v,path:rel(p)}]))},unmappedComplexity:unmapped};
  const {validateSnapshot}=require('./contract.cjs');validateSnapshot(bundle);
  const dest=path.resolve(typeof options.output==='string'?options.output:path.join(output,'dashboard-snapshot.json'));
- fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,JSON.stringify(bundle,null,2));
+ fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,JSON.stringify(bundle));
  console.log('Snapshot written:',dest,scopes.length,'scopes',Object.values(toolStatus).filter(t=>t.status==='failed').length,'failed tools');
 
 }
