@@ -35,3 +35,4 @@ does not alter application code or erase existing quality debt.
 Run `node --test tools/quality/tests/*.test.cjs` to verify the tooling logic.
 The full service checks require installing the root lockfile and running them
 in the documented Node environment. The GitHub runner is the CI authority.
+Run npm run hooks once per developer clone to enable Husky. The hook checks staged code with ESLint and Prettier without rewriting files. Docker and CI do not install Git hooks.

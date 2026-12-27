@@ -10,7 +10,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format:check": "node tools/quality/scripts/check-format.cjs",
     "test": "vitest run --environment jsdom --pool threads",
-    "test:watch": "vitest --environment jsdom --pool threads"
+    "test:watch": "vitest --environment jsdom --pool threads",
+    "hooks": "husky",
+    "staged": "lint-staged"
   },
   "dependencies": {
     "@tabler/icons-react": "^3.41.1",
@@ -36,7 +38,9 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.1",
     "eslint-config-prettier": "^10.1.8",
+    "husky": "9.1.7",
     "jsdom": "^29.0.2",
+    "lint-staged": "16.2.7",
     "msw": "^2.13.2",
     "prettier": "^3.8.1",
     "tailwindcss": "^4",
