@@ -18,6 +18,8 @@ import {
   type MetricKey,
   type Provider,
   type Report,
+  type HistoryReport,
+  type Point,
   type Scope,
 } from "./model";
 import { collectEvidence, type Evidence } from "./Evidence";
@@ -99,7 +101,7 @@ function Gauge({ k, m }: { k: MetricKey; m: Metric | undefined }) {
 }
 type Props = {
   report: Report;
-  reference?: Report;
+  reference?: HistoryReport;
   baseline: boolean;
   latest: boolean;
   scope: Scope;
@@ -395,7 +397,7 @@ export function Diagnostics(props: Props) {
       Math.abs(b?.value ?? 0),
       Math.abs(c.target ?? 0),
     ),
-    bar = (name: string, v: Metric | undefined, kind: string, absent = false) => (
+    bar = (name: string, v: Point | undefined, kind: string, absent = false) => (
       <div className="compare">
         <span>{name}</span>
         <div className="track">

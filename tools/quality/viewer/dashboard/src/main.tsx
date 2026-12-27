@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { checkManifest, checkReport } from "./publication";
+import { fullReport, initialBranch, publishedStore } from "./history-data";
+import { checkManifest } from "./publication";
 import {
   type DataStore,
   type Manifest,
   type Report,
+  type HistoryReport,
   type Scope,
   type MetricKey,
   type Provider,
@@ -462,19 +464,11 @@ type Screen =
   | { type: "run" }
   | null;
 export function Dashboard({ store }: { store: DataStore }) {
-  const initialBranch = useMemo(() => {
-    const demo =
-        typeof window !== "undefined" &&
-        new URLSearchParams(window.location.search).get("demo") === "1",
-      options = store.branches.filter((b) => Boolean(b.demo) === demo);
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem("quality-v1-branch-" + (demo ? "demo" : "actual"));
-    } catch {}
-    return options.find((b) => b.name === saved) || options[0] || store.branches[0];
-  }, [store]);
-  const [branch, setBranch] = useState(initialBranch.name),
-    [activeId, setActiveId] = useState(initialBranch.reports.at(-1)!.id),
+  const [currentBranch, setCurrentBranch] = useState(() => initialBranch(store));
+  const branch = currentBranch.name;
+  const [loadMessage, setLoadMessage] = useState("");
+  const loading = useRef(false);
+  const [view, setView] = useState(() => fullReport(currentBranch.reports.at(-1)!)),
     [selectedId, setSelectedId] = useState("root"),
     [currentKey, setCurrentKey] = useState<MetricKey>("cycles"),
     [provider, setProvider] = useState<Provider>("v8"),
@@ -490,9 +484,6 @@ export function Dashboard({ store }: { store: DataStore }) {
         return {};
       }
     });
-  const currentBranch = store.branches.find((b) => b.name === branch)!;
-  const view =
-    currentBranch.reports.find((r) => r.id === activeId) || currentBranch.reports.at(-1)!;
   const snapshot = view.snapshot;
   const scope =
     snapshot.scopes.find((s) => s.id === selectedId) ||
@@ -505,7 +496,7 @@ export function Dashboard({ store }: { store: DataStore }) {
     : null;
   const previous = baseline
     ? currentBranch.reports.find((r) => r.id === baseline)
-    : currentBranch.reports[currentBranch.reports.indexOf(view) - 1];
+    : currentBranch.reports[currentBranch.reports.findIndex((r) => r.id === view.id) - 1];
   const main = useRef<HTMLElement>(null),
     detail = useRef<HTMLElement>(null),
     cards = useRef<HTMLDivElement>(null);
@@ -577,7 +568,7 @@ export function Dashboard({ store }: { store: DataStore }) {
     preferred: MetricKey,
   ) => {
     const next = scopeNavigation(request, oldSnapshot, r.snapshot, oldExpanded, preferred);
-    setActiveId(r.id);
+    setView(r);
     setSelectedId(next.scope.id);
     setCurrentKey(next.key);
     setExpanded(next.expanded);
@@ -585,7 +576,25 @@ export function Dashboard({ store }: { store: DataStore }) {
     setFallback(next.fallback);
     scrollPaneTo(main.current, 0);
   };
-  function openReport(r: Report) {
+  async function navigate<T>(load: () => Promise<T>, apply: (value: T) => void) {
+    if (loading.current) return;
+    loading.current = true;
+    setLoadMessage("분석 결과를 불러오는 중…");
+    try {
+      const value = await load();
+      apply(value);
+      setLoadMessage("");
+    } catch (e) {
+      setLoadMessage(e instanceof Error ? e.message : "분석을 불러올 수 없습니다.");
+    } finally {
+      loading.current = false;
+    }
+  }
+  function openReport(entry: HistoryReport) {
+    if (store.loadReport) return navigate(() => store.loadReport!(entry), showReport);
+    showReport(fullReport(entry));
+  }
+  function showReport(r: Report) {
     const latest = currentBranch.reports.at(-1)!;
     if (view.id === latest.id && r.id !== latest.id)
       latestSelection.current = { scope, snapshot, key, expanded: new Set(expanded) };
@@ -602,7 +611,16 @@ export function Dashboard({ store }: { store: DataStore }) {
   function switchBranch(b: string) {
     if (b === branch) return;
     const next = store.branches.find((x) => x.name === b)!;
-    setBranch(b);
+    if (store.loadBranch)
+      return navigate(
+        () => store.loadBranch!(b),
+        (reports) => showBranch({ ...next, reports }),
+      );
+    showBranch(next);
+  }
+  function showBranch(next: DataStore["branches"][number]) {
+    const b = next.name;
+    setCurrentBranch(next);
     latestSelection.current = null;
     try {
       localStorage.setItem("quality-v1-branch-" + (next.demo ? "demo" : "actual"), b);
@@ -611,7 +629,7 @@ export function Dashboard({ store }: { store: DataStore }) {
       else url.searchParams.delete("demo");
       window.history.replaceState(null, "", url);
     } catch {}
-    restoreScope(next.reports.at(-1)!, scope, snapshot, expanded, key);
+    restoreScope(fullReport(next.reports.at(-1)!), scope, snapshot, expanded, key);
   }
   const closeScreen = () => {
     if (screen?.type === "reference" && screen.from === "matrix") {
@@ -714,6 +732,11 @@ export function Dashboard({ store }: { store: DataStore }) {
           onMatrix={() => openOverlay({ type: "matrix" })}
           onRun={() => openOverlay({ type: "run" })}
         />
+        {loadMessage && (
+          <div role="status" className="v1-notice">
+            {loadMessage}
+          </div>
+        )}
         <div className="layout">
           <Explorer
             snapshot={snapshot}
@@ -1091,6 +1114,11 @@ function App() {
         if (!response.ok) throw Error("분석 이력 파일을 읽을 수 없습니다.");
         const manifest = (await response.json()) as Manifest;
         checkManifest(manifest, import.meta.env.PROD);
+        if (manifest.mode === "analysis") {
+          const data = await publishedStore(manifest);
+          if (mounted) setData(data);
+          return;
+        }
         const cache = new Map<string, Promise<ReturnType<typeof validateSnapshot>>>();
         const load = (file: string) => {
           if (!cache.has(file))
@@ -1113,7 +1141,6 @@ function App() {
               await Promise.all(
                 b.reports.map(async (r) => {
                   const template = await load(r.file);
-                  checkReport(manifest, b, r, template);
                   if (Boolean(template.analysis.demo) !== Boolean(b.demo))
                     throw Error("실제 데이터와 목데이터 구분이 일치하지 않습니다.");
                   if (template.analysis.mode !== manifest.mode)

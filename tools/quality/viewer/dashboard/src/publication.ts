@@ -8,6 +8,8 @@ export function checkManifest(manifest: Manifest, production: boolean) {
     throw Error("지원하지 않는 이력 형식입니다.");
   if (production && manifest.mode !== "analysis")
     throw Error("공개 대시보드에서 검증 이력을 불러올 수 없습니다.");
+  if (!manifest.branches.length || manifest.branches.some((b) => !b.reports.length))
+    throw Error("분석 결과 없음");
   const branches = new Set<string>();
   for (const branch of manifest.branches) {
     if (
@@ -25,6 +27,11 @@ export function checkManifest(manifest: Manifest, production: boolean) {
       ids.add(report.id);
       if (!/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.json$/.test(report.file))
         throw Error("보고서 경로가 올바르지 않습니다.");
+      if (
+        report.summaryFile !== undefined &&
+        report.summaryFile !== report.file.slice(0, -5) + ".summary.json"
+      )
+        throw Error("요약 파일 경로가 올바르지 않습니다.");
       if (manifest.mode === "analysis") {
         if (
           branch.demo ||

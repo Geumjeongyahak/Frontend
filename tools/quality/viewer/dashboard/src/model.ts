@@ -115,6 +115,27 @@ export type Report = {
   changes?: { added: number; modified: number; deleted: number };
   snapshot: Snapshot;
 };
+export type Point = Pick<Metric, "status" | "value">;
+export type HistoryScope = Pick<Scope, "historyKey" | "paths" | "kind"> & {
+  metrics: Partial<Record<MetricKey, Point>>;
+  coverage?: Record<Provider, Record<CoverageKind, Point>>;
+};
+export type Summary = {
+  schemaVersion: Snapshot["schemaVersion"];
+  analysis: Pick<
+    Snapshot["analysis"],
+    | "mode"
+    | "demo"
+    | "versions"
+    | "scope"
+    | "measurementPolicy"
+    | "sonarVersion"
+    | "commit"
+    | "branch"
+  >;
+  lookup: (key: string) => HistoryScope | undefined;
+};
+export type HistoryReport = Omit<Report, "snapshot"> & { snapshot: Snapshot | Summary };
 export type Manifest = {
   schemaVersion: 1;
   mode: "verification" | "analysis";
@@ -129,6 +150,7 @@ export type Manifest = {
       commit: string | null;
       date: string;
       file: string;
+      summaryFile?: string;
       demoTemplate?: boolean;
       changes?: Report["changes"];
     }[];
@@ -136,7 +158,9 @@ export type Manifest = {
 };
 export type DataStore = {
   mode: Manifest["mode"];
-  branches: { name: string; status: string; demo?: boolean; reports: Report[] }[];
+  branches: { name: string; status: string; demo?: boolean; reports: HistoryReport[] }[];
+  loadBranch?: (name: string) => Promise<HistoryReport[]>;
+  loadReport?: (entry: HistoryReport) => Promise<Report>;
 };
 export const kinds: ScopeKind[] = ["root", "dir", "file", "class", "fn"];
 export const kindLabel: Record<ScopeKind, string> = {
@@ -272,7 +296,7 @@ export type Def = {
   policy: string;
 };
 export const defs = metadata as Record<MetricKey, Def>;
-export function status(m: Metric | undefined, key: MetricKey) {
+export function status(m: Point | undefined, key: MetricKey) {
   if (!m || m.status !== "measured" || m.value === null) return "neutral";
   const c = defs[key];
   if (c.target === undefined) return "neutral";
@@ -314,15 +338,28 @@ export const target = (key: MetricKey) =>
   defs[key].target === undefined
     ? "고정 목표 없음"
     : (defs[key].direction === "high" ? "≥ " : "≤ ") + num(defs[key].target, key) + defs[key].unit;
-export function displayValue(m: Metric | undefined, k: MetricKey) {
+export function displayValue(m: Point | undefined, k: MetricKey) {
   return m?.status === "measured"
     ? num(m.value, k) + defs[k].unit
     : m?.status === "not_applicable"
       ? "해당 없음"
       : "미측정";
 }
-export const metric = (s: Scope | undefined, key: MetricKey, p: Provider, c: CoverageKind) =>
-  key === "coverage" ? s?.coverage?.[p]?.[c] : s?.metrics[key];
+export function metric(
+  s: Scope | undefined,
+  key: MetricKey,
+  p: Provider,
+  c: CoverageKind,
+): Metric | undefined;
+export function metric(
+  s: HistoryScope | undefined,
+  key: MetricKey,
+  p: Provider,
+  c: CoverageKind,
+): Point | undefined;
+export function metric(s: HistoryScope | undefined, key: MetricKey, p: Provider, c: CoverageKind) {
+  return key === "coverage" ? s?.coverage?.[p]?.[c] : s?.metrics[key];
+}
 export const scopeName = (s: Scope) =>
   s.kind === "root"
     ? "프로젝트 전체"
@@ -330,8 +367,14 @@ export const scopeName = (s: Scope) =>
       ? (s.name || "익명 함수") + "()"
       : s.name || s.path?.split("/").at(-1) || s.id;
 export const scopePath = (s: Scope) => s.path || s.location?.path || "";
-export const byHistory = (snap: Snapshot, s: Scope) =>
-  s.historyKey ? snap.scopes.find((x) => x.historyKey === s.historyKey) : undefined;
+export function byHistory(snap: Snapshot, s: Scope): Scope | undefined;
+export function byHistory(snap: Snapshot | Summary, s: HistoryScope): HistoryScope | undefined;
+export function byHistory(snap: Snapshot | Summary, s: HistoryScope) {
+  if (!s.historyKey) return undefined;
+  return "lookup" in snap
+    ? snap.lookup(s.historyKey)
+    : snap.scopes.find((x) => x.historyKey === s.historyKey);
+}
 export function validateSnapshot(x: unknown): Snapshot {
   if (!x || typeof x !== "object") throw Error("분석 JSON이 객체가 아닙니다.");
   const s = x as Snapshot;
@@ -353,10 +396,10 @@ export function validateSnapshot(x: unknown): Snapshot {
   return s;
 }
 export function compare(
-  active: Report,
-  current: Scope,
+  active: HistoryReport,
+  current: HistoryScope,
   key: MetricKey,
-  reference: Report | undefined,
+  reference: HistoryReport | undefined,
   p: Provider,
   c: CoverageKind,
 ) {
@@ -375,7 +418,7 @@ export function compare(
     JSON.stringify([...(other.paths || [])].sort());
   if (a?.value == null || b?.value == null)
     return { delta: null, reason: "비교 대상 미측정", changed };
-  const engine = (r: Report) => {
+  const engine = (r: HistoryReport) => {
     const versions =
       (
         r.snapshot.analysis.versions as {
@@ -407,7 +450,7 @@ export function compare(
     changed,
   };
 }
-export const reportLabel = (r: Report) =>
+export const reportLabel = (r: HistoryReport) =>
   r.pr != null
     ? "PR #" + r.pr
     : r.snapshot.analysis.demo
@@ -546,9 +589,9 @@ export function scopeNavigation(
   };
 }
 export function historyPointState(
-  report: Report,
-  previous: Report | undefined,
-  view: Report,
+  report: HistoryReport,
+  previous: HistoryReport | undefined,
+  view: HistoryReport,
   scope: Scope,
   k: MetricKey,
   p: Provider,

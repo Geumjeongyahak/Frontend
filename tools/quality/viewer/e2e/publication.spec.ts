@@ -39,3 +39,66 @@ test("source-free publication retains line counts, metric navigation and locatio
   await expect(page.locator(".v1-code-line")).toHaveCount(0);
   await expect(page.locator(".v1-relation-source-box").first()).toContainText("Lines 1");
 });
+import { summarize } from "../scripts/prepare-history.mjs";
+
+test("large reports are fetched only for the active branch and explicitly opened dates", async ({
+  page,
+}) => {
+  const snapshot = JSON.parse(fs.readFileSync("dashboard/public/data/snapshot.json", "utf8"));
+  snapshot.files = snapshot.files.map(({ path, source }: { path: string; source: string }) => ({
+    path,
+    lines: source.split("\n").length - Number(source.endsWith("\n")),
+  }));
+  const data = new Map<string, unknown>(),
+    loaded: string[] = [];
+  const reports = ["dev", "archive"].map((branch, index) => ({
+    name: branch,
+    status: index ? "deleted" : "active",
+    reports: [0, 1].map((i) => {
+      const commit = String(index * 2 + i + 1).repeat(40);
+      const report = {
+        ...snapshot,
+        analysis: { ...snapshot.analysis, mode: "analysis", branch, commit },
+      };
+      const file = commit + ".json",
+        summaryFile = commit + ".summary.json";
+      data.set(file, report);
+      data.set(summaryFile, summarize(report));
+      return {
+        id: commit,
+        pr: i + 1,
+        title: "History " + i,
+        commit,
+        file,
+        summaryFile,
+        date: new Date(Date.UTC(2026, 0, i + 1)).toISOString(),
+      };
+    }),
+  }));
+  data.set("index.json", { schemaVersion: 1, mode: "analysis", branches: reports });
+  await page.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname !== "127.0.0.1") return route.abort();
+    if (!url.pathname.startsWith("/data/")) return route.continue();
+    const file = url.pathname.slice(6);
+    loaded.push(file);
+    return route.fulfill({ json: data.get(file) });
+  });
+  await page.goto("/");
+  const [first, latest] = reports[0].reports;
+  await expect(page.locator(".scope-meta")).toContainText("2222222");
+  expect([...loaded].sort()).toEqual(["index.json", first.summaryFile, latest.file].sort());
+  await page.locator(".v1-plot-point").first().click();
+  await expect(page.locator(".v1-pr-card")).toContainText("History 0");
+  expect(loaded).not.toContain(first.file);
+  await page.getByRole("button", { name: "이 시점의 지표 보기" }).click();
+  await expect(page.locator(".scope-meta")).toContainText("1111111");
+  expect(loaded).toContain(first.file);
+  await page.getByRole("button", { name: "최신 분석으로 돌아가기" }).click();
+  await expect(page.locator(".scope-meta")).toContainText("2222222");
+  expect(loaded.filter((f) => f === latest.file)).toHaveLength(1);
+  await page.locator(".top-branch-select select").selectOption("archive");
+  await expect(page.locator(".scope-meta")).toContainText("4444444");
+  expect(loaded).not.toContain(reports[1].reports[0].file);
+  expect(loaded).toContain(reports[1].reports[0].summaryFile);
+});

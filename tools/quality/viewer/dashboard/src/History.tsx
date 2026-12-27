@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import {
-  Report,
+  HistoryReport as Report,
   Scope,
   MetricKey,
   Provider,
