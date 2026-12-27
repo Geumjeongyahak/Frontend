@@ -1,0 +1,53 @@
+name: Verify Frontend
+
+on:
+  pull_request:
+    branches: [dev, "chore/quality-infrastructure", "migration/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-frontend-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:8080
+      NEXT_PUBLIC_ATTENDANCE_TARGET_LATITUDE: "35.0"
+      NEXT_PUBLIC_ATTENDANCE_TARGET_LONGITUDE: "129.0"
+      NEXT_PUBLIC_ATTENDANCE_TARGET_RADIUS_METERS: "100"
+      NEXT_PUBLIC_ATTENDANCE_TARGET_LABEL: CI fixture
+      NEXT_PUBLIC_DEPLOY_TARGET: CI
+      QUALITY_COMPARE_BASE: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Record all checks
+        run: bash tools/quality/scripts/verify-ci.sh
+      - name: Upload verification outputs (not quality history)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .quality-results/verify/
+          if-no-files-found: warn
+          include-hidden-files: true
+          retention-days: 14
+      - name: Enforce verification gate
+        if: always()
+        run: node tools/quality/scripts/verify-gate.cjs
