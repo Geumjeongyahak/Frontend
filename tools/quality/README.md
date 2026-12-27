@@ -48,3 +48,21 @@ ordinary Vitest invocation; no threshold is imposed while acquiring the baseline
 Both providers are locked to Vitest 4.1.4. Set QUALITY_COVERAGE_PROVIDER=istanbul to run Istanbul and pass istanbul to the validator.
 
 Run npm run hooks once per developer clone to enable Husky. Docker and CI do not install hooks.
+
+## Structural analyzer integration (verification)
+
+The TypeScript parser and type checker use the service's locked TypeScript.
+The independent analyzer package preserves the exact previously validated probe
+toolchain lock (including probe-only packages). The service never imports these
+dependencies and its own Vitest version remains authoritative. The analyzer
+uses ESLint classic complexity, SonarJS cognitive complexity, Knip and
+dependency-cruiser. Its graph is restricted to tracked production source from the
+scope policy, not an FSD-specific layout. Knip treats Next routes and tests as
+entrypoints; inferred unused code is a static finding, not proof of dead code.
+
+`collect-structural.cjs` records the service and analyzer tool versions, the
+source scope, commit identity and structured diagnostics. The analyzer carries
+forward measured, not-applicable and not-measured outcomes; it rejects a source
+universe that disagrees with the TypeScript program. Verification artifacts
+must not be promoted to branch history. The Sonar collector and complete
+provider verification remain separate setup steps.

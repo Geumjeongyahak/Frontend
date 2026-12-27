@@ -1,0 +1,571 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality dashboard snapshot v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "analysis",
+    "scopes",
+    "files",
+    "graph",
+    "functions",
+    "classes",
+    "issues",
+    "sonar",
+    "coverageDetails"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "analysis": {
+      "type": "object",
+      "required": [
+        "mode",
+        "measuredAt",
+        "generatedAt",
+        "tools",
+        "branch",
+        "commit",
+        "scope",
+        "measurementPolicy"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "verification",
+            "analysis"
+          ]
+        },
+        "tools": {
+          "type": "object"
+        }
+      }
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "historyKey",
+              "metrics",
+              "coverage",
+              "paths"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "root"
+              },
+              "historyKey": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "metrics": {
+                "type": "object",
+                "required": [
+                  "cycles",
+                  "ccMax",
+                  "cogMax",
+                  "dup",
+                  "unused",
+                  "typeErrors",
+                  "lint",
+                  "lintWarnings",
+                  "coverage",
+                  "lcomMax",
+                  "avgFanout",
+                  "density",
+                  "modularity"
+                ],
+                "properties": {
+                  "cycles": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "ccMax": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "cogMax": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "dup": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "unused": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "typeErrors": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "lint": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "lintWarnings": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "coverage": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "lcomMax": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "avgFanout": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "density": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "modularity": {
+                    "$ref": "#/$defs/metric"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "historyKey",
+              "metrics",
+              "coverage",
+              "paths"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "dir"
+              },
+              "historyKey": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "metrics": {
+                "type": "object",
+                "required": [
+                  "cycles",
+                  "ccMax",
+                  "cogMax",
+                  "dup",
+                  "unused",
+                  "typeErrors",
+                  "lint",
+                  "lintWarnings",
+                  "coverage",
+                  "lcomMax",
+                  "fanin",
+                  "fanout",
+                  "instability",
+                  "coupling",
+                  "density",
+                  "avgFanout",
+                  "modularity"
+                ],
+                "properties": {
+                  "cycles": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "ccMax": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "cogMax": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "dup": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "unused": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "typeErrors": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "lint": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "lintWarnings": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "coverage": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "lcomMax": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "fanin": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "fanout": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "instability": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "coupling": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "density": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "avgFanout": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "modularity": {
+                    "$ref": "#/$defs/metric"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "historyKey",
+              "metrics",
+              "coverage",
+              "paths"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "file"
+              },
+              "historyKey": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "metrics": {
+                "type": "object",
+                "required": [
+                  "cycles",
+                  "ccMax",
+                  "cogMax",
+                  "fileLines",
+                  "dup",
+                  "unused",
+                  "typeErrors",
+                  "lint",
+                  "lintWarnings",
+                  "coverage",
+                  "lcomMax",
+                  "fanin",
+                  "fanout",
+                  "instability",
+                  "fnDensity"
+                ],
+                "properties": {
+                  "cycles": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "ccMax": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "cogMax": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "fileLines": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "dup": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "unused": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "typeErrors": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "lint": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "lintWarnings": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "coverage": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "lcomMax": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "fanin": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "fanout": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "instability": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "fnDensity": {
+                    "$ref": "#/$defs/metric"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "historyKey",
+              "metrics",
+              "location"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "class"
+              },
+              "historyKey": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "metrics": {
+                "type": "object",
+                "required": [
+                  "ccMax",
+                  "cogMax",
+                  "lcom4",
+                  "methodCount",
+                  "classFanIn",
+                  "classFanOut",
+                  "classInstability"
+                ],
+                "properties": {
+                  "ccMax": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "cogMax": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "lcom4": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "methodCount": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "classFanIn": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "classFanOut": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "classInstability": {
+                    "$ref": "#/$defs/metric"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "historyKey",
+              "metrics",
+              "location"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "fn"
+              },
+              "historyKey": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "metrics": {
+                "type": "object",
+                "required": [
+                  "cc",
+                  "cog",
+                  "lines",
+                  "params",
+                  "nest",
+                  "fnFanIn",
+                  "fnFanOut"
+                ],
+                "properties": {
+                  "cc": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "cog": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "lines": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "params": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "nest": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "fnFanIn": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "fnFanOut": {
+                    "$ref": "#/$defs/metric"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "source"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "graph": {
+      "type": "object"
+    },
+    "functions": {
+      "type": "array"
+    },
+    "classes": {
+      "type": "array"
+    },
+    "issues": {
+      "type": "object"
+    },
+    "sonar": {
+      "type": "object"
+    },
+    "coverageDetails": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "metric": {
+      "type": "object",
+      "required": [
+        "status",
+        "value",
+        "tool",
+        "inputs",
+        "evidence",
+        "reason",
+        "limitations"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "measured",
+            "not_measured",
+            "not_applicable"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputs": {
+          "type": "object"
+        },
+        "evidence": {
+          "type": "array"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "measured"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "null"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
