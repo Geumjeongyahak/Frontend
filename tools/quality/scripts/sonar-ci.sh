@@ -60,9 +60,10 @@ fi
 curl -fsS -u "$token:" -G "$SONAR_HOST_URL/api/rules/search" --data-urlencode "qprofile=$profile" --data-urlencode activation=true --data-urlencode ps=100 > "$out/profile-active-rules.json"
 
 sources=$(node -e 'const p=require("./tools/quality/scripts/scope.cjs").trackedSources();if(!p.length||p.some(s=>s.includes(",")||s.includes("\n")))throw Error("Invalid source list");process.stdout.write(p.join(","));')
+# The tracked first-party api/vendor directory would otherwise be skipped by SonarJS.
 # Project files are mounted read-only. Only the runner temp directory is writable.
 docker run --rm --network "$network" --user 0:0 -e SONAR_HOST_URL="http://$server:9000" -e SONAR_TOKEN -v "$(pwd):/usr/src:ro" -v "$scanner_work:/work" "$scanner_image" \
-  -Dsonar.projectKey=frontend-quality -Dsonar.sources="$sources" -Dsonar.sourceEncoding=UTF-8 \
+  -Dsonar.projectKey=frontend-quality -Dsonar.sources="$sources" -Dsonar.javascript.exclusions="" -Dsonar.sourceEncoding=UTF-8 \
   -Dsonar.scm.disabled=true -Dsonar.qualitygate.wait=false -Dsonar.working.directory=/work/scanner \
   -Dsonar.scanner.metadataFilePath=/work/report-task.txt > "$out/scanner.log" 2>&1
 task=$(sed -n 's/^ceTaskId=//p' "$scanner_work/report-task.txt")
