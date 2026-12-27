@@ -40,7 +40,7 @@ write('metadata.json',{commit,branch:process.env.QUALITY_BRANCH??process.env.GIT
 write('npm-versions.json',{node:process.version,service:versions(root),analyzer:versions(tools)});
 if(fs.existsSync(path.join(verify,'exit-codes.tsv'))){
   const previous=Object.fromEntries(fs.readFileSync(path.join(verify,'exit-codes.tsv'),'utf8').trim().split(/\r?\n/).map(l=>l.split('\t')));
-  codes.eslint=previous.lint??2;
+  codes.eslint=previous['eslint-raw']??previous.lint??2;
   codes.vitest=previous['coverage-v8']==='0'&&previous['coverage-v8-validation']==='0'?0:2;
   codes['vitest-istanbul']=previous['coverage-istanbul']==='0'&&previous['coverage-istanbul-validation']==='0'?0:2;
 }
