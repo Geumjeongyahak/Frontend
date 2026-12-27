@@ -1,0 +1,44 @@
+name: Verify Quality Dashboard
+
+on:
+  pull_request:
+    branches: [dev, "chore/quality-infrastructure", "migration/**"]
+    paths:
+      - "tools/quality/viewer/**"
+      - ".github/workflows/verify-quality-dashboard.yml"
+      - "vitest.config.ts"
+      - ".nvmrc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-quality-dashboard-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dashboard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: tools/quality/viewer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: tools/quality/viewer/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: Build an empty dashboard without verification data
+        run: |
+          npm run build
+          test -f dist/index.html
+          test ! -e dist/data
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

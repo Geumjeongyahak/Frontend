@@ -1,0 +1,1694 @@
+{
+  "schemaVersion": 1,
+  "mode": "verification",
+  "branches": [
+    {
+      "name": "main",
+      "status": "active",
+      "reports": [
+        {
+          "id": "52095502225",
+          "pr": null,
+          "title": "도구별 통합 지표 검증",
+          "commit": "b30298387bfd219a2acfb4f72d2a37a802df6b55",
+          "date": "2026-12-27T10:37:18.790Z",
+          "file": "snapshot.json"
+        }
+      ]
+    },
+    {
+      "name": "demo/history",
+      "status": "active",
+      "demo": true,
+      "reports": [
+        {
+          "id": "demo-old-001",
+          "pr": null,
+          "title": "최초 분석 · 품질 기준 확보",
+          "commit": "hist001",
+          "date": "2026-09-01T01:00:00.000Z",
+          "file": "demo/report-1.json",
+          "demoTemplate": true
+        },
+        {
+          "id": "demo-old-002",
+          "pr": 16,
+          "title": "관리자 화면 보완",
+          "commit": "hist002",
+          "date": "2026-09-02T00:36:12.972Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-003",
+          "pr": 17,
+          "title": "공통 유틸리티 개선",
+          "commit": "hist003",
+          "date": "2026-09-03T00:12:25.945Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-004",
+          "pr": 18,
+          "title": "테스트 시나리오 추가",
+          "commit": "hist004",
+          "date": "2026-09-03T23:48:38.918Z",
+          "file": "demo/report-1.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-005",
+          "pr": 19,
+          "title": "타입 정의 정리",
+          "commit": "hist005",
+          "date": "2026-09-04T23:24:51.891Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-006",
+          "pr": 20,
+          "title": "조회 기능 개선",
+          "commit": "hist006",
+          "date": "2026-09-05T23:01:04.864Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-007",
+          "pr": 21,
+          "title": "참조 구조 점검",
+          "commit": "hist007",
+          "date": "2026-09-06T22:37:17.837Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-008",
+          "pr": 22,
+          "title": "결제 모듈 테스트 보완",
+          "commit": "hist008",
+          "date": "2026-09-07T22:13:30.810Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-009",
+          "pr": 23,
+          "title": "입력 오류 처리 정리",
+          "commit": "hist009",
+          "date": "2026-09-08T21:49:43.783Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 0,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-010",
+          "pr": 24,
+          "title": "공통 기능 분리",
+          "commit": "hist010",
+          "date": "2026-09-09T21:25:56.756Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-011",
+          "pr": 25,
+          "title": "테이블 렌더링 보완",
+          "commit": "hist011",
+          "date": "2026-09-10T21:02:09.729Z",
+          "file": "demo/report-1.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-012",
+          "pr": 26,
+          "title": "사용하지 않는 코드 정리",
+          "commit": "hist012",
+          "date": "2026-09-11T20:38:22.702Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-013",
+          "pr": 27,
+          "title": "결제 요청 검증 정리",
+          "commit": "hist013",
+          "date": "2026-09-12T20:14:35.675Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-014",
+          "pr": 28,
+          "title": "관리자 화면 보완",
+          "commit": "hist014",
+          "date": "2026-09-13T19:50:48.648Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-015",
+          "pr": 29,
+          "title": "공통 유틸리티 개선",
+          "commit": "hist015",
+          "date": "2026-09-14T19:27:01.621Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-016",
+          "pr": 30,
+          "title": "테스트 시나리오 추가",
+          "commit": "hist016",
+          "date": "2026-09-15T19:03:14.594Z",
+          "file": "demo/report-1.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-017",
+          "pr": 31,
+          "title": "타입 정의 정리",
+          "commit": "hist017",
+          "date": "2026-09-16T18:39:27.567Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-018",
+          "pr": 32,
+          "title": "조회 기능 개선",
+          "commit": "hist018",
+          "date": "2026-09-17T18:15:40.540Z",
+          "file": "demo/report-1.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-019",
+          "pr": 33,
+          "title": "참조 구조 점검",
+          "commit": "hist019",
+          "date": "2026-09-18T17:51:53.513Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-020",
+          "pr": 34,
+          "title": "결제 모듈 테스트 보완",
+          "commit": "hist020",
+          "date": "2026-09-19T17:28:06.486Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-021",
+          "pr": 35,
+          "title": "입력 오류 처리 정리",
+          "commit": "hist021",
+          "date": "2026-09-20T17:04:19.459Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-022",
+          "pr": 36,
+          "title": "공통 기능 분리",
+          "commit": "hist022",
+          "date": "2026-09-21T16:40:32.432Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-023",
+          "pr": 37,
+          "title": "테이블 렌더링 보완",
+          "commit": "hist023",
+          "date": "2026-09-22T16:16:45.405Z",
+          "file": "demo/report-1.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-024",
+          "pr": 38,
+          "title": "사용하지 않는 코드 정리",
+          "commit": "hist024",
+          "date": "2026-09-23T15:52:58.378Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-025",
+          "pr": 39,
+          "title": "결제 요청 검증 정리",
+          "commit": "hist025",
+          "date": "2026-09-24T15:29:11.351Z",
+          "file": "demo/report-1.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-026",
+          "pr": 40,
+          "title": "관리자 화면 보완",
+          "commit": "hist026",
+          "date": "2026-09-25T15:05:24.324Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-027",
+          "pr": 41,
+          "title": "공통 유틸리티 개선",
+          "commit": "hist027",
+          "date": "2026-09-26T14:41:37.297Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-028",
+          "pr": 42,
+          "title": "테스트 시나리오 추가",
+          "commit": "hist028",
+          "date": "2026-09-27T14:17:50.270Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-029",
+          "pr": 43,
+          "title": "타입 정의 정리",
+          "commit": "hist029",
+          "date": "2026-09-28T13:54:03.243Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-030",
+          "pr": 44,
+          "title": "조회 기능 개선",
+          "commit": "hist030",
+          "date": "2026-09-29T13:30:16.216Z",
+          "file": "demo/report-1.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-031",
+          "pr": 45,
+          "title": "참조 구조 점검",
+          "commit": "hist031",
+          "date": "2026-09-30T13:06:29.189Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-032",
+          "pr": 46,
+          "title": "결제 모듈 테스트 보완",
+          "commit": "hist032",
+          "date": "2026-10-01T12:42:42.162Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-033",
+          "pr": 47,
+          "title": "입력 오류 처리 정리",
+          "commit": "hist033",
+          "date": "2026-10-02T12:18:55.135Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-034",
+          "pr": 48,
+          "title": "공통 기능 분리",
+          "commit": "hist034",
+          "date": "2026-10-03T11:55:08.108Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-035",
+          "pr": 49,
+          "title": "테이블 렌더링 보완",
+          "commit": "hist035",
+          "date": "2026-10-04T11:31:21.081Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-036",
+          "pr": 50,
+          "title": "사용하지 않는 코드 정리",
+          "commit": "hist036",
+          "date": "2026-10-05T11:07:34.054Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-037",
+          "pr": 51,
+          "title": "결제 요청 검증 정리",
+          "commit": "hist037",
+          "date": "2026-10-06T10:43:47.027Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 0,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-038",
+          "pr": 52,
+          "title": "관리자 화면 보완",
+          "commit": "hist038",
+          "date": "2026-10-07T10:20:00.000Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-039",
+          "pr": 53,
+          "title": "공통 유틸리티 개선",
+          "commit": "hist039",
+          "date": "2026-10-08T09:56:12.972Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-040",
+          "pr": 54,
+          "title": "테스트 시나리오 추가",
+          "commit": "hist040",
+          "date": "2026-10-09T09:32:25.945Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-041",
+          "pr": 55,
+          "title": "타입 정의 정리",
+          "commit": "hist041",
+          "date": "2026-10-10T09:08:38.918Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-042",
+          "pr": 56,
+          "title": "조회 기능 개선",
+          "commit": "hist042",
+          "date": "2026-10-11T08:44:51.891Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-043",
+          "pr": 57,
+          "title": "참조 구조 점검",
+          "commit": "hist043",
+          "date": "2026-10-12T08:21:04.864Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-044",
+          "pr": 58,
+          "title": "결제 모듈 테스트 보완",
+          "commit": "hist044",
+          "date": "2026-10-13T07:57:17.837Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-045",
+          "pr": 59,
+          "title": "입력 오류 처리 정리",
+          "commit": "hist045",
+          "date": "2026-10-14T07:33:30.810Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-046",
+          "pr": 60,
+          "title": "공통 기능 분리",
+          "commit": "hist046",
+          "date": "2026-10-15T07:09:43.783Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-047",
+          "pr": 61,
+          "title": "테이블 렌더링 보완",
+          "commit": "hist047",
+          "date": "2026-10-16T06:45:56.756Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-048",
+          "pr": 62,
+          "title": "사용하지 않는 코드 정리",
+          "commit": "hist048",
+          "date": "2026-10-17T06:22:09.729Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-049",
+          "pr": 63,
+          "title": "결제 요청 검증 정리",
+          "commit": "hist049",
+          "date": "2026-10-18T05:58:22.702Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-050",
+          "pr": 64,
+          "title": "관리자 화면 보완",
+          "commit": "hist050",
+          "date": "2026-10-19T05:34:35.675Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-051",
+          "pr": 65,
+          "title": "공통 유틸리티 개선",
+          "commit": "hist051",
+          "date": "2026-10-20T05:10:48.648Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-052",
+          "pr": 66,
+          "title": "테스트 시나리오 추가",
+          "commit": "hist052",
+          "date": "2026-10-21T04:47:01.621Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-053",
+          "pr": 67,
+          "title": "타입 정의 정리",
+          "commit": "hist053",
+          "date": "2026-10-22T04:23:14.594Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-054",
+          "pr": 68,
+          "title": "조회 기능 개선",
+          "commit": "hist054",
+          "date": "2026-10-23T03:59:27.567Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-055",
+          "pr": 69,
+          "title": "참조 구조 점검",
+          "commit": "hist055",
+          "date": "2026-10-24T03:35:40.540Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-056",
+          "pr": 70,
+          "title": "결제 모듈 테스트 보완",
+          "commit": "hist056",
+          "date": "2026-10-25T03:11:53.513Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-057",
+          "pr": 71,
+          "title": "입력 오류 처리 정리",
+          "commit": "hist057",
+          "date": "2026-10-26T02:48:06.486Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-058",
+          "pr": 72,
+          "title": "공통 기능 분리",
+          "commit": "hist058",
+          "date": "2026-10-27T02:24:19.459Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-059",
+          "pr": 73,
+          "title": "테이블 렌더링 보완",
+          "commit": "hist059",
+          "date": "2026-10-28T02:00:32.432Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-060",
+          "pr": 74,
+          "title": "사용하지 않는 코드 정리",
+          "commit": "hist060",
+          "date": "2026-10-29T01:36:45.405Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-061",
+          "pr": 75,
+          "title": "결제 요청 검증 정리",
+          "commit": "hist061",
+          "date": "2026-10-30T01:12:58.378Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-062",
+          "pr": 76,
+          "title": "관리자 화면 보완",
+          "commit": "hist062",
+          "date": "2026-10-31T00:49:11.351Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-063",
+          "pr": 77,
+          "title": "공통 유틸리티 개선",
+          "commit": "hist063",
+          "date": "2026-11-01T00:25:24.324Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-064",
+          "pr": 78,
+          "title": "테스트 시나리오 추가",
+          "commit": "hist064",
+          "date": "2026-11-02T00:01:37.297Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-065",
+          "pr": 79,
+          "title": "타입 정의 정리",
+          "commit": "hist065",
+          "date": "2026-11-02T23:37:50.270Z",
+          "file": "demo/report-2.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-066",
+          "pr": 80,
+          "title": "조회 기능 개선",
+          "commit": "hist066",
+          "date": "2026-11-03T23:14:03.243Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-067",
+          "pr": 81,
+          "title": "참조 구조 점검",
+          "commit": "hist067",
+          "date": "2026-11-04T22:50:16.216Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-068",
+          "pr": 82,
+          "title": "결제 모듈 테스트 보완",
+          "commit": "hist068",
+          "date": "2026-11-05T22:26:29.189Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-069",
+          "pr": 83,
+          "title": "입력 오류 처리 정리",
+          "commit": "hist069",
+          "date": "2026-11-06T22:02:42.162Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-070",
+          "pr": 84,
+          "title": "공통 기능 분리",
+          "commit": "hist070",
+          "date": "2026-11-07T21:38:55.135Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-071",
+          "pr": 85,
+          "title": "테이블 렌더링 보완",
+          "commit": "hist071",
+          "date": "2026-11-08T21:15:08.108Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-072",
+          "pr": 86,
+          "title": "사용하지 않는 코드 정리",
+          "commit": "hist072",
+          "date": "2026-11-09T20:51:21.081Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-073",
+          "pr": 87,
+          "title": "결제 요청 검증 정리",
+          "commit": "hist073",
+          "date": "2026-11-10T20:27:34.054Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-074",
+          "pr": 88,
+          "title": "관리자 화면 보완",
+          "commit": "hist074",
+          "date": "2026-11-11T20:03:47.027Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-075",
+          "pr": 89,
+          "title": "공통 유틸리티 개선",
+          "commit": "hist075",
+          "date": "2026-11-12T19:40:00.000Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-076",
+          "pr": 90,
+          "title": "테스트 시나리오 추가",
+          "commit": "hist076",
+          "date": "2026-11-13T19:16:12.972Z",
+          "file": "demo/report-7.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-077",
+          "pr": 91,
+          "title": "타입 정의 정리",
+          "commit": "hist077",
+          "date": "2026-11-14T18:52:25.945Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-078",
+          "pr": 92,
+          "title": "조회 기능 개선",
+          "commit": "hist078",
+          "date": "2026-11-15T18:28:38.918Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-079",
+          "pr": 93,
+          "title": "참조 구조 점검",
+          "commit": "hist079",
+          "date": "2026-11-16T18:04:51.891Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-080",
+          "pr": 94,
+          "title": "결제 모듈 테스트 보완",
+          "commit": "hist080",
+          "date": "2026-11-17T17:41:04.864Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-081",
+          "pr": 95,
+          "title": "입력 오류 처리 정리",
+          "commit": "hist081",
+          "date": "2026-11-18T17:17:17.837Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-082",
+          "pr": 96,
+          "title": "공통 기능 분리",
+          "commit": "hist082",
+          "date": "2026-11-19T16:53:30.810Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-083",
+          "pr": 97,
+          "title": "테이블 렌더링 보완",
+          "commit": "hist083",
+          "date": "2026-11-20T16:29:43.783Z",
+          "file": "demo/report-7.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-084",
+          "pr": 98,
+          "title": "사용하지 않는 코드 정리",
+          "commit": "hist084",
+          "date": "2026-11-21T16:05:56.756Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-085",
+          "pr": 99,
+          "title": "결제 요청 검증 정리",
+          "commit": "hist085",
+          "date": "2026-11-22T15:42:09.729Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-086",
+          "pr": 100,
+          "title": "관리자 화면 보완",
+          "commit": "hist086",
+          "date": "2026-11-23T15:18:22.702Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-087",
+          "pr": 101,
+          "title": "공통 유틸리티 개선",
+          "commit": "hist087",
+          "date": "2026-11-24T14:54:35.675Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-088",
+          "pr": 102,
+          "title": "테스트 시나리오 추가",
+          "commit": "hist088",
+          "date": "2026-11-25T14:30:48.648Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-089",
+          "pr": 103,
+          "title": "타입 정의 정리",
+          "commit": "hist089",
+          "date": "2026-11-26T14:07:01.621Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-090",
+          "pr": 104,
+          "title": "조회 기능 개선",
+          "commit": "hist090",
+          "date": "2026-11-27T13:43:14.594Z",
+          "file": "demo/report-7.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-091",
+          "pr": 105,
+          "title": "참조 구조 점검",
+          "commit": "hist091",
+          "date": "2026-11-28T13:19:27.567Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-092",
+          "pr": 106,
+          "title": "결제 모듈 테스트 보완",
+          "commit": "hist092",
+          "date": "2026-11-29T12:55:40.540Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-093",
+          "pr": 107,
+          "title": "입력 오류 처리 정리",
+          "commit": "hist093",
+          "date": "2026-11-30T12:31:53.513Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-094",
+          "pr": 108,
+          "title": "공통 기능 분리",
+          "commit": "hist094",
+          "date": "2026-12-01T12:08:06.486Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-095",
+          "pr": 109,
+          "title": "테이블 렌더링 보완",
+          "commit": "hist095",
+          "date": "2026-12-02T11:44:19.459Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-096",
+          "pr": 110,
+          "title": "사용하지 않는 코드 정리",
+          "commit": "hist096",
+          "date": "2026-12-03T11:20:32.432Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-097",
+          "pr": 111,
+          "title": "결제 요청 검증 정리",
+          "commit": "hist097",
+          "date": "2026-12-04T10:56:45.405Z",
+          "file": "demo/report-7.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-098",
+          "pr": 112,
+          "title": "관리자 화면 보완",
+          "commit": "hist098",
+          "date": "2026-12-05T10:32:58.378Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-099",
+          "pr": 113,
+          "title": "공통 유틸리티 개선",
+          "commit": "hist099",
+          "date": "2026-12-06T10:09:11.351Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-100",
+          "pr": 114,
+          "title": "테스트 시나리오 추가",
+          "commit": "hist100",
+          "date": "2026-12-07T09:45:24.324Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-101",
+          "pr": 115,
+          "title": "타입 정의 정리",
+          "commit": "hist101",
+          "date": "2026-12-08T09:21:37.297Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-102",
+          "pr": 116,
+          "title": "조회 기능 개선",
+          "commit": "hist102",
+          "date": "2026-12-09T08:57:50.270Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-103",
+          "pr": 117,
+          "title": "참조 구조 점검",
+          "commit": "hist103",
+          "date": "2026-12-10T08:34:03.243Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-104",
+          "pr": 118,
+          "title": "결제 모듈 테스트 보완",
+          "commit": "hist104",
+          "date": "2026-12-11T08:10:16.216Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-105",
+          "pr": 119,
+          "title": "입력 오류 처리 정리",
+          "commit": "hist105",
+          "date": "2026-12-12T07:46:29.189Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-106",
+          "pr": 120,
+          "title": "공통 기능 분리",
+          "commit": "hist106",
+          "date": "2026-12-13T07:22:42.162Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-107",
+          "pr": 121,
+          "title": "테이블 렌더링 보완",
+          "commit": "hist107",
+          "date": "2026-12-14T06:58:55.135Z",
+          "file": "demo/report-3.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-108",
+          "pr": 122,
+          "title": "사용하지 않는 코드 정리",
+          "commit": "hist108",
+          "date": "2026-12-15T06:35:08.108Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-109",
+          "pr": 123,
+          "title": "결제 요청 검증 정리",
+          "commit": "hist109",
+          "date": "2026-12-16T06:11:21.081Z",
+          "file": "demo/report-5.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-110",
+          "pr": 124,
+          "title": "관리자 화면 보완",
+          "commit": "hist110",
+          "date": "2026-12-17T05:47:34.054Z",
+          "file": "demo/report-6.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-111",
+          "pr": 125,
+          "title": "공통 유틸리티 개선",
+          "commit": "hist111",
+          "date": "2026-12-18T05:23:47.027Z",
+          "file": "demo/report-4.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-old-112",
+          "pr": 126,
+          "title": "테스트 시나리오 추가",
+          "commit": "hist112",
+          "date": "2026-12-19T05:00:00.000Z",
+          "file": "demo/report-7.json",
+          "demoTemplate": true,
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-1",
+          "pr": 127,
+          "title": "구조 개선 준비",
+          "commit": "demo001",
+          "date": "2026-12-20T01:00:00Z",
+          "file": "demo/report-1.json",
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-2",
+          "pr": 128,
+          "title": "결제 검증 로직 개선",
+          "commit": "demo002",
+          "date": "2026-12-21T06:10:00Z",
+          "file": "demo/report-2.json",
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-3",
+          "pr": 130,
+          "title": "관리자 기능 보완",
+          "commit": "demo003",
+          "date": "2026-12-22T02:24:00Z",
+          "file": "demo/report-3.json",
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-4",
+          "pr": 134,
+          "title": "복잡한 조건문 정리",
+          "commit": "demo004",
+          "date": "2026-12-23T08:08:00Z",
+          "file": "demo/report-4.json",
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-5",
+          "pr": 137,
+          "title": "공통 검증 로직 분리",
+          "commit": "demo005",
+          "date": "2026-12-24T05:20:00Z",
+          "file": "demo/report-5.json",
+          "changes": {
+            "added": 0,
+            "modified": 2,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-6",
+          "pr": 139,
+          "title": "순환 참조 제거",
+          "commit": "demo006",
+          "date": "2026-12-25T05:46:00Z",
+          "file": "demo/report-6.json",
+          "changes": {
+            "added": 0,
+            "modified": 3,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-7",
+          "pr": 141,
+          "title": "테스트 및 타입 안정성 보완",
+          "commit": "demo007",
+          "date": "2026-12-26T00:15:00Z",
+          "file": "demo/report-7.json",
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        },
+        {
+          "id": "demo-8",
+          "pr": 142,
+          "title": "결제 검증 로직 공통화",
+          "commit": "demo008",
+          "date": "2026-12-26T05:32:00Z",
+          "file": "demo/report-8.json",
+          "changes": {
+            "added": 0,
+            "modified": 1,
+            "deleted": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+name: Publish quality history
+on:
+  push:
+    branches: [dev, "migration/**"]
+  delete:
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  identify:
+    if: github.event_name == 'push' || (github.event.ref_type == 'branch' && startsWith(github.event.ref, 'migration/'))
+    runs-on: ubuntu-24.04
+    outputs:
+      event: ${{ steps.identity.outputs.event }}
+    steps:
+      - id: identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == delete ]]; then
+            echo "event=$(jq -c '{branch:.ref,deleted:true,date:(now|todate)}' "$GITHUB_EVENT_PATH")" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          for attempt in 1 2 3; do
+            event=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
+              jq -c --arg sha "$GITHUB_SHA" --arg base "$GITHUB_REF_NAME" --arg run "$GITHUB_RUN_ID" '
+                .[] | select(.merged_at and .merge_commit_sha==$sha and .base.ref==$base)
+                | {branch:$base,commit:$sha,run:$run,date:.merged_at,pr:.number,title:.title,
+                   head:.head.ref,closed:(.head.repo.full_name==.base.repo.full_name and (.head.ref|startswith("migration/")))}' | head -1)
+            if [[ -n "$event" ]]; then
+              echo "event=$event" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "No merged PR for this push. No history entry."
+
+  browser:
+    needs: identify
+    if: github.event_name == 'push' && needs.identify.outputs.event != ''
+    uses: ./.github/workflows/browser.yml
+
+  measure:
+    outputs:
+      artifact: ${{ steps.report.outputs.artifact-id }}
+    needs: [identify, browser]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:8080
+      NEXT_PUBLIC_ATTENDANCE_TARGET_LATITUDE: "35.0"
+      NEXT_PUBLIC_ATTENDANCE_TARGET_LONGITUDE: "129.0"
+      NEXT_PUBLIC_ATTENDANCE_TARGET_RADIUS_METERS: "100"
+      NEXT_PUBLIC_ATTENDANCE_TARGET_LABEL: CI fixture
+      NEXT_PUBLIC_DEPLOY_TARGET: CI
+      QUALITY_BRANCH: ${{ github.ref_name }}
+      QUALITY_MODE: analysis
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.browser.outputs.artifact }}
+          path: .quality-results/browser
+          merge-multiple: true
+      - run: |
+          npm ci --no-fund --no-audit
+          npm ci --prefix tools/quality/analyzer --no-audit --no-fund
+          bash tools/quality/scripts/verify-ci.sh
+          node tools/quality/scripts/verify-gate.cjs
+          node tools/quality/scripts/collect-structural.cjs
+          bash tools/quality/scripts/sonar-ci.sh
+          node tools/quality/analyzer/analyze.cjs . .quality-results/analysis --mode analysis
+          node tools/quality/scripts/verify-structural.cjs --mode analysis
+      - id: report
+        uses: actions/upload-artifact@v4
+        with:
+          name: measurement-${{ github.run_id }}-${{ github.run_attempt }}
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            .quality-results/analysis/dashboard-snapshot.json
+            .quality-results/browser/login.png
+            .quality-results/browser/classroom.png
+
+  record:
+    needs: [identify, measure]
+    if: always() && needs.identify.result == 'success' && needs.identify.outputs.event != '' && (github.event_name == 'delete' || needs.measure.result == 'success')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - if: github.event_name == 'push'
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.measure.outputs.artifact }}
+          merge-multiple: true
+          path: .quality-results
+      - env:
+          EVENT_JSON: ${{ needs.identify.outputs.event }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$EVENT_JSON" > "$RUNNER_TEMP/event.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            dir="$RUNNER_TEMP/history-$attempt"
+            if [[ -n "$(git ls-remote origin refs/heads/quality-history)" ]]; then
+              git fetch --depth=1 origin refs/heads/quality-history
+              git worktree add --detach "$dir" FETCH_HEAD
+            else
+              git worktree add --orphan -b "initial-history-$attempt" "$dir"
+            fi
+            node tools/quality/scripts/history.cjs "$dir" "$RUNNER_TEMP/event.json"
+            git -C "$dir" add .
+            if git -C "$dir" diff --cached --quiet; then exit 0; fi
+            git -C "$dir" commit -m "Record quality event $GITHUB_RUN_ID"
+            if git -C "$dir" push origin HEAD:refs/heads/quality-history; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
+
+  pages:
+    needs: record
+    concurrency: quality-pages
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: |
+          npm ci --prefix tools/quality/viewer --no-fund --no-audit
+          npm run build --prefix tools/quality/viewer
+      - uses: actions/checkout@v4
+        with:
+          ref: quality-history
+          path: reports
+          persist-credentials: false
+      - run: |
+          dir=tools/quality/viewer/dist/data
+          mkdir -p "$dir"
+          cp -R reports/index.json reports/branches "$dir/"
+          node tools/quality/viewer/scripts/prepare-history.mjs "$dir"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: tools/quality/viewer/dist
+      - id: publish
+        uses: actions/deploy-pages@v4

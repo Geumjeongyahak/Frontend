@@ -7,8 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format:check": "node tools/quality/scripts/check-format.cjs",
     "test": "vitest run --environment jsdom --pool threads",
-    "test:watch": "vitest --environment jsdom --pool threads"
+    "test:watch": "vitest --environment jsdom --pool threads",
+    "hooks": "husky",
+    "staged": "lint-staged",
+    "test:coverage": "vitest run --config tools/quality/vitest.quality.config.ts --environment jsdom --pool threads"
   },
   "dependencies": {
     "@tabler/icons-react": "^3.41.1",
@@ -25,20 +30,24 @@
     "styled-components": "^6.3.12"
   },
   "devDependencies": {
+    "@playwright/test": "1.58.2",
     "@tailwindcss/postcss": "^4",
     "@types/dompurify": "^3.0.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@vitest/coverage-v8": "^4.1.4",
+    "@vitest/coverage-istanbul": "4.1.4",
+    "@vitest/coverage-v8": "4.1.4",
     "eslint": "^9",
     "eslint-config-next": "16.2.1",
     "eslint-config-prettier": "^10.1.8",
+    "husky": "9.1.7",
     "jsdom": "^29.0.2",
+    "lint-staged": "16.2.7",
     "msw": "^2.13.2",
     "prettier": "^3.8.1",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^4.1.4"
+    "vitest": "4.1.4"
   }
 }
