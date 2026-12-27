@@ -45,3 +45,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# quality check outputs
+/.quality-results/
+/playwright-report/
+/test-results/
+/tools/quality/dist/
+/tools/quality/dashboard/dist/
+/tools/quality/dashboard/public/data/
