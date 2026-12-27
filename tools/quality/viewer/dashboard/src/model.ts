@@ -1,0 +1,570 @@
+import metadata from "./metrics.json";
+export type MetricKey = keyof typeof metadata;
+export type ScopeKind = "root" | "dir" | "file" | "class" | "fn";
+export type Provider = "v8" | "istanbul";
+export type CoverageKind = "lines" | "statements" | "functions" | "branches";
+export type Status = "measured" | "not_measured" | "not_applicable";
+export type Location = {
+  path: string;
+  startLine?: number;
+  startColumn?: number;
+  endLine?: number;
+  endColumn?: number;
+};
+export type Metric = {
+  status: Status;
+  value: number | null;
+  tool: string;
+  inputs: Record<string, unknown>;
+  evidence: unknown[];
+  reason: string | null;
+  limitations: string[];
+};
+export type Scope = {
+  id: string;
+  kind: ScopeKind;
+  historyKey: string | null;
+  name?: string;
+  path?: string;
+  paths?: string[];
+  location?: Location;
+  metrics: Partial<Record<MetricKey, Metric>>;
+  coverage?: Record<Provider, Record<CoverageKind, Metric>>;
+};
+export type SymbolRecord = {
+  id: string;
+  name: string;
+  location: Location;
+  owner?: string | null;
+  methods?: string[];
+  lines?: number;
+  parameters?: number;
+  nesting?: number;
+  controlLocations?: (Location & { kind: string; depth: number })[];
+  cc?: number | null;
+  cog?: number | null;
+};
+export type SonarIssue = {
+  rule: string;
+  component: string;
+  message: string;
+  textRange?: { startLine: number; endLine: number };
+  flows?: {
+    locations?: {
+      component?: string;
+      msg: string;
+      textRange: { startLine: number; endLine: number };
+    }[];
+  }[];
+};
+export type RawCoverage = {
+  path: string;
+  statementMap: Record<string, { start: { line: number }; end: { line: number } }>;
+  fnMap: Record<string, { name: string; loc: { start: { line: number }; end: { line: number } } }>;
+  branchMap: Record<string, { locations: { start: { line: number }; end: { line: number } }[] }>;
+  s: Record<string, number>;
+  f: Record<string, number>;
+  b: Record<string, number[]>;
+};
+export type Snapshot = {
+  schemaVersion: "1.0.0";
+  analysis: {
+    commit: string | null;
+    branch: string | null;
+    runId: string | null;
+    demo?: boolean;
+    mode: "verification" | "analysis";
+    measuredAt: string;
+    generatedAt: string;
+    scope: string;
+    measurementPolicy: string;
+    versions: unknown;
+    sonarVersion: string | null;
+    sonarProfile: string | null;
+    sonarDigests: unknown;
+    tools: Record<string, { status: string; reason: string | null }>;
+    limitations: string[];
+  };
+  scopes: Scope[];
+  files: { path: string; source?: string; lines?: number }[];
+  functions: SymbolRecord[];
+  classes: SymbolRecord[];
+  graph: {
+    fileEdges: unknown[];
+    cycles: string[][];
+    calls: unknown[];
+    classEdges: unknown[];
+    unresolvedCalls: unknown[];
+  };
+  issues: { typeErrors: unknown[]; lint: unknown[]; unused: unknown[]; sonar: SonarIssue[] };
+  sonar: {
+    project: Record<string, number>;
+    files: Record<string, Record<string, number>>;
+    duplicateBlocks: Location[];
+    duplicateGroups?: Location[][];
+  };
+  coverageDetails: Record<Provider, Record<string, RawCoverage>>;
+};
+export type Report = {
+  id: string;
+  branch: string;
+  pr: number | null;
+  title: string;
+  commit: string | null;
+  date: string;
+  changes?: { added: number; modified: number; deleted: number };
+  snapshot: Snapshot;
+};
+export type Manifest = {
+  schemaVersion: 1;
+  mode: "verification" | "analysis";
+  branches: {
+    name: string;
+    status: "active" | "merged" | "deleted";
+    demo?: boolean;
+    reports: {
+      id: string;
+      pr: number | null;
+      title: string;
+      commit: string | null;
+      date: string;
+      file: string;
+      demoTemplate?: boolean;
+      changes?: Report["changes"];
+    }[];
+  }[];
+};
+export type DataStore = {
+  mode: Manifest["mode"];
+  branches: { name: string; status: string; demo?: boolean; reports: Report[] }[];
+};
+export const kinds: ScopeKind[] = ["root", "dir", "file", "class", "fn"];
+export const kindLabel: Record<ScopeKind, string> = {
+  root: "프로젝트",
+  dir: "폴더",
+  file: "파일",
+  class: "클래스",
+  fn: "함수",
+};
+export const coverageLabel: Record<CoverageKind, string> = {
+  lines: "라인",
+  statements: "구문",
+  functions: "함수",
+  branches: "분기",
+};
+export const coverageKinds = Object.keys(coverageLabel) as CoverageKind[];
+export const metricKeys = Object.keys(metadata) as MetricKey[];
+export const groups: { name: string; keys: MetricKey[] }[] = [
+  { name: "복잡도", keys: ["ccMax", "cogMax", "cc", "cog", "nest", "params"] },
+  {
+    name: "구조 및 응집도",
+    keys: ["modularity", "coupling", "density", "lcomMax", "lcom4", "fnDensity"],
+  },
+  {
+    name: "의존성",
+    keys: [
+      "cycles",
+      "fanin",
+      "fanout",
+      "avgFanout",
+      "instability",
+      "classFanIn",
+      "classFanOut",
+      "classInstability",
+      "fnFanIn",
+      "fnFanOut",
+    ],
+  },
+  {
+    name: "규모 및 품질",
+    keys: [
+      "fileLines",
+      "lines",
+      "methodCount",
+      "dup",
+      "unused",
+      "typeErrors",
+      "lint",
+      "lintWarnings",
+      "coverage",
+    ],
+  },
+];
+export const support: Record<ScopeKind, MetricKey[]> = {
+  root: [
+    "cycles",
+    "ccMax",
+    "cogMax",
+    "dup",
+    "unused",
+    "typeErrors",
+    "lint",
+    "lintWarnings",
+    "coverage",
+    "lcomMax",
+    "avgFanout",
+    "density",
+    "modularity",
+  ],
+  dir: [
+    "cycles",
+    "ccMax",
+    "cogMax",
+    "dup",
+    "unused",
+    "typeErrors",
+    "lint",
+    "lintWarnings",
+    "coverage",
+    "lcomMax",
+    "fanin",
+    "fanout",
+    "instability",
+    "coupling",
+    "density",
+    "avgFanout",
+    "modularity",
+  ],
+  file: [
+    "cycles",
+    "ccMax",
+    "cogMax",
+    "fileLines",
+    "dup",
+    "unused",
+    "typeErrors",
+    "lint",
+    "lintWarnings",
+    "coverage",
+    "lcomMax",
+    "fanin",
+    "fanout",
+    "instability",
+    "fnDensity",
+  ],
+  class: [
+    "ccMax",
+    "cogMax",
+    "lcom4",
+    "methodCount",
+    "classFanIn",
+    "classFanOut",
+    "classInstability",
+  ],
+  fn: ["cc", "cog", "lines", "params", "nest", "fnFanIn", "fnFanOut"],
+};
+export type Def = {
+  label: string;
+  unit: string;
+  target?: number;
+  warn?: number;
+  direction?: "high" | "low";
+  desc: string;
+  meaning: string;
+  impact: string;
+  formula: string[];
+  variables: string[][];
+  input: string;
+  definition: string;
+  links: string[][];
+  threshold: string;
+  thresholdLinks: string[][];
+  policy: string;
+};
+export const defs = metadata as Record<MetricKey, Def>;
+export function status(m: Metric | undefined, key: MetricKey) {
+  if (!m || m.status !== "measured" || m.value === null) return "neutral";
+  const c = defs[key];
+  if (c.target === undefined) return "neutral";
+  return c.direction === "high"
+    ? m.value >= c.target
+      ? "good"
+      : m.value >= (c.warn ?? c.target)
+        ? "warn"
+        : "bad"
+    : m.value <= c.target
+      ? "good"
+      : m.value <= (c.warn ?? c.target)
+        ? "warn"
+        : "bad";
+}
+export const statusLabel: Record<string, string> = {
+  good: "양호",
+  warn: "개선 필요",
+  bad: "위험",
+  neutral: "판정 없음",
+};
+export function num(x: number | null | undefined, key?: MetricKey) {
+  return x == null
+    ? "—"
+    : new Intl.NumberFormat("ko-KR", {
+        maximumFractionDigits:
+          key === "modularity" ||
+          key === "density" ||
+          key === "instability" ||
+          key === "fnDensity" ||
+          key === "classInstability" ||
+          key === "coupling" ||
+          key === "avgFanout"
+            ? 3
+            : 2,
+      }).format(x);
+}
+export const target = (key: MetricKey) =>
+  defs[key].target === undefined
+    ? "고정 목표 없음"
+    : (defs[key].direction === "high" ? "≥ " : "≤ ") + num(defs[key].target, key) + defs[key].unit;
+export function displayValue(m: Metric | undefined, k: MetricKey) {
+  return m?.status === "measured"
+    ? num(m.value, k) + defs[k].unit
+    : m?.status === "not_applicable"
+      ? "해당 없음"
+      : "미측정";
+}
+export const metric = (s: Scope | undefined, key: MetricKey, p: Provider, c: CoverageKind) =>
+  key === "coverage" ? s?.coverage?.[p]?.[c] : s?.metrics[key];
+export const scopeName = (s: Scope) =>
+  s.kind === "root"
+    ? "프로젝트 전체"
+    : s.kind === "fn"
+      ? (s.name || "익명 함수") + "()"
+      : s.name || s.path?.split("/").at(-1) || s.id;
+export const scopePath = (s: Scope) => s.path || s.location?.path || "";
+export const byHistory = (snap: Snapshot, s: Scope) =>
+  s.historyKey ? snap.scopes.find((x) => x.historyKey === s.historyKey) : undefined;
+export function validateSnapshot(x: unknown): Snapshot {
+  if (!x || typeof x !== "object") throw Error("분석 JSON이 객체가 아닙니다.");
+  const s = x as Snapshot;
+  if (
+    s.schemaVersion !== "1.0.0" ||
+    !s.analysis ||
+    !Array.isArray(s.scopes) ||
+    !Array.isArray(s.files) ||
+    !s.scopes.some((x) => x.id === "root")
+  )
+    throw Error("지원하지 않는 분석 결과 형식입니다.");
+  for (const sc of s.scopes) {
+    if (!support[sc.kind] || !support[sc.kind].every((k) => sc.metrics[k]))
+      throw Error("분석 범위 지표 누락: " + sc.id);
+    for (const m of Object.values(sc.metrics))
+      if (m?.status === "measured" ? !Number.isFinite(m.value) : m?.value !== null || !m.reason)
+        throw Error("측정 상태와 값 불일치: " + sc.id);
+  }
+  return s;
+}
+export function compare(
+  active: Report,
+  current: Scope,
+  key: MetricKey,
+  reference: Report | undefined,
+  p: Provider,
+  c: CoverageKind,
+) {
+  if (!reference) return { delta: null, reason: "이전 분석 없음", changed: false };
+  const other = byHistory(reference.snapshot, current);
+  if (!other)
+    return {
+      delta: null,
+      reason: current.historyKey ? "비교 시점에 해당 범위 없음" : "함수·클래스 식별이 불명확함",
+      changed: false,
+    };
+  const a = metric(current, key, p, c),
+    b = metric(other, key, p, c);
+  const changed =
+    JSON.stringify([...(current.paths || [])].sort()) !==
+    JSON.stringify([...(other.paths || [])].sort());
+  if (a?.value == null || b?.value == null)
+    return { delta: null, reason: "비교 대상 미측정", changed };
+  const engine = (r: Report) => {
+    const versions =
+      (
+        r.snapshot.analysis.versions as {
+          dependencies?: Record<string, { version: string }>;
+        } | null
+      )?.dependencies || {};
+    return (
+      JSON.stringify(
+        Object.entries(versions)
+          .sort()
+          .map(([k, v]) => [k, v.version]),
+      ) +
+      "|" +
+      r.snapshot.analysis.sonarVersion +
+      "|" +
+      r.snapshot.analysis.scope +
+      "|" +
+      r.snapshot.analysis.measurementPolicy
+    );
+  };
+  if (
+    active.snapshot.schemaVersion !== reference.snapshot.schemaVersion ||
+    engine(active) !== engine(reference)
+  )
+    return { delta: null, reason: "분석 도구 또는 측정 범위 변경", changed };
+  return {
+    delta: a.value - b.value,
+    reason: changed ? "파일 구성 변경 · 집계값 비교" : "",
+    changed,
+  };
+}
+export const reportLabel = (r: Report) =>
+  r.pr != null
+    ? "PR #" + r.pr
+    : r.snapshot.analysis.demo
+      ? "최초 분석"
+      : r.snapshot.analysis.mode === "verification"
+        ? "검증 실행"
+        : "최초 분석";
+export function dateLabel(date: string) {
+  const d = new Date(date);
+  return Number.isFinite(d.getTime())
+    ? new Intl.DateTimeFormat("ko-KR", {
+        timeZone: "Asia/Seoul",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).format(d)
+    : date;
+}
+export function createTree(s: Snapshot) {
+  const owners = new Map(s.functions.map((f) => [f.id, f.owner])),
+    scopeIds = new Set(s.scopes.map((sc) => sc.id));
+  const children = new Map<string, Scope[]>(),
+    parents = new Map<string, string>();
+  const root = s.scopes.find((x) => x.id === "root")!;
+  function parentId(x: Scope) {
+    if (x.kind === "root") return null;
+    const p = scopePath(x);
+    if (x.kind === "dir" || x.kind === "file") {
+      const parent = p.split("/").slice(0, -1).join("/");
+      return parent ? "dir:" + parent : "root";
+    }
+    if (x.kind === "fn") {
+      const owner = owners.get(x.id);
+      if (owner && scopeIds.has(owner)) return owner;
+    }
+    return "file:" + p;
+  }
+  for (const x of s.scopes) {
+    const id = parentId(x);
+    if (id) {
+      parents.set(x.id, id);
+      if (!children.has(id)) children.set(id, []);
+      children.get(id)!.push(x);
+    }
+  }
+  for (const arr of children.values())
+    arr.sort(
+      (a, b) =>
+        kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || scopeName(a).localeCompare(scopeName(b)),
+    );
+  return { root, children, parents };
+}
+
+export function fileLines(file: Snapshot["files"][number]) {
+  return file.source !== undefined ? physicalLines(file.source) : file.lines;
+}
+export function physicalLines(source: string) {
+  return source.length
+    ? source.replace(/\r\n/g, "\n").split("\n").length - (source.endsWith("\n") ? 1 : 0)
+    : 0;
+}
+export function deltaLabel(key: MetricKey, delta: number | null, hasReference: boolean) {
+  return delta === null
+    ? hasReference
+      ? "비교 불가"
+      : "비교 없음"
+    : Math.abs(delta) < 1e-10
+      ? "변화 없음"
+      : (delta > 0 ? "+" : "") + num(delta, key) + (defs[key].unit === "%" ? "%p" : defs[key].unit);
+}
+export function deltaTone(key: MetricKey, delta: number | null) {
+  const c = defs[key];
+  return delta === null || Math.abs(delta) < 1e-10 || c.target === undefined
+    ? "neutral"
+    : (c.direction === "high" ? delta > 0 : delta < 0)
+      ? "good"
+      : "bad";
+}
+export function relatedMetric(k: MetricKey, kind: ScopeKind): MetricKey {
+  if (support[kind].includes(k)) return k;
+  const alternate: Partial<Record<MetricKey, MetricKey>> =
+    kind === "fn"
+      ? { ccMax: "cc", cogMax: "cog", fileLines: "lines" }
+      : kind === "class"
+        ? { lcomMax: "lcom4", cc: "ccMax", cog: "cogMax" }
+        : { cc: "ccMax", cog: "cogMax", lcom4: "lcomMax", lines: "fileLines" };
+  const next = alternate[k];
+  return next && support[kind].includes(next) ? next : support[kind][0];
+}
+export function scopeNavigation(
+  request: Scope,
+  oldSnapshot: Snapshot,
+  targetSnapshot: Snapshot,
+  oldExpanded: Set<string>,
+  preferred: MetricKey,
+) {
+  const nextTree = createTree(targetSnapshot),
+    oldTree = createTree(oldSnapshot);
+  const same = (sc: Scope) =>
+    oldSnapshot === targetSnapshot
+      ? targetSnapshot.scopes.find((x) => x.id === sc.id)
+      : byHistory(targetSnapshot, sc);
+  const requested = same(request);
+  let desired = requested,
+    ancestor: Scope | undefined = request;
+  while (!desired && ancestor) {
+    const id = oldTree.parents.get(ancestor.id);
+    ancestor = oldSnapshot.scopes.find((x) => x.id === id);
+    if (ancestor) desired = same(ancestor);
+  }
+  const found = desired || nextTree.root,
+    expanded = new Set<string>();
+  for (const id of oldExpanded) {
+    const old = oldSnapshot.scopes.find((x) => x.id === id),
+      mapped = old ? same(old) : undefined;
+    if (mapped && nextTree.children.get(mapped.id)?.length) expanded.add(mapped.id);
+  }
+  let parent = nextTree.parents.get(found.id);
+  while (parent) {
+    expanded.add(parent);
+    parent = nextTree.parents.get(parent);
+  }
+  if (nextTree.children.get(found.id)?.length) expanded.add(found.id);
+  return {
+    scope: found,
+    key: relatedMetric(preferred, found.kind),
+    expanded,
+    fallback: requested
+      ? ""
+      : scopeName(request) +
+        " 범위가 해당 시점에 존재하지 않거나 식별할 수 없어 " +
+        scopeName(found) +
+        " 범위를 표시합니다.",
+  };
+}
+export function historyPointState(
+  report: Report,
+  previous: Report | undefined,
+  view: Report,
+  scope: Scope,
+  k: MetricKey,
+  p: Provider,
+  c: CoverageKind,
+) {
+  const sc = report.id === view.id ? scope : byHistory(report.snapshot, scope),
+    prev = previous ? byHistory(previous.snapshot, scope) : undefined,
+    m = metric(sc, k, p, c);
+  const lifecycle =
+    !scope.historyKey || !previous ? "" : !sc && prev ? "삭제" : sc && !prev ? "생성" : "";
+  const state = !sc
+    ? !scope.historyKey
+      ? "식별 불가"
+      : lifecycle === "삭제"
+        ? "삭제"
+        : kindLabel[scope.kind] + " 없음"
+    : displayValue(m, k);
+  return { r: report, sc, m, lifecycle, state };
+}
