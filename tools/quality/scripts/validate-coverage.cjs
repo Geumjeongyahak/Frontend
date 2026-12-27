@@ -4,12 +4,21 @@ const { trackedSources } = require('./scope.cjs');
 
 const metrics = ['lines', 'statements', 'functions', 'branches'];
 
-function validateReports({ root, paths, summary, details, createFileCoverage }) {
+function hasNoCounters(file, text) {
+  const ts = require('typescript');
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+  return !source.parseDiagnostics.length && source.statements.every(n =>
+    ts.isInterfaceDeclaration(n) || ts.isTypeAliasDeclaration(n) ||
+    ts.isExportDeclaration(n) || (ts.isImportDeclaration(n) && !!n.importClause)
+  );
+}
+
+function validateReports({ provider, root, paths, summary, details, createFileCoverage }) {
   const expected = new Set(paths);
   const relative = p => path.relative(root, path.resolve(root, p)).split(path.sep).join('/');
   const summaryByPath = new Map();
   const detailsByPath = new Map();
-  const problems = [];
+  const problems = [], nonExecutable = [];
   for (const [key, entry] of Object.entries(summary ?? {})) {
     if (key === 'total') continue;
     const p = relative(key);
@@ -30,6 +39,10 @@ function validateReports({ root, paths, summary, details, createFileCoverage }) 
   }
   for (const p of expected) {
     const row = summaryByPath.get(p), detail = detailsByPath.get(p);
+    if (!row && !detail && provider === 'istanbul' && hasNoCounters(p, fs.readFileSync(path.join(root,p),'utf8'))) {
+      nonExecutable.push(p);
+      continue;
+    }
     if (!row || !detail) { problems.push(`Missing coverage report: ${p}`); continue; }
     let computed;
     try { computed = createFileCoverage(detail).toSummary().data; }
@@ -47,7 +60,7 @@ function validateReports({ root, paths, summary, details, createFileCoverage }) 
     if (!validCount(actual) || actual.total !== totals[k].total || actual.covered !== totals[k].covered) problems.push(`Aggregate count mismatch: ${k}`);
   }
   if (!expected.size) problems.push('Analysis scope is empty');
-  return { valid: problems.length === 0, files: expected.size, totals, problems };
+  return { valid: problems.length === 0, files: expected.size, nonExecutable, totals, problems };
 }
 
 function main() {
@@ -59,11 +72,11 @@ function main() {
   // Both Vitest providers emit Istanbul-compatible JSON. Its locked library is
   // provided by the coverage package, and recomputes counts from the hit maps.
   const { createFileCoverage } = require('istanbul-lib-coverage');
-  const result = validateReports({ root, paths: trackedSources(root), summary: read('coverage-summary.json'), details: read('coverage-final.json'), createFileCoverage });
+  const result = validateReports({ provider, root, paths: trackedSources(root), summary: read('coverage-summary.json'), details: read('coverage-final.json'), createFileCoverage });
   fs.writeFileSync(path.join(dir, 'validation.json'), JSON.stringify(result, null, 2));
   console.log(JSON.stringify(result, null, 2));
   return result.valid ? 0 : 1;
 }
 
 if (require.main === module) process.exitCode = main();
-module.exports = { validateReports, metrics };
+module.exports = { hasNoCounters, validateReports, metrics };
