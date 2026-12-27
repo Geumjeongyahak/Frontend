@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format:check": "node tools/quality/scripts/check-format.cjs",
     "test": "vitest run --environment jsdom --pool threads",
     "test:watch": "vitest --environment jsdom --pool threads"
   },

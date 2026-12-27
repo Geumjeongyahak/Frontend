@@ -20,3 +20,18 @@ node --test tools/quality/tests/scope.test.cjs to check the policy.
 
 No production account, database connection, cloud token or source-bearing
 fixture result belongs in this directory.
+
+## Verification
+
+`Verify Frontend` runs on PRs to the integration, dev and migration branches.
+It checks policy, lint, type checking (including Next route types), the existing
+Vitest suite, the production build with CI-only public values, and formatting
+of changed first-party files. It uploads separate diagnostics even if a check
+fails, then fails closed if any required result failed or was missing. It does
+not publish a dashboard snapshot and does not use the production environment.
+Existing lint/test/type failures must be triaged before merging; this workflow
+does not alter application code or erase existing quality debt.
+
+Run `node --test tools/quality/tests/*.test.cjs` to verify the tooling logic.
+The full service checks require installing the root lockfile and running them
+in the documented Node environment. The GitHub runner is the CI authority.
