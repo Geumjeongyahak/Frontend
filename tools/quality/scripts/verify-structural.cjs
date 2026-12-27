@@ -1,7 +1,7 @@
 const fs=require('node:fs');
 const {validateSnapshot}=require('../analyzer/contract.cjs');
 
-const required=['complexity','dependencies','eslint','knip','typescript','coverage:v8','coverageEvidence:v8'];
+const required=['complexity','dependencies','eslint','knip','typescript','coverage:v8','coverageEvidence:v8','sonar','sonarIssues','sonarDuplicationEvidence'];
 function failedTools(snapshot){
   return required.filter(key=>snapshot.analysis?.tools?.[key]?.status!=='success');
 }

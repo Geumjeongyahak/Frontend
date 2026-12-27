@@ -52,8 +52,7 @@ Run npm run hooks once per developer clone to enable Husky. Docker and CI do not
 ## Structural analyzer integration (verification)
 
 The TypeScript parser and type checker use the service's locked TypeScript.
-The independent analyzer package preserves the exact previously validated probe
-toolchain lock (including probe-only packages). The service never imports these
+The independent analyzer lock includes the structural tools only. The service never imports these
 dependencies and its own Vitest version remains authoritative. The analyzer
 uses ESLint classic complexity, SonarJS cognitive complexity, Knip and
 dependency-cruiser. Its graph is restricted to tracked production source from the
@@ -66,6 +65,18 @@ forward measured, not-applicable and not-measured outcomes; it rejects a source
 universe that disagrees with the TypeScript program. Verification artifacts
 must not be promoted to branch history. The Sonar collector and complete
 provider verification remain separate setup steps.
+
+## SonarQube
+
+The CI script starts the previously verified Community Build server digest with
+its own ephemeral PostgreSQL database and generated credentials. The runner
+binds the Sonar HTTP port to loopback; PostgreSQL is not published. The scanner
+receives exactly the tracked TypeScript/TSX source list, mounts the checkout
+read-only, and uses a disposable working directory. The converter checks file
+scope and duplication evidence. No production Sonar project or database is used.
+
+The server, PostgreSQL 16 and scanner images use immutable registry digests.
+CI records the pulled digests and validates the server version before analysis.
 ### Measurement policy
 
 ESLint rule violations are reported in full, without a numeric merge threshold.

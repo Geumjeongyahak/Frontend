@@ -15,7 +15,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       CI: "true"
       NEXT_TELEMETRY_DISABLED: "1"
@@ -43,7 +43,10 @@ jobs:
         run: npm ci --prefix tools/quality/analyzer --no-audit --no-fund
       - name: Collect structural analyzer inputs
         run: node tools/quality/scripts/collect-structural.cjs
+      - name: Run isolated SonarQube Community Build
+        run: bash tools/quality/scripts/sonar-ci.sh
       - name: Convert verification snapshot
+        if: always()
         run: node tools/quality/analyzer/analyze.cjs . .quality-results/analysis --mode verification
       - name: Upload verification outputs (not quality history)
         if: always()
