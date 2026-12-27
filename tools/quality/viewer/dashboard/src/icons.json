@@ -1,0 +1,21 @@
+{
+  "contextX": "<path d=\"m5 5 10 10M15 5 5 15\"/>",
+  "calendar": "<rect x=\"3\" y=\"4.5\" width=\"14\" height=\"12.5\" rx=\"2\"/><path d=\"M6.5 3v4M13.5 3v4M3 8.5h14\"/>",
+  "left": "<path d=\"m13 5-5 5 5 5\"/>",
+  "targetDiamond": "<path d=\"m10 3 7 7-7 7-7-7z\"/>",
+  "compare": "<path d=\"M5 4v12M15 4v12M7.5 7h7M5 13h7.5\"/><path d=\"m12 4 3 3-3 3m-4 0-3 3 3 3\"/>",
+  "pointer": "<path d=\"M5 3l11 8-5 1.5L9 17z\"/>",
+  "check": "<path d=\"m4 10 4 4 8-8\"/>",
+  "chart": "<path d=\"M3 3v14h14M6 13l4-4 3 3 5-6\"/>",
+  "branch": "<circle cx=\"6\" cy=\"5\" r=\"2\"/><circle cx=\"6\" cy=\"15\" r=\"2\"/><circle cx=\"15\" cy=\"6\" r=\"2\"/><path d=\"M6 7v6m2-4h3a4 4 0 004-2\"/>",
+  "search": "<circle cx=\"8\" cy=\"8\" r=\"5.5\"/><path d=\"m12 12 5 5\"/>",
+  "folder": "<path d=\"M2.5 5h6l2 2h7v9h-15z\"/>",
+  "open": "<path d=\"M2 6V4.5h6l2 2.5h7v2M2 16l3-7h14l-3 7z\"/>",
+  "file": "<path d=\"M5 2h7l4 4v12H5zM12 2v4h4M9 9l-2 2 2 2m3-4 2 2-2 2\"/>",
+  "fn": "<text x=\"10\" y=\"15.2\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\" font-family=\"Georgia,serif\" font-size=\"19\" font-style=\"italic\" font-weight=\"600\">ƒ</text>",
+  "class": "<path d=\"M10 2.5 17 6.5v7L10 17.5 3 13.5v-7zM3 6.5 10 10.5 17 6.5M10 10.5v7\"/>",
+  "collapse": "<rect x=\"5\" y=\"3\" width=\"12\" height=\"12\" rx=\"1.4\"/><path d=\"M3 6v11h11M8 9h6\"/>",
+  "right": "<path d=\"m7 5 5 5-5 5\"/>",
+  "down": "<path d=\"m5 7 5 5 5-5\"/>",
+  "info": "<circle cx=\"10\" cy=\"10\" r=\"8\"/><path d=\"M10 9v5M10 6.2h.01\"/>"
+}
