@@ -23,6 +23,8 @@ check scope node --test tools/quality/tests/*.test.cjs
 check lint npm run lint -- . --format json --output-file "$out/eslint.json"
 check typecheck npm run typecheck
 check test npm run test -- --reporter=json --outputFile="$out/vitest.json"
+check coverage-v8 npm run test:coverage
+check coverage-v8-validation node tools/quality/scripts/validate-coverage.cjs v8
 check build npm run build
 if [[ -n "${QUALITY_COMPARE_BASE:-}" ]]; then
   check format npm run format:check
