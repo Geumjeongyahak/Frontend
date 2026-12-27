@@ -3,10 +3,15 @@ on:
   pull_request:
     branches: [dev, "chore/quality-infrastructure", "migration/**"]
   workflow_call:
+    outputs:
+      artifact:
+        value: ${{ jobs.browser.outputs.artifact }}
 permissions:
   contents: read
 jobs:
   browser:
+    outputs:
+      artifact: ${{ steps.screens.outputs.artifact-id }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -81,6 +86,7 @@ jobs:
         run: bash scripts/browser-e2e.sh down
         working-directory: .browser-backend
       - if: always()
+        id: screens
         uses: actions/upload-artifact@v4
         with:
           name: browser-${{ github.run_id }}-${{ github.run_attempt }}

@@ -43,6 +43,8 @@ jobs:
     uses: ./.github/workflows/browser.yml
 
   measure:
+    outputs:
+      artifact: ${{ steps.report.outputs.artifact-id }}
     needs: [identify, browser]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -67,7 +69,7 @@ jobs:
           cache: npm
       - uses: actions/download-artifact@v4
         with:
-          pattern: browser-${{ github.run_id }}-*
+          artifact-ids: ${{ needs.browser.outputs.artifact }}
           path: .quality-results/browser
           merge-multiple: true
       - run: |
@@ -79,7 +81,8 @@ jobs:
           bash tools/quality/scripts/sonar-ci.sh
           node tools/quality/analyzer/analyze.cjs . .quality-results/analysis --mode analysis
           node tools/quality/scripts/verify-structural.cjs --mode analysis
-      - uses: actions/upload-artifact@v4
+      - id: report
+        uses: actions/upload-artifact@v4
         with:
           name: measurement-${{ github.run_id }}-${{ github.run_attempt }}
           include-hidden-files: true
@@ -103,7 +106,7 @@ jobs:
       - if: github.event_name == 'push'
         uses: actions/download-artifact@v4
         with:
-          pattern: measurement-${{ github.run_id }}-*
+          artifact-ids: ${{ needs.measure.outputs.artifact }}
           merge-multiple: true
           path: .quality-results
       - env:
