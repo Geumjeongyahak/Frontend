@@ -52,7 +52,7 @@ jobs:
           mkdir -p .quality-results/baseline
           for screen in login classroom; do
             endpoint="repos/$GITHUB_REPOSITORY/contents/baseline/$screen.png?ref=$sha"
-            gh api -H 'Accept: application/vnd.github.raw+json' "$endpoint" > ".quality-results/baseline/$screen.png"
+            gh api "$endpoint" --jq .content | base64 --decode > ".quality-results/baseline/$screen.png"
             test -s ".quality-results/baseline/$screen.png"
           done
           echo "COMPARE_BASELINE=1" >> "$GITHUB_ENV"

@@ -1,3 +1,4 @@
+import { useSource } from "./useSource";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import {
   defs,
@@ -25,7 +26,7 @@ function CodePane({
   paired: boolean;
   pageRef: RefObject<HTMLDivElement | null>;
 }) {
-  const source = report.snapshot.files.find((f) => f.path === pane.path)?.source;
+  const { source, status } = useSource(report, pane.path);
   const lines = source?.replace(/\r\n/g, "\n").split("\n") || [];
   if (lines.at(-1) === "") lines.pop();
   const codeRef = useRef<HTMLDivElement>(null);
@@ -58,7 +59,7 @@ function CodePane({
   useEffect(() => {
     const frame = requestAnimationFrame(() => jump());
     return () => cancelAnimationFrame(frame);
-  }, [pane.path, paired]);
+  }, [pane.path, paired, source]);
   const name = pane.path.split("/").at(-1) || pane.path;
   return (
     <div className="source-box v1-relation-source-box" data-path={pane.path} data-role={pane.role}>
@@ -91,11 +92,7 @@ function CodePane({
         </span>
       </div>
       {source === undefined ? (
-        <div className="v1-relation-missing">
-          {report.snapshot.analysis.mode === "analysis"
-            ? "공개 보고서에서 원문 제외"
-            : "원문 미수집"}
-        </div>
+        <div className="v1-relation-missing">{status}</div>
       ) : (
         <>
           <div

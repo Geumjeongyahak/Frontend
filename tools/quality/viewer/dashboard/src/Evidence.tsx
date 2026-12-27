@@ -1,3 +1,4 @@
+import { useSource } from "./useSource";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   defs,
@@ -761,8 +762,8 @@ function SingleSourcePage({
   onBack,
 }: SourcePageProps) {
   const snapshot = report.snapshot,
-    path = evidence.path || "",
-    source = snapshot.files.find((f) => f.path === path)?.source;
+    path = evidence.path || "";
+  const { source, status: sourceStatus } = useSource(report, path);
   const code = source?.replace(/\r\n/g, "\n").split("\n") || [];
   if (code.at(-1) === "") code.pop();
   const first = evidence.startLine,
@@ -831,7 +832,7 @@ function SingleSourcePage({
     if (!expanded) return;
     const frame = requestAnimationFrame(() => position());
     return () => cancelAnimationFrame(frame);
-  }, [expanded, first, path]);
+  }, [expanded, first, path, source]);
 
   return (
     <div ref={pageRef} className="v1-fullpage v1-source-page source-dialog">
@@ -977,11 +978,7 @@ function SingleSourcePage({
                   <b>{basename(path)}</b>
                   <span className="evidence-file-path">{path}</span>
                 </span>
-                <span className="evidence-file-meta">
-                  {report.snapshot.analysis.mode === "analysis"
-                    ? "공개 보고서에서 원문 제외"
-                    : "원문 미수집"}
-                </span>
+                <span className="evidence-file-meta">{sourceStatus}</span>
               </div>
             )}
           </section>
