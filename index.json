@@ -14,6 +14,14 @@
           "file": "branches/ef260e9aa3c673af240d17a2660480361a8e081d1ffeca2a5ed0e3219fc18567/reports/edd4595e32b454a8990449cdbcd4d2d5499dbb36.json",
           "pr": 236,
           "title": "품질 검사 10 | FE 품질 대시보드와 첫 공식 기준선 구축"
+        },
+        {
+          "id": "68881d23e9c382a088eaab015486a567116f5874",
+          "commit": "68881d23e9c382a088eaab015486a567116f5874",
+          "date": "2026-12-27T19:25:09Z",
+          "file": "branches/ef260e9aa3c673af240d17a2660480361a8e081d1ffeca2a5ed0e3219fc18567/reports/68881d23e9c382a088eaab015486a567116f5874.json",
+          "pr": 237,
+          "title": "품질 대시보드 | 측정 시점 원문 보기 및 비교 복원"
         }
       ],
       "status": "active"
