@@ -161,14 +161,29 @@ async function main(){
  const coverage={v8:read('coverage-summary.json',x=>!!x.total,{}),istanbul:read('coverage-istanbul-summary.json',x=>!!x.total,{})};
  const coverageDetails={v8:read('coverage-final.json',x=>typeof x==='object'&&x!==null,{}),istanbul:read('coverage-istanbul-final.json',x=>typeof x==='object'&&x!==null,{})};
  const coverageKeys=['lines','statements','functions','branches'];
+ const {indexCoverage,coverageInputs}=require('./coverage.cjs');
+ const indexes={};
  for(const provider of ['v8','istanbul']){
-  const report=coverage[provider],rows=Object.entries(report).filter(([p])=>p!=='total'&&fileSet.has(rel(p)));
-  const complete=paths.every(p=>rows.some(([k])=>rel(k)===p))&&rows.every(([,x])=>coverageKeys.every(k=>Number.isInteger(x?.[k]?.total)&&Number.isInteger(x?.[k]?.covered)&&x[k].covered>=0&&x[k].covered<=x[k].total));
   const validation=read('coverage-'+provider+'-validation.json',x=>x.valid===true&&x.files===paths.length);
-  health('coverageEvidence:'+provider,!!validation&&!errors[provider==='v8'?'coverage-final.json':'coverage-istanbul-final.json']&&paths.every(p=>Object.keys(coverageDetails[provider]).some(k=>rel(k)===p)),'Missing or inconsistent coverage location map');
-  health('coverage:'+provider,!!validation&&okayExit(provider==='v8'?'vitest':'vitest-istanbul',[0])&&complete,'Coverage report missing, tests failed or scope incomplete');
+  const index=indexCoverage(paths,coverage[provider],coverageDetails[provider],validation,rel);
+  indexes[provider]=index;
+  const complete=index&&[...index.rows.values()].every(x=>coverageKeys.every(k=>Number.isInteger(x?.[k]?.total)&&Number.isInteger(x?.[k]?.covered)&&x[k].covered>=0&&x[k].covered<=x[k].total));
+  const suffix=provider==='v8'?'':'-istanbul';
+  health('coverageEvidence:'+provider,!!index&&!errors['coverage'+suffix+'-final.json'],'Missing or inconsistent coverage location map');
+  health('coverage:'+provider,!!complete&&!errors['coverage'+suffix+'-summary.json']&&okayExit(provider==='v8'?'vitest':'vitest-istanbul',[0]),'Coverage report missing, tests failed or scope incomplete');
  }
- function coverageScope(S,provider){const rows=Object.entries(coverage[provider]).filter(([p])=>p!=='total'&&S.has(rel(p)));const out={};for(const key of coverageKeys){const total=rows.reduce((s,[,x])=>s+(Number.isFinite(x?.[key]?.total)?x[key].total:0),0),covered=rows.reduce((s,[,x])=>s+(Number.isFinite(x?.[key]?.covered)?x[key].covered:0),0);out[key]=toolMetric('coverage:'+provider,rows.length?metric(total?100*covered/total:null,'Vitest/'+provider,{covered,total},rows.map(([p,x])=>({path:rel(p),...x?.[key]}))):unavailable('Vitest/'+provider,'No coverage report for scope'))}return out}
+ function coverageScope(S,provider){
+  const out={},tool='Vitest/'+provider;
+  for(const key of coverageKeys){
+   if(toolStatus['coverage:'+provider].status!=='success'){
+    out[key]=unavailable(tool,toolStatus['coverage:'+provider].reason);
+    continue;
+   }
+   const {inputs,evidence}=coverageInputs(indexes[provider],S,key);
+   out[key]=metric(divide(100*inputs.covered,inputs.total),tool,inputs,evidence,'No executable coverage targets in this scope');
+  }
+  return out;
+ }
  const fnEdges=pairs(calls.filter(e=>e.from!==e.to)),clEdges=pairs(classEdges.filter(e=>e.from!==e.to));
  const classMetrics=new Map();
  for(const cl of classes){const methods=funcs.filter(f=>cl.methods.includes(f.id)),links=[];for(let i=0;i<methods.length;i++)for(let j=i+1;j<methods.length;j++){const a=methods[i],b=methods[j],shared=a.fieldSymbols.filter(k=>b.fieldSymbols.includes(k)),direct=fnEdges.filter(e=>e.from===a.id&&e.to===b.id||e.from===b.id&&e.to===a.id);if(shared.length||direct.length)links.push({from:a.id,to:b.id,sharedFields:shared.map(k=>fields.get(k)),calls:direct})}
