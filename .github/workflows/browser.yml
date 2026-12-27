@@ -1,0 +1,50 @@
+name: Browser verification
+on:
+  pull_request:
+    branches: [dev, "chore/quality-infrastructure", "migration/**"]
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:18080
+      NEXT_PUBLIC_DEPLOY_TARGET: CI
+      NEXT_TELEMETRY_DISABLED: "1"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: npm ci --no-audit --no-fund && npm run build
+      - run: npx playwright install --with-deps chromium
+      - uses: actions/checkout@v4
+        with:
+          repository: Geumjeongyahak/Backend
+          ref: dc1f48003764a26f3fe2ac5cbca865990228073d
+          path: .browser-backend
+          persist-credentials: false
+      - run: bash scripts/browser-e2e.sh up
+        working-directory: .browser-backend
+      - run: npx playwright test --config=tools/quality/browser/playwright.config.ts
+      - if: always()
+        run: bash scripts/browser-e2e.sh down
+        working-directory: .browser-backend
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .quality-results/browser/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
