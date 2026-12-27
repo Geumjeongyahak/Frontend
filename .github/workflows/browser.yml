@@ -26,7 +26,35 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - run: npm ci --no-audit --no-fund && npm run build
+      - name: Build the standalone server with local API settings
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          cp -R public .next/standalone/
+          cp -R .next/static .next/standalone/.next/
+      - name: Read the official visual baseline when published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref=$(git ls-remote origin refs/heads/quality-history)
+          if [[ -z "$ref" ]]; then
+            echo "No quality history yet. Capturing screenshots only."
+            exit 0
+          fi
+          sha=${ref%%[[:space:]]*}
+          tree=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/$sha" --jq '.tree[] | select(.path == "baseline") | .sha')
+          if [[ -z "$tree" ]]; then
+            echo "No baseline yet. Capturing screenshots only."
+            exit 0
+          fi
+          mkdir -p .quality-results/baseline
+          for screen in login classroom; do
+            gh api -H 'Accept: application/vnd.github.raw+json'               "repos/$GITHUB_REPOSITORY/contents/baseline/$screen.png?ref=$sha"               > ".quality-results/baseline/$screen.png"
+            test -s ".quality-results/baseline/$screen.png"
+          done
+          echo "COMPARE_BASELINE=1" >> "$GITHUB_ENV"
+          echo "BASELINE_SHA=$sha" >> "$GITHUB_ENV"
       - run: npx playwright install --with-deps chromium
       - uses: actions/checkout@v4
         with:

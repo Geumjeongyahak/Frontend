@@ -34,23 +34,32 @@ test("admin login and classroom roster", async ({ page, context }) => {
   });
   await page.routeWebSocket("**/*", (socket) => socket.close());
   async function capture(name: string) {
-    await page.evaluate(() => document.fonts.ready);
+    await page.mouse.move(0, 0);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
     const settings = { animations: "disabled" as const, caret: "hide" as const };
+    const actual = await page.screenshot({
+      ...settings,
+      path: ".quality-results/browser/" + name + ".png",
+    });
     if (process.env.COMPARE_BASELINE === "1") {
-      await expect(page).toHaveScreenshot(name + ".png", { ...settings, maxDiffPixelRatio: 0.002 });
+      expect.soft(actual).toMatchSnapshot(name + ".png", { maxDiffPixelRatio: 0.002 });
     }
-    await page.screenshot({ ...settings, path: ".quality-results/browser/" + name + ".png" });
   }
+
   await page.goto(site + "/admin/login");
-  await expect(page.locator("#admin-login-email")).toBeVisible();
+  await expect(page).toHaveURL(site + "/login?returnTo=/admin");
+  const form = page.getByRole("form", { name: "로그인 폼" });
+  await expect(form).toBeVisible();
   await capture("login");
-  await page.locator("#admin-login-email").fill("admin@example.test");
-  await page.locator("#admin-login-password").fill(password);
-  await page.locator("button[type=submit]").click();
+  await form.getByLabel("이메일", { exact: true }).fill("admin@example.test");
+  await form.getByLabel("비밀번호", { exact: true }).fill(password);
+  await form.getByRole("button", { name: "로그인", exact: true }).click();
   await expect(page).toHaveURL(site + "/admin");
-  await page.getByRole("button", { name: "분반 관리", exact: true }).first().click();
-  await expect(page.getByText("테스트분반", { exact: true }).first()).toBeVisible();
+  const menu = page.getByRole("navigation", { name: "관리자 메뉴" });
+  await menu.getByRole("button", { name: "분반 관리", exact: true }).click();
+  await page.getByRole("row").filter({ hasText: "테스트분반" }).click();
+  await expect(page.getByText("테스트학생", { exact: true })).toBeVisible();
   await capture("classroom");
-  await page.getByRole("row").filter({ hasText: "테스트분반" }).first().click();
-  await expect(page.getByText("테스트학생", { exact: true }).first()).toBeVisible();
 });
