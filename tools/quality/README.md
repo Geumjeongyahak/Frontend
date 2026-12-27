@@ -77,3 +77,10 @@ scope and duplication evidence. No production Sonar project or database is used.
 
 The server, PostgreSQL 16 and scanner images use immutable registry digests.
 CI records the pulled digests and validates the server version before analysis.
+### Measurement policy
+
+ESLint rule violations are reported in full, without a numeric merge threshold.
+The raw exit code is preserved as eslint-raw. The lint check requires a complete
+report, matching counts, no fatal parse errors and a valid tool exit status.
+Unit tests, build, type checks, changed-file formatting and evidence checks
+remain blocking. No hosting or repository protection settings are changed.
