@@ -28,7 +28,12 @@
         "branch",
         "commit",
         "scope",
-        "measurementPolicy"
+        "measurementPolicy",
+        "browser",
+        "versions",
+        "coverageProviders",
+        "sonarVersion",
+        "sonarDigests"
       ],
       "properties": {
         "mode": {
@@ -39,8 +44,54 @@
         },
         "tools": {
           "type": "object"
+        },
+        "browser": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "cases",
+            "passed",
+            "durationMs"
+          ]
+        },
+        "coverageProviders": {
+          "const": [
+            "v8",
+            "istanbul"
+          ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "analysis"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "browser": {
+                "type": "object"
+              },
+              "commit": {
+                "pattern": "^[a-f0-9]{40}$"
+              },
+              "branch": {
+                "type": "string",
+                "minLength": 1
+              },
+              "runId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "scopes": {
       "type": "array",

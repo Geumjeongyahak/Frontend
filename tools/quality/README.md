@@ -77,6 +77,22 @@ scope and duplication evidence. No production Sonar project or database is used.
 
 The server, PostgreSQL 16 and scanner images use immutable registry digests.
 CI records the pulled digests and validates the server version before analysis.
+
+## Snapshot validation
+
+Run `node tools/quality/scripts/verify-structural.cjs` after conversion. It checks
+the 31 metric keys by scope, recalculates counts and graph measures, reconciles
+both coverage providers with the hit maps, and compares the union of duplicate
+line ranges with Sonar file totals. Missing providers, mismatched versions and
+unmeasured required metrics fail verification. An empty denominator is a valid
+not-applicable result.
+
+For an official analysis, set `QUALITY_MODE=analysis` and `QUALITY_BRANCH` during
+collection, use `--mode analysis` for both conversion and verification and supply
+the Playwright JSON reporter output from the same checkout at
+`.quality-results/browser/results.json`. The verifier checks the Git head,
+branch and Actions run ID. Only passing cases are summarized. Verification
+snapshots, raw logs and browser attachments must never become official history.
 ### Measurement policy
 
 ESLint rule violations are reported in full, without a numeric merge threshold.
