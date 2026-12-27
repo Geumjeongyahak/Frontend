@@ -22,10 +22,6 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "21"
       - name: Build the standalone server with local API settings
         run: |
           npm ci --no-audit --no-fund
@@ -63,7 +59,22 @@ jobs:
           ref: dc1f48003764a26f3fe2ac5cbca865990228073d
           path: .browser-backend
           persist-credentials: false
-      - run: bash scripts/browser-e2e.sh up
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+          cache-dependency-path: |
+            .browser-backend/*.gradle
+            .browser-backend/gradle/wrapper/gradle-wrapper.properties
+      - name: Start isolated API and retry a rate-limited dependency download once
+        run: |
+          set -euo pipefail
+          if ! bash scripts/browser-e2e.sh up 2>&1 | tee "$RUNNER_TEMP/browser-start.log"; then
+            grep -q 'Received status code 429' "$RUNNER_TEMP/browser-start.log" || exit 1
+            sleep 60
+            bash scripts/browser-e2e.sh up
+          fi
         working-directory: .browser-backend
       - run: npx playwright test --config=tools/quality/browser/playwright.config.ts
       - if: always()
