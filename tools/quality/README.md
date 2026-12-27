@@ -93,3 +93,10 @@ the Playwright JSON reporter output from the same checkout at
 `.quality-results/browser/results.json`. The verifier checks the Git head,
 branch and Actions run ID. Only passing cases are summarized. Verification
 snapshots, raw logs and browser attachments must never become official history.
+### Measurement policy
+
+ESLint rule violations are reported in full, without a numeric merge threshold.
+The raw exit code is preserved as eslint-raw. The lint check requires a complete
+report, matching counts, no fatal parse errors and a valid tool exit status.
+Unit tests, build, type checks, changed-file formatting and evidence checks
+remain blocking. No hosting or repository protection settings are changed.
