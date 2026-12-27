@@ -39,6 +39,12 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Record all checks
         run: bash tools/quality/scripts/verify-ci.sh
+      - name: Install locked structural analyzer
+        run: npm ci --prefix tools/quality/analyzer --no-audit --no-fund
+      - name: Collect structural analyzer inputs
+        run: node tools/quality/scripts/collect-structural.cjs
+      - name: Convert verification snapshot
+        run: node tools/quality/analyzer/analyze.cjs . .quality-results/analysis --mode verification
       - name: Upload verification outputs (not quality history)
         if: always()
         uses: actions/upload-artifact@v4
@@ -48,9 +54,13 @@ jobs:
             .quality-results/verify/
             .quality-results/coverage-v8/
             .quality-results/coverage-istanbul/
+            .quality-results/analysis/
           if-no-files-found: warn
           include-hidden-files: true
           retention-days: 14
       - name: Enforce verification gate
         if: always()
         run: node tools/quality/scripts/verify-gate.cjs
+      - name: Enforce structural collection gate
+        if: always()
+        run: node tools/quality/scripts/verify-structural.cjs

@@ -53,3 +53,4 @@ next-env.d.ts
 /tools/quality/dist/
 /tools/quality/dashboard/dist/
 /tools/quality/dashboard/public/data/
+/tools/quality/**/node_modules/
