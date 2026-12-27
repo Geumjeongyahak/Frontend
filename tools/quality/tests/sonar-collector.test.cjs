@@ -20,3 +20,13 @@ test('Sonar duplication preserves block grouping and marks failures',async()=>{
   assert.equal(failed.failed.length,2);
   assert.equal(failed.groups.length,0);
 });
+
+test('Sonar resolves duplicate basenames by component key and rejects foreign blocks',async()=>{
+  const {collectDuplication}=await import('../analyzer/sonar-collector.mjs');
+  const components=['a/page.ts','b/page.ts'].map(path=>({qualifier:'FIL',key:'p:'+path,path,measures:[{metric:'duplicated_lines',value:'3'}]}));
+  const data={duplications:[{blocks:[{_ref:'a',from:1,size:3},{_ref:'b',from:4,size:3}]}],files:{a:{key:'p:a/page.ts',name:'page.ts'},b:{key:'p:b/page.ts',name:'page.ts'}}};
+  const result=await collectDuplication(async()=>data,components);
+  assert.deepEqual(result.groups[0].map(b=>b.path),['a/page.ts','b/page.ts']);
+  data.files.b.key='outside';
+  assert.equal((await collectDuplication(async()=>data,components)).failed.length,2);
+});

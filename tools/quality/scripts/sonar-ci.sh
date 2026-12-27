@@ -10,16 +10,17 @@ pg="$prefix-pg"
 server="$prefix-sonar"
 scanner_work=$(mktemp -d)
 cleanup() {
-  docker rm -f "$server" "$pg" >/dev/null 2>&1 || true
+  docker rm -fv "$server" "$pg" >/dev/null 2>&1 || true
   docker network rm "$network" >/dev/null 2>&1 || true
   # The temporary runner is destroyed after the job; no persistent database.
 }
 trap cleanup EXIT
 
 sonar_image='sonarqube@sha256:823d10b1fb7b1524c9abd339f13caefbe52a5d1e26f5b3d436099b0aa7e941dc'
-# Verification only until these two digests are captured and pinned in policy.
-pg_image='postgres:16'
-scanner_image='sonarsource/sonar-scanner-cli:latest'
+# Immutable multi-platform manifests for PostgreSQL 16 and the CLI scanner.
+pg_image='postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084'
+scanner_image='sonarsource/sonar-scanner-cli@sha256:8bb84373f00346f9a579adb7ccb2999f8cd050ab7167fa9ae08a16069de03c84'
+sudo sysctl -w vm.max_map_count=524288
 docker pull "$sonar_image"
 docker pull "$pg_image"
 docker pull "$scanner_image"
@@ -28,6 +29,11 @@ docker network create "$network" >/dev/null
 dbpass=$(openssl rand -hex 24)
 echo "::add-mask::$dbpass"
 docker run -d --name "$pg" --network "$network" --tmpfs /var/lib/postgresql/data -e POSTGRES_USER=sonar -e POSTGRES_PASSWORD="$dbpass" -e POSTGRES_DB=sonar "$pg_image" >/dev/null
+for _ in $(seq 1 30); do
+  if docker exec "$pg" pg_isready -U sonar -d sonar >/dev/null; then break; fi
+  sleep 2
+done
+docker exec "$pg" pg_isready -U sonar -d sonar
 docker run -d --name "$server" --network "$network" -p 127.0.0.1:9000:9000 -e SONAR_JDBC_URL="jdbc:postgresql://$pg:5432/sonar" -e SONAR_JDBC_USERNAME=sonar -e SONAR_JDBC_PASSWORD="$dbpass" "$sonar_image" >/dev/null
 export SONAR_HOST_URL=http://127.0.0.1:9000
 for _ in $(seq 1 90); do

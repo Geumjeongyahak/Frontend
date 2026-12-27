@@ -24,11 +24,13 @@ export async function allPages(request,endpoint,query,field){
 }
 export async function collectDuplication(request,components){
  const requested=[],failed=[],groups=new Map();
+ const paths=new Map(components.filter(c=>c.qualifier==='FIL').map(c=>[c.key,c.path]));
+ const known=new Set(paths.values());
  for(const f of components.filter(c=>c.qualifier==='FIL'&&Number(c.measures?.find(m=>m.metric==='duplicated_lines')?.value)>0)){
   requested.push(f.path);try{
    const d=await request('api/duplications/show',{key:f.key});
    if(!Array.isArray(d.duplications)||!d.files)throw Error('Invalid duplication response');
-   for(const g of d.duplications){const blocks=g.blocks.map(b=>({path:d.files[b._ref]?.name,startLine:b.from,endLine:b.from+b.size-1}));if(blocks.some(b=>!b.path||!Number.isInteger(b.startLine)||!Number.isInteger(b.endLine)||b.startLine<1||b.endLine<b.startLine))throw Error('Invalid duplicate block');
+   for(const g of d.duplications){const blocks=g.blocks.map(b=>({path:paths.get(d.files[b._ref]?.key)??d.files[b._ref]?.name,startLine:b.from,endLine:b.from+b.size-1}));if(blocks.length<2||blocks.some(b=>!known.has(b.path)||!Number.isInteger(b.startLine)||!Number.isInteger(b.endLine)||b.startLine<1||b.endLine<b.startLine))throw Error('Invalid duplicate block');
     blocks.sort((a,b)=>a.path.localeCompare(b.path)||a.startLine-b.startLine||a.endLine-b.endLine);groups.set(JSON.stringify(blocks),blocks)}
   }catch(e){failed.push({path:f.path,reason:e.message})}
  }
