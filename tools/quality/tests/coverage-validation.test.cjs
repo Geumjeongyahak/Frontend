@@ -29,3 +29,11 @@ test('rejects outside-scope files and incorrect global totals', () => {
   assert.ok(result.problems.some(p => p.includes('Outside analysis scope')));
   assert.ok(result.problems.some(p => p.includes('Aggregate count mismatch')));
 });
+
+test('Istanbul omissions require proof of no instrumentable statements', () => {
+  const { hasNoCounters } = require('../scripts/validate-coverage.cjs');
+  assert.ok(hasNoCounters('a.ts', 'export type A = number; export * from "./b";'));
+  for (const code of ['export const a = 0;', 'run();', 'import "./side-effect";', 'const =']) {
+    assert.equal(hasNoCounters('a.ts', code), false);
+  }
+});
