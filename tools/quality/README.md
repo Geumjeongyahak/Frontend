@@ -66,3 +66,10 @@ forward measured, not-applicable and not-measured outcomes; it rejects a source
 universe that disagrees with the TypeScript program. Verification artifacts
 must not be promoted to branch history. The Sonar collector and complete
 provider verification remain separate setup steps.
+### Measurement policy
+
+ESLint rule violations are reported in full, without a numeric merge threshold.
+The raw exit code is preserved as eslint-raw. The lint check requires a complete
+report, matching counts, no fatal parse errors and a valid tool exit status.
+Unit tests, build, type checks, changed-file formatting and evidence checks
+remain blocking. No hosting or repository protection settings are changed.
