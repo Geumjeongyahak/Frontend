@@ -534,6 +534,13 @@
 .segment button {
   border: 1px solid transparent;
 }
+#metrics .section-header {
+  flex-wrap: wrap;
+}
+#metrics .evaluation-toggle {
+  margin-right: auto;
+  flex-wrap: wrap;
+}
 .v1-baseline select,
 .v1-dates summary {
   border: 1px solid #43515d;

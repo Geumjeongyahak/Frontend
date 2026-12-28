@@ -1,3 +1,4 @@
+import { useEvaluation } from "./Evaluation";
 import { ThresholdRanges } from "./Diagnostics";
 import React from "react";
 import {
@@ -7,7 +8,6 @@ import {
   kindLabel,
   metricKeys,
   support,
-  target,
   type MetricKey,
   type Scope,
 } from "./model";
@@ -75,6 +75,7 @@ export function MetricReference({ k, tool }: { k: MetricKey; tool?: string }) {
   );
 }
 export function Impact({ k }: { k: MetricKey }) {
+  const { defs } = useEvaluation();
   const c = defs[k],
     neutral = c.target === undefined;
   return (
@@ -85,11 +86,12 @@ export function Impact({ k }: { k: MetricKey }) {
   );
 }
 export function Policy({ k }: { k: MetricKey }) {
+  const { defs, target } = useEvaluation();
   const c = defs[k];
   return (
     <Section title="품질 판정 기준">
       <div className="v1-policy">
-        <b>{c.target === undefined ? "고정 목표 없음" : "권장 목표 " + target(k)}</b>
+        <b>{c.target === undefined ? target(k) : "권장 목표 " + target(k)}</b>
         <span>{c.policy}</span>
       </div>
       <ThresholdRanges k={k} />

@@ -1,14 +1,12 @@
+import { useEvaluation } from "./Evaluation";
 import { useEffect, useRef, useState } from "react";
 import { useSource, SourceStatus } from "./useSource";
 import {
-  defs,
   displayValue,
   metric,
   scopeName,
   scopePath,
-  status,
   statusLabel,
-  target,
   snapshotIndex,
   type CoverageKind,
   type Provider,
@@ -58,6 +56,7 @@ function SingleSourcePage({
   coverage,
   onBack,
 }: SourcePageProps) {
+  const { defs, status, target } = useEvaluation(report);
   const snapshot = report.snapshot,
     path = evidence.path || "";
   const { source, state, retry } = useSource(report, path);

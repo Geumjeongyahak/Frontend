@@ -103,13 +103,17 @@ function HistoryContent({
     el.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
   }, [menu]);
 
-  const visible = range.dates
-    ? reports.filter((r) => {
-        const d = day(r.date);
-        const { from, to } = range.dates!;
-        return (!from || d >= from) && (!to || d <= to);
-      })
-    : reports.slice(-range.limit);
+  const visible = useMemo(
+    () =>
+      range.dates
+        ? reports.filter((r) => {
+            const d = day(r.date);
+            const { from, to } = range.dates!;
+            return (!from || d >= from) && (!to || d <= to);
+          })
+        : reports.slice(-range.limit),
+    [reports, range],
+  );
   const chosenBaseline = reports.find((r) => r.id === baseline);
   const chooseBaseline = (id: string | null) => {
     setBaseline(id);
@@ -120,19 +124,13 @@ function HistoryContent({
   const offset = visible.length ? reports.indexOf(visible[0]) : 0;
   const [attempt, setAttempt] = useState(0);
   const required = useMemo(() => {
-    const list = range.dates
-      ? reports.filter((r) => {
-          const d = day(r.date),
-            { from, to } = range.dates!;
-          return (!from || d >= from) && (!to || d <= to);
-        })
-      : reports.slice(-range.limit);
+    const list = [...visible];
     const start = reports.indexOf(list[0]);
     if (start > 0) list.unshift(reports[start - 1]);
     const ref = reports.find((r) => r.id === baseline);
     if (ref && !list.includes(ref)) list.push(ref);
     return list;
-  }, [reports, range, baseline]);
+  }, [reports, visible, baseline]);
   useEffect(() => {
     if (!required.some((r) => r.loadSummary)) return;
     let active = true;

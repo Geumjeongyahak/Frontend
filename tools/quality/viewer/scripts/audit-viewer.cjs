@@ -31,7 +31,12 @@ async function audit() {
   let lines = 0;
   for (const file of files) {
     const text = fs.readFileSync(file, "utf8");
-    if (!(await prettier.check(text, { ...(await prettier.resolveConfig(file)), filepath: file })))
+    if (
+      !(await prettier.check(text.replaceAll("\r\n", "\n"), {
+        ...(await prettier.resolveConfig(file)),
+        filepath: file,
+      }))
+    )
       format.push(file);
     const rows = text.trimEnd().split(/\r?\n/);
     lines += rows.length;
