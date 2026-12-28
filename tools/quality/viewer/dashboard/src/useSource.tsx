@@ -57,21 +57,26 @@ export function useSource({ snapshot, commit }: Report, path: string) {
   // A delayed response from another commit or file cannot populate this pane.
   const loaded = result?.url === url;
   const source = file?.source ?? (loaded ? result?.text : undefined);
-  const status = !url ? (
-    "원문 미수집"
-  ) : !loaded ? (
-    "원문 불러오는 중…"
-  ) : (
-    <button
-      type="button"
-      className="source-jump"
-      onClick={() => {
-        setResult(undefined);
-        setAttempt((n) => n + 1);
-      }}
-    >
+
+  const state =
+    source !== undefined ? "ready" : !url ? "unavailable" : !loaded ? "loading" : "error";
+  function retry() {
+    setResult(undefined);
+    setAttempt((n) => n + 1);
+  }
+  return { source, state, retry } as const;
+}
+
+export function SourceStatus({
+  state,
+  retry,
+}: Pick<ReturnType<typeof useSource>, "state" | "retry">) {
+  if (state === "unavailable") return <>원문 미수집</>;
+  if (state === "loading") return <>원문 불러오는 중…</>;
+  if (state === "ready") return null;
+  return (
+    <button type="button" className="source-jump" onClick={retry}>
       원문 불러오기 실패 · 다시 시도
     </button>
   );
-  return { source, status };
 }
