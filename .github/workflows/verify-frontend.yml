@@ -2,7 +2,7 @@ name: Verify Frontend
 
 on:
   pull_request:
-    branches: [dev, "chore/quality-infrastructure", "migration/**"]
+    branches: [dev, "chore/quality-dashboard-next", "chore/quality-infrastructure", "migration/**"]
   workflow_dispatch:
 
 permissions:
