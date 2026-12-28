@@ -178,7 +178,7 @@ jobs:
             if git -C "$dir" diff --cached --quiet; then
               # A previous run may have recorded data but failed before Pages deployment.
               # The public revision marker lets the scheduled job repair only publication.
-              if [[ "$GITHUB_EVENT_NAME" == schedule && -f "$dir/index.json" ]]; then
+              if [[ ( "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_RUN_ATTEMPT" -gt 1 ) && -f "$dir/index.json" ]]; then
                 site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
                 deployed=$(curl --proto '=https' -fsS --max-time 15 "${site%/}/data/history-revision.txt" || true)
                 if [[ "$deployed" != "$(git -C "$dir" rev-parse HEAD)" ]]; then
@@ -227,12 +227,28 @@ jobs:
           ref: quality-history
           path: reports
           persist-credentials: false
-      - run: |
+      - id: layout
+        run: |
+          shell_sha=$(git rev-parse HEAD)
+          report_tree=$(git -C reports rev-parse HEAD:branches)
+          layout=$(node tools/quality/viewer/scripts/publication-cache.mjs reports/index.json)
+          echo "key=public-v1-$shell_sha-$report_tree-$layout" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: packed
+        with:
+          path: tools/quality/viewer/dist/data
+          key: ${{ steps.layout.outputs.key }}
+      - if: steps.packed.outputs.cache-hit == 'true'
+        run: node tools/quality/viewer/scripts/publication-cache.mjs reports/index.json tools/quality/viewer/dist/data
+      - if: steps.packed.outputs.cache-hit != 'true'
+        run: |
           dir=tools/quality/viewer/dist/data
           mkdir -p "$dir"
           cp -R reports/index.json reports/branches "$dir/"
           node tools/quality/scripts/scope-continuity.cjs "$dir"
           node tools/quality/viewer/scripts/prepare-history.mjs "$dir" --compact
+      - run: |
+          dir=tools/quality/viewer/dist/data
           git -C reports rev-parse HEAD > "$dir/history-revision.txt"
           size=$(du -sb tools/quality/viewer/dist | cut -f1)
           echo "Pages bytes: $size" >> "$GITHUB_STEP_SUMMARY"
