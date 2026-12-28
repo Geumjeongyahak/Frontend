@@ -1,3 +1,4 @@
+import { incompatible, type Policy } from "./policy";
 import metadata from "./metrics.json";
 export type MetricKey = keyof typeof metadata;
 export type ScopeKind = "root" | "dir" | "file" | "class" | "fn";
@@ -79,6 +80,8 @@ export type Snapshot = {
     scope: string;
     measurementPolicy: string;
     versions: unknown;
+    policy?: Policy;
+    repositoryName?: string;
     sonarVersion: string | null;
     sonarProfile: string | null;
     sonarDigests: unknown;
@@ -86,7 +89,7 @@ export type Snapshot = {
     limitations: string[];
   };
   scopes: Scope[];
-  files: { path: string; source?: string; lines?: number }[];
+  files: { path: string; source?: string; lines?: number; sha256?: string }[];
   functions: SymbolRecord[];
   classes: SymbolRecord[];
   graph: {
@@ -144,6 +147,7 @@ export type Summary = {
     | "mode"
     | "demo"
     | "versions"
+    | "policy"
     | "scope"
     | "measurementPolicy"
     | "sonarVersion"
@@ -168,6 +172,7 @@ export type Manifest = {
       date: string;
       file: string;
       summaryFile?: string;
+      policy?: Policy;
       demoTemplate?: boolean;
       changes?: Report["changes"];
     }[];
@@ -317,9 +322,13 @@ export type Def = {
   policy: string;
 };
 export const defs = metadata as Record<MetricKey, Def>;
-export function status(m: Point | undefined, key: MetricKey) {
+export function status(
+  m: Point | undefined,
+  key: MetricKey,
+  thresholds: Pick<Def, "target" | "warn" | "direction"> = defs[key],
+) {
   if (!m || m.status !== "measured" || m.value === null) return "neutral";
-  const c = defs[key];
+  const c = thresholds;
   if (c.target === undefined) return "neutral";
   return c.direction === "high"
     ? m.value >= c.target
@@ -407,11 +416,21 @@ export function validateSnapshot(x: unknown): Snapshot {
     !s.scopes.some((x) => x.id === "root")
   )
     throw Error("지원하지 않는 분석 결과 형식입니다.");
+  if (new Set(s.scopes.map((sc) => sc.id)).size !== s.scopes.length) throw Error("중복 분석 범위");
   for (const sc of s.scopes) {
     if (!support[sc.kind] || !support[sc.kind].every((k) => sc.metrics[k]))
       throw Error("분석 범위 지표 누락: " + sc.id);
-    for (const m of Object.values(sc.metrics))
-      if (m?.status === "measured" ? !Number.isFinite(m.value) : m?.value !== null || !m.reason)
+    for (const m of [
+      ...Object.values(sc.metrics),
+      ...Object.values(sc.coverage ?? {}).flatMap((units) => Object.values(units)),
+    ])
+      if (
+        m?.status === "measured"
+          ? !Number.isFinite(m.value)
+          : !["not_measured", "not_applicable"].includes(m?.status) ||
+            m?.value !== null ||
+            !m.reason
+      )
         throw Error("측정 상태와 값 불일치: " + sc.id);
   }
   return s;
@@ -439,32 +458,11 @@ export function compare(
     JSON.stringify([...(other.paths || [])].sort());
   if (a?.value == null || b?.value == null)
     return { delta: null, reason: "비교 대상 미측정", changed };
-  const engine = (r: HistoryReport) => {
-    const versions =
-      (
-        r.snapshot.analysis.versions as {
-          dependencies?: Record<string, { version: string }>;
-        } | null
-      )?.dependencies || {};
-    return (
-      JSON.stringify(
-        Object.entries(versions)
-          .sort()
-          .map(([k, v]) => [k, v.version]),
-      ) +
-      "|" +
-      r.snapshot.analysis.sonarVersion +
-      "|" +
-      r.snapshot.analysis.scope +
-      "|" +
-      r.snapshot.analysis.measurementPolicy
-    );
-  };
-  if (
-    active.snapshot.schemaVersion !== reference.snapshot.schemaVersion ||
-    engine(active) !== engine(reference)
-  )
-    return { delta: null, reason: "분석 도구 또는 측정 범위 변경", changed };
+  const mismatch =
+    active.snapshot.schemaVersion !== reference.snapshot.schemaVersion
+      ? "보고서 형식 변경"
+      : incompatible(active.snapshot.analysis, reference.snapshot.analysis, key, p);
+  if (mismatch) return { delta: null, reason: mismatch, changed };
   return {
     delta: a.value - b.value,
     reason: changed ? "파일 구성 변경 · 집계값 비교" : "",
