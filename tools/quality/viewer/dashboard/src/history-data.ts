@@ -79,6 +79,14 @@ export function initialBranch(store: DataStore) {
 }
 
 export async function publishedStore(manifest: Manifest): Promise<DataStore> {
+  type Branch = Manifest["branches"][number];
+  const branchLabel = (b: Branch) =>
+    b.generation && b.generation > 1 ? b.name + " · " + b.generation + "회차" : b.name;
+  const metadata = (entry: Branch["reports"][number]) => ({
+    ...entry,
+    official: !!manifest.baseline && entry.commit === manifest.baseline,
+    repositoryName: manifest.repository?.name,
+  });
   // In-flight requests share a promise. Limit retained full reports and coverage maps.
   const cache = new Map<string, Promise<any>>();
   function fetchJson(file: string, packed?: number) {
@@ -110,6 +118,7 @@ export async function publishedStore(manifest: Manifest): Promise<DataStore> {
   ) {
     const snapshot = validateSnapshot(await fetchJson(entry.file, entry.packed));
     checkReport(manifest, branch, entry, snapshot);
+    if (manifest.repository) snapshot.analysis.repositoryName = manifest.repository.name;
     if (entry.policy && !snapshot.analysis.policy) snapshot.analysis.policy = entry.policy;
     const loadCoverage: Report["loadCoverage"] = entry.packed
       ? async (provider) => {
@@ -119,25 +128,33 @@ export async function publishedStore(manifest: Manifest): Promise<DataStore> {
           return result.details;
         }
       : undefined;
-    return { ...entry, branch: branch.name, snapshot, loadCoverage };
+    return { ...metadata(entry), branch: branchLabel(branch), snapshot, loadCoverage };
   }
   const store: DataStore = {
     mode: "analysis",
-    branches: manifest.branches.map(({ name, status }) => ({ name, status, reports: [] })),
+    baseline: manifest.baseline,
+    repository: manifest.repository,
+    metadataStale: manifest.metadataStale,
+    gaps: manifest.gaps,
+    branches: manifest.branches.map((b) => ({
+      name: branchLabel(b),
+      status: b.status,
+      reports: [],
+    })),
     async loadReport(report) {
       if (!("lookup" in report.snapshot)) return fullReport(report);
-      const branch = manifest.branches.find((b) => b.name === report.branch)!;
+      const branch = manifest.branches.find((b) => branchLabel(b) === report.branch)!;
       return full(branch, branch.reports.find((r) => r.id === report.id)!);
     },
     async loadBranch(name) {
-      const branch = manifest.branches.find((b) => b.name === name)!;
+      const branch = manifest.branches.find((b) => branchLabel(b) === name)!;
       const entries = [...branch.reports].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
       return Promise.all(
         entries.map(async (entry, i) => {
           if (i === entries.length - 1) return full(branch, entry);
           if (!entry.summaryFile) throw Error("이력 요약 파일 경로가 없습니다.");
           const report: HistoryReport = {
-            ...entry,
+            ...metadata(entry),
             branch: name,
             summaryState: "pending",
             snapshot: {
@@ -160,7 +177,7 @@ export async function publishedStore(manifest: Manifest): Promise<DataStore> {
               try {
                 report.snapshot = readSummary(
                   await fetchJson(entry.summaryFile!, entry.packed),
-                  name,
+                  branch.name,
                   entry.commit,
                 );
                 delete report.summaryState;

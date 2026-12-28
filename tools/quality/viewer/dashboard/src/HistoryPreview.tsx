@@ -1,3 +1,4 @@
+import { ReportMetadata } from "./ReportMetadata";
 import { useState } from "react";
 import {
   type HistoryReport as Report,
@@ -123,20 +124,32 @@ export function HistoryPreview({
       </div>
       <div className="v1-pr-body">
         <div>
-          <h4>
+          <h4
+            title={
+              selected.originalTitle && selected.originalTitle !== selected.title
+                ? "최초 수집 제목 · " + selected.originalTitle
+                : undefined
+            }
+          >
             {selected.pr != null ? <span>#{selected.pr} </span> : null}
             {selected.title}
           </h4>
           <small>
-            {selected.changes
-              ? "추가 " +
-                selected.changes.added +
-                " · 변경 " +
-                selected.changes.modified +
-                " · 삭제 " +
-                selected.changes.deleted +
-                " 파일 · "
-              : ""}
+            {selected.changes?.measured != null
+              ? "PR 변경 " +
+                (selected.changes.prTotal ?? selected.changes.total) +
+                "개 · 측정 대상 변경 " +
+                selected.changes.measured +
+                "개 · 전체 측정 "
+              : selected.changes
+                ? "추가 " +
+                  selected.changes.added +
+                  " · 변경 " +
+                  selected.changes.modified +
+                  " · 삭제 " +
+                  selected.changes.deleted +
+                  " 파일 · "
+                : ""}
             {selectedScope?.paths
               ? selectedScope.paths.length + "개 파일"
               : selectedScope
@@ -176,6 +189,7 @@ export function HistoryPreview({
           </div>
         </div>
       </div>
+      <ReportMetadata report={selected} />
       <div
         className={"v1-history-note-region" + (comparisonNote ? " has-note" : "")}
         aria-hidden={!comparisonNote}

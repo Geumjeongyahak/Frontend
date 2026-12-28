@@ -125,14 +125,50 @@ export function snapshotIndex(s: Snapshot) {
   return index;
 }
 
-export type Report = {
+type Movement = {
+  from: string;
+  to: string;
+  kind: string;
+  beforePath: string;
+  afterPath: string;
+  reason: string;
+};
+export type ReportMetadata = {
+  metadataPartial?: boolean;
+  originalTitle?: string;
+  titleUpdatedAt?: string;
+  metadataCheckedAt?: string;
+  labels?: string[];
+  issues?: number[];
+  milestone?: string | null;
+  gapBefore?: boolean;
+  orderUncertain?: boolean;
+  official?: boolean;
+  repositoryName?: string;
+  continuity?: {
+    previousCommit: string;
+    links: Movement[];
+    candidates: Movement[];
+    reason?: string;
+  };
+  changes?: {
+    added: number;
+    modified: number;
+    deleted: number;
+    renamed?: number;
+    total?: number;
+    measured?: number;
+    prTotal?: number;
+  };
+};
+export type Report = ReportMetadata & {
   id: string;
   branch: string;
   pr: number | null;
   title: string;
   commit: string | null;
   date: string;
-  changes?: { added: number; modified: number; deleted: number };
+
   loadCoverage?: (p: Provider) => Promise<Snapshot["coverageDetails"][Provider]>;
   snapshot: Snapshot;
 };
@@ -162,14 +198,22 @@ export type HistoryReport = Omit<Report, "snapshot"> & {
   summaryState?: "pending" | "failed";
   loadSummary?: () => Promise<void>;
 };
-export type Manifest = {
+type Registry = {
+  baseline?: string;
+  repository?: { id: string; name: string };
+  metadataStale?: boolean;
+  gaps?: { pr: number; branch: string; status: string; runId?: string }[];
+};
+export type Manifest = Registry & {
   schemaVersion: 1;
   mode: "verification" | "analysis";
   branches: {
+    id?: string;
+    generation?: number;
     name: string;
     status: "active" | "merged" | "deleted";
     demo?: boolean;
-    reports: {
+    reports: (ReportMetadata & {
       id: string;
       pr: number | null;
       title: string;
@@ -180,11 +224,10 @@ export type Manifest = {
       packed?: 1;
       policy?: Policy;
       demoTemplate?: boolean;
-      changes?: Report["changes"];
-    }[];
+    })[];
   }[];
 };
-export type DataStore = {
+export type DataStore = Registry & {
   mode: Manifest["mode"];
   branches: { name: string; status: string; demo?: boolean; reports: HistoryReport[] }[];
   loadBranch?: (name: string) => Promise<HistoryReport[]>;
@@ -449,6 +492,8 @@ export function compare(
   p: Provider,
   c: CoverageKind,
 ) {
+  if (active.gapBefore || active.orderUncertain || reference?.orderUncertain)
+    return { delta: null, reason: "측정 누락 또는 순서 미확인", changed: false };
   if (reference?.summaryState || active.summaryState)
     return { delta: null, reason: "이력 요약 미수신", changed: false };
   if (!reference) return { delta: null, reason: "이전 분석 없음", changed: false };

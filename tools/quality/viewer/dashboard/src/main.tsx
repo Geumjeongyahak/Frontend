@@ -1,4 +1,5 @@
 import { useCoverageData } from "./useDetailData";
+import { RegistryNotice } from "./ReportMetadata";
 import { toolVersions } from "./policy";
 import { ScopeSummary } from "./ScopeSummary";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -253,9 +254,16 @@ export function Dashboard({ store }: { store: DataStore }) {
   const def = defs[key];
   const [, refreshSummaries] = useState(0);
   const onHydrated = useCallback(() => refreshSummaries((n) => n + 1), []);
-  const baseline = currentBranch.reports.some((r) => r.id === baselines[branch])
-    ? baselines[branch]
-    : null;
+  const preference = [
+    store.repository?.id ?? "local",
+    currentBranch.demo ? "demo" : store.mode,
+    branch,
+  ].join("/");
+  const saved =
+    baselines[preference] === undefined && !currentBranch.demo
+      ? baselines[branch]
+      : baselines[preference];
+  const baseline = currentBranch.reports.some((r) => r.id === saved) ? saved : null;
   const previous = baseline
     ? currentBranch.reports.find((r) => r.id === baseline)
     : currentBranch.reports[currentBranch.reports.findIndex((r) => r.id === view.id) - 1];
@@ -264,7 +272,7 @@ export function Dashboard({ store }: { store: DataStore }) {
   const st = status(m, key);
   const setBaseline = (id: string | null) => {
     setBaselines((old) => {
-      const next = { ...old, [branch]: id };
+      const next = { ...old, [preference]: id };
       try {
         localStorage.setItem("quality-v1-baselines", JSON.stringify(next));
       } catch {}
@@ -345,6 +353,7 @@ export function Dashboard({ store }: { store: DataStore }) {
           onMatrix={() => openOverlay({ type: "matrix" })}
           onRun={() => openOverlay({ type: "run" })}
         />
+        <RegistryNotice store={store} />
         {loadMessage && (
           <div role="status" className="v1-notice">
             {loadMessage}
@@ -653,7 +662,7 @@ function App() {
     let mounted = true;
     (async () => {
       try {
-        const response = await fetch("./data/index.json");
+        const response = await fetch("./data/index.json", { cache: "no-cache" });
         if (!response.ok) throw Error("분석 이력 파일을 읽을 수 없습니다.");
         const manifest = (await response.json()) as Manifest;
         checkManifest(manifest, import.meta.env.PROD);

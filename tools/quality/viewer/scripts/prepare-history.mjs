@@ -65,6 +65,9 @@ export function prepareHistory(directory, compact = false) {
     throw Error("Expected official history");
   for (const branch of manifest.branches) {
     if (branch.demo || !branch.reports.length) throw Error("Invalid branch");
+    let previousKeys = new Map(),
+      previousCommit;
+    const seen = new Set();
     for (const entry of branch.reports) {
       if (
         entry.demoTemplate ||
@@ -82,6 +85,26 @@ export function prepareHistory(directory, compact = false) {
         snapshot.files.some((f) => "source" in f || !Number.isSafeInteger(f.lines) || f.lines < 0)
       )
         throw Error("Invalid public report " + entry.file);
+      // Only the staged copy carries continuity IDs. Paths and source coordinates stay at the measured revision.
+      if (compact) {
+        const keys = new Map();
+        const links =
+          entry.continuity?.previousCommit === previousCommit &&
+          !entry.gapBefore &&
+          !entry.orderUncertain
+            ? new Map((entry.continuity?.links ?? []).map((l) => [l.to, l.from]))
+            : new Map();
+        for (const s of snapshot.scopes) {
+          if (!s.historyKey) continue;
+          const key = s.historyKey;
+          const prior = previousKeys.get(links.get(key) ?? key);
+          s.historyKey = prior ?? (seen.has(key) ? entry.commit + ":" + key : key);
+          keys.set(key, s.historyKey);
+          seen.add(key);
+        }
+        previousKeys = keys;
+        previousCommit = entry.commit;
+      }
       if (!snapshot.analysis.policy && original.commits.includes(entry.commit)) {
         snapshot.analysis.policy = original.policy;
         entry.policy = original.policy;

@@ -2245,3 +2245,17 @@ aside {
     transition: none;
   }
 }
+
+.quality-metadata {
+  margin: 0.5rem 1rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.quality-metadata summary {
+  cursor: pointer;
+}
+.quality-metadata a {
+  color: inherit;
+  text-decoration: underline;
+}

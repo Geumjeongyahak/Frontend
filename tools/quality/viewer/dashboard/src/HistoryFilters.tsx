@@ -43,6 +43,10 @@ export function HistoryFilters({
             text = [
               reportLabel(r),
               r.title,
+              r.originalTitle,
+              r.milestone,
+              ...(r.labels || []),
+              ...(r.issues || []).map((i) => "issue-" + i),
               r.commit,
               d,
               d.replaceAll("-", "/"),
@@ -249,6 +253,24 @@ export function HistoryFilters({
               </span>
               {!baseline && <Icon name="check" />}
             </button>
+            {reports
+              .filter((r) => r.official)
+              .map((r) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  className="baseline-option"
+                  aria-pressed={baseline === r.id}
+                  onClick={() => chooseBaseline(r.id)}
+                >
+                  <span>
+                    <strong>최초 공식 기준선 · {reportLabel(r)}</strong>
+                    <small>
+                      {r.commit?.slice(0, 7)} · {shortDate(r.date)}
+                    </small>
+                  </span>
+                </button>
+              ))}
             <div className="baseline-result-head">
               <span>{baselineSearch || baselineFrom || baselineTo ? "검색 결과" : "최근 PR"}</span>
               <span>{baselineMatches.length}개</span>
