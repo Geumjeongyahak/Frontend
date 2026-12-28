@@ -1,5 +1,5 @@
-import { useSource } from "./useSource";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useSource, SourceStatus } from "./useSource";
+import { useEffect, useCallback, useRef, useState, type RefObject } from "react";
 import {
   defs,
   scopeName,
@@ -26,40 +26,50 @@ function CodePane({
   paired: boolean;
   pageRef: RefObject<HTMLDivElement | null>;
 }) {
-  const { source, status } = useSource(report, pane.path);
+  const { source, state, retry } = useSource(report, pane.path);
   const lines = source?.replace(/\r\n/g, "\n").split("\n") || [];
   if (lines.at(-1) === "") lines.pop();
   const codeRef = useRef<HTMLDivElement>(null);
-  const jump = (animate = false) => {
-    const code = codeRef.current,
-      page = pageRef.current;
-    if (!code || !page) return;
-    const preferred =
-      code.querySelector<HTMLElement>(".v1-code-line.reference") ||
-      code.querySelector<HTMLElement>(".v1-code-line.declaration");
-    const line = preferred || code.querySelector<HTMLElement>(".v1-code-line");
-    if (!line) return;
-    if (paired) {
-      code.scrollTo({
-        top: Math.max(0, line.offsetTop - 48),
-        behavior: animate ? "smooth" : "instant",
+  const jump = useCallback(
+    (animate = false) => {
+      const code = codeRef.current,
+        page = pageRef.current;
+      if (!code || !page) return;
+      const preferred =
+        code.querySelector<HTMLElement>(".v1-code-line.reference") ||
+        code.querySelector<HTMLElement>(".v1-code-line.declaration");
+      const line = preferred || code.querySelector<HTMLElement>(".v1-code-line");
+      if (!line) return;
+      if (paired) {
+        code.scrollTo({
+          top: Math.max(0, line.offsetTop - 48),
+          behavior:
+            animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "smooth"
+              : "instant",
+        });
+        return;
+      }
+      if (!animate && !preferred) return;
+      const viewport = page.getBoundingClientRect(),
+        headerBottom = page.querySelector("header")?.getBoundingClientRect().bottom ?? viewport.top,
+        bounds = line.getBoundingClientRect();
+      if (!animate && bounds.top >= headerBottom + 8 && bounds.bottom <= viewport.bottom - 12)
+        return;
+      page.scrollTo({
+        top: Math.max(0, page.scrollTop + bounds.top - headerBottom - 16),
+        behavior:
+          animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "smooth"
+            : "instant",
       });
-      return;
-    }
-    if (!animate && !preferred) return;
-    const viewport = page.getBoundingClientRect(),
-      headerBottom = page.querySelector("header")?.getBoundingClientRect().bottom ?? viewport.top,
-      bounds = line.getBoundingClientRect();
-    if (!animate && bounds.top >= headerBottom + 8 && bounds.bottom <= viewport.bottom - 12) return;
-    page.scrollTo({
-      top: Math.max(0, page.scrollTop + bounds.top - headerBottom - 16),
-      behavior: animate ? "smooth" : "instant",
-    });
-  };
+    },
+    [pageRef, paired],
+  );
   useEffect(() => {
     const frame = requestAnimationFrame(() => jump());
     return () => cancelAnimationFrame(frame);
-  }, [pane.path, paired, source]);
+  }, [pane.path, jump, source]);
   const name = pane.path.split("/").at(-1) || pane.path;
   return (
     <div className="source-box v1-relation-source-box" data-path={pane.path} data-role={pane.role}>
@@ -92,7 +102,9 @@ function CodePane({
         </span>
       </div>
       {source === undefined ? (
-        <div className="v1-relation-missing">{status}</div>
+        <div className="v1-relation-missing">
+          <SourceStatus state={state} retry={retry} />
+        </div>
       ) : (
         <>
           <div

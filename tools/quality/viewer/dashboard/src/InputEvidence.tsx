@@ -11,12 +11,12 @@ import {
   type Snapshot,
   type Provider,
   type CoverageKind,
-  type Location,
   snapshotIndex,
 } from "./model";
+import { coverageUnits } from "./coverage-units";
+export { coverageUnits } from "./coverage-units";
 import { Icon, Formula } from "./ui";
-import { relationEndpoint, relationLabel } from "./Relation";
-import type { Evidence } from "./Evidence";
+import { relationRow, basename, type Evidence, type Edge } from "./evidence-data";
 
 type Group = { title: string; value?: string; rows: Evidence[]; note?: string };
 type Variable = {
@@ -28,8 +28,6 @@ type Variable = {
   note?: string;
   missing?: boolean;
 };
-type Edge = { from: string; to: string; location?: Location; kind?: string };
-const basename = (p: string) => p.split("/").at(-1) || p;
 const count = (n: unknown, unit = "개") => (typeof n === "number" ? num(n) + unit : "미수집");
 const castEdges = (items: unknown[]) =>
   items.filter(
@@ -56,41 +54,6 @@ export function modularityTerms(m: Metric) {
       incoming = edges.filter((e) => ids.has(e.to)).length;
     return { i, files, inside, out, incoming, term: inside / n - (out * incoming) / (n * n) };
   });
-}
-export function coverageUnits(s: Snapshot, p: Provider, k: CoverageKind, path: string) {
-  const data = s.coverageDetails[p]?.[path];
-  if (!data) return null;
-  const units: { hit: number; row: Evidence }[] = [];
-  const add = (hit: number, startLine: number, endLine: number, title: string) =>
-    units.push({
-      hit,
-      row: {
-        title,
-        path,
-        startLine,
-        endLine,
-        description: hit > 0 ? "실행 " + num(hit) + "회" : "미실행",
-      },
-    });
-  if (k === "lines") {
-    const lines = new Map<number, number>();
-    for (const [id, l] of Object.entries(data.statementMap))
-      lines.set(l.start.line, Math.max(lines.get(l.start.line) || 0, data.s[id] || 0));
-    for (const [line, hit] of [...lines].sort((a, b) => a[0] - b[0]))
-      add(hit, line, line, "라인 " + line);
-  }
-  if (k === "statements")
-    for (const [id, l] of Object.entries(data.statementMap))
-      add(data.s[id] || 0, l.start.line, l.end.line, "구문 " + id);
-  if (k === "functions")
-    for (const [id, l] of Object.entries(data.fnMap))
-      add(data.f[id] || 0, l.loc.start.line, l.loc.end.line, l.name + "()");
-  if (k === "branches")
-    for (const [id, b] of Object.entries(data.branchMap))
-      b.locations.forEach((l, i) =>
-        add(data.b[id]?.[i] || 0, l.start.line, l.end.line, "분기 " + id + " · " + (i + 1)),
-      );
-  return units;
 }
 export function buildVariables(
   m: Metric | undefined,
@@ -142,18 +105,7 @@ export function buildVariables(
         }
       : file(id, description, value);
   };
-  const edge = (e: Edge): Evidence => {
-    const from = relationEndpoint(e.from, s, e.location?.path),
-      to = relationEndpoint(e.to, s);
-    return {
-      title: from.title + " → " + to.title,
-      description: relationLabel(e.kind || "정적 관계"),
-      path: e.location?.path || from.path,
-      startLine: e.location?.startLine,
-      endLine: e.location?.endLine,
-      relation: { from, to, location: e.location, kind: e.kind || "정적 관계" },
-    };
-  };
+  const edge = (e: Edge) => relationRow(s, e);
   const edges = castEdges(m.evidence);
   const fileIndex = new Map(s.files.map((f) => [f.path, f]));
   const fileList = paths.map((p) => {
@@ -164,26 +116,44 @@ export function buildVariables(
       f ? count(fileLines(f), "줄") : undefined,
     );
   });
-  const nestedByFile = (items: Evidence[]) =>
-    paths
-      .filter((path) => items.some((r) => r.path === path))
-      .map((path) => {
-        const list = items.filter((r) => r.path === path);
-        return { title: basename(path), value: count(list.length), rows: list };
-      });
+  const nestedByFile = (items: Evidence[]) => {
+    const byPath = new Map<string, Evidence[]>();
+    for (const item of items) {
+      if (!item.path) continue;
+      const list = byPath.get(item.path) ?? [];
+      list.push(item);
+      byPath.set(item.path, list);
+    }
+    return paths.flatMap((path) => {
+      const list = byPath.get(path);
+      return list ? [{ title: basename(path), value: count(list.length), rows: list }] : [];
+    });
+  };
+  const groupEdges = (list: Edge[], side: "from" | "to", title: (id: string) => string) => {
+    const grouped = new Map<string, Evidence[]>();
+    for (const e of list) {
+      const id = e[side];
+      const bucket = grouped.get(id) ?? [];
+      bucket.push(edge(e));
+      grouped.set(id, bucket);
+    }
+    return Array.from(grouped, ([id, rows]) => ({
+      title: title(id),
+      value: count(rows.length),
+      rows,
+    }));
+  };
   const fan = (symbol: string, label: string, value: number, side: "from" | "to", list: Edge[]) => {
-    const unique = [...new Set(list.map((e) => e[side]))];
-    const groups = unique.map((id) => ({
-      title: entity(id).title,
-      value: count(list.filter((e) => e[side] === id).length, "개 관계"),
-      rows: list.filter((e) => e[side] === id).map(edge),
+    const groups = groupEdges(list, side, (id) => entity(id).title).map((group) => ({
+      ...group,
+      value: count(group.rows.length, "개 관계"),
     }));
     push(
       symbol,
       label,
       count(value),
       [],
-      unique.length === value
+      groups.length === value
         ? "서로 다른 참조 대상만 한 번씩 집계합니다."
         : "수집된 관계와 수치의 근거 범위가 다릅니다.",
       groups,
@@ -199,11 +169,7 @@ export function buildVariables(
       count(all.length, "개 간선"),
       [],
       "프로젝트 전체의 실제 직접 참조 관계입니다.",
-      [...new Set(all.map((e) => e.from))].map((from) => ({
-        title: basename(from),
-        value: count(all.filter((e) => e.from === from).length),
-        rows: all.filter((e) => e.from === from).map(edge),
-      })),
+      groupEdges(all, "from", basename),
     );
     push(
       "N_{\\mathrm{cyc}}",
@@ -402,6 +368,7 @@ export function buildVariables(
       );
   } else if (k === "modularity") {
     const terms = modularityTerms(m);
+    const distinct = uniqueEdges(edges);
     push("m", "전체 내부 방향성 간선 수", count(q.edges), edges.map(edge));
     if (terms) {
       for (const [symbol, label, field, filter] of [
@@ -430,13 +397,14 @@ export function buildVariables(
           count(terms.length, "개 군집"),
           [],
           undefined,
-          terms.map((t) => ({
-            title: "군집 " + (t.i + 1),
-            value: count(t[field]),
-            rows: uniqueEdges(edges)
-              .filter((e) => filter(e, new Set(t.files)))
-              .map(edge),
-          })),
+          terms.map((t) => {
+            const members = new Set(t.files);
+            return {
+              title: "군집 " + (t.i + 1),
+              value: count(t[field]),
+              rows: distinct.filter((e) => filter(e, members)).map(edge),
+            };
+          }),
         );
     } else
       missing("c", "군집별 계산 항", "간선 원본이나 군집별 관계가 충분히 수집되지 않았습니다.");
@@ -455,11 +423,7 @@ export function buildVariables(
       count(q.edges),
       [],
       undefined,
-      [...new Set(edges.map((e) => e.from))].map((id) => ({
-        title: entity(id).title,
-        value: count(edges.filter((e) => e.from === id).length),
-        rows: edges.filter((e) => e.from === id).map(edge),
-      })),
+      groupEdges(edges, "from", (id) => entity(id).title),
     );
     push(
       k === "avgFanout" ? "|S|" : "n",
@@ -507,7 +471,7 @@ export function buildVariables(
     if (/fanout|instability/i.test(k))
       fan(outSym, "직접 참조하는 외부 대상", /instability/i.test(k) ? q.fanout : v, "to", outgoing);
   } else if (k === "nest") {
-    const fn = s.functions.find((f) => f.id === scope.id);
+    const fn = snapshotIndex(s).functions.get(scope.id);
     push(
       "\\mathrm{depth}(s)",
       "제어 구조별 중첩 깊이",

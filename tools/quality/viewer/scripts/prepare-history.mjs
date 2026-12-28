@@ -1,7 +1,8 @@
 const original = JSON.parse(
   readFileSync(new URL("./original-policy.json", import.meta.url), "utf8"),
 );
-import { readFileSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+import { readFileSync, writeFileSync, unlinkSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -45,7 +46,19 @@ export function summarize(snapshot) {
 }
 
 // Run only against the staged publication directory, never the canonical history.
-export function prepareHistory(directory) {
+export function prepareHistory(directory, compact = false) {
+  // Compression is only permitted inside the throwaway Pages build.
+  if (
+    compact &&
+    (existsSync(join(directory, ".git")) || !existsSync(join(directory, "..", "index.html")))
+  )
+    throw Error("Expected a staged Pages build");
+  let bytes = 0;
+  function pack(file, value) {
+    const compressed = gzipSync(JSON.stringify(value));
+    bytes += compressed.length;
+    writeFileSync(join(directory, file + ".gz"), compressed);
+  }
   const index = join(directory, "index.json");
   const manifest = JSON.parse(readFileSync(index, "utf8"));
   if (manifest.schemaVersion !== 1 || manifest.mode !== "analysis" || !manifest.branches.length)
@@ -74,13 +87,32 @@ export function prepareHistory(directory) {
         entry.policy = original.policy;
       }
       entry.summaryFile = entry.file.slice(0, -5) + ".summary.json";
-      writeFileSync(join(directory, entry.summaryFile), JSON.stringify(summarize(snapshot)) + "\n");
+      if (compact) {
+        const summary = summarize(snapshot);
+        pack(entry.summaryFile, summary);
+        for (const provider of ["v8", "istanbul"]) {
+          pack(entry.file + "." + provider, {
+            commit: entry.commit,
+            provider,
+            details: snapshot.coverageDetails[provider],
+          });
+        }
+        snapshot.coverageDetails = { v8: {}, istanbul: {} };
+        pack(entry.file, snapshot);
+        entry.packed = 1;
+        unlinkSync(join(directory, entry.file));
+      } else
+        writeFileSync(
+          join(directory, entry.summaryFile),
+          JSON.stringify(summarize(snapshot)) + "\n",
+        );
     }
   }
+  if (compact) console.log("Compressed history bytes", bytes);
   writeFileSync(index, JSON.stringify(manifest) + "\n");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!process.argv[2]) throw Error("Expected a publication data directory");
-  prepareHistory(resolve(process.argv[2]));
+  prepareHistory(resolve(process.argv[2]), process.argv[3] === "--compact");
 }

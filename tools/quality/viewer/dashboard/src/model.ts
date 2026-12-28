@@ -133,6 +133,7 @@ export type Report = {
   commit: string | null;
   date: string;
   changes?: { added: number; modified: number; deleted: number };
+  loadCoverage?: (p: Provider) => Promise<Snapshot["coverageDetails"][Provider]>;
   snapshot: Snapshot;
 };
 export type Point = Pick<Metric, "status" | "value">;
@@ -156,7 +157,11 @@ export type Summary = {
   >;
   lookup: (key: string) => HistoryScope | undefined;
 };
-export type HistoryReport = Omit<Report, "snapshot"> & { snapshot: Snapshot | Summary };
+export type HistoryReport = Omit<Report, "snapshot"> & {
+  snapshot: Snapshot | Summary;
+  summaryState?: "pending" | "failed";
+  loadSummary?: () => Promise<void>;
+};
 export type Manifest = {
   schemaVersion: 1;
   mode: "verification" | "analysis";
@@ -172,6 +177,7 @@ export type Manifest = {
       date: string;
       file: string;
       summaryFile?: string;
+      packed?: 1;
       policy?: Policy;
       demoTemplate?: boolean;
       changes?: Report["changes"];
@@ -443,6 +449,8 @@ export function compare(
   p: Provider,
   c: CoverageKind,
 ) {
+  if (reference?.summaryState || active.summaryState)
+    return { delta: null, reason: "이력 요약 미수신", changed: false };
   if (!reference) return { delta: null, reason: "이전 분석 없음", changed: false };
   const other = byHistory(reference.snapshot, current);
   if (!other)
@@ -621,12 +629,22 @@ export function historyPointState(
     m = metric(sc, k, p, c);
   const lifecycle =
     !scope.historyKey || !previous ? "" : !sc && prev ? "삭제" : sc && !prev ? "생성" : "";
-  const state = !sc
-    ? !scope.historyKey
-      ? "식별 불가"
-      : lifecycle === "삭제"
-        ? "삭제"
-        : kindLabel[scope.kind] + " 없음"
-    : displayValue(m, k);
-  return { r: report, sc, m, lifecycle, state };
+  const state = report.summaryState
+    ? report.summaryState === "failed"
+      ? "조회 실패"
+      : "불러오는 중"
+    : !sc
+      ? !scope.historyKey
+        ? "식별 불가"
+        : lifecycle === "삭제"
+          ? "삭제"
+          : kindLabel[scope.kind] + " 없음"
+      : displayValue(m, k);
+  return {
+    r: report,
+    sc,
+    m,
+    lifecycle: report.summaryState || previous?.summaryState ? "" : lifecycle,
+    state,
+  };
 }

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   byHistory,
   compare,
@@ -23,7 +23,7 @@ import {
   type Scope,
   snapshotIndex,
 } from "./model";
-import { collectEvidence, type Evidence } from "./Evidence";
+import { collectEvidence, type Evidence } from "./evidence-data";
 import { cycleGroups, CycleGroupList } from "./Cycles";
 import { Icon } from "./ui";
 
@@ -180,10 +180,6 @@ function Components({ report, scope, k, provider, coverage, select, open }: Prop
     q = m?.inputs || {},
     paths = new Set(scope.paths || [scopePath(scope)]);
   const lookup = (id: string) => snapshotIndex(s).scopes.get(id);
-  const rows = useMemo(
-    () => collectEvidence(m, k, s, scope, provider, coverage),
-    [m, k, s, scope, provider, coverage],
-  );
   const [limit, setLimit] = useState(10);
   if (!m || m.status !== "measured")
     return <p className="help">{m?.reason || "측정 데이터 없음"}</p>;
@@ -285,7 +281,7 @@ function Components({ report, scope, k, provider, coverage, select, open }: Prop
       );
     const expected =
       scope.kind === "class"
-        ? s.classes.find((x) => x.id === scope.id)?.methods?.length || 0
+        ? snapshotIndex(s).classes.get(scope.id)?.methods?.length || 0
         : s.functions.filter((f) => paths.has(f.location.path)).length;
     return (
       <>
@@ -339,7 +335,7 @@ function Components({ report, scope, k, provider, coverage, select, open }: Prop
     );
   }
   if (relationKeys.includes(k)) {
-    const rels = rows.filter((r) => r.relation);
+    const rels = collectEvidence(m, k, s, scope, provider, coverage).filter((r) => r.relation);
     return rels.length ? (
       <>
         <div className="help">수집된 참조 관계 {rels.length}개</div>

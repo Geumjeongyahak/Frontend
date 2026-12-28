@@ -1,11 +1,10 @@
 import {
-  createTree,
+  type createTree,
   scopeName,
   scopePath,
   status,
   metricKeys,
   metric,
-  Status,
   type Snapshot,
   type Scope,
   type Provider,
@@ -14,6 +13,7 @@ import {
 import { Icon } from "./ui";
 export function Explorer({
   snapshot,
+  tree,
   selected,
   expanded,
   search,
@@ -25,6 +25,7 @@ export function Explorer({
   coverage,
 }: {
   snapshot: Snapshot;
+  tree: ReturnType<typeof createTree>;
   selected: Scope;
   expanded: Set<string>;
   search: string;
@@ -35,7 +36,6 @@ export function Explorer({
   provider: Provider;
   coverage: CoverageKind;
 }) {
-  const tree = createTree(snapshot);
   const rows: { scope: Scope; depth: number }[] = [];
   const walk = (s: Scope, depth: number) => {
     rows.push({ scope: s, depth });
