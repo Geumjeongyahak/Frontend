@@ -37,6 +37,7 @@ import {
   deltaLabel,
   deltaTone,
   scopeNavigation,
+  firstMetric,
   relatedMetric,
 } from "./model";
 import { Icon, Badge, Back, Formula, Section } from "./ui";
@@ -470,7 +471,7 @@ export function Dashboard({ store }: { store: DataStore }) {
   const loading = useRef(false);
   const [view, setView] = useState(() => fullReport(currentBranch.reports.at(-1)!)),
     [selectedId, setSelectedId] = useState("root"),
-    [currentKey, setCurrentKey] = useState<MetricKey>("cycles"),
+    [currentKey, setCurrentKey] = useState<MetricKey>(() => firstMetric("root")),
     [provider, setProvider] = useState<Provider>("v8"),
     [coverage, setCoverage] = useState<CoverageKind>("lines"),
     [expanded, setExpanded] = useState(new Set(["root", "dir:src"])),
@@ -488,7 +489,7 @@ export function Dashboard({ store }: { store: DataStore }) {
   const scope =
     snapshot.scopes.find((s) => s.id === selectedId) ||
     snapshot.scopes.find((s) => s.id === "root")!;
-  const key = support[scope.kind].includes(currentKey) ? currentKey : support[scope.kind][0];
+  const key = support[scope.kind].includes(currentKey) ? currentKey : firstMetric(scope.kind);
   const m = metric(scope, key, provider, coverage);
   const def = defs[key];
   const baseline = currentBranch.reports.some((r) => r.id === baselines[branch])
@@ -551,7 +552,7 @@ export function Dashboard({ store }: { store: DataStore }) {
     if (fromTree && !searching && s.id === selectedId) return;
     setSelectedId(s.id);
     setFallback("");
-    setCurrentKey((k) => relatedMetric(k, s.kind));
+    setCurrentKey((k) => (fromTree ? firstMetric(s.kind) : relatedMetric(k, s.kind)));
     scrollPaneTo(main.current, 0);
   }
   const latestSelection = useRef<{
@@ -698,8 +699,8 @@ export function Dashboard({ store }: { store: DataStore }) {
         ? "good"
         : "neutral";
   const scMetrics = support[scope.kind].map((k) => metric(scope, k, provider, coverage));
-  const scopeFiles = scope.paths || [scopePath(scope)];
-  const fns = snapshot.functions.filter((f) => scopeFiles.includes(f.location.path));
+  const scopeFiles = new Set(scope.paths || [scopePath(scope)]);
+  const fns = snapshot.functions.filter((f) => scopeFiles.has(f.location.path));
   const sourceLines = useMemo(() => {
     const fileIndex = new Map(snapshot.files.map((f) => [f.path, f]));
     let total = 0;
@@ -749,7 +750,7 @@ export function Dashboard({ store }: { store: DataStore }) {
             collapse={() => {
               setExpanded(new Set());
               setSelectedId("root");
-              setCurrentKey("cycles");
+              setCurrentKey(firstMetric("root"));
               setSearch("");
               setFallback("");
               scrollPaneTo(main.current, 0);
@@ -817,7 +818,7 @@ export function Dashboard({ store }: { store: DataStore }) {
                     </>
                   ) : (
                     <>
-                      {scope.kind !== "file" && <span>{scopeFiles.length}개 파일</span>}
+                      {scope.kind !== "file" && <span>{scopeFiles.size}개 파일</span>}
                       <span>
                         {num(scope.kind === "file" ? scope.metrics.fileLines?.value : sourceLines)}
                         줄

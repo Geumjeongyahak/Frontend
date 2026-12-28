@@ -19,6 +19,7 @@ import {
   type Scope,
   type MetricKey,
   type Snapshot,
+  snapshotIndex,
 } from "./model";
 import { Back, Badge, Icon, Section, Formula } from "./ui";
 import { cycleGroups, CycleGraphs } from "./Cycles";
@@ -47,8 +48,9 @@ type Obj = Record<string, any>;
 const record = (x: unknown): Obj => (x && typeof x === "object" ? (x as Obj) : {});
 const basename = (p: string) => p.split("/").at(-1) || p;
 function titleOf(id: string, s: Snapshot) {
-  const f = [...s.functions, ...s.classes].find((x) => x.id === id);
-  return f ? f.name + (s.functions.includes(f) ? "()" : "") : basename(id);
+  const { functions, classes } = snapshotIndex(s);
+  const f = functions.get(id);
+  return f ? f.name + "()" : (classes.get(id)?.name ?? basename(id));
 }
 function locOf(x: Obj): Location | undefined {
   const l = record(x.location || x);
@@ -172,7 +174,7 @@ export function collectEvidence(
   if (key === "ccMax" || key === "cogMax") {
     const list = m.inputs.values as { id: string; value: number }[] | undefined;
     for (const row of list || []) {
-      const f = s.functions.find((x) => x.id === row.id);
+      const f = snapshotIndex(s).functions.get(row.id);
       if (f)
         rows.push(
           locationRow(f.location, f.name + "()", "함수별 실제 측정 입력값", {
@@ -188,7 +190,7 @@ export function collectEvidence(
         ? ((m.inputs.classes as { id: string; groups: number }[]) || []).map((x) => x.id)
         : [scope.id];
     for (const id of ids) {
-      const cl = s.classes.find((x) => x.id === id);
+      const cl = snapshotIndex(s).classes.get(id);
       if (cl)
         rows.push(
           locationRow(cl.location, cl.name, "클래스 연결 그룹", {
@@ -203,7 +205,7 @@ export function collectEvidence(
           }),
         );
       for (const method of cl?.methods || []) {
-        const f = s.functions.find((x) => x.id === method);
+        const f = snapshotIndex(s).functions.get(method);
         if (f)
           rows.push(
             locationRow(f.location, f.name + "()", "연결 그룹의 메서드", { scopeId: f.id }),
@@ -222,7 +224,7 @@ export function collectEvidence(
     for (const id of (m.inputs.ids as string[]) || []) {
       if (rows.some((r) => r.relation && (r.relation.from.id === id || r.relation.to.id === id)))
         continue;
-      const f = [...s.functions, ...s.classes].find((x) => x.id === id);
+      const f = snapshotIndex(s).functions.get(id) ?? snapshotIndex(s).classes.get(id);
       if (f) rows.push(locationRow(f.location, titleOf(id, s), "참조 대상", { scopeId: id }));
       else if (s.files.some((f) => f.path === id))
         rows.push({

@@ -105,6 +105,23 @@ export type Snapshot = {
   };
   coverageDetails: Record<Provider, Record<string, RawCoverage>>;
 };
+function indexSnapshot(s: Snapshot) {
+  return {
+    scopes: new Map(s.scopes.map((x) => [x.id, x])),
+    functions: new Map(s.functions.map((x) => [x.id, x])),
+    classes: new Map(s.classes.map((x) => [x.id, x])),
+  };
+}
+const indexes = new WeakMap<Snapshot, ReturnType<typeof indexSnapshot>>();
+export function snapshotIndex(s: Snapshot) {
+  let index = indexes.get(s);
+  if (!index) {
+    index = indexSnapshot(s);
+    indexes.set(s, index);
+  }
+  return index;
+}
+
 export type Report = {
   id: string;
   branch: string;
@@ -277,6 +294,10 @@ export const support: Record<ScopeKind, MetricKey[]> = {
   ],
   fn: ["cc", "cog", "lines", "params", "nest", "fnFanIn", "fnFanOut"],
 };
+const displayOrder = groups.flatMap((group) => group.keys);
+export function firstMetric(kind: ScopeKind) {
+  return displayOrder.find((key) => support[kind].includes(key))!;
+}
 export type Def = {
   label: string;
   unit: string;
@@ -318,21 +339,21 @@ export const statusLabel: Record<string, string> = {
   bad: "위험",
   neutral: "판정 없음",
 };
+const standardNumber = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 2 });
+const preciseNumber = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 3 });
 export function num(x: number | null | undefined, key?: MetricKey) {
   return x == null
     ? "—"
-    : new Intl.NumberFormat("ko-KR", {
-        maximumFractionDigits:
-          key === "modularity" ||
-          key === "density" ||
-          key === "instability" ||
-          key === "fnDensity" ||
-          key === "classInstability" ||
-          key === "coupling" ||
-          key === "avgFanout"
-            ? 3
-            : 2,
-      }).format(x);
+    : (key === "modularity" ||
+      key === "density" ||
+      key === "instability" ||
+      key === "fnDensity" ||
+      key === "classInstability" ||
+      key === "coupling" ||
+      key === "avgFanout"
+        ? preciseNumber
+        : standardNumber
+      ).format(x);
 }
 export const target = (key: MetricKey) =>
   defs[key].target === undefined
@@ -540,7 +561,7 @@ export function relatedMetric(k: MetricKey, kind: ScopeKind): MetricKey {
         ? { lcomMax: "lcom4", cc: "ccMax", cog: "cogMax" }
         : { cc: "ccMax", cog: "cogMax", lcom4: "lcomMax", lines: "fileLines" };
   const next = alternate[k];
-  return next && support[kind].includes(next) ? next : support[kind][0];
+  return next && support[kind].includes(next) ? next : firstMetric(kind);
 }
 export function scopeNavigation(
   request: Scope,
