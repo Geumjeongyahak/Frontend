@@ -1,0 +1,177 @@
+{
+  "commits": [
+    "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
+    "68881d23e9c382a088eaab015486a567116f5874",
+    "c113ba545d6c5b374d8360b9af6145ed80f8bdf6"
+  ],
+  "policy": {
+    "id": "89c936cb78b977397a7833c2b323c80be752cb656dc098c4112f3abf9840eec7",
+    "targets": {
+      "cycles": {
+        "target": 0,
+        "warn": 0,
+        "direction": "low"
+      },
+      "ccMax": {
+        "target": 10,
+        "warn": 20,
+        "direction": "low"
+      },
+      "cogMax": {
+        "target": 15,
+        "warn": 30,
+        "direction": "low"
+      },
+      "dup": {
+        "target": 3,
+        "warn": 10,
+        "direction": "low"
+      },
+      "unused": {
+        "target": 0,
+        "warn": 10,
+        "direction": "low"
+      },
+      "typeErrors": {
+        "target": 0,
+        "warn": 0,
+        "direction": "low"
+      },
+      "lint": {
+        "target": 0,
+        "warn": 0,
+        "direction": "low"
+      },
+      "lintWarnings": {
+        "target": 0,
+        "warn": 10,
+        "direction": "low"
+      },
+      "coverage": {
+        "target": 80,
+        "warn": 60,
+        "direction": "high"
+      },
+      "lcomMax": {
+        "target": 1,
+        "warn": 2,
+        "direction": "low"
+      },
+      "avgFanout": {},
+      "density": {},
+      "modularity": {},
+      "fanin": {},
+      "fanout": {},
+      "instability": {},
+      "coupling": {},
+      "fileLines": {
+        "target": 300,
+        "warn": 500,
+        "direction": "low"
+      },
+      "fnDensity": {},
+      "lcom4": {
+        "target": 1,
+        "warn": 2,
+        "direction": "low"
+      },
+      "methodCount": {},
+      "classFanIn": {},
+      "classFanOut": {},
+      "classInstability": {},
+      "cc": {
+        "target": 10,
+        "warn": 20,
+        "direction": "low"
+      },
+      "cog": {
+        "target": 15,
+        "warn": 30,
+        "direction": "low"
+      },
+      "lines": {
+        "target": 50,
+        "warn": 100,
+        "direction": "low"
+      },
+      "params": {
+        "target": 4,
+        "warn": 6,
+        "direction": "low"
+      },
+      "nest": {
+        "target": 3,
+        "warn": 4,
+        "direction": "low"
+      },
+      "fnFanIn": {},
+      "fnFanOut": {}
+    },
+    "formulas": {
+      "cycles": "9daa9199c13e22a0bf8ad7348352db20af89ce8b65e5f1f66e2c07adc3fd5764",
+      "ccMax": "cfab5adaa70c960ecbd33458ff521c4258b3444c34c6c6a92f4bd84fa5b467c0",
+      "cogMax": "2136abe4d5e3eaf6162a85a92b09dcdb608d2ce34ca8e1b9a725763b1740a4ed",
+      "dup": "b86d6e070ed961dec2627f3219efd8e6514f30a5f7833080d270dfc20db30322",
+      "unused": "d84471fe69e8945ea5959ac614a6f425b21e82142984121e3a1e8824b2ce2a93",
+      "typeErrors": "bff9f216e73fce999bd0525ca8d6c83dc86d31c648e9ee72395027995fa9542c",
+      "lint": "fdd27760d4cb47c243c718a699d55f53b42bc710ef7445efaf418dfa2df90414",
+      "lintWarnings": "37356c0e6b1455dcff8f7f2bb768020597cf8cc32724674162b47519a290e709",
+      "coverage": "370885c9b212b0daa2f319f39ddb1c0da5c9ebf5411318f2dda337b6da5685dd",
+      "lcomMax": "d5da4f2a514dd9ced9e12045827c2b92db7a94fad98f453dbed2f64cca52ddfa",
+      "avgFanout": "3e5df98f02210515245843d94341d6e1f45f1f0693ec78af0ab6bca23d3029e6",
+      "density": "470c17adc5db2d7fd3e4cfea799c0caba04756ae0bed01e0321f0f82c05485b9",
+      "modularity": "91b9de24556f67913b6aea4e16e15db11b92902e8e88e62ac26d900cec345f31",
+      "fanin": "20482c67a3ba217c0d624c070d91d8d8f2ab710dfc7748e523aa511b0196d421",
+      "fanout": "7f001a93782246c67c6ce851df0dd07866b51dd1c0435099a7883b9203745fa5",
+      "instability": "143317e25685f6f87d15a62f21003cea7c7a56e64de968cc1b562a288cdd7a9e",
+      "coupling": "2aa8eb4e104d926583532c3b110948f3f615ac0b814058d4c1ebcba4d0d575da",
+      "fileLines": "024d5b50906f5254a07019b85522f6b135754a598f6b5c0b3fa34dbb239361d6",
+      "fnDensity": "5b789367f7e12f2acd6b9288487111794e5607a168fa9f0476042f0457a8fe46",
+      "lcom4": "224515a5ead6ceb051bce318c1593bd73f22e64620dc33268a95a996e11c6318",
+      "methodCount": "ca68e58a85f0e48c6862d255bf11db222222b5ba8e85078cb4237e5c2808948f",
+      "classFanIn": "d44b2320b9eba10cade0e85636f875700fc8c5834866efeea9a066d5415db7de",
+      "classFanOut": "f79450d39559f0b5e068d6c5f87cb56a118abb069e71fe5e6c687b4a05545f22",
+      "classInstability": "0e6a06c02964ffeaf225e3576fc05bcec0e728bf4f361c144ec047e0770b2c44",
+      "cc": "46626dfccd52ad86daf472a47b23a633c0173b100258d4fd702da07117ccb172",
+      "cog": "e5ed4f0513570e6b76d093fa9a5bf8f5197077054d6dbe08932f8ae02718cc47",
+      "lines": "38969776f6ce779788e4ff4be557e2b6de06fa8e4e81756fdad837a6442148e5",
+      "params": "900d313953e8255658937e84971c31025b8fab3c2315a44a247bea607e57c4f3",
+      "nest": "64b749b12db8b45bd02c35e3e2409f5f69fe7496966640bf99c710c7563a2986",
+      "fnFanIn": "8a4943de40d5ee7625a7d959006ddde6bb74bba964de0419a27969030471a658",
+      "fnFanOut": "3cc0394723e2f5b92a7bd82205a9c113453a18ad624b0860ef680a9088fc9b35"
+    },
+    "configs": {
+      "cycles": "98e25cbde21b8cb761d86e69175eb11c245eb14714ea332404f43b3fe0df8730",
+      "ccMax": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "cogMax": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "dup": "8a2505aefde9f8c5e8a590bbfc1b456fce7c2cce0d6ec1551af0773b00cd8bf5",
+      "unused": "c7377ff1483b5038e488a87c59f41995a51ae5d96e8eda2893f9777888f122b8",
+      "typeErrors": "37bfafe24ad84cf910aaf631cf158fa7d10561e9b044412246194810f755586e",
+      "lint": "c43e239b22f196d1e0a87baa4c5ca335f6c5a79e224d0e37581077ffcccac90e",
+      "lintWarnings": "c43e239b22f196d1e0a87baa4c5ca335f6c5a79e224d0e37581077ffcccac90e",
+      "coverage": "78e08256bab3ad7c37ee7deba179d37b5b38fb197e13749aaf7c642e676b7f8a",
+      "lcomMax": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "avgFanout": "98e25cbde21b8cb761d86e69175eb11c245eb14714ea332404f43b3fe0df8730",
+      "density": "98e25cbde21b8cb761d86e69175eb11c245eb14714ea332404f43b3fe0df8730",
+      "modularity": "98e25cbde21b8cb761d86e69175eb11c245eb14714ea332404f43b3fe0df8730",
+      "fanin": "98e25cbde21b8cb761d86e69175eb11c245eb14714ea332404f43b3fe0df8730",
+      "fanout": "98e25cbde21b8cb761d86e69175eb11c245eb14714ea332404f43b3fe0df8730",
+      "instability": "98e25cbde21b8cb761d86e69175eb11c245eb14714ea332404f43b3fe0df8730",
+      "coupling": "98e25cbde21b8cb761d86e69175eb11c245eb14714ea332404f43b3fe0df8730",
+      "fileLines": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "fnDensity": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "lcom4": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "methodCount": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "classFanIn": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "classFanOut": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "classInstability": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "cc": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "cog": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "lines": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "params": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "nest": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "fnFanIn": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8",
+      "fnFanOut": "3f90ec48acb0b37df61413c0e55ff35e2a5673f5aef16368b2af9c9d320e29a8"
+    }
+  }
+}

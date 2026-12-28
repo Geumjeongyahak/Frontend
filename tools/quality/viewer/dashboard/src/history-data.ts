@@ -90,6 +90,7 @@ export async function publishedStore(manifest: Manifest): Promise<DataStore> {
   ) {
     const snapshot = validateSnapshot(await fetchJson(entry.file));
     checkReport(manifest, branch, entry, snapshot);
+    if (entry.policy && !snapshot.analysis.policy) snapshot.analysis.policy = entry.policy;
     return { ...entry, branch: branch.name, snapshot };
   }
   const store: DataStore = {

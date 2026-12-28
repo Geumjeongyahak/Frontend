@@ -1,3 +1,6 @@
+const original = JSON.parse(
+  readFileSync(new URL("./original-policy.json", import.meta.url), "utf8"),
+);
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -27,7 +30,16 @@ export function summarize(snapshot) {
   const { commit, branch, mode, versions, scope, measurementPolicy, sonarVersion } = a;
   return {
     schemaVersion,
-    analysis: { commit, branch, mode, versions, scope, measurementPolicy, sonarVersion },
+    analysis: {
+      commit,
+      branch,
+      mode,
+      versions,
+      scope,
+      measurementPolicy,
+      sonarVersion,
+      policy: a.policy,
+    },
     rows,
   };
 }
@@ -57,6 +69,10 @@ export function prepareHistory(directory) {
         snapshot.files.some((f) => "source" in f || !Number.isSafeInteger(f.lines) || f.lines < 0)
       )
         throw Error("Invalid public report " + entry.file);
+      if (!snapshot.analysis.policy && original.commits.includes(entry.commit)) {
+        snapshot.analysis.policy = original.policy;
+        entry.policy = original.policy;
+      }
       entry.summaryFile = entry.file.slice(0, -5) + ".summary.json";
       writeFileSync(join(directory, entry.summaryFile), JSON.stringify(summarize(snapshot)) + "\n");
     }

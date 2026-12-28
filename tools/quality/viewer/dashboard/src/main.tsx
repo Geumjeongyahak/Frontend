@@ -1,3 +1,4 @@
+import { toolVersions } from "./policy";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { fullReport, initialBranch, publishedStore } from "./history-data";
@@ -375,9 +376,7 @@ function Toolbar({
 }
 function RunInfo({ report, onBack }: { report: Report; onBack: () => void }) {
   const a = report.snapshot.analysis,
-    v =
-      (a.versions as { dependencies?: Record<string, { version: string }> } | null)?.dependencies ||
-      {};
+    v = toolVersions(a.versions);
   return (
     <div className="v1-fullpage">
       <header className="v1-page-header">
@@ -434,7 +433,7 @@ function RunInfo({ report, onBack }: { report: Report; onBack: () => void }) {
             {Object.entries(v).map(([k, v]) => (
               <div className="v1-input" key={k}>
                 <span>{k}</span>
-                <b>{v.version}</b>
+                <b>{v}</b>
               </div>
             ))}
           </div>
