@@ -79,19 +79,47 @@ export function initialBranch(store: DataStore) {
 }
 
 export async function publishedStore(manifest: Manifest): Promise<DataStore> {
-  async function fetchJson(file: string) {
-    const response = await fetch("./data/" + file);
+  // In-flight requests share a promise. Limit retained full reports and coverage maps.
+  const cache = new Map<string, Promise<any>>();
+  function fetchJson(file: string, packed?: number) {
+    const path = file + (packed ? ".gz" : "");
+    const previous = cache.get(path);
+    if (previous) return previous;
+    const task = readJson(path, packed).catch((error) => {
+      if (cache.get(path) === task) cache.delete(path);
+      throw error;
+    });
+    cache.set(path, task);
+    while (cache.size > 4) cache.delete(cache.keys().next().value!);
+    return task;
+  }
+  async function readJson(file: string, packed?: number) {
+    const response = await fetch("./data/" + file, { signal: AbortSignal.timeout(45000) });
     if (!response.ok) throw Error("분석 파일을 불러올 수 없습니다. " + file);
-    return response.json();
+    if (!packed) return response.json();
+    const blob = await response.blob();
+    const header = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+    if (header[0] !== 31 || header[1] !== 139) return JSON.parse(await blob.text());
+    if (typeof DecompressionStream === "undefined")
+      throw Error("압축 파일을 지원하는 최신 브라우저가 필요합니다.");
+    return new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).json();
   }
   async function full(
     branch: Manifest["branches"][number],
     entry: Manifest["branches"][number]["reports"][number],
   ) {
-    const snapshot = validateSnapshot(await fetchJson(entry.file));
+    const snapshot = validateSnapshot(await fetchJson(entry.file, entry.packed));
     checkReport(manifest, branch, entry, snapshot);
     if (entry.policy && !snapshot.analysis.policy) snapshot.analysis.policy = entry.policy;
-    return { ...entry, branch: branch.name, snapshot };
+    const loadCoverage: Report["loadCoverage"] = entry.packed
+      ? async (provider) => {
+          const result = await fetchJson(entry.file + "." + provider, 1);
+          if (result.commit !== entry.commit || result.provider !== provider || !result.details)
+            throw Error("커버리지 근거 불일치");
+          return result.details;
+        }
+      : undefined;
+    return { ...entry, branch: branch.name, snapshot, loadCoverage };
   }
   const store: DataStore = {
     mode: "analysis",
@@ -108,8 +136,43 @@ export async function publishedStore(manifest: Manifest): Promise<DataStore> {
         entries.map(async (entry, i) => {
           if (i === entries.length - 1) return full(branch, entry);
           if (!entry.summaryFile) throw Error("이력 요약 파일 경로가 없습니다.");
-          const snapshot = readSummary(await fetchJson(entry.summaryFile), name, entry.commit);
-          return { ...entry, branch: name, snapshot };
+          const report: HistoryReport = {
+            ...entry,
+            branch: name,
+            summaryState: "pending",
+            snapshot: {
+              schemaVersion: "1.0.0",
+              analysis: {
+                mode: "analysis",
+                commit: entry.commit,
+                branch: name,
+                scope: "",
+                versions: null,
+                measurementPolicy: "",
+                sonarVersion: null,
+              },
+              lookup: () => undefined,
+            },
+          };
+          let pending: Promise<void> | undefined;
+          report.loadSummary = () =>
+            (pending ??= (async () => {
+              try {
+                report.snapshot = readSummary(
+                  await fetchJson(entry.summaryFile!, entry.packed),
+                  name,
+                  entry.commit,
+                );
+                delete report.summaryState;
+                delete report.loadSummary;
+              } catch {
+                report.summaryState = "failed";
+              } finally {
+                pending = undefined;
+              }
+            })());
+          if (i >= entries.length - 2 || !entry.packed) await report.loadSummary();
+          return report;
         }),
       );
     },
