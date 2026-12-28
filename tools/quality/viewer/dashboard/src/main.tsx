@@ -1,4 +1,5 @@
-import {toolVersions} from "./policy";
+import { useCoverageData } from "./useDetailData";
+import { toolVersions } from "./policy";
 import { ScopeSummary } from "./ScopeSummary";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -247,8 +248,11 @@ export function Dashboard({ store }: { store: DataStore }) {
         return {};
       }
     });
+  const coverageData = useCoverageData(view, provider, key === "coverage");
   const m = metric(scope, key, provider, coverage);
   const def = defs[key];
+  const [, refreshSummaries] = useState(0);
+  const onHydrated = useCallback(() => refreshSummaries((n) => n + 1), []);
   const baseline = currentBranch.reports.some((r) => r.id === baselines[branch])
     ? baselines[branch]
     : null;
@@ -506,6 +510,7 @@ export function Dashboard({ store }: { store: DataStore }) {
                 <History
                   key={branch}
                   reports={currentBranch.reports}
+                  onHydrated={onHydrated}
                   view={view}
                   scope={scope}
                   keyName={key}
@@ -546,29 +551,39 @@ export function Dashboard({ store }: { store: DataStore }) {
                   <MetricFormula k={key} />
                   <MetricReference k={key} tool={m?.tool} />
                 </Section>
-                <EvidencePanel
-                  key={
-                    "evidence:" +
-                    view.id +
-                    ":" +
-                    scope.id +
-                    "-" +
-                    key +
-                    "-" +
-                    provider +
-                    "-" +
-                    coverage
-                  }
-                  snapshot={snapshot}
-                  report={view}
-                  scope={scope}
-                  m={m}
-                  keyName={key}
-                  provider={provider}
-                  coverage={coverage}
-                  open={openEvidence}
-                  select={select}
-                />
+                {coverageData.waiting ? (
+                  coverageData.failed ? (
+                    <button type="button" onClick={coverageData.retry}>
+                      커버리지 근거 다시 시도
+                    </button>
+                  ) : (
+                    <p role="status">커버리지 근거 불러오는 중…</p>
+                  )
+                ) : (
+                  <EvidencePanel
+                    key={
+                      "evidence:" +
+                      view.id +
+                      ":" +
+                      scope.id +
+                      "-" +
+                      key +
+                      "-" +
+                      provider +
+                      "-" +
+                      coverage
+                    }
+                    snapshot={coverageData.snapshot}
+                    report={view}
+                    scope={scope}
+                    m={m}
+                    keyName={key}
+                    provider={provider}
+                    coverage={coverage}
+                    open={openEvidence}
+                    select={select}
+                  />
+                )}
                 <Policy k={key} />
               </div>
             </section>

@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { hydrate } from "./useDetailData";
+import { useMemo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   type HistoryReport as Report,
   type Scope,
@@ -15,6 +16,7 @@ import { HistoryFilters, type Popup, type Range } from "./HistoryFilters";
 import { HistoryChart } from "./HistoryChart";
 import { HistoryPreview } from "./HistoryPreview";
 type Props = {
+  onHydrated: () => void;
   reports: Report[];
   view: Report;
   scope: Scope;
@@ -39,6 +41,7 @@ function HistoryContent({
   range,
   setRange,
   reports,
+  onHydrated,
   view,
   scope,
   keyName,
@@ -115,6 +118,31 @@ function HistoryContent({
   };
   const selected = visible.find((r) => r.id === picked) || visible.at(-1);
   const offset = visible.length ? reports.indexOf(visible[0]) : 0;
+  const [attempt, setAttempt] = useState(0);
+  const required = useMemo(() => {
+    const list = range.dates
+      ? reports.filter((r) => {
+          const d = day(r.date),
+            { from, to } = range.dates!;
+          return (!from || d >= from) && (!to || d <= to);
+        })
+      : reports.slice(-range.limit);
+    const start = reports.indexOf(list[0]);
+    if (start > 0) list.unshift(reports[start - 1]);
+    const ref = reports.find((r) => r.id === baseline);
+    if (ref && !list.includes(ref)) list.push(ref);
+    return list;
+  }, [reports, range, baseline]);
+  useEffect(() => {
+    if (!required.some((r) => r.loadSummary)) return;
+    let active = true;
+    void hydrate(required).then(() => {
+      if (active) onHydrated();
+    });
+    return () => {
+      active = false;
+    };
+  }, [required, onHydrated, attempt]);
   const rows = visible.map((r, i) =>
     historyPointState(r, reports[offset + i - 1], view, scope, keyName, provider, coverage),
   );
@@ -192,6 +220,11 @@ function HistoryContent({
               : ""}
         </span>
       </div>
+      {required.some((r) => r.summaryState === "failed") && (
+        <button type="button" onClick={() => setAttempt((n) => n + 1)}>
+          일부 이력 조회 실패 · 다시 시도
+        </button>
+      )}
       {selected && (
         <HistoryPreview
           reports={reports}
