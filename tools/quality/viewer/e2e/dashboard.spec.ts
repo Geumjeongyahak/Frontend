@@ -34,9 +34,13 @@ test("actual JSON cards and 31-metric matrix; definition navigation", async ({ p
 test("function tree, real issue evidence and file source detail", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("searchbox").fill("deepCase");
-  await page.getByRole("button", { name: /deepCase\(\)/ }).click();
+  await page
+    .locator(".tree")
+    .getByRole("button", { name: /deepCase\(\)/ })
+    .click();
   await expect(page.getByRole("heading", { name: /deepCase\(\)/ })).toBeVisible();
   await expect(page.locator(".metric")).toHaveCount(7);
+  await expect(page.locator(".metric.active")).toHaveAttribute("data-metric", "cc");
   await page.locator(".metric").filter({ hasText: "인지 복잡도" }).click();
   await expect(page.locator(".v1-detail-title")).toContainText("인지 복잡도");
   await expect(page.locator(".v1-summary strong")).toHaveText("21");
@@ -179,13 +183,24 @@ test("tree full row toggles one level and selects; arrows only toggle; search re
   const label = (name: string) =>
     page.locator(".tree .node-label").filter({ has: page.getByText(name, { exact: true }) });
   const row = (name: string) => label(name).locator("..");
+  const first = page.locator(".metric").first();
+  const checkFirst = async (key: string) => {
+    await expect(first).toHaveAttribute("data-metric", key);
+    await expect(first).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('.metric[aria-pressed="true"]')).toHaveCount(1);
+  };
+  await checkFirst("ccMax");
+  await page.locator(".metric[data-metric=cycles]").click();
   await expect(label("src")).toBeVisible();
   await label("src").click();
+  await checkFirst("ccMax");
+  await page.locator(".metric[data-metric=cycles]").click();
   await expect(label("a.ts")).toHaveCount(0);
   await expect(page.locator(".scope h1")).toContainText("src");
   await label("src").click();
   await expect(label("a.ts")).toBeVisible();
   await label("a.ts").click();
+  await checkFirst("ccMax");
   await expect(label("a()")).toBeVisible();
   await expect(page.locator(".scope h1")).toContainText("a.ts");
   await row("a.ts").locator(".dot").click();
@@ -220,7 +235,7 @@ test("original history popups, date context menus and selected metric label", as
   await page.goto("/?demo=1");
   const trigger = page.getByLabel("비교 기준 선택");
   const period = page.getByLabel("그래프 조회 기간 선택");
-  await expect(page.locator(".v1-pr-combined-label")).toContainText("순환 의존성");
+  await expect(page.locator(".v1-pr-combined-label")).toContainText("최대 순환 복잡도");
   const before = await period.boundingBox();
   await page.getByRole("button", { name: "최근 100개", exact: true }).click();
   const after = await period.boundingBox();
@@ -523,7 +538,10 @@ test("long source uses page scrolling and jumps to evidence under the sticky hea
 
   await page.goto("/");
   await page.getByRole("searchbox").fill("deepCase");
-  await page.getByRole("button", { name: /deepCase\(\)/ }).click();
+  await page
+    .locator(".tree")
+    .getByRole("button", { name: /deepCase\(\)/ })
+    .click();
   await page.locator(".metric").filter({ hasText: "인지 복잡도" }).click();
   await page.locator(".v1-flow-row").first().click();
   const highlight = screen.locator(".v1-code-line.highlighted").first();
@@ -547,6 +565,7 @@ test("SCC procedure, neutral group list and actual directed dependency graph are
   page,
 }) => {
   await page.goto("/");
+  await page.locator(".metric[data-metric=cycles]").click();
   const detail = page.locator(".v1-detail"),
     scc = detail.locator(".cycle-graph-card");
   await expect(detail.getByRole("heading", { name: "측정 방식", exact: true })).toBeVisible();
@@ -580,6 +599,7 @@ test("SCC procedure, neutral group list and actual directed dependency graph are
     .filter({ has: page.getByText("a.ts", { exact: true }) })
     .click();
   await expect(page.locator(".scope h1")).toContainText("a.ts");
+  await page.locator(".metric[data-metric=cycles]").click();
   await expect(scc.locator(".node-circle")).toHaveCount(1);
   await expect(scc.locator('[data-path="src/a.ts"] .node-circle')).toHaveCount(1);
   await expect(scc.locator(".node-outside")).toHaveCount(2);
@@ -593,6 +613,7 @@ test("SCC procedure, neutral group list and actual directed dependency graph are
   await page.getByRole("button", { name: "뒤로", exact: true }).click();
   await expect(scc.locator(".node-outside")).toHaveCount(2);
   await page.goto("/?demo=1");
+  await page.locator(".metric[data-metric=cycles]").click();
   await expect(detail.locator(".cycle-graph-empty")).toContainText("순환 그룹이 없습니다.");
   await expect(scc).toHaveCount(0);
   // Switching back to an older PR with a measured SCC also switches graph data.
@@ -634,6 +655,7 @@ test("SCC graph represents self loops, mutual references, and excludes unrelated
     await route.fulfill({ json: x });
   });
   await page.goto("/");
+  await page.locator(".metric[data-metric=cycles]").click();
   const detail = page.locator(".v1-detail"),
     graphs = detail.locator(".cycle-graph-card");
   await expect(graphs).toHaveCount(2);
@@ -659,6 +681,7 @@ test("directed file evidence opens both collected originals side by side and res
   page,
 }) => {
   await page.goto("/");
+  await page.locator(".metric[data-metric=cycles]").click();
   const row = page
     .locator(".v1-relation-row")
     .filter({ hasText: "src/a.ts" })
@@ -760,6 +783,7 @@ test("source location labels consistently use Line and Lines in evidence and det
   page,
 }) => {
   await page.goto("/");
+  await page.locator(".metric[data-metric=cycles]").click();
   const edge = page
     .locator(".v1-relation-row")
     .filter({ hasText: "src/a.ts" })

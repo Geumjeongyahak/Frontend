@@ -12,6 +12,7 @@ import {
   type Provider,
   type CoverageKind,
   type Location,
+  snapshotIndex,
 } from "./model";
 import { Icon, Formula } from "./ui";
 import { relationEndpoint, relationLabel } from "./Relation";
@@ -126,8 +127,9 @@ export function buildVariables(
     scopeId: "file:" + path,
   });
   const entity = (id: string, description = "분석 대상", value?: string): Evidence => {
-    const symbol = [...s.functions, ...s.classes].find((x) => x.id === id),
-      sc = s.scopes.find((x) => x.id === id);
+    const { functions, classes, scopes } = snapshotIndex(s);
+    const symbol = functions.get(id) ?? classes.get(id),
+      sc = scopes.get(id);
     return symbol
       ? {
           title: sc ? scopeName(sc) : symbol.name,
@@ -370,7 +372,7 @@ export function buildVariables(
         classes.map((x) => entity(x.id, "클래스 연결 그룹 수", count(x.groups))),
       );
     const classGroups = classes.map((x) => {
-      const sc = s.scopes.find((y) => y.id === x.id),
+      const sc = snapshotIndex(s).scopes.get(x.id),
         methods = (sc?.metrics.methodCount?.inputs.methods || []) as string[],
         groups = (sc?.metrics.lcom4?.inputs.groups || []) as string[][];
       return { sc, methods, groups };

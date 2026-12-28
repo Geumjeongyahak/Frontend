@@ -21,6 +21,7 @@ import {
   type HistoryReport,
   type Point,
   type Scope,
+  snapshotIndex,
 } from "./model";
 import { collectEvidence, type Evidence } from "./Evidence";
 import { cycleGroups, CycleGroupList } from "./Cycles";
@@ -177,8 +178,8 @@ function Components({ report, scope, k, provider, coverage, select, open }: Prop
   const s = report.snapshot,
     m = metric(scope, k, provider, coverage),
     q = m?.inputs || {},
-    paths = scope.paths || [scopePath(scope)];
-  const lookup = (id: string) => s.scopes.find((x) => x.id === id);
+    paths = new Set(scope.paths || [scopePath(scope)]);
+  const lookup = (id: string) => snapshotIndex(s).scopes.get(id);
   const rows = useMemo(
     () => collectEvidence(m, k, s, scope, provider, coverage),
     [m, k, s, scope, provider, coverage],
@@ -285,7 +286,7 @@ function Components({ report, scope, k, provider, coverage, select, open }: Prop
     const expected =
       scope.kind === "class"
         ? s.classes.find((x) => x.id === scope.id)?.methods?.length || 0
-        : s.functions.filter((f) => paths.includes(f.location.path)).length;
+        : s.functions.filter((f) => paths.has(f.location.path)).length;
     return (
       <>
         {total > 0 && (
@@ -361,7 +362,7 @@ function Components({ report, scope, k, provider, coverage, select, open }: Prop
     );
   }
   const items = s.scopes
-    .filter((x) => x.kind === "file" && paths.includes(scopePath(x)))
+    .filter((x) => x.kind === "file" && paths.has(scopePath(x)))
     .flatMap((x) => {
       const v = metric(x, k, provider, coverage);
       return v?.status === "measured" && v.value != null
