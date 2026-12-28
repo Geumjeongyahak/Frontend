@@ -19,6 +19,50 @@ import {
   reportLabel as label,
 } from "./model";
 import { Icon } from "./ui";
+function ReportHeading({
+  selected,
+  selectedScope,
+}: {
+  selected: Report;
+  selectedScope?: { paths?: string[]; kind: Scope["kind"] };
+}) {
+  return (
+    <>
+      <h4
+        title={
+          selected.originalTitle && selected.originalTitle !== selected.title
+            ? "최초 수집 제목 · " + selected.originalTitle
+            : undefined
+        }
+      >
+        {selected.pr != null ? <span>#{selected.pr} </span> : null}
+        {selected.title}
+      </h4>
+      <small>
+        {selectedScope?.kind === "root" && selected.changes?.measured != null
+          ? "PR 변경 " +
+            (selected.changes.prTotal ?? selected.changes.total) +
+            "개 · 측정 대상 변경 " +
+            selected.changes.measured +
+            "개 · 전체 측정 "
+          : selected.changes
+            ? "추가 " +
+              selected.changes.added +
+              " · 변경 " +
+              selected.changes.modified +
+              " · 삭제 " +
+              selected.changes.deleted +
+              " 파일 · "
+            : ""}
+        {selectedScope?.paths
+          ? selectedScope.paths.length + "개 파일"
+          : selectedScope
+            ? kindLabel[selectedScope.kind]
+            : "범위 없음"}
+      </small>
+    </>
+  );
+}
 export function HistoryPreview({
   reports,
   view,
@@ -123,38 +167,7 @@ export function HistoryPreview({
       </div>
       <div className="v1-pr-body">
         <div>
-          <h4
-            title={
-              selected.originalTitle && selected.originalTitle !== selected.title
-                ? "최초 수집 제목 · " + selected.originalTitle
-                : undefined
-            }
-          >
-            {selected.pr != null ? <span>#{selected.pr} </span> : null}
-            {selected.title}
-          </h4>
-          <small>
-            {selected.changes?.measured != null
-              ? "PR 변경 " +
-                (selected.changes.prTotal ?? selected.changes.total) +
-                "개 · 측정 대상 변경 " +
-                selected.changes.measured +
-                "개 · 전체 측정 "
-              : selected.changes
-                ? "추가 " +
-                  selected.changes.added +
-                  " · 변경 " +
-                  selected.changes.modified +
-                  " · 삭제 " +
-                  selected.changes.deleted +
-                  " 파일 · "
-                : ""}
-            {selectedScope?.paths
-              ? selectedScope.paths.length + "개 파일"
-              : selectedScope
-                ? kindLabel[selectedScope.kind]
-                : "범위 없음"}
-          </small>
+          <ReportHeading selected={selected} selectedScope={selectedScope} />
         </div>
         <div className="v1-pr-value">
           <div className="v1-pr-combined-label">

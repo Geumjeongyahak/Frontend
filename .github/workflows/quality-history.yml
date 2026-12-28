@@ -234,6 +234,10 @@ jobs:
           node tools/quality/scripts/scope-continuity.cjs "$dir"
           node tools/quality/viewer/scripts/prepare-history.mjs "$dir" --compact
           git -C reports rev-parse HEAD > "$dir/history-revision.txt"
+          size=$(du -sb tools/quality/viewer/dist | cut -f1)
+          echo "Pages bytes: $size" >> "$GITHUB_STEP_SUMMARY"
+          if (( size >= 700000000 )); then echo "::warning::Review long-term Pages storage"; fi
+          test "$size" -lt 1000000000
       - uses: actions/upload-pages-artifact@v3
         with:
           path: tools/quality/viewer/dist

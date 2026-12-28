@@ -359,6 +359,12 @@ export function Dashboard({ store }: { store: DataStore }) {
           onRun={() => openOverlay({ type: "run" })}
         />
         <RegistryNotice store={store} />
+        {currentBranch.reports.at(-1)?.fallbackFrom && (
+          <div role="status" className="v1-notice">
+            최신 보고서 조회 실패 · {currentBranch.reports.at(-1)?.commit?.slice(0, 7)} 시점까지
+            표시 중 <button onClick={() => location.reload()}>다시 시도</button>
+          </div>
+        )}
         {loadMessage && (
           <div role="status" className="v1-notice">
             {loadMessage}

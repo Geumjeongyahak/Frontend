@@ -1,6 +1,7 @@
 const original = JSON.parse(
   readFileSync(new URL("./original-policy.json", import.meta.url), "utf8"),
 );
+import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
 import { readFileSync, writeFileSync, unlinkSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -54,6 +55,7 @@ export function prepareHistory(directory, compact = false) {
   )
     throw Error("Expected a staged Pages build");
   let bytes = 0;
+  const coverageBlocks = new Map();
   function pack(file, value) {
     const compressed = gzipSync(JSON.stringify(value));
     bytes += compressed.length;
@@ -113,12 +115,16 @@ export function prepareHistory(directory, compact = false) {
       if (compact) {
         const summary = summarize(snapshot);
         pack(entry.summaryFile, summary);
+        entry.coverageBlocks = {};
         for (const provider of ["v8", "istanbul"]) {
-          pack(entry.file + "." + provider, {
-            commit: entry.commit,
-            provider,
-            details: snapshot.coverageDetails[provider],
-          });
+          const details = snapshot.coverageDetails[provider];
+          const digest = createHash("sha256").update(JSON.stringify(details)).digest("hex");
+          const file = "units-" + provider + "-" + digest + ".json";
+          entry.coverageBlocks[provider] = digest;
+          if (!coverageBlocks.has(file)) {
+            pack(file, { digest, provider, details });
+            coverageBlocks.set(file, true);
+          }
         }
         snapshot.coverageDetails = { v8: {}, istanbul: {} };
         pack(entry.file, snapshot);

@@ -193,6 +193,7 @@ export type Report = ReportMetadata & {
   commit: string | null;
   date: string;
 
+  fallbackFrom?: string;
   loadCoverage?: (p: Provider) => Promise<Snapshot["coverageDetails"][Provider]>;
   snapshot: Snapshot;
 };
@@ -246,6 +247,7 @@ export type Manifest = Registry & {
       file: string;
       summaryFile?: string;
       packed?: 1;
+      coverageBlocks?: Record<Provider, string>;
       policy?: Policy;
       demoTemplate?: boolean;
     })[];
@@ -534,7 +536,14 @@ export function compare(
     JSON.stringify([...(current.paths || [])].sort()) !==
     JSON.stringify([...(other.paths || [])].sort());
   if (a?.value == null || b?.value == null)
-    return { delta: null, reason: "비교 대상 미측정", changed };
+    return {
+      delta: null,
+      reason:
+        a?.status === "not_applicable" || b?.status === "not_applicable"
+          ? "비교 대상 해당 없음"
+          : "비교 대상 미측정",
+      changed,
+    };
   const mismatch =
     active.snapshot.schemaVersion !== reference.snapshot.schemaVersion
       ? "보고서 형식 변경"

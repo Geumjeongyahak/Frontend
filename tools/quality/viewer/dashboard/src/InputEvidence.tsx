@@ -159,7 +159,7 @@ export function buildVariables(
       groups,
     );
   };
-  if (k === "cycles") {
+  const cycles = () => {
     const groups = (q.groups || []) as string[][];
     push("S", "선택 범위의 파일 집합", count(paths.length), fileList);
     const all = castEdges(s.graph.fileEdges);
@@ -186,7 +186,8 @@ export function buildVariables(
         ],
       })),
     );
-  } else if (k === "ccMax" || k === "cogMax") {
+  };
+  const maxima = () => {
     const values = (q.values || []) as { id: string; value: number }[],
       sorted = [...values].sort((a, b) => b.value - a.value);
     push(
@@ -207,7 +208,8 @@ export function buildVariables(
         "개별 복잡도 증가 이벤트",
         "ESLint는 함수 전체 점수와 위치를 반환합니다. 분기별 증가 위치는 수집하지 않았습니다.",
       );
-  } else if (k === "cc" || k === "cog") {
+  };
+  const complexity = () => {
     push(
       k === "cc" ? "CC(f)" : "\\mathrm{Cog}(f)",
       "검사 도구가 보고한 함수 점수",
@@ -235,7 +237,8 @@ export function buildVariables(
         "총점에서 임의로 분리하지 않습니다.",
       );
     }
-  } else if (k === "coverage") {
+  };
+  const coverage = () => {
     const summaries = m.evidence as { path: string; covered: number; total: number }[];
     for (const [symbol, label, mode, amount] of [
       ["N_{\\mathrm{hit}}", "실행된 측정 항목", "hit", q.covered],
@@ -268,7 +271,8 @@ export function buildVariables(
         groups,
       );
     }
-  } else if (k === "dup") {
+  };
+  const duplicates = () => {
     const own = s.sonar.duplicateGroups?.filter((g) => g.some((b) => files.has(b.path))) || [];
     const groups = paths
       .filter((p) => Number.isFinite(s.sonar.files[p]?.duplicated_lines))
@@ -306,7 +310,8 @@ export function buildVariables(
         .map((p) => file(p, "Sonar lines", count(s.sonar.files[p].lines, "줄"))),
       "Sonar의 lines 지표를 사용합니다. 소스 원문의 줄 수와 구분합니다.",
     );
-  } else if (k === "unused") {
+  };
+  const unused = () => {
     for (const [kind, symbol, label] of [
       ["unused_file", "F_u", "미사용 파일"],
       ["unused_exports", "E_u", "미사용 export"],
@@ -315,7 +320,8 @@ export function buildVariables(
       const list = rows.filter((r) => r.kind === kind);
       push(symbol, label, count(list.length, "건"), list);
     }
-  } else if (["typeErrors", "lint", "lintWarnings"].includes(k)) {
+  };
+  const issues = () => {
     push("F", "선택 범위의 파일 집합", count(paths.length), fileList);
     push(
       k === "typeErrors" ? "T_f" : k === "lint" ? "e_f" : "W_f",
@@ -325,7 +331,8 @@ export function buildVariables(
       undefined,
       nestedByFile(rows),
     );
-  } else if (k === "lcom4" || k === "lcomMax" || k === "methodCount") {
+  };
+  const cohesion = () => {
     const classes =
       k === "lcomMax"
         ? ((q.classes || []) as { id: string; groups: number }[])
@@ -366,7 +373,8 @@ export function buildVariables(
           })),
         ),
       );
-  } else if (k === "modularity") {
+  };
+  const modularity = () => {
     const terms = modularityTerms(m);
     const distinct = uniqueEdges(edges);
     push("m", "전체 내부 방향성 간선 수", count(q.edges), edges.map(edge));
@@ -408,7 +416,8 @@ export function buildVariables(
         );
     } else
       missing("c", "군집별 계산 항", "간선 원본이나 군집별 관계가 충분히 수집되지 않았습니다.");
-  } else if (k === "density" || k === "fnDensity" || k === "avgFanout") {
+  };
+  const density = () => {
     const isFn = k === "fnDensity",
       members = isFn
         ? s.functions.filter((f) => files.has(f.location.path)).map((f) => entity(f.id))
@@ -431,7 +440,8 @@ export function buildVariables(
       count(isFn ? q.functions : q.files),
       members,
     );
-  } else if (k === "coupling") {
+  };
+  const coupling = () => {
     for (const [symbol, label, input, list] of [
       [
         "E_{\\mathrm{in}}",
@@ -453,7 +463,8 @@ export function buildVariables(
       ],
     ] as const)
       push(symbol, label, count(q[input]), list.map(edge));
-  } else if (/fanin|fanout|instability/i.test(k)) {
+  };
+  const dependencies = () => {
     const incoming = edges.filter((e) => !ids.has(e.from) && ids.has(e.to)),
       outgoing = edges.filter((e) => ids.has(e.from) && !ids.has(e.to)),
       isClass = k.startsWith("class"),
@@ -470,7 +481,8 @@ export function buildVariables(
       );
     if (/fanout|instability/i.test(k))
       fan(outSym, "직접 참조하는 외부 대상", /instability/i.test(k) ? q.fanout : v, "to", outgoing);
-  } else if (k === "nest") {
+  };
+  const nest = () => {
     const fn = snapshotIndex(s).functions.get(scope.id);
     push(
       "\\mathrm{depth}(s)",
@@ -487,7 +499,8 @@ export function buildVariables(
       })) || rows,
       fn?.controlLocations ? "AST로 수집된 실제 제어 구조입니다." : "별도 제어 구조 입력 미수집",
     );
-  } else if (k === "params") {
+  };
+  const params = () => {
     push(
       "\\mathrm{parameters}",
       "함수 선언의 매개변수 수",
@@ -495,7 +508,8 @@ export function buildVariables(
       [entity(scope.id, "TypeScript AST 분석 결과", count(v))],
       "매개변수별 위치 대신 실제 함수 선언 범위를 제공합니다.",
     );
-  } else if (k === "lines" || k === "fileLines") {
+  };
+  const lines = () => {
     push(
       "\\mathrm{codeLines}",
       "집계 대상 소스 줄 수",
@@ -504,9 +518,41 @@ export function buildVariables(
         ? [entity(scope.id, "함수 선언 시작부터 끝까지", count(v, "줄"))]
         : [file(scopePath(scope), "전체 파일 원문", count(v, "줄"))],
     );
-  } else
-    for (const [symbol, label] of defs[k].variables.slice(1))
-      missing(symbol, label, "별도의 입력 근거가 제공되지 않았습니다.");
+  };
+  const builders: Record<MetricKey, () => void> = {
+    cycles: cycles,
+    ccMax: maxima,
+    cogMax: maxima,
+    cc: complexity,
+    cog: complexity,
+    coverage: coverage,
+    dup: duplicates,
+    unused: unused,
+    typeErrors: issues,
+    lint: issues,
+    lintWarnings: issues,
+    lcom4: cohesion,
+    lcomMax: cohesion,
+    methodCount: cohesion,
+    modularity: modularity,
+    density: density,
+    fnDensity: density,
+    avgFanout: density,
+    coupling: coupling,
+    fanin: dependencies,
+    fanout: dependencies,
+    instability: dependencies,
+    classFanIn: dependencies,
+    classFanOut: dependencies,
+    classInstability: dependencies,
+    fnFanIn: dependencies,
+    fnFanOut: dependencies,
+    nest: nest,
+    params: params,
+    lines: lines,
+    fileLines: lines,
+  };
+  builders[k]();
   return variables;
 }
 

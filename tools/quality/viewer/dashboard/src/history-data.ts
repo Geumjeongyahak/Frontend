@@ -122,8 +122,17 @@ export async function publishedStore(manifest: Manifest): Promise<DataStore> {
     if (entry.policy && !snapshot.analysis.policy) snapshot.analysis.policy = entry.policy;
     const loadCoverage: Report["loadCoverage"] = entry.packed
       ? async (provider) => {
-          const result = await fetchJson(entry.file + "." + provider, 1);
-          if (result.commit !== entry.commit || result.provider !== provider || !result.details)
+          const digest = entry.coverageBlocks?.[provider];
+          if (digest && !/^[0-9a-f]{64}$/.test(digest)) throw Error("잘못된 근거 식별자");
+          const path = digest
+            ? "units-" + provider + "-" + digest + ".json"
+            : entry.file + "." + provider;
+          const result = await fetchJson(path, 1);
+          if (
+            (digest ? result.digest !== digest : result.commit !== entry.commit) ||
+            result.provider !== provider ||
+            !result.details
+          )
             throw Error("커버리지 근거 불일치");
           return result.details;
         }
@@ -149,10 +158,23 @@ export async function publishedStore(manifest: Manifest): Promise<DataStore> {
     async loadBranch(name) {
       const branch = manifest.branches.find((b) => branchLabel(b) === name)!;
       const entries = [...branch.reports].sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+      const newest = entries.at(-1)!;
+      let latest: Report;
+      for (;;) {
+        const candidate = entries.at(-1)!;
+        try {
+          latest = await full(branch, candidate);
+          if (candidate !== newest) latest.fallbackFrom = newest.commit ?? newest.id;
+          break;
+        } catch (error) {
+          if (entries.length === 1 || entries.length <= branch.reports.length - 2) throw error;
+          entries.pop();
+        }
+      }
       return Promise.all(
         entries.map(async (entry, i) => {
-          if (i === entries.length - 1) return full(branch, entry);
-          if (!entry.summaryFile) throw Error("이력 요약 파일 경로가 없습니다.");
+          if (i === entries.length - 1) return latest;
+
           const report: HistoryReport = {
             ...metadata(entry),
             branch: name,
@@ -175,8 +197,9 @@ export async function publishedStore(manifest: Manifest): Promise<DataStore> {
           report.loadSummary = () =>
             (pending ??= (async () => {
               try {
+                if (!entry.summaryFile) throw Error("요약 경로 없음");
                 report.snapshot = readSummary(
-                  await fetchJson(entry.summaryFile!, entry.packed),
+                  await fetchJson(entry.summaryFile, entry.packed),
                   branch.name,
                   entry.commit,
                 );

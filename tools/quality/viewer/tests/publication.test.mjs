@@ -133,8 +133,17 @@ test("the staging script rejects sources and verification data, preserving origi
     const unpack = (suffix) =>
       JSON.parse(gunzipSync(fs.readFileSync(path.join(data, entry.file) + suffix + ".gz")));
     const full = unpack("");
-    for (const provider of ["v8", "istanbul"])
-      full.coverageDetails[provider] = unpack("." + provider).details;
+    for (const provider of ["v8", "istanbul"]) {
+      const digest = JSON.parse(fs.readFileSync(path.join(data, "index.json"))).branches[0]
+        .reports[0].coverageBlocks[provider];
+      const units = JSON.parse(
+        gunzipSync(
+          fs.readFileSync(path.join(data, "units-" + provider + "-" + digest + ".json.gz")),
+        ),
+      );
+      assert.equal(units.digest, digest);
+      full.coverageDetails[provider] = units.details;
+    }
     assert.deepEqual(full, snapshot);
     assert.ok(!fs.existsSync(path.join(data, entry.file)));
     assert.ok(fs.existsSync(file));
