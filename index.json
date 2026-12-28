@@ -22,6 +22,14 @@
           "file": "branches/ef260e9aa3c673af240d17a2660480361a8e081d1ffeca2a5ed0e3219fc18567/reports/68881d23e9c382a088eaab015486a567116f5874.json",
           "pr": 237,
           "title": "품질 대시보드 | 측정 시점 원문 보기 및 비교 복원"
+        },
+        {
+          "id": "c113ba545d6c5b374d8360b9af6145ed80f8bdf6",
+          "commit": "c113ba545d6c5b374d8360b9af6145ed80f8bdf6",
+          "date": "2026-12-28T05:54:17Z",
+          "file": "branches/ef260e9aa3c673af240d17a2660480361a8e081d1ffeca2a5ed0e3219fc18567/reports/c113ba545d6c5b374d8360b9af6145ed80f8bdf6.json",
+          "pr": 238,
+          "title": "품질 대시보드 첫 카드 자동 선택 및 복잡도 조회 속도 개선"
         }
       ],
       "status": "active"
