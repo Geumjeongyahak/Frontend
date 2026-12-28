@@ -1,3 +1,4 @@
+import { useEvaluation } from "./Evaluation";
 import { memo } from "react";
 import {
   type Report,
@@ -10,7 +11,6 @@ import {
   kindLabel,
   num,
   metric,
-  status,
   statusLabel,
   support,
   snapshotIndex,
@@ -69,6 +69,7 @@ export const ScopeSummary = memo(function ScopeSummary({
   provider: Provider;
   coverage: CoverageKind;
 }) {
+  const { status } = useEvaluation();
   const keys = support[scope.kind];
   const scMetrics = keys.map((k) => metric(scope, k, provider, coverage));
   const statuses = scMetrics.map((m, i) => status(m, keys[i]));

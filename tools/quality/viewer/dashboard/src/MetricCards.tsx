@@ -1,16 +1,13 @@
+import { useEvaluation } from "./Evaluation";
 import {
-  defs,
   groups,
   support,
   metric,
-  status,
   compare,
   coverageLabel,
   statusLabel,
   num,
-  target,
   deltaLabel,
-  deltaTone,
   type HistoryReport,
   type Report,
   type MetricKey,
@@ -36,6 +33,7 @@ export function MetricCards({
   previous: HistoryReport | undefined;
   metricSelect: (key: MetricKey) => void;
 }) {
+  const { defs, status, target, deltaTone } = useEvaluation();
   return (
     <div className="metric-group-stack">
       {groups.map((g) => {
@@ -78,9 +76,7 @@ export function MetricCards({
                         {v?.value != null && <small>{def.unit}</small>}
                       </div>
                       <div className="metric-bottom">
-                        <span>
-                          {target(k) === "고정 목표 없음" ? target(k) : "목표 " + target(k)}
-                        </span>
+                        <span>{def.target === undefined ? target(k) : "목표 " + target(k)}</span>
                         <span
                           className={
                             "delta " +

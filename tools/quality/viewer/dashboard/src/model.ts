@@ -437,10 +437,10 @@ export function num(x: number | null | undefined, key?: MetricKey) {
         : standardNumber
       ).format(x);
 }
-export const target = (key: MetricKey) =>
-  defs[key].target === undefined
+export const target = (key: MetricKey, c: Def = defs[key]) =>
+  c.target === undefined
     ? "고정 목표 없음"
-    : (defs[key].direction === "high" ? "≥ " : "≤ ") + num(defs[key].target, key) + defs[key].unit;
+    : (c.direction === "high" ? "≥ " : "≤ ") + num(c.target, key) + c.unit;
 export function displayValue(m: Point | undefined, k: MetricKey) {
   return m?.status === "measured"
     ? num(m.value, k) + defs[k].unit
@@ -619,8 +619,7 @@ export function deltaLabel(key: MetricKey, delta: number | null, hasReference: b
       ? "변화 없음"
       : (delta > 0 ? "+" : "") + num(delta, key) + (defs[key].unit === "%" ? "%p" : defs[key].unit);
 }
-export function deltaTone(key: MetricKey, delta: number | null) {
-  const c = defs[key];
+export function deltaTone(key: MetricKey, delta: number | null, c: Def = defs[key]) {
   return delta === null || Math.abs(delta) < 1e-10 || c.target === undefined
     ? "neutral"
     : (c.direction === "high" ? delta > 0 : delta < 0)

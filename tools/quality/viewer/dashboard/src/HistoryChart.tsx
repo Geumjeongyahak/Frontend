@@ -1,3 +1,4 @@
+import { definitionFor, useEvaluation } from "./Evaluation";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import {
   type HistoryReport as Report,
@@ -53,7 +54,13 @@ export function HistoryChart({
   openMenu,
 }: ChartProps) {
   const visible = rows.map((r) => r.r);
-  const conf = defs[keyName];
+  const { current } = useEvaluation();
+  const rules = rows.map(({ r }) => definitionFor(r.snapshot.analysis, keyName, current));
+  const conf = rules[selectedIdx] ?? rules[0] ?? defs[keyName];
+  const goals = rules.flatMap((rule) => (rule.target === undefined ? [] : [rule.target]));
+  const mixed = rules.some(
+    (rule) => rule.target !== conf.target || rule.direction !== conf.direction,
+  );
   const hasPoints = visible.length > 0;
   const traceId = useId().replaceAll(":", "");
   const chartRef = useRef<HTMLDivElement>(null),
@@ -78,7 +85,7 @@ export function HistoryChart({
     };
   }, [hasPoints]);
   const values = rows.map((r) => r.m?.value).filter((n): n is number => n != null);
-  const limits = [0, ...values, ...(conf.target === undefined ? [] : [conf.target])],
+  const limits = [0, ...values, ...goals],
     min = Math.min(...limits),
     max = Math.max(...limits),
     whole = limits.every(Number.isInteger) && conf.unit !== "%";
@@ -180,10 +187,10 @@ export function HistoryChart({
             파일 구성 변경
           </span>
         )}
-        {conf.target !== undefined && (
+        {goals.length > 0 && (
           <span>
             <i className="v1-line goal" />
-            권장 목표
+            {mixed ? "시점별 목표" : "권장 목표"}
           </span>
         )}
         {rows.some((r) => r.m?.value == null) && (
@@ -237,18 +244,32 @@ export function HistoryChart({
                   </g>
                 );
               })}
-              {conf.target !== undefined && (
-                <g>
-                  <line
-                    x1={0}
-                    y1={y(conf.target)}
-                    x2={width}
-                    y2={y(conf.target)}
-                    stroke="#6caaa0"
-                    strokeDasharray="7 5"
-                  />
-                </g>
-              )}
+              {mixed
+                ? rules.map((rule, i) =>
+                    rule.target === undefined ? null : (
+                      <line
+                        key={rows[i].r.id}
+                        x1={x(i) - spacing / 2}
+                        x2={x(i) + spacing / 2}
+                        y1={y(rule.target)}
+                        y2={y(rule.target)}
+                        stroke="#6caaa0"
+                        strokeDasharray="7 5"
+                      />
+                    ),
+                  )
+                : conf.target !== undefined && (
+                    <g>
+                      <line
+                        x1={0}
+                        y1={y(conf.target)}
+                        x2={width}
+                        y2={y(conf.target)}
+                        stroke="#6caaa0"
+                        strokeDasharray="7 5"
+                      />
+                    </g>
+                  )}
               <defs>
                 <clipPath id={traceId} clipPathUnits="userSpaceOnUse">
                   <rect
@@ -306,7 +327,8 @@ export function HistoryChart({
                       ? yy + 17
                       : Math.max(4, yy - 76)
                     : Math.max(4, yy - 48),
-                  st = status(r.m, keyName),
+                  st = status(r.m, keyName, rules[i]),
+                  goal = rules[i].unknown ? "당시 기준 미확인" : target(keyName, rules[i]),
                   color =
                     st === "bad"
                       ? "#ef8585"
@@ -321,7 +343,12 @@ export function HistoryChart({
                     tabIndex={0}
                     role="button"
                     aria-label={
-                      label(r.r) + " " + r.state + (r.lifecycle === "생성" ? " · 생성" : "")
+                      label(r.r) +
+                      " " +
+                      r.state +
+                      (r.lifecycle === "생성" ? " · 생성" : "") +
+                      " · " +
+                      goal
                     }
                     aria-pressed={isSelected}
                     aria-haspopup="menu"
@@ -343,7 +370,7 @@ export function HistoryChart({
                       height={height - top + 26}
                       fill="transparent"
                     >
-                      <title>{r.r.title}</title>
+                      <title>{r.r.title + " · " + goal}</title>
                     </rect>
                     {r.m?.value == null ? (
                       <text x={xx} y={yy - 4} fill="#8593a3" textAnchor="middle" fontSize="11">
@@ -508,7 +535,7 @@ export function HistoryChart({
                 fill="#9ecfc3"
                 fontSize="12"
               >
-                목표 {target(keyName)}
+                목표 {target(keyName, conf)}
               </text>
             </svg>
           )}

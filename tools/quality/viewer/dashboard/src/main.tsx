@@ -1,3 +1,4 @@
+import { EvaluationContext, EvaluationToggle, useEvaluationMode } from "./Evaluation";
 import { useCoverageData } from "./useDetailData";
 import { BrowserEvidence } from "./BrowserEvidence";
 import { RegistryNotice } from "./ReportMetadata";
@@ -15,13 +16,10 @@ import {
   type MetricKey,
   type Provider,
   type CoverageKind,
-  defs,
   coverageLabel,
   coverageKinds,
   metric,
   num,
-  target,
-  status,
   statusLabel,
   displayValue,
   dateLabel,
@@ -256,6 +254,8 @@ export function Dashboard({ store }: { store: DataStore }) {
     });
   const coverageData = useCoverageData(view, provider, key === "coverage");
   const m = metric(scope, key, provider, coverage);
+  const { evaluation, setCurrent } = useEvaluationMode(view);
+  const { defs, status, target } = evaluation;
   const def = defs[key];
   const [, refreshSummaries] = useState(0);
   const onHydrated = useCallback(() => refreshSummaries((n) => n + 1), []);
@@ -349,7 +349,7 @@ export function Dashboard({ store }: { store: DataStore }) {
   ).length;
   const summary = key === "coverage" ? "테스트 커버리지 · " + coverageLabel[coverage] : def.label;
   return (
-    <>
+    <EvaluationContext.Provider value={evaluation}>
       <div className={screen ? "v1-hidden" : ""}>
         <Toolbar
           store={store}
@@ -423,6 +423,7 @@ export function Dashboard({ store }: { store: DataStore }) {
             <div ref={cards} id="metrics">
               <div className="section-header">
                 <h2>품질 지표</h2>
+                <EvaluationToggle setCurrent={setCurrent} />
                 <small>
                   {previous
                     ? baseline
@@ -657,7 +658,7 @@ export function Dashboard({ store }: { store: DataStore }) {
         />
       )}
       {screen?.type === "run" && <RunInfo report={view} onBack={closeScreen} />}
-    </>
+    </EvaluationContext.Provider>
   );
 }
 function App() {

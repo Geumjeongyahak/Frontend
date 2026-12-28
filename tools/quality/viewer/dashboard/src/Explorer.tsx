@@ -1,8 +1,8 @@
+import { useEvaluation } from "./Evaluation";
 import {
   type createTree,
   scopeName,
   scopePath,
-  status,
   metricKeys,
   metric,
   type Snapshot,
@@ -36,6 +36,7 @@ export function Explorer({
   provider: Provider;
   coverage: CoverageKind;
 }) {
+  const { status } = useEvaluation();
   const rows: { scope: Scope; depth: number }[] = [];
   const walk = (s: Scope, depth: number) => {
     rows.push({ scope: s, depth });

@@ -1,4 +1,5 @@
 import { ReportMetadata } from "./ReportMetadata";
+import { useEvaluation } from "./Evaluation";
 import { useState } from "react";
 import {
   type HistoryReport as Report,
@@ -10,9 +11,6 @@ import {
   byHistory,
   metric,
   compare,
-  defs,
-  status,
-  deltaTone,
   dateLabel,
   displayValue,
   kindLabel,
@@ -50,6 +48,7 @@ export function HistoryPreview({
   select: (id: string) => void;
   rows: ReturnType<typeof historyPointState>[];
 }) {
+  const { defs, status, deltaTone } = useEvaluation(selected);
   const conf = defs[keyName];
   const reference = baseline
     ? reports.find((r) => r.id === baseline)
