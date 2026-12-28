@@ -1,4 +1,5 @@
 import { useCoverageData } from "./useDetailData";
+import { BrowserEvidence } from "./BrowserEvidence";
 import { RegistryNotice } from "./ReportMetadata";
 import { toolVersions } from "./policy";
 import { ScopeSummary } from "./ScopeSummary";
@@ -132,7 +133,10 @@ function RunInfo({ report, onBack }: { report: Report; onBack: () => void }) {
         <Section title="분석 실행">
           <div className="v1-inputs">
             {[
-              ["분석 범위", a.scope],
+              ["측정 범위", report.snapshot.files.length + "개 파일 · " + a.scope],
+              ["병합 일시", dateLabel(report.date)],
+              ["보고서 생성", dateLabel(a.generatedAt)],
+              ["판정 정책", a.policy?.id.slice(0, 12) ?? "미확인"],
               ["측정 일시", dateLabel(a.measuredAt)],
               ["실행 ID", a.runId || "미수집"],
               ["SonarQube", a.sonarVersion || "미수집"],
@@ -169,6 +173,7 @@ function RunInfo({ report, onBack }: { report: Report; onBack: () => void }) {
             ))}
           </div>
         </Section>
+        <BrowserEvidence analysis={a} />
         <Section title="검사 도구 버전">
           <div className="v1-inputs">
             {Object.entries(v).map(([k, v]) => (

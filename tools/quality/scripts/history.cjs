@@ -11,6 +11,7 @@ function publicReport(snapshot, event) {
   assert(!a.demo && a.browser?.passed > 0);
   assert.equal(a.branch, event.branch);
   assert.equal(a.commit, event.commit);
+  if (a.browser?.visual) assert.equal(a.browser.visual.frontendCommit, event.commit);
   assert.equal(a.runId, event.run);
   assert.match(a.commit, /^[0-9a-f]{40}$/);
   assert(

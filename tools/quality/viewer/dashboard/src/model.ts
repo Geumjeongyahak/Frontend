@@ -75,6 +75,30 @@ export type Snapshot = {
     runId: string | null;
     demo?: boolean;
     mode: "verification" | "analysis";
+    browser?: {
+      passed: number;
+      durationMs: number;
+      version: string;
+      cases: { title: string; durationMs: number }[];
+      visual?: {
+        frontendCommit: string;
+        backendCommit: string;
+        browserVersion: string;
+        locale: string;
+        timezoneId: string;
+        viewport: { width: number; height: number };
+        deviceScaleFactor: number;
+        mode: "capture-only" | "compare";
+        baselineHistoryCommit: string | null;
+        screens: {
+          name: string;
+          status: "captured" | "passed";
+          actualSha256: string;
+          baselineSha256: string | null;
+          maxDiffPixelRatio: number | null;
+        }[];
+      };
+    };
     measuredAt: string;
     generatedAt: string;
     scope: string;
