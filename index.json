@@ -5,7 +5,9 @@
     {
       "name": "dev",
       "id": "ef260e9aa3c673af240d17a2660480361a8e081d1ffeca2a5ed0e3219fc18567",
-      "createdAt": "2026-12-27T18:52:25Z",
+      "generation": 1,
+      "firstMergeAt": "2026-12-27T18:52:25Z",
+      "firstMeasuredAt": "2026-12-27T19:00:02.228Z",
       "reports": [
         {
           "id": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
@@ -13,7 +15,26 @@
           "date": "2026-12-27T18:52:25Z",
           "file": "branches/ef260e9aa3c673af240d17a2660480361a8e081d1ffeca2a5ed0e3219fc18567/reports/edd4595e32b454a8990449cdbcd4d2d5499dbb36.json",
           "pr": 236,
-          "title": "품질 검사 10 | FE 품질 대시보드와 첫 공식 기준선 구축"
+          "title": "품질 검사 10 | FE 품질 대시보드와 첫 공식 기준선 구축",
+          "runId": "52155407314",
+          "measuredAt": "2026-12-27T19:00:02.228Z",
+          "parent": "b3980a255ba9f08e50d5b41d5eb65fef79a2a3a0",
+          "changes": {
+            "added": 88,
+            "modified": 9,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 97,
+            "measured": 0,
+            "prTotal": 97
+          },
+          "originalTitle": "품질 검사 10 | FE 품질 대시보드와 첫 공식 기준선 구축",
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 97,
+          "metadataCheckedAt": "2026-12-28T08:05:18.066Z"
         },
         {
           "id": "68881d23e9c382a088eaab015486a567116f5874",
@@ -21,7 +42,26 @@
           "date": "2026-12-27T19:25:09Z",
           "file": "branches/ef260e9aa3c673af240d17a2660480361a8e081d1ffeca2a5ed0e3219fc18567/reports/68881d23e9c382a088eaab015486a567116f5874.json",
           "pr": 237,
-          "title": "품질 대시보드 | 측정 시점 원문 보기 및 비교 복원"
+          "title": "품질 대시보드 | 측정 시점 원문 보기 및 비교 복원",
+          "runId": "52159411822",
+          "measuredAt": "2026-12-27T19:31:53.930Z",
+          "parent": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
+          "changes": {
+            "added": 1,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 7,
+            "measured": 0,
+            "prTotal": 7
+          },
+          "originalTitle": "품질 대시보드 | 측정 시점 원문 보기 및 비교 복원",
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 7,
+          "metadataCheckedAt": "2026-12-28T08:05:18.066Z"
         },
         {
           "id": "c113ba545d6c5b374d8360b9af6145ed80f8bdf6",
@@ -29,11 +69,63 @@
           "date": "2026-12-28T05:54:17Z",
           "file": "branches/ef260e9aa3c673af240d17a2660480361a8e081d1ffeca2a5ed0e3219fc18567/reports/c113ba545d6c5b374d8360b9af6145ed80f8bdf6.json",
           "pr": 238,
-          "title": "품질 대시보드 첫 카드 자동 선택 및 복잡도 조회 속도 개선"
+          "title": "품질 대시보드 | 첫 카드 자동 선택 및 복잡도 조회 속도 개선",
+          "runId": "52235155459",
+          "measuredAt": "2026-12-28T06:00:50.072Z",
+          "parent": "68881d23e9c382a088eaab015486a567116f5874",
+          "changes": {
+            "added": 0,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 0,
+            "prTotal": 6
+          },
+          "originalTitle": "품질 대시보드 첫 카드 자동 선택 및 복잡도 조회 속도 개선",
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "titleUpdatedAt": "2026-12-28T05:57:20Z",
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-28T08:05:18.066Z"
+        },
+        {
+          "id": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+          "commit": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+          "date": "2026-12-28T07:54:36Z",
+          "file": "branches/ef260e9aa3c673af240d17a2660480361a8e081d1ffeca2a5ed0e3219fc18567/reports/f91ea9b9aba255fe2451c38a3dacd2e613d5daca.json",
+          "pr": 245,
+          "title": "품질 대시보드 | React 구조·품질 이력·PR 자동 동기화 개선",
+          "originalTitle": "품질 대시보드 | React 구조·품질 이력·PR 자동 동기화 개선",
+          "runId": "52251807450",
+          "measuredAt": "2026-12-28T08:01:45.635Z",
+          "parent": "c113ba545d6c5b374d8360b9af6145ed80f8bdf6",
+          "changes": {
+            "added": 36,
+            "modified": 30,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 66,
+            "measured": 0,
+            "prTotal": 66
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 66,
+          "metadataCheckedAt": "2026-12-28T08:05:18.066Z"
         }
       ],
       "status": "active"
     }
   ],
-  "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36"
+  "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
+  "gaps": [],
+  "repository": {
+    "id": "1098216744",
+    "name": "Geumjeongyahak/Frontend"
+  }
 }
