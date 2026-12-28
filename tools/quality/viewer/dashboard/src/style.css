@@ -451,6 +451,7 @@
   padding: 16px 17px;
 }
 .v1-pr-body h4 {
+  overflow-wrap: anywhere;
   font-size: 23px;
   letter-spacing: -0.025em;
   margin: 0 0 5px;
@@ -532,6 +533,13 @@
 }
 .segment button {
   border: 1px solid transparent;
+}
+#metrics .section-header {
+  flex-wrap: wrap;
+}
+#metrics .evaluation-toggle {
+  margin-right: auto;
+  flex-wrap: wrap;
 }
 .v1-baseline select,
 .v1-dates summary {
@@ -1035,6 +1043,8 @@ aside {
   min-width: 0;
 }
 .metric-group .metric-head {
+  flex-direction: row;
+  justify-content: space-between;
   align-items: flex-start !important;
   height: 34px;
   gap: 6px;
@@ -1219,14 +1229,7 @@ aside {
 }
 .v1-pr-body {
   grid-template-columns: minmax(0, 1fr) 310px;
-  min-height: 78px;
-  padding: 9px 16px;
   gap: 20px;
-}
-.v1-pr-body h4 {
-  font-size: 22px;
-  line-height: 1.25;
-  margin-bottom: 5px;
 }
 .v1-pr-value {
   display: flex;
@@ -2233,4 +2236,35 @@ aside {
   .v1-duplicate-page .inspector-summary .inspector-facts {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.snapshot-banner p,
+.history-context-pr-meta small,
+.baseline-result-list small,
+.v1-detail-meta small {
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .main,
+  .v1-chart-scroll {
+    scroll-behavior: auto;
+  }
+  .v1-history-note-region,
+  .v1-history-note-region > div {
+    transition: none;
+  }
+}
+
+.quality-metadata {
+  margin: 0.5rem 1rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.quality-metadata summary {
+  cursor: pointer;
+}
+.quality-metadata a {
+  color: inherit;
+  text-decoration: underline;
 }

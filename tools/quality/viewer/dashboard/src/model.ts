@@ -1,3 +1,4 @@
+import { incompatible, type Policy } from "./policy";
 import metadata from "./metrics.json";
 export type MetricKey = keyof typeof metadata;
 export type ScopeKind = "root" | "dir" | "file" | "class" | "fn";
@@ -74,11 +75,37 @@ export type Snapshot = {
     runId: string | null;
     demo?: boolean;
     mode: "verification" | "analysis";
+    browser?: {
+      passed: number;
+      durationMs: number;
+      version: string;
+      cases: { title: string; durationMs: number }[];
+      visual?: {
+        frontendCommit: string;
+        backendCommit: string;
+        browserVersion: string;
+        locale: string;
+        timezoneId: string;
+        viewport: { width: number; height: number };
+        deviceScaleFactor: number;
+        mode: "capture-only" | "compare";
+        baselineHistoryCommit: string | null;
+        screens: {
+          name: string;
+          status: "captured" | "passed";
+          actualSha256: string;
+          baselineSha256: string | null;
+          maxDiffPixelRatio: number | null;
+        }[];
+      };
+    };
     measuredAt: string;
     generatedAt: string;
     scope: string;
     measurementPolicy: string;
     versions: unknown;
+    policy?: Policy;
+    repositoryName?: string;
     sonarVersion: string | null;
     sonarProfile: string | null;
     sonarDigests: unknown;
@@ -86,7 +113,7 @@ export type Snapshot = {
     limitations: string[];
   };
   scopes: Scope[];
-  files: { path: string; source?: string; lines?: number }[];
+  files: { path: string; source?: string; lines?: number; sha256?: string }[];
   functions: SymbolRecord[];
   classes: SymbolRecord[];
   graph: {
@@ -122,14 +149,52 @@ export function snapshotIndex(s: Snapshot) {
   return index;
 }
 
-export type Report = {
+type Movement = {
+  from: string;
+  to: string;
+  kind: string;
+  beforePath: string;
+  afterPath: string;
+  reason: string;
+};
+export type ReportMetadata = {
+  metadataPartial?: boolean;
+  originalTitle?: string;
+  titleUpdatedAt?: string;
+  metadataCheckedAt?: string;
+  labels?: string[];
+  issues?: number[];
+  milestone?: string | null;
+  gapBefore?: boolean;
+  orderUncertain?: boolean;
+  official?: boolean;
+  repositoryName?: string;
+  continuity?: {
+    previousCommit: string;
+    links: Movement[];
+    candidates: Movement[];
+    reason?: string;
+  };
+  changes?: {
+    added: number;
+    modified: number;
+    deleted: number;
+    renamed?: number;
+    total?: number;
+    measured?: number;
+    prTotal?: number;
+  };
+};
+export type Report = ReportMetadata & {
   id: string;
   branch: string;
   pr: number | null;
   title: string;
   commit: string | null;
   date: string;
-  changes?: { added: number; modified: number; deleted: number };
+
+  fallbackFrom?: string;
+  loadCoverage?: (p: Provider) => Promise<Snapshot["coverageDetails"][Provider]>;
   snapshot: Snapshot;
 };
 export type Point = Pick<Metric, "status" | "value">;
@@ -144,6 +209,7 @@ export type Summary = {
     | "mode"
     | "demo"
     | "versions"
+    | "policy"
     | "scope"
     | "measurementPolicy"
     | "sonarVersion"
@@ -152,15 +218,27 @@ export type Summary = {
   >;
   lookup: (key: string) => HistoryScope | undefined;
 };
-export type HistoryReport = Omit<Report, "snapshot"> & { snapshot: Snapshot | Summary };
-export type Manifest = {
+export type HistoryReport = Omit<Report, "snapshot"> & {
+  snapshot: Snapshot | Summary;
+  summaryState?: "pending" | "failed";
+  loadSummary?: () => Promise<void>;
+};
+type Registry = {
+  baseline?: string;
+  repository?: { id: string; name: string };
+  metadataStale?: boolean;
+  gaps?: { pr: number; branch: string; status: string; runId?: string }[];
+};
+export type Manifest = Registry & {
   schemaVersion: 1;
   mode: "verification" | "analysis";
   branches: {
+    id?: string;
+    generation?: number;
     name: string;
     status: "active" | "merged" | "deleted";
     demo?: boolean;
-    reports: {
+    reports: (ReportMetadata & {
       id: string;
       pr: number | null;
       title: string;
@@ -168,12 +246,14 @@ export type Manifest = {
       date: string;
       file: string;
       summaryFile?: string;
+      packed?: 1;
+      coverageBlocks?: Record<Provider, string>;
+      policy?: Policy;
       demoTemplate?: boolean;
-      changes?: Report["changes"];
-    }[];
+    })[];
   }[];
 };
-export type DataStore = {
+export type DataStore = Registry & {
   mode: Manifest["mode"];
   branches: { name: string; status: string; demo?: boolean; reports: HistoryReport[] }[];
   loadBranch?: (name: string) => Promise<HistoryReport[]>;
@@ -317,9 +397,13 @@ export type Def = {
   policy: string;
 };
 export const defs = metadata as Record<MetricKey, Def>;
-export function status(m: Point | undefined, key: MetricKey) {
+export function status(
+  m: Point | undefined,
+  key: MetricKey,
+  thresholds: Pick<Def, "target" | "warn" | "direction"> = defs[key],
+) {
   if (!m || m.status !== "measured" || m.value === null) return "neutral";
-  const c = defs[key];
+  const c = thresholds;
   if (c.target === undefined) return "neutral";
   return c.direction === "high"
     ? m.value >= c.target
@@ -355,10 +439,10 @@ export function num(x: number | null | undefined, key?: MetricKey) {
         : standardNumber
       ).format(x);
 }
-export const target = (key: MetricKey) =>
-  defs[key].target === undefined
+export const target = (key: MetricKey, c: Def = defs[key]) =>
+  c.target === undefined
     ? "고정 목표 없음"
-    : (defs[key].direction === "high" ? "≥ " : "≤ ") + num(defs[key].target, key) + defs[key].unit;
+    : (c.direction === "high" ? "≥ " : "≤ ") + num(c.target, key) + c.unit;
 export function displayValue(m: Point | undefined, k: MetricKey) {
   return m?.status === "measured"
     ? num(m.value, k) + defs[k].unit
@@ -407,11 +491,21 @@ export function validateSnapshot(x: unknown): Snapshot {
     !s.scopes.some((x) => x.id === "root")
   )
     throw Error("지원하지 않는 분석 결과 형식입니다.");
+  if (new Set(s.scopes.map((sc) => sc.id)).size !== s.scopes.length) throw Error("중복 분석 범위");
   for (const sc of s.scopes) {
     if (!support[sc.kind] || !support[sc.kind].every((k) => sc.metrics[k]))
       throw Error("분석 범위 지표 누락: " + sc.id);
-    for (const m of Object.values(sc.metrics))
-      if (m?.status === "measured" ? !Number.isFinite(m.value) : m?.value !== null || !m.reason)
+    for (const m of [
+      ...Object.values(sc.metrics),
+      ...Object.values(sc.coverage ?? {}).flatMap((units) => Object.values(units)),
+    ])
+      if (
+        m?.status === "measured"
+          ? !Number.isFinite(m.value)
+          : !["not_measured", "not_applicable"].includes(m?.status) ||
+            m?.value !== null ||
+            !m.reason
+      )
         throw Error("측정 상태와 값 불일치: " + sc.id);
   }
   return s;
@@ -424,6 +518,10 @@ export function compare(
   p: Provider,
   c: CoverageKind,
 ) {
+  if (active.gapBefore || active.orderUncertain || reference?.orderUncertain)
+    return { delta: null, reason: "측정 누락 또는 순서 미확인", changed: false };
+  if (reference?.summaryState || active.summaryState)
+    return { delta: null, reason: "이력 요약 미수신", changed: false };
   if (!reference) return { delta: null, reason: "이전 분석 없음", changed: false };
   const other = byHistory(reference.snapshot, current);
   if (!other)
@@ -438,33 +536,19 @@ export function compare(
     JSON.stringify([...(current.paths || [])].sort()) !==
     JSON.stringify([...(other.paths || [])].sort());
   if (a?.value == null || b?.value == null)
-    return { delta: null, reason: "비교 대상 미측정", changed };
-  const engine = (r: HistoryReport) => {
-    const versions =
-      (
-        r.snapshot.analysis.versions as {
-          dependencies?: Record<string, { version: string }>;
-        } | null
-      )?.dependencies || {};
-    return (
-      JSON.stringify(
-        Object.entries(versions)
-          .sort()
-          .map(([k, v]) => [k, v.version]),
-      ) +
-      "|" +
-      r.snapshot.analysis.sonarVersion +
-      "|" +
-      r.snapshot.analysis.scope +
-      "|" +
-      r.snapshot.analysis.measurementPolicy
-    );
-  };
-  if (
-    active.snapshot.schemaVersion !== reference.snapshot.schemaVersion ||
-    engine(active) !== engine(reference)
-  )
-    return { delta: null, reason: "분석 도구 또는 측정 범위 변경", changed };
+    return {
+      delta: null,
+      reason:
+        a?.status === "not_applicable" || b?.status === "not_applicable"
+          ? "비교 대상 해당 없음"
+          : "비교 대상 미측정",
+      changed,
+    };
+  const mismatch =
+    active.snapshot.schemaVersion !== reference.snapshot.schemaVersion
+      ? "보고서 형식 변경"
+      : incompatible(active.snapshot.analysis, reference.snapshot.analysis, key, p);
+  if (mismatch) return { delta: null, reason: mismatch, changed };
   return {
     delta: a.value - b.value,
     reason: changed ? "파일 구성 변경 · 집계값 비교" : "",
@@ -544,8 +628,7 @@ export function deltaLabel(key: MetricKey, delta: number | null, hasReference: b
       ? "변화 없음"
       : (delta > 0 ? "+" : "") + num(delta, key) + (defs[key].unit === "%" ? "%p" : defs[key].unit);
 }
-export function deltaTone(key: MetricKey, delta: number | null) {
-  const c = defs[key];
+export function deltaTone(key: MetricKey, delta: number | null, c: Def = defs[key]) {
   return delta === null || Math.abs(delta) < 1e-10 || c.target === undefined
     ? "neutral"
     : (c.direction === "high" ? delta > 0 : delta < 0)
@@ -623,12 +706,22 @@ export function historyPointState(
     m = metric(sc, k, p, c);
   const lifecycle =
     !scope.historyKey || !previous ? "" : !sc && prev ? "삭제" : sc && !prev ? "생성" : "";
-  const state = !sc
-    ? !scope.historyKey
-      ? "식별 불가"
-      : lifecycle === "삭제"
-        ? "삭제"
-        : kindLabel[scope.kind] + " 없음"
-    : displayValue(m, k);
-  return { r: report, sc, m, lifecycle, state };
+  const state = report.summaryState
+    ? report.summaryState === "failed"
+      ? "조회 실패"
+      : "불러오는 중"
+    : !sc
+      ? !scope.historyKey
+        ? "식별 불가"
+        : lifecycle === "삭제"
+          ? "삭제"
+          : kindLabel[scope.kind] + " 없음"
+      : displayValue(m, k);
+  return {
+    r: report,
+    sc,
+    m,
+    lifecycle: report.summaryState || previous?.summaryState ? "" : lifecycle,
+    state,
+  };
 }

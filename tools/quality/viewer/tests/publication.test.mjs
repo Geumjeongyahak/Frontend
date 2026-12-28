@@ -1,3 +1,4 @@
+import { gunzipSync } from "node:zlib";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -122,6 +123,30 @@ test("the staging script rejects sources and verification data, preserving origi
       JSON.parse(JSON.stringify(summarize(snapshot))),
     );
     assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")), snapshot);
+    const page = path.join(dir, "site");
+    const data = path.join(page, "data");
+    fs.mkdirSync(path.dirname(path.join(data, entry.file)), { recursive: true });
+    fs.writeFileSync(path.join(page, "index.html"), "");
+    fs.copyFileSync(index, path.join(data, "index.json"));
+    fs.copyFileSync(file, path.join(data, entry.file));
+    prepareHistory(data, true);
+    const unpack = (suffix) =>
+      JSON.parse(gunzipSync(fs.readFileSync(path.join(data, entry.file) + suffix + ".gz")));
+    const full = unpack("");
+    for (const provider of ["v8", "istanbul"]) {
+      const digest = JSON.parse(fs.readFileSync(path.join(data, "index.json"))).branches[0]
+        .reports[0].coverageBlocks[provider];
+      const units = JSON.parse(
+        gunzipSync(
+          fs.readFileSync(path.join(data, "units-" + provider + "-" + digest + ".json.gz")),
+        ),
+      );
+      assert.equal(units.digest, digest);
+      full.coverageDetails[provider] = units.details;
+    }
+    assert.deepEqual(full, snapshot);
+    assert.ok(!fs.existsSync(path.join(data, entry.file)));
+    assert.ok(fs.existsSync(file));
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

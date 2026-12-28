@@ -53,6 +53,8 @@ test("transparent hit area expands native scrollbar and mouse dragging is direct
   const chart = page.locator(".v1-chart");
   await expect
     .poll(async () => Number(await chart.locator(".v1-graph-trace").getAttribute("width")))
-    .toBe(await chart.evaluate((el) => el.viewBox.baseVal.width));
+    .toBe(
+      await chart.evaluate((el) => (el instanceof SVGSVGElement ? el.viewBox.baseVal.width : -1)),
+    );
   await page.screenshot({ path: "test-results/history-scrollbar-drag.png" });
 });

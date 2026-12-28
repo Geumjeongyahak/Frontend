@@ -1,4 +1,4 @@
-import type { Location, Snapshot } from "./model";
+import { snapshotIndex, type Location, type Snapshot } from "./model";
 
 export type Endpoint = {
   id: string;
@@ -10,7 +10,7 @@ export type Endpoint = {
 export type RelationEvidence = { from: Endpoint; to: Endpoint; location?: Location; kind: string };
 
 export function relationEndpoint(id: string, snapshot: Snapshot, fallbackPath?: string): Endpoint {
-  const fn = snapshot.functions.find((f) => f.id === id);
+  const fn = snapshotIndex(snapshot).functions.get(id);
   if (fn)
     return {
       id,
@@ -19,7 +19,7 @@ export function relationEndpoint(id: string, snapshot: Snapshot, fallbackPath?: 
       kind: "fn",
       declaration: fn.location,
     };
-  const cls = snapshot.classes.find((c) => c.id === id);
+  const cls = snapshotIndex(snapshot).classes.get(id);
   if (cls)
     return {
       id,

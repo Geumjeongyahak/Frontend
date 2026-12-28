@@ -6,14 +6,17 @@ type Group = { files: string[]; edges: Edge[] };
 type Point = { x: number; y: number };
 const filename = (path: string) => path.split("/").at(-1) || path;
 
+const groupCache = new WeakMap<Metric, { snapshot: Snapshot; groups: Group[] }>();
 export function cycleGroups(m: Metric | undefined, snapshot: Snapshot): Group[] {
   if (m?.status !== "measured" || !Array.isArray(m.inputs.groups)) return [];
+  const cached = groupCache.get(m);
+  if (cached?.snapshot === snapshot) return cached.groups;
   const links = (snapshot.graph.fileEdges || []).filter((e): e is Edge => {
     if (!e || typeof e !== "object") return false;
     const v = e as Partial<Edge>;
     return typeof v.from === "string" && typeof v.to === "string";
   });
-  return (m.inputs.groups as string[][]).map((files) => {
+  const groups = (m.inputs.groups as string[][]).map((files) => {
     const members = new Set(files);
     // Both endpoints must belong to this SCC. A single arrow represents a unique direct file pair,
     // while the evidence list retains the individual collected source locations.
@@ -26,6 +29,8 @@ export function cycleGroups(m: Metric | undefined, snapshot: Snapshot): Group[] 
     ];
     return { files, edges };
   });
+  groupCache.set(m, { snapshot, groups });
+  return groups;
 }
 
 const steps = [

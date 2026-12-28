@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
 const api = "http://127.0.0.1:18080/api/v1";
@@ -27,7 +29,22 @@ test("guest may sign in but cannot read students", async ({ request }) => {
   expect(students.status()).toBe(403);
 });
 
-test("admin login and classroom roster", async ({ page, context }) => {
+test("admin login and classroom roster", async ({
+  page,
+  context,
+  browserName,
+  browser,
+  locale,
+  timezoneId,
+  deviceScaleFactor,
+}, testInfo) => {
+  const digest = (png: Buffer) => createHash("sha256").update(png).digest("hex");
+  const screens: {
+    name: string;
+    actualSha256: string;
+    baselineSha256: string | null;
+    maxDiffPixelRatio: number | null;
+  }[] = [];
   await context.route("**/*", (route) => {
     const origin = new URL(route.request().url()).origin;
     return [site, new URL(api).origin].includes(origin) ? route.continue() : route.abort();
@@ -53,9 +70,17 @@ test("admin login and classroom roster", async ({ page, context }) => {
       ...settings,
       path: ".quality-results/browser/" + name + ".png",
     });
-    if (process.env.COMPARE_BASELINE === "1") {
-      expect.soft(actual).toMatchSnapshot(name + ".png", { maxDiffPixelRatio: 0.002 });
+    const compare = process.env.COMPARE_BASELINE === "1";
+    const maxDiffPixelRatio = 0.002;
+    if (compare) {
+      expect.soft(actual).toMatchSnapshot(name + ".png", { maxDiffPixelRatio });
     }
+    screens.push({
+      name,
+      actualSha256: digest(actual),
+      baselineSha256: compare ? digest(readFileSync(testInfo.snapshotPath(name + ".png"))) : null,
+      maxDiffPixelRatio: compare ? maxDiffPixelRatio : null,
+    });
   }
 
   await page.goto(site + "/admin/login");
@@ -77,4 +102,16 @@ test("admin login and classroom roster", async ({ page, context }) => {
   await page.getByRole("row").filter({ hasText: "테스트분반" }).click();
   await expect(page.getByText("테스트학생", { exact: true })).toBeVisible();
   await capture("classroom");
+  testInfo.annotations.push({
+    type: "quality-visual",
+    description: JSON.stringify({
+      browserName,
+      browserVersion: browser.version(),
+      viewport: page.viewportSize(),
+      locale,
+      timezoneId,
+      deviceScaleFactor,
+      screens,
+    }),
+  });
 });

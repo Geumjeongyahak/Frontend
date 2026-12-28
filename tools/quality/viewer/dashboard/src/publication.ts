@@ -14,14 +14,16 @@ export function checkManifest(manifest: Manifest, production: boolean) {
   for (const branch of manifest.branches) {
     if (
       !branch.name ||
-      branches.has(branch.name) ||
+      branches.has(branch.id ?? branch.name) ||
       !["active", "merged", "deleted"].includes(branch.status)
     )
       throw Error("브랜치 이름 또는 상태가 올바르지 않습니다.");
-    branches.add(branch.name);
+    branches.add(branch.id ?? branch.name);
     const ids = new Set<string>(),
       commits = new Set<string>();
     for (const report of branch.reports) {
+      if (report.packed !== undefined && report.packed !== 1)
+        throw Error("지원하지 않는 압축 형식");
       if (!report.id || ids.has(report.id) || !Number.isFinite(Date.parse(report.date)))
         throw Error("보고서 식별자 또는 날짜가 올바르지 않습니다.");
       ids.add(report.id);

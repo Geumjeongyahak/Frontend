@@ -335,7 +335,9 @@ test("compact graph has a dedicated target-label gutter and animates the line", 
   await expect(trace).toHaveAttribute("width", "0");
   await scroll.scrollIntoViewIfNeeded();
   await expect(trace).toHaveClass(/is-visible/);
-  const full = await chart.evaluate((el) => el.viewBox.baseVal.width);
+  const full = await chart.evaluate((el) =>
+    el instanceof SVGSVGElement ? el.viewBox.baseVal.width : -1,
+  );
   await page.waitForTimeout(220);
   const partial = Number(await trace.getAttribute("width"));
   expect(partial).toBeGreaterThan(0);

@@ -1,18 +1,15 @@
-import { useMemo, useState } from "react";
+import { useEvaluation } from "./Evaluation";
+import { useState } from "react";
 import {
   byHistory,
   compare,
-  defs,
   deltaLabel,
-  deltaTone,
   displayValue,
   metric,
   num,
   scopeName,
   scopePath,
-  status,
   statusLabel,
-  target,
   type CoverageKind,
   type Metric,
   type MetricKey,
@@ -23,12 +20,14 @@ import {
   type Scope,
   snapshotIndex,
 } from "./model";
-import { collectEvidence, type Evidence } from "./Evidence";
+import { collectEvidence, type Evidence } from "./evidence-data";
 import { cycleGroups, CycleGroupList } from "./Cycles";
 import { Icon } from "./ui";
 
 export function ThresholdRanges({ k }: { k: MetricKey }) {
+  const { defs } = useEvaluation();
   const c = defs[k];
+  if (c.unknown) return <p className="v1-no-target">당시 기준 미확인</p>;
   if (c.target === undefined)
     return (
       <p className="v1-no-target">
@@ -61,6 +60,7 @@ export function ThresholdRanges({ k }: { k: MetricKey }) {
 }
 
 function Gauge({ k, m }: { k: MetricKey; m: Metric | undefined }) {
+  const { defs, target } = useEvaluation();
   const c = defs[k],
     v = m?.value;
   if (v == null || c.target === undefined || c.target === 0 || c.warn === undefined) return null;
@@ -130,6 +130,7 @@ const relationKeys = [
 const fileKeys = ["dup", "unused", "typeErrors", "lint", "lintWarnings", "coverage", "fileLines"];
 type Rank = { scope: Scope; value?: number; key: MetricKey };
 function Rankings({ items, select }: { items: Rank[]; select: Props["select"] }) {
+  const { defs, status } = useEvaluation();
   const [limit, setLimit] = useState(10),
     max = Math.max(1, ...items.map((x) => Math.abs(x.value ?? 0)));
   return (
@@ -175,15 +176,12 @@ function Rankings({ items, select }: { items: Rank[]; select: Props["select"] })
   );
 }
 function Components({ report, scope, k, provider, coverage, select, open }: Props) {
+  const { status } = useEvaluation();
   const s = report.snapshot,
     m = metric(scope, k, provider, coverage),
     q = m?.inputs || {},
     paths = new Set(scope.paths || [scopePath(scope)]);
   const lookup = (id: string) => snapshotIndex(s).scopes.get(id);
-  const rows = useMemo(
-    () => collectEvidence(m, k, s, scope, provider, coverage),
-    [m, k, s, scope, provider, coverage],
-  );
   const [limit, setLimit] = useState(10);
   if (!m || m.status !== "measured")
     return <p className="help">{m?.reason || "측정 데이터 없음"}</p>;
@@ -285,7 +283,7 @@ function Components({ report, scope, k, provider, coverage, select, open }: Prop
       );
     const expected =
       scope.kind === "class"
-        ? s.classes.find((x) => x.id === scope.id)?.methods?.length || 0
+        ? snapshotIndex(s).classes.get(scope.id)?.methods?.length || 0
         : s.functions.filter((f) => paths.has(f.location.path)).length;
     return (
       <>
@@ -339,7 +337,7 @@ function Components({ report, scope, k, provider, coverage, select, open }: Prop
     );
   }
   if (relationKeys.includes(k)) {
-    const rels = rows.filter((r) => r.relation);
+    const rels = collectEvidence(m, k, s, scope, provider, coverage).filter((r) => r.relation);
     return rels.length ? (
       <>
         <div className="help">수집된 참조 관계 {rels.length}개</div>
@@ -380,6 +378,7 @@ function Components({ report, scope, k, provider, coverage, select, open }: Prop
 }
 export function Diagnostics(props: Props) {
   const { report, reference, baseline, latest, scope, k, provider, coverage } = props;
+  const { defs, status, target, deltaTone } = useEvaluation();
   const c = defs[k],
     m = metric(scope, k, provider, coverage),
     other = reference ? byHistory(reference.snapshot, scope) : undefined,
@@ -455,7 +454,9 @@ export function Diagnostics(props: Props) {
         <Gauge k={k} m={m} />
         <p className="metric-target">
           {c.target === undefined
-            ? "고정 임계값 없이 동일 범위의 변화량 비교"
+            ? c.unknown
+              ? target(k)
+              : "고정 임계값 없이 동일 범위의 변화량 비교"
             : "목표 " +
               target(k) +
               (c.warn === c.target || c.warn === undefined

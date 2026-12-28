@@ -1,7 +1,7 @@
 name: Browser verification
 on:
   pull_request:
-    branches: [dev, "chore/quality-infrastructure", "migration/**"]
+    branches: [dev, "chore/quality-dashboard-next", "chore/quality-infrastructure", "migration/**"]
   workflow_call:
     outputs:
       artifact:
@@ -81,7 +81,13 @@ jobs:
             bash scripts/browser-e2e.sh up
           fi
         working-directory: .browser-backend
-      - run: npx playwright test --config=tools/quality/browser/playwright.config.ts
+      - name: Run isolated browser tests and record checked-out revisions
+        run: |
+          set -euo pipefail
+          QUALITY_FE_COMMIT=$(git rev-parse HEAD)
+          QUALITY_BE_COMMIT=$(git -C .browser-backend rev-parse HEAD)
+          export QUALITY_FE_COMMIT QUALITY_BE_COMMIT
+          npx playwright test --config=tools/quality/browser/playwright.config.ts
       - if: always()
         run: bash scripts/browser-e2e.sh down
         working-directory: .browser-backend
