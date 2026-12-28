@@ -2,15 +2,38 @@ name: Publish quality history
 on:
   push:
     branches: [dev, "migration/**"]
+  create:
   delete:
+  # Only a hint to refresh GitHub metadata. Never check out or run code from a PR head.
+  pull_request_target:
+    branches: [dev, "migration/**"]
+    types: [edited, labeled, unlabeled, milestoned, demilestoned]
+  schedule:
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+    inputs:
+      republish:
+        description: Rebuild Pages from recorded history even when metadata is unchanged
+        type: boolean
+        default: false
+
 permissions:
   contents: read
   pull-requests: read
 
 jobs:
   identify:
-    if: github.event_name == 'push' || (github.event.ref_type == 'branch' && startsWith(github.event.ref, 'migration/'))
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.ref_type == 'branch' && startsWith(github.event.ref, 'migration/')) ||
+      (github.event_name == 'pull_request_target' && github.event.pull_request.merged == true) ||
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev')
     runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      pull-requests: read
+      contents: read
     outputs:
       event: ${{ steps.identity.outputs.event }}
     steps:
@@ -19,8 +42,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == delete ]]; then
-            echo "event=$(jq -c '{branch:.ref,deleted:true,date:(now|todate)}' "$GITHUB_EVENT_PATH")" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == delete || "$GITHUB_EVENT_NAME" == create ]]; then
+            # Stable across reruns. GH create/delete payloads lack a timestamp.
+            date=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+            echo "event=$(jq -c --arg date "$date" --arg kind "$GITHUB_EVENT_NAME" '{branch:.ref,deleted:($kind=="delete"),created:($kind=="create"),date:$date}' "$GITHUB_EVENT_PATH")" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$GITHUB_EVENT_NAME" != push ]]; then
+            echo 'event={"sync":true}' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           for attempt in 1 2 3; do
@@ -95,22 +124,39 @@ jobs:
 
   record:
     needs: [identify, measure]
-    if: always() && needs.identify.result == 'success' && needs.identify.outputs.event != '' && (github.event_name == 'delete' || needs.measure.result == 'success')
+    if: always() && !cancelled() && needs.identify.result == 'success' && needs.identify.outputs.event != ''
     runs-on: ubuntu-24.04
+    outputs:
+      changed: ${{ steps.write.outputs.changed }}
     permissions:
       contents: write
+      pull-requests: read
+      issues: read
+      actions: read
+      pages: read
     steps:
+      # Explicit trusted ref also on pull_request_target. Only Git metadata is
+      # inspected for previous commits; no fork code, scripts or PR artifacts run.
       - uses: actions/checkout@v4
         with:
           ref: dev
-      - if: github.event_name == 'push'
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - if: github.event_name == 'push' && needs.measure.result == 'success'
         uses: actions/download-artifact@v4
         with:
           artifact-ids: ${{ needs.measure.outputs.artifact }}
           merge-multiple: true
           path: .quality-results
-      - env:
+      - id: write
+        env:
           EVENT_JSON: ${{ needs.identify.outputs.event }}
+          MEASURE_RESULT: ${{ needs.measure.result }}
+          EDITED_PR: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           printf '%s' "$EVENT_JSON" > "$RUNNER_TEMP/event.json"
@@ -119,22 +165,42 @@ jobs:
           for attempt in 1 2 3 4 5; do
             dir="$RUNNER_TEMP/history-$attempt"
             if [[ -n "$(git ls-remote origin refs/heads/quality-history)" ]]; then
-              git fetch --depth=1 origin refs/heads/quality-history
+              git fetch origin refs/heads/quality-history
               git worktree add --detach "$dir" FETCH_HEAD
             else
               git worktree add --orphan -b "initial-history-$attempt" "$dir"
             fi
-            node tools/quality/scripts/history.cjs "$dir" "$RUNNER_TEMP/event.json"
+            case "$GITHUB_EVENT_NAME" in
+              push|create|delete) node tools/quality/scripts/history.cjs "$dir" "$RUNNER_TEMP/event.json" ;;
+            esac
+            node tools/quality/scripts/history-sync.cjs "$dir"
             git -C "$dir" add .
-            if git -C "$dir" diff --cached --quiet; then exit 0; fi
+            if git -C "$dir" diff --cached --quiet; then
+              # A previous run may have recorded data but failed before Pages deployment.
+              # The public revision marker lets the scheduled job repair only publication.
+              if [[ "$GITHUB_EVENT_NAME" == schedule && -f "$dir/index.json" ]]; then
+                site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
+                deployed=$(curl --proto '=https' -fsS --max-time 15 "${site%/}/data/history-revision.txt" || true)
+                if [[ "$deployed" != "$(git -C "$dir" rev-parse HEAD)" ]]; then
+                  echo "changed=true" >> "$GITHUB_OUTPUT"
+                fi
+              fi
+              exit 0
+            fi
             git -C "$dir" commit -m "Record quality event $GITHUB_RUN_ID"
-            if git -C "$dir" push origin HEAD:refs/heads/quality-history; then exit 0; fi
+            if git -C "$dir" push origin HEAD:refs/heads/quality-history; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             sleep "$attempt"
           done
           exit 1
 
   pages:
     needs: record
+    if: >-
+      always() && !cancelled() && needs.record.result == 'success' &&
+      (needs.record.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.republish))
     concurrency: quality-pages
     runs-on: ubuntu-24.04
     permissions:
@@ -164,7 +230,8 @@ jobs:
           dir=tools/quality/viewer/dist/data
           mkdir -p "$dir"
           cp -R reports/index.json reports/branches "$dir/"
-          node tools/quality/viewer/scripts/prepare-history.mjs "$dir"
+          node tools/quality/viewer/scripts/prepare-history.mjs "$dir" --compact
+          git -C reports rev-parse HEAD > "$dir/history-revision.txt"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: tools/quality/viewer/dist
