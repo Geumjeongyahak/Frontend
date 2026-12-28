@@ -1,3 +1,4 @@
+import { coverageUnits } from "./coverage-units";
 import {
   num,
   scopePath,
@@ -25,6 +26,7 @@ export function relationRow(s: Snapshot, e: Edge): Evidence {
   };
 }
 export type Evidence = {
+  unitId?: string;
   title: string;
   description: string;
   path?: string;
@@ -251,45 +253,14 @@ function buildEvidence(
     }
   }
   if (key === "coverage") {
-    for (const p of scopeFiles) {
-      const c = s.coverageDetails[provider]?.[p];
-      if (!c) continue;
-      const hits: Evidence[] = [];
-      const push = (start: number, end: number, name: string) =>
-        hits.push({
-          path: p,
-          title: name,
-          description:
-            "미실행 " +
-            (coverage === "branches"
-              ? "분기"
-              : coverage === "functions"
-                ? "함수"
-                : coverage === "statements"
-                  ? "구문"
-                  : "라인"),
-          startLine: start,
-          endLine: end,
-        });
-      if (coverage === "lines") {
-        const lines = new Map<number, number>();
-        for (const [id, l] of Object.entries(c.statementMap))
-          lines.set(l.start.line, Math.max(lines.get(l.start.line) || 0, c.s[id] || 0));
-        for (const [line, h] of lines) if (!h) push(line, line, basename(p));
+    // A line can contain multiple uncovered statements or branch arms. Their
+    // individual IDs, even for unlocated arms, must survive navigation.
+    for (const path of scopeFiles) {
+      for (const { hit, row } of coverageUnits(s, provider, coverage, path) ?? []) {
+        if (hit === 0) rows.push(row);
       }
-      if (coverage === "statements")
-        for (const [id, l] of Object.entries(c.statementMap))
-          if (!c.s[id]) push(l.start.line, l.end.line, basename(p));
-      if (coverage === "functions")
-        for (const [id, l] of Object.entries(c.fnMap))
-          if (!c.f[id]) push(l.loc.start.line, l.loc.end.line, l.name + "()");
-      if (coverage === "branches")
-        for (const [id, b] of Object.entries(c.branchMap))
-          b.locations.forEach((l, i) => {
-            if (!c.b[id]?.[i]) push(l.start.line, l.end.line, basename(p) + " · 분기 " + (i + 1));
-          });
-      rows.push(...hits);
     }
+    return rows;
   }
   return [
     ...new Map(

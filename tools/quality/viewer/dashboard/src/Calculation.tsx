@@ -1,7 +1,22 @@
 import { num, defs, type Metric, type MetricKey } from "./model";
 import { Formula } from "./ui";
 import { modularityTerms } from "./InputEvidence";
-export function actualCalculation(m: Metric, key: MetricKey) {
+function maximumInputs(m: Metric, key: MetricKey) {
+  if (key === "lcomMax")
+    return ((m.inputs.classes || []) as { groups: number }[]).map((x) => x.groups);
+  if (key === "ccMax" || key === "cogMax")
+    return ((m.inputs.values || []) as { value: number }[]).map((x) => x.value);
+  if (key === "nest")
+    return (m.evidence as { depth?: number }[]).flatMap((x) =>
+      typeof x.depth === "number" ? [x.depth] : [],
+    );
+  return [];
+}
+function maximumPreview(m: Metric, key: MetricKey) {
+  const values = maximumInputs(m, key).sort((a, b) => b - a);
+  return { top: values.slice(0, 16), total: values.length };
+}
+export function actualCalculation(m: Metric, key: MetricKey, preview = maximumPreview(m, key)) {
   const q = m.inputs as Record<string, any>;
   const n = m.value;
   if (n === null) return null;
@@ -30,24 +45,11 @@ export function actualCalculation(m: Metric, key: MetricKey) {
       ") = " +
       f(n)
     );
-  if (key === "ccMax" || key === "cogMax")
+  if (preview.total)
     return (
       "max(" +
-      ((q.values || []) as { value: number }[])
-        .slice(0, 20)
-        .map((v) => v.value)
-        .join(", ") +
-      ((q.values || []).length > 20 ? ", …" : "") +
-      ") = " +
-      f(n)
-    );
-  if (key === "lcomMax")
-    return (
-      "max(" +
-      ((q.classes || []) as { groups: number }[])
-        .slice(0, 20)
-        .map((v) => v.groups)
-        .join(", ") +
+      preview.top.join(", ") +
+      (preview.total > preview.top.length ? ", …" : "") +
       ") = " +
       f(n)
     );
@@ -64,6 +66,7 @@ export function Calculation({ m, k }: { m: Metric; k: MetricKey }) {
     frac = (a: unknown, b: unknown) => "\\frac{" + a + "}{" + b + "}",
     sum = (values: number[]) =>
       values.length ? values.slice(0, 16).join("+") + (values.length > 16 ? "+\\cdots" : "") : "0";
+  const preview = maximumPreview(m, k);
   let tex = box,
     note = "";
   if (k === "coverage") tex = frac(q.covered, q.total) + "\\times 100\\% = " + box;
@@ -84,23 +87,18 @@ export function Calculation({ m, k }: { m: Metric; k: MetricKey }) {
       frac(q.incoming + "+" + q.outgoing, q.internal + "+" + q.incoming + "+" + q.outgoing) +
       "\\approx " +
       box;
-  else if (k === "ccMax" || k === "cogMax" || k === "lcomMax") {
-    const values =
-      k === "lcomMax"
-        ? ((q.classes || []) as { groups: number }[]).map((x) => x.groups)
-        : ((q.values || []) as { value: number }[]).map((x) => x.value);
-    values.sort((a, b) => b - a);
+  else if (preview.total) {
+    const omitted = preview.total > preview.top.length;
     tex =
-      "\\max\\left(" +
-      values.slice(0, 16).join(",\\,") +
-      (values.length > 16 ? ",\\ldots" : "") +
-      "\\right) = " +
-      box;
-    if (values.length > 16)
+      "\\max\\left(" + preview.top.join(",\\,") + (omitted ? ",\\ldots" : "") + "\\right) = " + box;
+    if (omitted)
       note =
         "전체 " +
-        values.length +
-        "개 입력 중 상위 16개를 표시합니다. 전체 입력값은 변수별 근거에서 확인할 수 있습니다.";
+        preview.total +
+        "개 입력 중 상위 " +
+        preview.top.length +
+        "개를 표시합니다. 전체 입력값은 변수별 근거에서 확인할 수 있습니다.";
+    if (k === "nest") note += " AST에서 측정한 최대 제어 구조 중첩 깊이입니다.";
   } else if (k === "unused") {
     const list = m.evidence as { kind: string }[];
     tex =
@@ -147,12 +145,6 @@ export function Calculation({ m, k }: { m: Metric; k: MetricKey }) {
         "그래프 분석이 반환한 값입니다. 군집별 중간값을 검증할 수 없는 경우 직접 대입하지 않습니다.";
     }
   } else if (k === "nest") {
-    const ds = (m.evidence as { depth?: number }[]).flatMap((x) =>
-      typeof x.depth === "number" ? [x.depth] : [],
-    );
-    tex = ds.length
-      ? "\\max(" + ds.slice(0, 16).join(",") + (ds.length > 16 ? ",\\ldots" : "") + ") = " + box
-      : box;
     note = "AST에서 측정한 최대 제어 구조 중첩 깊이입니다.";
   } else if (k === "lcom4" || k === "methodCount" || /fanin|fanout/i.test(k)) {
     tex =
@@ -172,7 +164,7 @@ export function Calculation({ m, k }: { m: Metric; k: MetricKey }) {
       <div className="v1-numeric-math">
         <Formula tex={tex} />
       </div>
-      <span className="v1-sr-only">{actualCalculation(m, k)}</span>
+      <span className="v1-sr-only">{actualCalculation(m, k, preview)}</span>
       {note && <p className="v1-calculation-note">{note}</p>}
     </>
   );

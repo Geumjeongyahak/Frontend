@@ -13,6 +13,8 @@ import {
   type CoverageKind,
   snapshotIndex,
 } from "./model";
+import { coverageUnits } from "./coverage-units";
+export { coverageUnits } from "./coverage-units";
 import { Icon, Formula } from "./ui";
 import { relationRow, basename, type Evidence, type Edge } from "./evidence-data";
 
@@ -52,41 +54,6 @@ export function modularityTerms(m: Metric) {
       incoming = edges.filter((e) => ids.has(e.to)).length;
     return { i, files, inside, out, incoming, term: inside / n - (out * incoming) / (n * n) };
   });
-}
-export function coverageUnits(s: Snapshot, p: Provider, k: CoverageKind, path: string) {
-  const data = s.coverageDetails[p]?.[path];
-  if (!data) return null;
-  const units: { hit: number; row: Evidence }[] = [];
-  const add = (hit: number, startLine: number, endLine: number, title: string) =>
-    units.push({
-      hit,
-      row: {
-        title,
-        path,
-        startLine,
-        endLine,
-        description: hit > 0 ? "실행 " + num(hit) + "회" : "미실행",
-      },
-    });
-  if (k === "lines") {
-    const lines = new Map<number, number>();
-    for (const [id, l] of Object.entries(data.statementMap))
-      lines.set(l.start.line, Math.max(lines.get(l.start.line) || 0, data.s[id] || 0));
-    for (const [line, hit] of [...lines].sort((a, b) => a[0] - b[0]))
-      add(hit, line, line, "라인 " + line);
-  }
-  if (k === "statements")
-    for (const [id, l] of Object.entries(data.statementMap))
-      add(data.s[id] || 0, l.start.line, l.end.line, "구문 " + id);
-  if (k === "functions")
-    for (const [id, l] of Object.entries(data.fnMap))
-      add(data.f[id] || 0, l.loc.start.line, l.loc.end.line, l.name + "()");
-  if (k === "branches")
-    for (const [id, b] of Object.entries(data.branchMap))
-      b.locations.forEach((l, i) =>
-        add(data.b[id]?.[i] || 0, l.start.line, l.end.line, "분기 " + id + " · " + (i + 1)),
-      );
-  return units;
 }
 export function buildVariables(
   m: Metric | undefined,

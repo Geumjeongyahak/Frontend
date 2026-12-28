@@ -1,7 +1,8 @@
+import { coverageSummary } from "./coverage-units";
+import { cognitiveIssues } from "./cognitive-issues";
 import { useMemo, useState } from "react";
 import {
   scopeName,
-  scopePath,
   type Snapshot,
   type Scope,
   type MetricKey,
@@ -103,7 +104,11 @@ function EvidenceRows({ rows, open }: { rows: Evidence[]; open: (e: Evidence) =>
               <span className="ev-entry-text">
                 <span className="ev-entry-title">{r.title}</span>
                 <span className="ev-entry-sub">
-                  {[r.path, rangeLabel(r.startLine, r.endLine) || "파일 단위", r.description]
+                  {[
+                    r.path,
+                    rangeLabel(r.startLine, r.endLine) || (r.unitId ? "위치 미확인" : "파일 단위"),
+                    r.description,
+                  ]
                     .filter(Boolean)
                     .join(" · ")}
                 </span>
@@ -120,7 +125,7 @@ function EvidenceRows({ rows, open }: { rows: Evidence[]; open: (e: Evidence) =>
             <button
               type="button"
               className="ev-entry ev-entry-action v1-evidence-row-action"
-              aria-label={r.title + " 코드 근거 보기"}
+              aria-label={(r.unitId ? r.path + " · " : "") + r.title + " 코드 근거 보기"}
               title="코드 근거 보기"
               key={i}
               onClick={() => open(r)}
@@ -173,18 +178,14 @@ export function EvidencePanel({
   );
   const cycles = keyName === "cycles" ? cycleGroups(m, snapshot) : [];
 
-  const sonarIssues =
-    keyName === "cog" || keyName === "cogMax"
-      ? snapshot.issues.sonar.filter(
-          (i) =>
-            i.rule === "typescript:S3776" &&
-            i.textRange &&
-            (scope.paths || [scopePath(scope)]).some((p) => i.component.endsWith(":" + p)) &&
-            (scope.kind !== "fn" ||
-              (i.textRange.startLine >= (scope.location?.startLine || 0) &&
-                i.textRange.startLine <= (scope.location?.endLine || Infinity))),
-        )
-      : [];
+  const sonarIssues = useMemo(
+    () => (keyName === "cog" || keyName === "cogMax" ? cognitiveIssues(snapshot, scope) : []),
+    [keyName, snapshot, scope],
+  );
+  const heading = useMemo(
+    () => (keyName === "coverage" ? coverageSummary(rows) : rows.length + "개"),
+    [keyName, rows],
+  );
   return (
     <>
       <Section title={keyName === "cycles" ? "탐색에 사용된 데이터" : "계산에 사용된 입력값"}>
@@ -207,7 +208,7 @@ export function EvidencePanel({
         {rows.length > 0 && (
           <div className="v1-evidence-list">
             <h4>
-              근거 위치 <small>{rows.length}개</small>
+              근거 위치 <small>{heading}</small>
             </h4>
             <EvidenceRows rows={rows} open={open} />
           </div>
@@ -225,7 +226,7 @@ export function EvidencePanel({
                 {i.flows
                   ?.flatMap((f) => f.locations || [])
                   .map((l, k) => {
-                    const path = i.component.slice(i.component.indexOf(":") + 1);
+                    const path = i.component.slice(i.component.lastIndexOf(":") + 1);
                     return (
                       <button
                         className="v1-flow-row"
