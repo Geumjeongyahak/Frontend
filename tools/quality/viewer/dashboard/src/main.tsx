@@ -1,23 +1,18 @@
-import { toolVersions } from "./policy";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import {toolVersions} from "./policy";
+import { ScopeSummary } from "./ScopeSummary";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { fullReport, initialBranch, publishedStore } from "./history-data";
+import { publishedStore } from "./history-data";
 import { checkManifest } from "./publication";
 import {
   type DataStore,
   type Manifest,
   type Report,
-  type HistoryReport,
   type Scope,
   type MetricKey,
   type Provider,
   type CoverageKind,
   defs,
-  groups,
-  metricKeys,
-  support,
-  kindLabel,
-  kinds,
   coverageLabel,
   coverageKinds,
   metric,
@@ -25,109 +20,25 @@ import {
   target,
   status,
   statusLabel,
-  scopeName,
-  scopePath,
   displayValue,
-  createTree,
-  compare,
   dateLabel,
   validateSnapshot,
   reportLabel,
-  byHistory,
-  fileLines,
-  deltaLabel,
-  deltaTone,
-  scopeNavigation,
-  firstMetric,
-  relatedMetric,
 } from "./model";
-import { Icon, Badge, Back, Formula, Section } from "./ui";
+import { Icon, Badge, Back, Section } from "./ui";
 import { Explorer } from "./Explorer";
 import { History } from "./History";
 import { EvidencePanel, SourcePage, type Evidence } from "./Evidence";
-import { CycleProcedure } from "./Cycles";
-import { Diagnostics, ThresholdRanges } from "./Diagnostics";
+
+import { Diagnostics } from "./Diagnostics";
 import "katex/dist/katex.min.css";
 import "./legacy.css";
 import "./style.css";
-// Match the original HTML's deterministic easing rather than browser-dependent smooth scrolling.
-const scrollAnimations = new WeakMap<HTMLElement, () => void>();
-function scrollPaneTo(pane: HTMLElement | null, top: number) {
-  if (!pane) return;
-  scrollAnimations.get(pane)?.();
-  const end = Math.max(0, Math.min(top, pane.scrollHeight - pane.clientHeight)),
-    start = pane.scrollTop,
-    distance = end - start;
-  if (Math.abs(distance) < 0.5) {
-    pane.scrollTop = end;
-    return;
-  }
-  const duration = Math.max(320, Math.min(700, 250 + Math.sqrt(Math.abs(distance)) * 10));
-  const interruptions = ["wheel", "touchstart", "pointerdown", "keydown"],
-    previous = pane.style.scrollBehavior;
-  pane.style.scrollBehavior = "auto";
-  let frame = 0,
-    started: number | null = null,
-    stopped = false;
-  const stop = () => {
-    if (stopped) return;
-    stopped = true;
-    cancelAnimationFrame(frame);
-    pane.style.scrollBehavior = previous;
-    for (const event of interruptions) pane.removeEventListener(event, stop);
-    if (scrollAnimations.get(pane) === stop) scrollAnimations.delete(pane);
-  };
-  const step = (now: number) => {
-    if (stopped || !pane.isConnected) {
-      stop();
-      return;
-    }
-    if (started === null) started = now;
-    const t = Math.min(1, (now - started) / duration),
-      eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    pane.scrollTop = start + distance * eased;
-    if (t < 1) frame = requestAnimationFrame(step);
-    else stop();
-  };
-  scrollAnimations.set(pane, stop);
-  for (const event of interruptions) pane.addEventListener(event, stop, { passive: true });
-  frame = requestAnimationFrame(step);
-}
-function MetricFormula({ k }: { k: MetricKey }) {
-  const def = defs[k];
-  const formula = (
-    <>
-      <div className="v1-formula">
-        {def.formula.map((tex, i) => (
-          <Formula key={i} tex={tex} />
-        ))}
-      </div>
-      <div className="v1-formula-defs formula-defs" aria-label="수식 변수 설명">
-        {def.variables.map(([tex, description]) => (
-          <div className="formula-def" key={tex}>
-            <span className="formula-def-symbol">
-              <Formula tex={tex} block={false} />
-            </span>
-            <span className="formula-def-text">{description}</span>
-          </div>
-        ))}
-      </div>
-    </>
-  );
-  return k === "cycles" ? (
-    <>
-      <CycleProcedure />
-      <details className="v1-cycle-definition">
-        <summary>
-          수학적 정의 <Icon name="down" />
-        </summary>
-        {formula}
-      </details>
-    </>
-  ) : (
-    formula
-  );
-}
+
+import { MetricCards } from "./MetricCards";
+import { MetricFormula, MetricReference, Impact, Policy, Matrix, Reference } from "./MetricGuide";
+import { useReportNavigation } from "./useReportNavigation";
+import { scrollAnimations, scrollPaneTo } from "./scroll";
 const analysisLimitTranslations: Record<string, string> = {
   "Static calls/classes are lower bounds, not runtime call graph":
     "함수 호출 및 클래스 참조는 정적 분석으로 확인된 관계만 집계합니다. 실행 중에 발생하는 모든 관계를 나타내지는 않습니다.",
@@ -140,178 +51,6 @@ const analysisLimitTranslations: Record<string, string> = {
   "Validation fixture is not production history":
     "검증용 소스의 검사 결과이며 운영 프로젝트의 품질 이력이 아닙니다.",
 };
-const toolDisplay: Record<string, string> = {
-  "dependency-cruiser + graph calculation": "dependency-cruiser · 그래프 계산",
-  "source physical lines": "소스 코드 물리적 줄 수",
-  "TypeScript AST control nesting": "TypeScript AST · 제어 구조 중첩",
-  "TypeScript static calls": "TypeScript · 정적 함수 호출",
-  "TypeScript static class references": "TypeScript · 정적 클래스 참조",
-};
-function MetricReference({ k, tool }: { k: MetricKey; tool?: string }) {
-  const c = defs[k];
-  return (
-    <div className="v1-reference">
-      <h4>측정 정의 및 출처</h4>
-      {tool && (
-        <p className="v1-measure-tool">
-          <b>측정 도구</b> · {toolDisplay[tool] || tool}
-        </p>
-      )}
-      <p>{c.definition}</p>
-      {c.links.map(([label, url]) => (
-        <a key={url} href={url} target="_blank" rel="noreferrer">
-          {label} ↗
-        </a>
-      ))}
-    </div>
-  );
-}
-function Impact({ k }: { k: MetricKey }) {
-  const c = defs[k],
-    neutral = c.target === undefined;
-  return (
-    <div className={"v1-impact" + (neutral ? " neutral" : "")}>
-      <h4>{neutral ? "해석 및 잠재 영향" : "품질 저하 시 영향"}</h4>
-      <p>{c.impact}</p>
-    </div>
-  );
-}
-function Policy({ k }: { k: MetricKey }) {
-  const c = defs[k];
-  return (
-    <Section title="품질 판정 기준">
-      <div className="v1-policy">
-        <b>{c.target === undefined ? "고정 목표 없음" : "권장 목표 " + target(k)}</b>
-        <span>{c.policy}</span>
-      </div>
-      <ThresholdRanges k={k} />
-      <div className="v1-reference v1-threshold-reference">
-        <h4>목표치 근거 및 출처</h4>
-        <p>{c.threshold}</p>
-        {c.thresholdLinks.map(([label, url]) => (
-          <a key={url} href={url} rel="noreferrer" target="_blank">
-            {label} ↗
-          </a>
-        ))}
-      </div>
-    </Section>
-  );
-}
-function Definition({ k }: { k: MetricKey }) {
-  const c = defs[k];
-  return (
-    <>
-      <div className="matrix-ref-scope">
-        제공 범위{" "}
-        {kinds
-          .filter((t) => support[t].includes(k))
-          .map((t) => (
-            <span key={t}>{kindLabel[t]}</span>
-          ))}
-      </div>
-      <Section title="지표 개념">
-        <p>{c.meaning}</p>
-        <Impact k={k} />
-      </Section>
-      <Section title={k === "cycles" ? "측정 방식" : "계산 공식"}>
-        <MetricFormula k={k} />
-        <MetricReference k={k} />
-      </Section>
-      <Policy k={k} />
-    </>
-  );
-}
-function Matrix({
-  kind,
-  onBack,
-  onInfo,
-}: {
-  kind: Scope["kind"];
-  onBack: () => void;
-  onInfo: (k: MetricKey) => void;
-}) {
-  return (
-    <div className="v1-fullpage">
-      <header className="v1-page-header">
-        <Back onClick={onBack} />
-        <h1>범위별 제공 지표</h1>
-        <p>현재 선택 범위가 강조됩니다. 지표는 선택 범위에 맞게 자동으로 바뀝니다.</p>
-      </header>
-      <main className="v1-page-content">
-        <div className="v1-matrix-legend">
-          <span className="good">✓ 제공</span> <span>— 지원하지 않음</span>
-          <span>지원하더라도 데이터가 없으면 미측정 표시</span>
-        </div>
-        <table className="v1-matrix">
-          <thead>
-            <tr>
-              <th>
-                전체 제공 지표{" "}
-                <strong>
-                  총 {metricKeys.length}
-                  <small>개</small>
-                </strong>
-              </th>
-              {kinds.map((t) => (
-                <th className={kind === t ? "active-column" : ""} key={t}>
-                  {kindLabel[t]}
-                  <strong>
-                    {support[t].length}
-                    <small>개</small>
-                  </strong>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {groups.map((g) => (
-              <React.Fragment key={g.name}>
-                <tr className="v1-matrix-group">
-                  <td colSpan={6}>{g.name}</td>
-                </tr>
-                {g.keys.map((k) => (
-                  <tr key={k}>
-                    <td>
-                      {defs[k].label}
-                      <button
-                        className="v1-info"
-                        data-info-metric={k}
-                        aria-label={defs[k].label + " 지표 설명"}
-                        onClick={() => onInfo(k)}
-                      >
-                        <Icon name="info" />
-                      </button>
-                      {k === "coverage" && <small>라인 · 구문 · 함수 · 분기</small>}
-                    </td>
-                    {kinds.map((t) => (
-                      <td key={t} className={kind === t ? "active-column" : ""}>
-                        {support[t].includes(k) ? <span className="good">✓</span> : "—"}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </React.Fragment>
-            ))}
-          </tbody>
-        </table>
-      </main>
-    </div>
-  );
-}
-function Reference({ k, onBack }: { k: MetricKey; onBack: () => void }) {
-  return (
-    <div className="v1-fullpage">
-      <header className="v1-page-header">
-        <Back onClick={onBack} />
-        <h1>{defs[k].label}</h1>
-        <p>지표 설명 및 기준</p>
-      </header>
-      <main className="v1-page-content">
-        <Definition k={k} />
-      </main>
-    </div>
-  );
-}
 function Toolbar({
   store,
   branch,
@@ -460,21 +199,45 @@ function RunInfo({ report, onBack }: { report: Report; onBack: () => void }) {
 type Screen =
   | { type: "matrix" }
   | { type: "reference"; key: MetricKey; from: "matrix" | "main" }
-  | { type: "source"; evidence: Evidence }
+  | {
+      type: "source";
+      evidence: Evidence;
+      report: Report;
+      scope: Scope;
+      key: MetricKey;
+      provider: Provider;
+      coverage: CoverageKind;
+    }
   | { type: "run" }
   | null;
 export function Dashboard({ store }: { store: DataStore }) {
-  const [currentBranch, setCurrentBranch] = useState(() => initialBranch(store));
-  const branch = currentBranch.name;
-  const [loadMessage, setLoadMessage] = useState("");
-  const loading = useRef(false);
-  const [view, setView] = useState(() => fullReport(currentBranch.reports.at(-1)!)),
-    [selectedId, setSelectedId] = useState("root"),
-    [currentKey, setCurrentKey] = useState<MetricKey>(() => firstMetric("root")),
-    [provider, setProvider] = useState<Provider>("v8"),
+  const main = useRef<HTMLElement>(null),
+    detail = useRef<HTMLElement>(null),
+    cards = useRef<HTMLDivElement>(null);
+
+  const {
+    currentBranch,
+    branch,
+    loadMessage,
+    view,
+    snapshot,
+    scope,
+    key,
+    tree,
+    expanded,
+    search,
+    setSearch,
+    select,
+    toggleTree,
+    collapse,
+    fallback,
+    chooseMetric,
+    cancelNavigation,
+    openReport,
+    switchBranch,
+  } = useReportNavigation(store, main);
+  const [provider, setProvider] = useState<Provider>("v8"),
     [coverage, setCoverage] = useState<CoverageKind>("lines"),
-    [expanded, setExpanded] = useState(new Set(["root", "dir:src"])),
-    [search, setSearch] = useState(""),
     [screen, setScreen] = useState<Screen>(null),
     [scrolled, setScrolled] = useState(false),
     [baselines, setBaselines] = useState<Record<string, string | null>>(() => {
@@ -484,11 +247,6 @@ export function Dashboard({ store }: { store: DataStore }) {
         return {};
       }
     });
-  const snapshot = view.snapshot;
-  const scope =
-    snapshot.scopes.find((s) => s.id === selectedId) ||
-    snapshot.scopes.find((s) => s.id === "root")!;
-  const key = support[scope.kind].includes(currentKey) ? currentKey : firstMetric(scope.kind);
   const m = metric(scope, key, provider, coverage);
   const def = defs[key];
   const baseline = currentBranch.reports.some((r) => r.id === baselines[branch])
@@ -497,12 +255,8 @@ export function Dashboard({ store }: { store: DataStore }) {
   const previous = baseline
     ? currentBranch.reports.find((r) => r.id === baseline)
     : currentBranch.reports[currentBranch.reports.findIndex((r) => r.id === view.id) - 1];
-  const main = useRef<HTMLElement>(null),
-    detail = useRef<HTMLElement>(null),
-    cards = useRef<HTMLDivElement>(null);
   const sourceReturn = useRef<{ top: number; focus: HTMLElement | null } | null>(null);
   const matrixReturn = useRef<{ top: number; key: MetricKey } | null>(null);
-  const [fallback, setFallback] = useState("");
   const st = status(m, key);
   const setBaseline = (id: string | null) => {
     setBaselines((old) => {
@@ -513,125 +267,7 @@ export function Dashboard({ store }: { store: DataStore }) {
       return next;
     });
   };
-  const tree = useMemo(() => createTree(snapshot), [snapshot]);
-  function collapseBranch(next: Set<string>, id: string) {
-    next.delete(id);
-    for (const child of tree.children.get(id) || []) collapseBranch(next, child.id);
-  }
-  function expandOneLevel(next: Set<string>, id: string) {
-    if (next.has(id) || !tree.children.get(id)?.length) return;
-    for (const child of tree.children.get(id) || []) collapseBranch(next, child.id);
-    next.add(id);
-  }
-  function toggleBranch(next: Set<string>, id: string) {
-    if (next.has(id)) collapseBranch(next, id);
-    else expandOneLevel(next, id);
-  }
-  function toggleTree(id: string) {
-    setExpanded((old) => {
-      const next = new Set(old);
-      toggleBranch(next, id);
-      return next;
-    });
-  }
-  function select(s: Scope, fromTree = false) {
-    const searching = !!search.trim();
-    if (searching) setSearch("");
-    setExpanded((old) => {
-      const next = new Set(old);
-      let parent = tree.parents.get(s.id);
-      while (parent) {
-        next.add(parent);
-        parent = tree.parents.get(parent);
-      }
-      if (fromTree && !searching) toggleBranch(next, s.id);
-      else expandOneLevel(next, s.id);
-      return next;
-    });
-    if (fromTree && !searching && s.id === selectedId) return;
-    setSelectedId(s.id);
-    setFallback("");
-    setCurrentKey((k) => (fromTree ? firstMetric(s.kind) : relatedMetric(k, s.kind)));
-    scrollPaneTo(main.current, 0);
-  }
-  const latestSelection = useRef<{
-    scope: Scope;
-    snapshot: Report["snapshot"];
-    key: MetricKey;
-    expanded: Set<string>;
-  } | null>(null);
-  const restoreScope = (
-    r: Report,
-    request: Scope,
-    oldSnapshot: Report["snapshot"],
-    oldExpanded: Set<string>,
-    preferred: MetricKey,
-  ) => {
-    const next = scopeNavigation(request, oldSnapshot, r.snapshot, oldExpanded, preferred);
-    setView(r);
-    setSelectedId(next.scope.id);
-    setCurrentKey(next.key);
-    setExpanded(next.expanded);
-    setSearch("");
-    setFallback(next.fallback);
-    scrollPaneTo(main.current, 0);
-  };
-  async function navigate<T>(load: () => Promise<T>, apply: (value: T) => void) {
-    if (loading.current) return;
-    loading.current = true;
-    setLoadMessage("분석 결과를 불러오는 중…");
-    try {
-      const value = await load();
-      apply(value);
-      setLoadMessage("");
-    } catch (e) {
-      setLoadMessage(e instanceof Error ? e.message : "분석을 불러올 수 없습니다.");
-    } finally {
-      loading.current = false;
-    }
-  }
-  function openReport(entry: HistoryReport) {
-    if (store.loadReport) return navigate(() => store.loadReport!(entry), showReport);
-    showReport(fullReport(entry));
-  }
-  function showReport(r: Report) {
-    const latest = currentBranch.reports.at(-1)!;
-    if (view.id === latest.id && r.id !== latest.id)
-      latestSelection.current = { scope, snapshot, key, expanded: new Set(expanded) };
-    const saved = r.id === latest.id ? latestSelection.current : null;
-    restoreScope(
-      r,
-      saved?.scope || scope,
-      saved?.snapshot || snapshot,
-      saved?.expanded || expanded,
-      saved?.key || key,
-    );
-    if (r.id === latest.id) latestSelection.current = null;
-  }
-  function switchBranch(b: string) {
-    if (b === branch) return;
-    const next = store.branches.find((x) => x.name === b)!;
-    if (store.loadBranch)
-      return navigate(
-        () => store.loadBranch!(b),
-        (reports) => showBranch({ ...next, reports }),
-      );
-    showBranch(next);
-  }
-  function showBranch(next: DataStore["branches"][number]) {
-    const b = next.name;
-    setCurrentBranch(next);
-    latestSelection.current = null;
-    try {
-      localStorage.setItem("quality-v1-branch-" + (next.demo ? "demo" : "actual"), b);
-      const url = new URL(location.href);
-      if (next.demo) url.searchParams.set("demo", "1");
-      else url.searchParams.delete("demo");
-      window.history.replaceState(null, "", url);
-    } catch {}
-    restoreScope(fullReport(next.reports.at(-1)!), scope, snapshot, expanded, key);
-  }
-  const closeScreen = () => {
+  const closeScreen = useCallback(() => {
     if (screen?.type === "reference" && screen.from === "matrix") {
       setScreen({ type: "matrix" });
       requestAnimationFrame(() => {
@@ -656,8 +292,9 @@ export function Dashboard({ store }: { store: DataStore }) {
         sourceReturn.current = null;
       }
     });
-  };
+  }, [screen]);
   const openOverlay = (next: Screen) => {
+    cancelNavigation();
     if (main.current) scrollAnimations.get(main.current)?.();
     sourceReturn.current = {
       top: main.current?.scrollTop || 0,
@@ -675,8 +312,9 @@ export function Dashboard({ store }: { store: DataStore }) {
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [screen]);
-  const openEvidence = (e: Evidence) => openOverlay({ type: "source", evidence: e });
+  }, [screen, closeScreen]);
+  const openEvidence = (e: Evidence) =>
+    openOverlay({ type: "source", evidence: e, report: view, scope, key, provider, coverage });
   const scrollTo = (el: HTMLElement | null) => {
     const pane = main.current;
     if (pane && el)
@@ -686,38 +324,9 @@ export function Dashboard({ store }: { store: DataStore }) {
       );
   };
   const metricSelect = (k: MetricKey) => {
-    setCurrentKey(k);
+    chooseMetric(k);
     requestAnimationFrame(() => scrollTo(detail.current));
   };
-  const statuses = support[scope.kind].map((k) => status(metric(scope, k, provider, coverage), k));
-  const scopeStatus = statuses.includes("bad")
-    ? "bad"
-    : statuses.includes("warn")
-      ? "warn"
-      : statuses.includes("good")
-        ? "good"
-        : "neutral";
-  const scMetrics = support[scope.kind].map((k) => metric(scope, k, provider, coverage));
-  const scopeFiles = new Set(scope.paths || [scopePath(scope)]);
-  const fns = snapshot.functions.filter((f) => scopeFiles.has(f.location.path));
-  const sourceLines = useMemo(() => {
-    const fileIndex = new Map(snapshot.files.map((f) => [f.path, f]));
-    let total = 0;
-    for (const path of scope.paths || [scopePath(scope)]) {
-      const f = fileIndex.get(path),
-        lines = f && fileLines(f);
-      if (lines === undefined) return null;
-      total += lines;
-    }
-    return total;
-  }, [snapshot, scope]);
-  const methods = snapshot.classes.find((c) => c.id === scope.id)?.methods || [],
-    methodLines = methods.map(
-      (id) => snapshot.scopes.find((s) => s.id === id)?.metrics.lines?.value,
-    ),
-    classLines = methodLines.every((n) => typeof n === "number")
-      ? methodLines.reduce<number>((a, b) => a + (b || 0), 0)
-      : null;
   const failed = Object.values(snapshot.analysis.tools).filter(
     (t) => t.status !== "success",
   ).length;
@@ -739,6 +348,7 @@ export function Dashboard({ store }: { store: DataStore }) {
         )}
         <div className="layout">
           <Explorer
+            tree={tree}
             snapshot={snapshot}
             selected={scope}
             expanded={expanded}
@@ -746,14 +356,7 @@ export function Dashboard({ store }: { store: DataStore }) {
             setSearch={setSearch}
             select={(s) => select(s, true)}
             toggle={toggleTree}
-            collapse={() => {
-              setExpanded(new Set());
-              setSelectedId("root");
-              setCurrentKey(firstMetric("root"));
-              setSearch("");
-              setFallback("");
-              scrollPaneTo(main.current, 0);
-            }}
+            collapse={collapse}
             provider={provider}
             coverage={coverage}
           />
@@ -798,46 +401,7 @@ export function Dashboard({ store }: { store: DataStore }) {
               </div>
             )}
             {fallback && <p className="v1-notice">{fallback}</p>}
-            <div className="scope">
-              <div>
-                <div className="breadcrumbs">
-                  {scopePath(scope) || "Repository"}
-                  {scope.kind === "fn" || scope.kind === "class" ? " / " + scopeName(scope) : ""}
-                </div>
-                <h1>
-                  {scopeName(scope)} <span className="scope-tag">{kindLabel[scope.kind]}</span>
-                </h1>
-                <div className="scope-meta">
-                  {scope.kind === "fn" ? (
-                    <span>{num(scope.metrics.lines?.value)}줄</span>
-                  ) : scope.kind === "class" ? (
-                    <>
-                      <span>{num(scope.metrics.methodCount?.value)}개 메서드</span>
-                      <span>{classLines == null ? "미측정" : num(classLines) + "줄 (메서드)"}</span>
-                    </>
-                  ) : (
-                    <>
-                      {scope.kind !== "file" && <span>{scopeFiles.size}개 파일</span>}
-                      <span>
-                        {num(scope.kind === "file" ? scope.metrics.fileLines?.value : sourceLines)}
-                        줄
-                      </span>
-                      <span>{fns.length}개 함수</span>
-                    </>
-                  )}
-                  <span>{view.commit?.slice(0, 7) || "커밋 미수집"}</span>
-                </div>
-              </div>
-              <div className="scope-badge">
-                <Badge state={scopeStatus} label={statusLabel[scopeStatus]} />
-                <div className="scope-count">제공 지표 {scMetrics.length}개</div>
-                <div className="scope-measured">
-                  측정 {scMetrics.filter((x) => x?.status === "measured").length}개 · 미측정{" "}
-                  {scMetrics.filter((x) => x?.status === "not_measured").length}개 · 해당 없음{" "}
-                  {scMetrics.filter((x) => x?.status === "not_applicable").length}개
-                </div>
-              </div>
-            </div>
+            <ScopeSummary view={view} scope={scope} provider={provider} coverage={coverage} />
             <div ref={cards} id="metrics">
               <div className="section-header">
                 <h2>품질 지표</h2>
@@ -851,74 +415,15 @@ export function Dashboard({ store }: { store: DataStore }) {
                       : "최초 분석 · 비교값 없음"}
                 </small>
               </div>
-              <div className="metric-group-stack">
-                {groups.map((g) => {
-                  const keys = g.keys.filter((k) => support[scope.kind].includes(k));
-                  return keys.length ? (
-                    <section className="metric-group" key={g.name}>
-                      <h3>{g.name}</h3>
-                      <div className="metrics unified-metrics">
-                        {keys.map((k) => {
-                          const def = defs[k],
-                            v = metric(scope, k, provider, coverage),
-                            state = status(v, k),
-                            diff = compare(view, scope, k, previous, provider, coverage);
-                          return (
-                            <div className="metric-wrap" key={k}>
-                              <button
-                                data-metric={k}
-                                className={"metric " + (key === k ? "active" : "")}
-                                aria-pressed={key === k}
-                                title={def.desc}
-                                onClick={() => metricSelect(k)}
-                              >
-                                <div className="metric-head">
-                                  <span className="metric-label">
-                                    {k === "coverage"
-                                      ? "커버리지 · " + coverageLabel[coverage]
-                                      : def.label}
-                                  </span>
-                                  <Badge
-                                    state={state}
-                                    label={
-                                      v?.status === "not_applicable"
-                                        ? "해당 없음"
-                                        : v?.status === "not_measured"
-                                          ? "미측정"
-                                          : statusLabel[state]
-                                    }
-                                  />
-                                </div>
-                                <div className={"metric-val " + state}>
-                                  {num(v?.value, k)}
-                                  {v?.value != null && <small>{def.unit}</small>}
-                                </div>
-                                <div className="metric-bottom">
-                                  <span>
-                                    {target(k) === "고정 목표 없음"
-                                      ? target(k)
-                                      : "목표 " + target(k)}
-                                  </span>
-                                  <span
-                                    className={
-                                      "delta " +
-                                      deltaTone(k, diff.delta) +
-                                      (diff.delta === null ? " comparison-unavailable" : "")
-                                    }
-                                    title={diff.reason}
-                                  >
-                                    {deltaLabel(k, diff.delta, !!previous)}
-                                  </span>
-                                </div>
-                              </button>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </section>
-                  ) : null;
-                })}
-              </div>
+              <MetricCards
+                view={view}
+                scope={scope}
+                active={key}
+                provider={provider}
+                coverage={coverage}
+                previous={previous}
+                metricSelect={metricSelect}
+              />
             </div>
             <section ref={detail} data-metric={key} className="v1-detail detail" id="detail">
               <div className="v1-detail-head">
@@ -999,6 +504,7 @@ export function Dashboard({ store }: { store: DataStore }) {
                   <Impact k={key} />
                 </Section>
                 <History
+                  key={branch}
                   reports={currentBranch.reports}
                   view={view}
                   scope={scope}
@@ -1013,7 +519,18 @@ export function Dashboard({ store }: { store: DataStore }) {
                   switchBranch={switchBranch}
                 />
                 <Diagnostics
-                  key={"diagnostics:" + scope.id + "-" + key + "-" + provider + "-" + coverage}
+                  key={
+                    "diagnostics:" +
+                    view.id +
+                    ":" +
+                    scope.id +
+                    "-" +
+                    key +
+                    "-" +
+                    provider +
+                    "-" +
+                    coverage
+                  }
                   report={view}
                   reference={previous}
                   latest={view.id === currentBranch.reports.at(-1)?.id}
@@ -1030,7 +547,18 @@ export function Dashboard({ store }: { store: DataStore }) {
                   <MetricReference k={key} tool={m?.tool} />
                 </Section>
                 <EvidencePanel
-                  key={"evidence:" + scope.id + "-" + key + "-" + provider + "-" + coverage}
+                  key={
+                    "evidence:" +
+                    view.id +
+                    ":" +
+                    scope.id +
+                    "-" +
+                    key +
+                    "-" +
+                    provider +
+                    "-" +
+                    coverage
+                  }
                   snapshot={snapshot}
                   report={view}
                   scope={scope}
@@ -1091,11 +619,11 @@ export function Dashboard({ store }: { store: DataStore }) {
       {screen?.type === "source" && (
         <SourcePage
           evidence={screen.evidence}
-          report={view}
-          scope={scope}
-          keyName={key}
-          provider={provider}
-          coverage={coverage}
+          report={screen.report}
+          scope={screen.scope}
+          keyName={screen.key}
+          provider={screen.provider}
+          coverage={screen.coverage}
           onBack={closeScreen}
         />
       )}

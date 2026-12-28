@@ -451,6 +451,7 @@
   padding: 16px 17px;
 }
 .v1-pr-body h4 {
+  overflow-wrap: anywhere;
   font-size: 23px;
   letter-spacing: -0.025em;
   margin: 0 0 5px;
@@ -1219,14 +1220,7 @@ aside {
 }
 .v1-pr-body {
   grid-template-columns: minmax(0, 1fr) 310px;
-  min-height: 78px;
-  padding: 9px 16px;
   gap: 20px;
-}
-.v1-pr-body h4 {
-  font-size: 22px;
-  line-height: 1.25;
-  margin-bottom: 5px;
 }
 .v1-pr-value {
   display: flex;
@@ -2232,5 +2226,22 @@ aside {
 @media (max-width: 680px) {
   .v1-duplicate-page .inspector-summary .inspector-facts {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.snapshot-banner p,
+.history-context-pr-meta small,
+.baseline-result-list small,
+.v1-detail-meta small {
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .main,
+  .v1-chart-scroll {
+    scroll-behavior: auto;
+  }
+  .v1-history-note-region,
+  .v1-history-note-region > div {
+    transition: none;
   }
 }
