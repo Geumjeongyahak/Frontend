@@ -8,6 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "test": "node --test tests/*.test.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4178",
+    "typecheck:tests": "tsc -p tsconfig.tests.json",
+    "audit:viewer": "node scripts/audit-viewer.cjs",
     "test:browser": "playwright test"
   },
   "dependencies": {

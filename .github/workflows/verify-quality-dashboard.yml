@@ -2,9 +2,11 @@ name: Verify Quality Dashboard
 
 on:
   pull_request:
-    branches: [dev, "chore/quality-infrastructure", "migration/**"]
+    branches: [dev, "chore/quality-dashboard-next", "chore/quality-infrastructure", "migration/**"]
     paths:
-      - "tools/quality/viewer/**"
+      - "tools/quality/**"
+      - ".github/workflows/quality*.yml"
+      - ".github/workflows/browser.yml"
       - ".github/workflows/verify-quality-dashboard.yml"
       - "vitest.config.ts"
       - ".nvmrc"
@@ -35,6 +37,12 @@ jobs:
           cache-dependency-path: tools/quality/viewer/package-lock.json
       - run: npm ci --no-audit --no-fund
       - run: npm test
+      - run: npm run typecheck:tests
+      - name: Viewer diagnostics (report only)
+        continue-on-error: true
+        run: |
+          npm ci --prefix ../../.. --ignore-scripts --no-audit --no-fund
+          npm run audit:viewer >> "$GITHUB_STEP_SUMMARY"
       - name: Build an empty dashboard without verification data
         run: |
           npm run build
