@@ -8,7 +8,12 @@ export default defineConfig({
   captureGitInfo: { commit: false, diff: false },
   updateSnapshots: "none",
   snapshotPathTemplate: path.resolve(".quality-results/baseline/{arg}{ext}"),
-  metadata: { baseline: process.env.BASELINE_SHA ?? "capture-only" },
+  metadata: {
+    baseline: process.env.BASELINE_SHA ?? "capture-only",
+    visualEvidence: 1,
+    frontendCommit: process.env.QUALITY_FE_COMMIT,
+    backendCommit: process.env.QUALITY_BE_COMMIT,
+  },
   timeout: 45000,
   use: { browserName: "chromium", trace: "off", screenshot: "only-on-failure" },
   reporter: [
