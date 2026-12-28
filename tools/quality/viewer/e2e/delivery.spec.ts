@@ -65,3 +65,21 @@ test("compressed history keeps a working snapshot and retries damaged summaries 
   await page.getByRole("button", { name: /최초 공식 기준선/ }).click();
   await expect.poll(() => seen.has(reports[0].summaryFile + ".gz")).toBe(true);
 });
+
+test("narrow metric cards keep the state badge clear of the value", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".metric.active")).toBeVisible();
+  for (const width of [390, 650, 850, 1450]) {
+    await page.setViewportSize({ width, height: 900 });
+    const collisions = await page.locator(".metric").evaluateAll((cards) =>
+      cards
+        .filter((card) => {
+          const badge = card.querySelector(".badge")!.getBoundingClientRect(),
+            value = card.querySelector(".metric-val")!.getBoundingClientRect();
+          return badge.bottom > value.top && badge.left < value.right && badge.right > value.left;
+        })
+        .map((card) => card.getAttribute("data-metric")),
+    );
+    expect(collisions).toEqual([]);
+  }
+});

@@ -1043,6 +1043,8 @@ aside {
   min-width: 0;
 }
 .metric-group .metric-head {
+  flex-direction: row;
+  justify-content: space-between;
   align-items: flex-start !important;
   height: 34px;
   gap: 6px;
