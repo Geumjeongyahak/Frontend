@@ -3,6 +3,9 @@ import { afterAll, afterEach, beforeAll, beforeEach } from "vitest";
 
 import { clearTokens } from "../api/client/tokenStorage";
 import { server } from "../mocks/server";
+import { configureAuth } from "../src/_app/bootstrap";
+
+configureAuth();
 
 beforeAll(() => {
   server.listen({ onUnhandledRequest: "error" });
