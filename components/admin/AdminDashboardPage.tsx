@@ -33,7 +33,6 @@ import type {
   PermissionFormState,
   PostCreateState,
   PostEditState,
-  PurchaseCreateState,
   StudentCreateFormState,
   UserFormState,
 } from "@/components/admin/AdminDashboardTypes";
@@ -79,7 +78,6 @@ import type { PostStatus } from "@/api/post/post.dto";
 import {
   approveAdminPurchaseRequest,
   confirmPurchase,
-  createPurchaseRequest,
   deleteAdminPurchaseRequest,
   getAbsenceRequests,
   getAdminPurchaseRequestDetail,
@@ -270,20 +268,6 @@ const emptyPostCreate: PostCreateState = {
   isPinned: false,
   thumbnailUrl: "",
   contentHtml: "",
-};
-
-const emptyPurchaseCreate: PurchaseCreateState = {
-  title: "",
-  classroomId: "",
-  items: [
-    {
-      id: "purchase-item-1",
-      itemName: "",
-      itemQuantity: "1",
-      itemReason: "",
-      itemPaymentType: "ACTUAL",
-    },
-  ],
 };
 
 const emptyPermissionForm: PermissionFormState = {
@@ -524,9 +508,7 @@ export default function AdminDashboardPage() {
   const [isClassroomDeleteConfirmOpen, setIsClassroomDeleteConfirmOpen] = useState(false);
   const [isStudentCreateModalOpen, setIsStudentCreateModalOpen] = useState(false);
   const [isPostCreateModalOpen, setIsPostCreateModalOpen] = useState(false);
-  const [isPurchaseCreateModalOpen, setIsPurchaseCreateModalOpen] = useState(false);
   const [postCreate, setPostCreate] = useState<PostCreateState>(emptyPostCreate);
-  const [purchaseCreate, setPurchaseCreate] = useState<PurchaseCreateState>(emptyPurchaseCreate);
   const [permissionForm, setPermissionForm] = useState<PermissionFormState>(emptyPermissionForm);
   const [reviewNote, setReviewNote] = useState("");
 
@@ -667,7 +649,8 @@ export default function AdminDashboardPage() {
   const handoverConfig = archiveDocumentConfigs.handover;
   const handoverScopeLabel =
     postChannelTypeFilter === "CLASSROOM"
-      ? classroomsQuery.data?.content?.find((classroom) => String(classroom.id) === postScopeFilter)?.name
+      ? classroomsQuery.data?.content?.find((classroom) => String(classroom.id) === postScopeFilter)
+          ?.name
       : postChannelTypeFilter === "DEPARTMENT"
         ? departmentsQuery.data?.departments?.find(
             (department) => String(department.id) === postScopeFilter,
@@ -713,9 +696,7 @@ export default function AdminDashboardPage() {
   const useClientPostFiltering =
     (postCategoryFilter === "board" && postChannelTypeFilter === "all") ||
     (postCategoryFilter === "handover" &&
-      (!postChannelTypeFilter ||
-        postChannelTypeFilter === "all" ||
-        postScopeFilter === "all"));
+      (!postChannelTypeFilter || postChannelTypeFilter === "all" || postScopeFilter === "all"));
   const postsQueryPage = useClientPostFiltering ? 0 : postPage - 1;
   const postsQuerySize = useClientPostFiltering
     ? ADMIN_COMPOSITE_POST_FETCH_SIZE
@@ -1006,8 +987,9 @@ export default function AdminDashboardPage() {
             (assignment) => typeof assignment.classroomId === "number",
           )?.classroomId === "number"
             ? String(
-                item.teacherAssignments?.find((assignment) => typeof assignment.classroomId === "number")
-                  ?.classroomId,
+                item.teacherAssignments?.find(
+                  (assignment) => typeof assignment.classroomId === "number",
+                )?.classroomId,
               )
             : "",
       }),
@@ -1110,7 +1092,9 @@ export default function AdminDashboardPage() {
           : typeof userDetailQuery.data?.departmentId === "number"
             ? userDetailQuery.data.departmentId
             : null;
-      const nextDepartmentId = userForm.departmentId ? (toNumber(userForm.departmentId) ?? null) : null;
+      const nextDepartmentId = userForm.departmentId
+        ? (toNumber(userForm.departmentId) ?? null)
+        : null;
       const updatePayload =
         previousDepartmentId !== null && nextDepartmentId === null
           ? {
@@ -1497,33 +1481,6 @@ export default function AdminDashboardPage() {
       return queryClient.invalidateQueries({ queryKey: queryKeys.students.list() });
     },
     onError: (error) => notifyError(getErrorMessage(error, "학생 수정에 실패했습니다.")),
-  });
-
-  const createPurchaseMutation = useMutation({
-    mutationFn: () =>
-      createPurchaseRequest({
-        title: purchaseCreate.title.trim(),
-        content:
-          purchaseCreate.items
-            .map((item) => item.itemReason.trim())
-            .filter(Boolean)
-            .join("\n") || `${purchaseCreate.title.trim()} 결제 요청`,
-        paymentType: purchaseCreate.items[0]?.itemPaymentType ?? "ACTUAL",
-        classroomId: toNumber(purchaseCreate.classroomId) ?? 0,
-        items: purchaseCreate.items.map((item) => ({
-          name: item.itemName.trim(),
-          quantity: Math.max(1, Math.trunc(toNumber(item.itemQuantity) ?? 1)),
-          reason: item.itemReason.trim() || undefined,
-          paymentType: item.itemPaymentType,
-        })),
-      }),
-    onSuccess: () => {
-      notifySuccess("구매 요청을 작성했습니다.");
-      setPurchaseCreate(emptyPurchaseCreate);
-      setIsPurchaseCreateModalOpen(false);
-      invalidateDashboard();
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "구매 요청 작성에 실패했습니다.")),
   });
 
   const approvePurchaseMutation = useMutation({

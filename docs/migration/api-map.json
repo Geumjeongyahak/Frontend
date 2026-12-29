@@ -3123,7 +3123,7 @@
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 659,
+        "line": 641,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3207,7 +3207,7 @@
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 739,
+        "line": 720,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3297,7 +3297,7 @@
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 649,
+        "line": 631,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3462,7 +3462,7 @@
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 644,
+        "line": 626,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3517,7 +3517,7 @@
     "user.getUsers": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 618,
+        "line": 600,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3554,7 +3554,7 @@
     "classroom.getClassrooms": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 633,
+        "line": 615,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3647,14 +3647,14 @@
     "request.getAllPurchaseRequests": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 639,
+        "line": 621,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 759,
+        "line": 740,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3663,7 +3663,7 @@
     "teacherApplication.getTeacherApplications": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 654,
+        "line": 636,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3679,39 +3679,39 @@
     "vendor.getVendors": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 770,
+        "line": 751,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1597,
+        "line": 1554,
         "context": "callback",
         "conditions": ["prepaidTargetBalances.size > 0"],
         "effects": [
           {
-            "line": 1581,
+            "line": 1538,
             "action": "queryClient.setQueryData"
           },
           {
-            "line": 1619,
+            "line": 1576,
             "action": "queryClient.setQueryData"
           }
         ]
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1618,
+        "line": 1575,
         "context": "callback",
         "conditions": ["prepaidTargetBalances.size > 0"],
         "effects": [
           {
-            "line": 1581,
+            "line": 1538,
             "action": "queryClient.setQueryData"
           },
           {
-            "line": 1619,
+            "line": 1576,
             "action": "queryClient.setQueryData"
           }
         ]
@@ -3741,14 +3741,14 @@
     "user.getUserDetail": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 782,
+        "line": 763,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1128,
+        "line": 1112,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3764,7 +3764,7 @@
     "user.getUserPermissions": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 789,
+        "line": 770,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3773,7 +3773,7 @@
     "channel.getChannel": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 796,
+        "line": 777,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3782,7 +3782,7 @@
     "post.getPost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 803,
+        "line": 784,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3840,7 +3840,7 @@
     "department.getDepartmentDetail": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 810,
+        "line": 791,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3849,7 +3849,7 @@
     "classroom.getClassroomDetail": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 817,
+        "line": 798,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3858,7 +3858,7 @@
     "student.getStudents": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 825,
+        "line": 806,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3895,7 +3895,7 @@
     "request.getAdminPurchaseRequestDetail": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 832,
+        "line": 813,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3904,7 +3904,7 @@
     "user.createUser": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1094,
+        "line": 1076,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3913,7 +3913,7 @@
     "user.updateUser": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1122,
+        "line": 1106,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3929,7 +3929,7 @@
     "user.releaseUserDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1125,
+        "line": 1109,
         "context": "callback",
         "conditions": ["previousDepartmentId !== null && nextDepartmentId === null"],
         "effects": []
@@ -3938,7 +3938,7 @@
     "user.deleteUser": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1166,
+        "line": 1150,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3947,7 +3947,7 @@
     "user.addUserPermission": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1180,
+        "line": 1164,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3956,7 +3956,7 @@
     "user.removeUserPermission": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1196,
+        "line": 1180,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3965,7 +3965,7 @@
     "channel.createChannel": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1209,
+        "line": 1193,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3974,7 +3974,7 @@
     "channel.updateChannel": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1220,
+        "line": 1204,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3983,7 +3983,7 @@
     "channel.deleteChannel": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1234,
+        "line": 1218,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3992,7 +3992,7 @@
     "post.createPost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1248,
+        "line": 1232,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4054,7 +4054,7 @@
     "post.updatePost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1271,
+        "line": 1255,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4128,14 +4128,14 @@
     "post.pinPost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1281,
+        "line": 1265,
         "context": "callback",
         "conditions": ["postEdit.isPinned !== currentPinned"],
         "effects": []
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1315,
+        "line": 1299,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4190,7 +4190,7 @@
     "post.deletePost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1303,
+        "line": 1287,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4227,7 +4227,7 @@
     "department.createDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1329,
+        "line": 1313,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4236,7 +4236,7 @@
     "department.updateDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1339,
+        "line": 1323,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4245,7 +4245,7 @@
     "department.deleteDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1353,
+        "line": 1337,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4254,7 +4254,7 @@
     "classroom.createClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1401,
+        "line": 1385,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4263,7 +4263,7 @@
     "classroom.updateClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1411,
+        "line": 1395,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4272,7 +4272,7 @@
     "classroom.deleteClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1425,
+        "line": 1409,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4281,7 +4281,7 @@
     "student.createStudent": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1439,
+        "line": 1423,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4290,39 +4290,7 @@
     "student.updateStudent": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1487,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "request.createPurchaseRequest": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1504,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
-        "line": 332,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 409,
-            "action": "catch"
-          },
-          {
-            "line": 414,
-            "action": "catch"
-          }
-        ]
-      },
-      {
-        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
-        "line": 274,
+        "line": 1471,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4331,7 +4299,7 @@
     "request.approveAdminPurchaseRequest": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1531,
+        "line": 1488,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4340,7 +4308,7 @@
     "request.rejectAdminPurchaseRequest": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1545,
+        "line": 1502,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4349,19 +4317,19 @@
     "vendor.chargeVendor": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1571,
+        "line": 1528,
         "context": "callback",
         "conditions": [],
         "effects": [
           {
-            "line": 1581,
+            "line": 1538,
             "action": "queryClient.setQueryData"
           }
         ]
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1608,
+        "line": 1565,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4370,16 +4338,16 @@
     "request.confirmPurchase": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1594,
+        "line": 1551,
         "context": "callback",
         "conditions": [],
         "effects": [
           {
-            "line": 1581,
+            "line": 1538,
             "action": "queryClient.setQueryData"
           },
           {
-            "line": 1619,
+            "line": 1576,
             "action": "queryClient.setQueryData"
           }
         ]
@@ -4388,7 +4356,7 @@
     "request.deleteAdminPurchaseRequest": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1637,
+        "line": 1594,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4397,7 +4365,7 @@
     "vendor.createVendor": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1646,
+        "line": 1603,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5971,6 +5939,31 @@
       {
         "file": "pwa/components/MobileWeeklySchedulePage.tsx",
         "line": 347,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.createPurchaseRequest": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
+        "line": 332,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 409,
+            "action": "catch"
+          },
+          {
+            "line": 414,
+            "action": "catch"
+          }
+        ]
+      },
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 274,
         "context": "callback",
         "conditions": [],
         "effects": []
