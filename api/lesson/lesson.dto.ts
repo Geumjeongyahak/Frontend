@@ -1,16 +1,11 @@
-export type LessonStatus = "SCHEDULED" | "COMPLETED" | "CANCELED";
+import type { LessonStatus, LessonSummaryResponseDto } from "@fsd/entities/learning/lesson";
 
-export interface LessonTeacherAttendanceResponseDto {
-  isAttended?: boolean;
-  isCheckedOut?: boolean;
-  attendedAt?: string | null;
-  checkedOutAt?: string | null;
-}
-
-export interface LessonRangeQueryParamsDto {
-  from: string;
-  to: string;
-}
+export type {
+  LessonStatus,
+  LessonTeacherAttendanceResponseDto,
+  LessonRangeQueryParamsDto,
+  LessonSummaryResponseDto,
+} from "@fsd/entities/learning/lesson";
 
 export interface CreateLessonRequestDto {
   subjectId: number;
@@ -32,23 +27,6 @@ export interface UpdateLessonRequestDto {
 
 export interface UpdateLessonStatusRequestDto {
   status: LessonStatus;
-}
-
-export interface LessonSummaryResponseDto {
-  lessonId?: number;
-  date?: string;
-  period?: number;
-  startTime?: string;
-  endTime?: string;
-  status?: LessonStatus | "CANCELLED";
-  teacherName?: string;
-  subjectName?: string;
-  classroomId?: number;
-  classroomName?: string;
-  isExchanged?: boolean;
-  isAbsent?: boolean;
-  exchangedLessonDate?: string | null;
-  teacherAttendance?: LessonTeacherAttendanceResponseDto | null;
 }
 
 export type LessonListItemDto = LessonSummaryResponseDto;

@@ -170,7 +170,11 @@
       },
       {
         "module": "classroom",
-        "functions": ["getClassrooms", "getClassroomDetail"]
+        "functions": ["getClassroomDetail"]
+      },
+      {
+        "module": "src/entities/organization/classroom/api/classroom.api.ts",
+        "functions": ["getClassrooms"]
       }
     ],
     "A08": [
@@ -188,7 +192,11 @@
       },
       {
         "module": "classroom",
-        "functions": ["getClassrooms", "getClassroomDetail"]
+        "functions": ["getClassroomDetail"]
+      },
+      {
+        "module": "src/entities/organization/classroom/api/classroom.api.ts",
+        "functions": ["getClassrooms"]
       }
     ],
     "A09": [
@@ -205,13 +213,11 @@
       },
       {
         "module": "classroom",
-        "functions": [
-          "getClassrooms",
-          "createClassroom",
-          "getClassroomDetail",
-          "updateClassroom",
-          "deleteClassroom"
-        ]
+        "functions": ["createClassroom", "getClassroomDetail", "updateClassroom", "deleteClassroom"]
+      },
+      {
+        "module": "src/entities/organization/classroom/api/classroom.api.ts",
+        "functions": ["getClassrooms"]
       },
       {
         "module": "user",
@@ -238,7 +244,11 @@
       },
       {
         "module": "lesson",
-        "functions": ["getLessons", "getMyLessons", "getLessonDetail"]
+        "functions": ["getMyLessons", "getLessonDetail"]
+      },
+      {
+        "module": "src/entities/learning/lesson/api/lesson.api.ts",
+        "functions": ["getLessons"]
       },
       {
         "module": "user",
@@ -266,7 +276,6 @@
       {
         "module": "lesson",
         "functions": [
-          "getLessons",
           "getMyLessons",
           "createLesson",
           "getLessonDetail",
@@ -274,6 +283,10 @@
           "deleteLesson",
           "updateLessonStatus"
         ]
+      },
+      {
+        "module": "src/entities/learning/lesson/api/lesson.api.ts",
+        "functions": ["getLessons"]
       },
       {
         "module": "dailySchedule",
@@ -290,7 +303,11 @@
       },
       {
         "module": "classroom",
-        "functions": ["getClassrooms", "getClassroomDetail"]
+        "functions": ["getClassroomDetail"]
+      },
+      {
+        "module": "src/entities/organization/classroom/api/classroom.api.ts",
+        "functions": ["getClassrooms"]
       },
       {
         "module": "request",
@@ -338,7 +355,11 @@
       },
       {
         "module": "lesson",
-        "functions": ["getLessons", "getMyLessons", "getLessonDetail"]
+        "functions": ["getMyLessons", "getLessonDetail"]
+      },
+      {
+        "module": "src/entities/learning/lesson/api/lesson.api.ts",
+        "functions": ["getLessons"]
       }
     ],
     "B05": [
@@ -375,7 +396,11 @@
       },
       {
         "module": "lesson",
-        "functions": ["getLessons", "getMyLessons", "getLessonDetail"]
+        "functions": ["getMyLessons", "getLessonDetail"]
+      },
+      {
+        "module": "src/entities/learning/lesson/api/lesson.api.ts",
+        "functions": ["getLessons"]
       },
       {
         "module": "subject",
@@ -491,7 +516,11 @@
       },
       {
         "module": "classroom",
-        "functions": ["getClassrooms", "getClassroomDetail"]
+        "functions": ["getClassroomDetail"]
+      },
+      {
+        "module": "src/entities/organization/classroom/api/classroom.api.ts",
+        "functions": ["getClassrooms"]
       },
       {
         "module": "department",
@@ -820,7 +849,11 @@
       },
       {
         "module": "classroom",
-        "functions": ["getClassrooms", "getClassroomDetail"]
+        "functions": ["getClassroomDetail"]
+      },
+      {
+        "module": "src/entities/organization/classroom/api/classroom.api.ts",
+        "functions": ["getClassrooms"]
       }
     ],
     "E01": [
@@ -1096,17 +1129,8 @@
     "classroom": {
       "file": "api/classroom/classroom.api.ts",
       "functions": {
-        "getClassrooms": {
-          "line": 12,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/classrooms\""
-            }
-          ]
-        },
         "createClassroom": {
-          "line": 20,
+          "line": 12,
           "requests": [
             {
               "method": "POST",
@@ -1115,7 +1139,7 @@
           ]
         },
         "getClassroomDetail": {
-          "line": 26,
+          "line": 18,
           "requests": [
             {
               "method": "GET",
@@ -1124,7 +1148,7 @@
           ]
         },
         "updateClassroom": {
-          "line": 34,
+          "line": 26,
           "requests": [
             {
               "method": "PATCH",
@@ -1133,7 +1157,7 @@
           ]
         },
         "deleteClassroom": {
-          "line": 46,
+          "line": 38,
           "requests": [
             {
               "method": "DELETE",
@@ -1568,17 +1592,8 @@
     "lesson": {
       "file": "api/lesson/lesson.api.ts",
       "functions": {
-        "getLessons": {
-          "line": 13,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/lessons\""
-            }
-          ]
-        },
         "getMyLessons": {
-          "line": 21,
+          "line": 15,
           "requests": [
             {
               "method": "GET",
@@ -1587,7 +1602,7 @@
           ]
         },
         "createLesson": {
-          "line": 29,
+          "line": 23,
           "requests": [
             {
               "method": "POST",
@@ -1596,7 +1611,7 @@
           ]
         },
         "getLessonDetail": {
-          "line": 35,
+          "line": 29,
           "requests": [
             {
               "method": "GET",
@@ -1605,7 +1620,7 @@
           ]
         },
         "updateLesson": {
-          "line": 43,
+          "line": 37,
           "requests": [
             {
               "method": "PATCH",
@@ -1614,7 +1629,7 @@
           ]
         },
         "deleteLesson": {
-          "line": 52,
+          "line": 46,
           "requests": [
             {
               "method": "DELETE",
@@ -1623,7 +1638,7 @@
           ]
         },
         "updateLessonStatus": {
-          "line": 57,
+          "line": 51,
           "requests": [
             {
               "method": "PATCH",
@@ -3100,6 +3115,34 @@
         }
       }
     },
+    "src/entities/learning/lesson/api/lesson.api.ts": {
+      "file": "src/entities/learning/lesson/api/lesson.api.ts",
+      "functions": {
+        "getLessons": {
+          "line": 4,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/lessons\""
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/organization/classroom/api/classroom.api.ts": {
+      "file": "src/entities/organization/classroom/api/classroom.api.ts",
+      "functions": {
+        "getClassrooms": {
+          "line": 4,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/classrooms\""
+            }
+          ]
+        }
+      }
+    },
     "src/entities/organization/user/api/session.api.ts": {
       "file": "src/entities/organization/user/api/session.api.ts",
       "functions": {
@@ -3497,7 +3540,7 @@
         "effects": []
       }
     ],
-    "classroom.getClassrooms": [
+    "src/entities/organization/classroom/api/classroom.api.ts.getClassrooms": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 615,
@@ -5834,7 +5877,7 @@
         "effects": []
       }
     ],
-    "lesson.getLessons": [
+    "src/entities/learning/lesson/api/lesson.api.ts.getLessons": [
       {
         "file": "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
         "line": 336,

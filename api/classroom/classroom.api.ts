@@ -1,21 +1,13 @@
 import authClient from "../client/authClient";
+export { getClassrooms } from "@fsd/entities/organization/classroom";
 import type {
   ClassroomDetailResponseDto,
-  ClassroomListQueryParamsDto,
-  ClassroomListResponseDto,
   ClassroomPathParamsDto,
   CreateClassroomRequestDto,
   UpdateClassroomRequestDto,
 } from "./classroom.dto";
 
 // 교실 목록을 조회하는 요청
-export async function getClassrooms(query?: ClassroomListQueryParamsDto) {
-  const response = await authClient.get<ClassroomListResponseDto>("/api/v1/classrooms", {
-    params: query,
-  });
-  return response.data;
-}
-
 // 새 교실을 생성하는 요청
 export async function createClassroom(body: CreateClassroomRequestDto) {
   const response = await authClient.post<ClassroomDetailResponseDto>("/api/v1/classrooms", body);
