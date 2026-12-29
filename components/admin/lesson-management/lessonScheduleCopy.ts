@@ -1,11 +1,11 @@
 import { isAxiosError } from "axios";
 import dayjs from "dayjs";
-import { getSubjectsForCell } from "../../staff/class-management/weekly-schedule/weeklyScheduleState";
-import type {
-  CopySubjectFailureDto,
-  SubjectDayOfWeek,
-  SubjectDetailResponseDto,
-} from "@/api/subject/subject.dto";
+import {
+  getSubjectsForCell,
+  type SubjectDayOfWeek,
+  type SubjectDetailResponseDto,
+} from "@fsd/entities/learning/subject";
+import type { CopySubjectFailureDto } from "@/api/subject/subject.dto";
 
 const DAY_LABELS: Record<SubjectDayOfWeek, string> = {
   MONDAY: "월요일",

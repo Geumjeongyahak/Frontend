@@ -1,11 +1,6 @@
-export type SubjectDayOfWeek =
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
+import type { SubjectDayOfWeek, SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
+
+export type { SubjectDayOfWeek, SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 
 export interface SubjectListQueryParamsDto {
   classroomId?: number;
@@ -50,25 +45,6 @@ export interface UpdateSubjectScheduleRequestDto {
   startTime?: string;
   endTime?: string;
   period?: number;
-}
-
-export interface SubjectDetailResponseDto {
-  id?: number;
-  classroomId?: number;
-  classroomName?: string;
-  teacherId?: number | null;
-  teacherName?: string | null;
-  name?: string;
-  startAt?: string;
-  endAt?: string;
-  times?: number;
-  dayOfWeek?: SubjectDayOfWeek;
-  startTime?: string;
-  endTime?: string;
-  period?: number;
-  teacherAssignedAt?: string | null;
-  description?: string;
-  isActive?: boolean;
 }
 
 export type SubjectListItemDto = SubjectDetailResponseDto;

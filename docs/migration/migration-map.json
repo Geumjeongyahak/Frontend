@@ -218,9 +218,18 @@
         "src/entities/organization/classroom",
         "src/entities/organization/user"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/learning/subject/index.ts",
+        "src/entities/learning/subject/model/selectSubjects.ts",
+        "src/entities/learning/subject/api/subject.dto.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P3-01",
+          "reason": "과목 상세 응답과 요일 타입을 과목 Entity에 정의한다. 기존 배정 API의 타입 경로는 유지한다."
+        }
+      ],
       "legacy": [
         "api/subject/subject.api.ts",
         "components/admin/AdminDashboardPage.tsx",
@@ -241,9 +250,18 @@
         "src/entities/organization/classroom",
         "src/entities/organization/user"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/learning/subject/index.ts",
+        "src/entities/learning/subject/model/selectSubjects.ts",
+        "src/entities/learning/subject/api/subject.dto.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P3-01",
+          "reason": "주간의 해당 날짜와 월간·복사의 기간에 같은 과목 선택 규칙을 적용한다. 날짜별 변동 처리는 기존 위치에 둔다."
+        }
+      ],
       "legacy": [
         "api/lesson/lesson.api.ts",
         "api/subject/subject.api.ts",

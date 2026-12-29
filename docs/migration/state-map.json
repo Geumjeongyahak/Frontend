@@ -94,7 +94,13 @@
       "success": "일정 변동을 반영해 표시",
       "failure": "조회 실패 표현은 실행 미확인",
       "reset": "주 이동 시 기준 날짜, 닫기 시 셀 선택 초기화",
-      "refs": ["components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx"],
+      "refs": [
+        "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
+        "src/entities/learning/subject/model/selectSubjects.ts",
+        "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
+        "components/admin/lesson-management/lessonScheduleCopy.ts",
+        "pwa/components/MobileWeeklySchedulePage.tsx"
+      ],
       "verification": "source-review"
     },
     "B03": {

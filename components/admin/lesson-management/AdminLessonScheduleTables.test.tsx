@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AxiosError, AxiosHeaders } from "axios";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { copySubjects, getSubjects } from "@/api/subject/subject.api";
-import type { SubjectDetailResponseDto } from "@/api/subject/subject.dto";
+import type { SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 import { queryKeys } from "@/lib/queryKeys";
 import { AdminLessonScheduleTables } from "./AdminLessonScheduleTables";
 
