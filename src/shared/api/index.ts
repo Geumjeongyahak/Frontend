@@ -1,1 +1,8 @@
-export { authClient, baseURL, baseClientConfig, configureAuthClient, publicClient } from "./http";
+export {
+  authClient,
+  clearTokens,
+  baseURL,
+  baseClientConfig,
+  configureAuthClient,
+  publicClient,
+} from "./http";

@@ -1,4 +1,4 @@
-import { authClient, clearTokens } from "@fsd/shared/api/http";
+import { authClient, clearTokens } from "@fsd/shared/api";
 import type { LogoutRequestDto } from "./auth.dto";
 
 export function clearLocalSession() {
