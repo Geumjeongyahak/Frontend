@@ -2106,7 +2106,7 @@
       "initialState": "격리 환경의 합성 계정과 과목·교원 배정 데이터",
       "input": "합성 교원 ID로 월초·월말 과목을 각각 배정하고 상세 API 재조회와 관리자 월간 표의 담당자를 확인한다.",
       "commit": "e385ed4a6fbeacd6e64728ec154851e8828330f1",
-      "evidence": ["docs/migration/tasks/P3-02-check.md"]
+      "evidence": ["docs/migration/tasks/P3-02.md"]
     },
     {
       "id": "B01-boundary",
@@ -2118,7 +2118,7 @@
       "initialState": "격리 환경의 합성 계정과 과목·교원 배정 데이터",
       "input": "존재하지 않는 교원 ID로 배정을 요청하고 거절 후 과목 전체를 다시 조회해 직전 응답과 비교한다.",
       "commit": "e385ed4a6fbeacd6e64728ec154851e8828330f1",
-      "evidence": ["docs/migration/tasks/P3-02-check.md"]
+      "evidence": ["docs/migration/tasks/P3-02.md"]
     },
     {
       "id": "B02-normal",
@@ -2130,7 +2130,7 @@
       "initialState": "격리 환경의 합성 계정과 시간표 데이터",
       "input": "주중 테스트분반의 2099-06-08과 06-15에 교원·모바일 주간 과목과 6월 관리자 표시 과목을 대조한다.",
       "commit": "e385ed4a6fbeacd6e64728ec154851e8828330f1",
-      "evidence": ["docs/migration/tasks/P3-02-check.md"]
+      "evidence": ["docs/migration/tasks/P3-02.md"]
     },
     {
       "id": "B02-boundary",
@@ -3030,7 +3030,7 @@
       "initialState": "격리 환경의 합성 계정과 시간표 데이터",
       "input": "주간 과목은 격리 API로 조회하고 교환 표시만 가상 수업 목록 응답으로 확인한다.",
       "commit": "e385ed4a6fbeacd6e64728ec154851e8828330f1",
-      "evidence": ["docs/migration/tasks/P3-02-check.md"]
+      "evidence": ["docs/migration/tasks/P3-02.md"]
     },
     {
       "id": "R26-route",
@@ -3570,7 +3570,7 @@
       "initialState": "격리 환경의 합성 계정과 과목·교원 배정 데이터",
       "input": "수업 관리 메뉴에서 교원 이름과 월 후반 과목을 확인하고 같은 분반의 주간 표시와 대조한다.",
       "commit": "e385ed4a6fbeacd6e64728ec154851e8828330f1",
-      "evidence": ["docs/migration/tasks/P3-02-check.md"]
+      "evidence": ["docs/migration/tasks/P3-02.md"]
     },
     {
       "id": "MENU-purchases",
