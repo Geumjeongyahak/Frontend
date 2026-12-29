@@ -1370,6 +1370,33 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-29T21:02:09.050Z"
+        },
+        {
+          "id": "79645675f98731bec03f428998673f788a6fe00b",
+          "commit": "79645675f98731bec03f428998673f788a6fe00b",
+          "date": "2026-12-29T21:07:27Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/79645675f98731bec03f428998673f788a6fe00b.json",
+          "pr": 297,
+          "title": "[P1-05] 관리자 구매 생성의 미사용 상태와 요청 코드 정리",
+          "originalTitle": "[P1-05] 관리자 구매 생성의 미사용 상태와 요청 코드 정리",
+          "runId": "52614011962",
+          "measuredAt": "2026-12-29T21:14:40.458Z",
+          "parent": "afd18c4d38263bf3943a2f3b122847fe515f7f00",
+          "changes": {
+            "added": 1,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 2,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-29T21:17:27.412Z"
         }
       ],
       "status": "active",
@@ -1417,6 +1444,22 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "9c5553cc70279bdecf9e602a076cbeeaf00ae4b4",
+      "pr": 298,
+      "date": "2026-12-29T21:09:11Z",
+      "status": "pending",
+      "runId": "52614311998"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "99d2fa3626afc1ced60ab96da060de824b3a7407",
+      "pr": 299,
+      "date": "2026-12-29T21:10:17Z",
+      "status": "pending",
+      "runId": "52614508207"
     }
   ],
   "repository": {
