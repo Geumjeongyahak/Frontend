@@ -1883,6 +1883,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T22:42:14.047Z"
+        },
+        {
+          "id": "ee1785899c77788412ff6599ee7b9a898fe3bbb3",
+          "commit": "ee1785899c77788412ff6599ee7b9a898fe3bbb3",
+          "date": "2026-12-29T22:31:57Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/ee1785899c77788412ff6599ee7b9a898fe3bbb3.json",
+          "pr": 316,
+          "title": "[P2-12] PR의 FSD·기록·지도 검사를 보고용으로 연결",
+          "originalTitle": "[P2-12] PR의 FSD·기록·지도 검사를 보고용으로 연결",
+          "runId": "52628139726",
+          "measuredAt": "2026-12-29T22:40:35.397Z",
+          "parent": "8314e6213c3fe71efa87228c7514beb508a0b66d",
+          "changes": {
+            "added": 3,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 0,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-29T22:44:17.558Z"
         }
       ],
       "status": "active",
@@ -1930,14 +1957,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "ee1785899c77788412ff6599ee7b9a898fe3bbb3",
-      "pr": 316,
-      "date": "2026-12-29T22:31:57Z",
-      "status": "pending",
-      "runId": "52628139726"
     }
   ],
   "repository": {
