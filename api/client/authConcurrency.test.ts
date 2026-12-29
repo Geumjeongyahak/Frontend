@@ -22,11 +22,13 @@ afterEach(() => vi.restoreAllMocks());
 it("shares one refresh across simultaneous 401s and retries each request once", async () => {
   const bothWaiting = gate();
   const releaseRefresh = gate();
-  const getRefreshToken = tokens.getRefreshToken;
+  const getItem = Storage.prototype.getItem;
   let refreshWaiters = 0;
-  vi.spyOn(tokens, "getRefreshToken").mockImplementation(() => {
-    if (++refreshWaiters === 2) bothWaiting.release();
-    return getRefreshToken();
+  vi.spyOn(Storage.prototype, "getItem").mockImplementation(function (this: Storage, key: string) {
+    if (this === window.localStorage && key === tokens.REFRESH_TOKEN_STORAGE_KEY) {
+      if (++refreshWaiters === 2) bothWaiting.release();
+    }
+    return getItem.call(this, key);
   });
 
   const attempts: Record<string, Array<string | null>> = { first: [], second: [] };
