@@ -120,6 +120,44 @@
         }
       ],
       "status": "active"
+    },
+    {
+      "name": "migration/fsd",
+      "id": "e9247ea9a834c45a419cb3cce962e8096c2499b1a2644322a8dfb25f24ea8711",
+      "generation": 1,
+      "firstMergeAt": "2026-12-29T17:51:14Z",
+      "firstMeasuredAt": "2026-12-29T17:58:33.458Z",
+      "reports": [
+        {
+          "id": "843a38c94fd75d18c7b253b1e6422f51c5b82573",
+          "commit": "843a38c94fd75d18c7b253b1e6422f51c5b82573",
+          "date": "2026-12-29T17:51:14Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/843a38c94fd75d18c7b253b1e6422f51c5b82573.json",
+          "pr": 246,
+          "title": "[P0-00] FSD 개발 지침과 단계별 작업 기록 기반 마련",
+          "originalTitle": "[P0-00] FSD 개발 지침과 단계별 작업 기록 기반 마련",
+          "runId": "52579174686",
+          "measuredAt": "2026-12-29T17:58:33.458Z",
+          "parent": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+          "changes": {
+            "added": 23,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 25,
+            "measured": 0,
+            "prTotal": 25
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 25,
+          "metadataCheckedAt": "2026-12-29T18:02:04.195Z"
+        }
+      ],
+      "status": "active",
+      "creationObservedAt": "2026-12-29T17:31:52Z"
     }
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
