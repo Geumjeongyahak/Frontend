@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
   "phase": 3,
-  "task": "P3-01",
+  "task": "P3-06",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P3-01",
+  "branch": "work/fsd-P3-06",
   "pr": null,
-  "lastVerifiedCommit": "9419defccbfd2377bc5226aebcfce4239ded4ed9",
+  "lastVerifiedCommit": "9120ee844d750b0cdc0dfdb18dcb50b938a5bb5d",
   "blockedReason": null,
   "resume": "최신 PR과 원격 통합 브랜치를 대조한다. 일부 업무의 미검증 항목은 해당 변경 전에 보완한다.",
-  "next": "P3-01 병합 후 교원·모바일 주간 화면 이관 전에 과목 배정과 변경 표시를 검증한다.",
+  "next": "주간 화면을 연결하기 전에 과목 공개 요청과 두 화면의 캐시 키 및 재시도 정책을 확인한다.",
   "completed": [
     {
       "task": "P0-00",
@@ -521,9 +521,69 @@
       "mergeCommit": "9419defccbfd2377bc5226aebcfce4239ded4ed9",
       "checks": "browser SUCCESS, verify SUCCESS",
       "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-01",
+      "pr": 319,
+      "mergeCommit": "4c8749e6d374eb2fa09728296ae9d7bc20f5be31",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-03-01",
+      "pr": 320,
+      "mergeCommit": "481f513635c4185ae301e8055d3a855af533c55d",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-04",
+      "pr": 321,
+      "mergeCommit": "34b5892f75f2dd91a44fc85fd988a7da42447ca8",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-02",
+      "pr": 322,
+      "mergeCommit": "e8b13abdafc54c8d6d772f93f88f0d84f7da2ac4",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-05",
+      "pr": 323,
+      "mergeCommit": "4fd4c351ff8c472628dc0f74e929729fe05bfcd6",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-03-02",
+      "pr": 324,
+      "mergeCommit": "9120ee844d750b0cdc0dfdb18dcb50b938a5bb5d",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     }
   ],
   "parallel": [
+    {
+      "task": "P3-07",
+      "branch": "work/fsd-P3-07",
+      "pr": 325,
+      "status": "review"
+    },
+    {
+      "task": "P3-08",
+      "branch": "work/fsd-P3-08",
+      "pr": 326,
+      "status": "review"
+    },
+    {
+      "task": "P3-09",
+      "branch": "work/fsd-P3-09",
+      "pr": 327,
+      "status": "review"
+    },
     {
       "task": "P0-05-notifications",
       "status": "local_only"
