@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import data from "virtual:migration-data";
 import { Back } from "./ui";
+import { StructureVerification } from "./StructureVerification";
 import "./migration-verification.css";
 
 const statuses = ["NOT RUN", "FAIL", "PASS", "N/A"] as const;
@@ -92,6 +93,7 @@ export function MigrationVerification({ onBack }: { onBack: () => void }) {
                 ))}
               </ul>
             </section>
+            <StructureVerification data={data} />
             <section aria-labelledby="migration-scenarios">
               <h2 id="migration-scenarios">시나리오 조회</h2>
               <div className="migration-filters">
