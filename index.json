@@ -1910,6 +1910,33 @@
           "metadataPartial": false,
           "prTotal": 5,
           "metadataCheckedAt": "2026-12-29T22:44:17.558Z"
+        },
+        {
+          "id": "286a630868bff3610b734af0f0bccfffd43d529c",
+          "commit": "286a630868bff3610b734af0f0bccfffd43d529c",
+          "date": "2026-12-29T22:53:13Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/286a630868bff3610b734af0f0bccfffd43d529c.json",
+          "pr": 317,
+          "title": "[P2-15] 인증 갱신과 세션 요청 분리 및 호출 지도 검증",
+          "originalTitle": "[P2-15] 인증 갱신과 세션 요청 분리 및 호출 지도 검증",
+          "runId": "52631489808",
+          "measuredAt": "2026-12-29T23:02:27.431Z",
+          "parent": "ee1785899c77788412ff6599ee7b9a898fe3bbb3",
+          "changes": {
+            "added": 8,
+            "modified": 13,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 21,
+            "measured": 13,
+            "prTotal": 21
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 21,
+          "metadataCheckedAt": "2026-12-29T23:06:12.356Z"
         }
       ],
       "status": "active",
@@ -1957,6 +1984,14 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "9419defccbfd2377bc5226aebcfce4239ded4ed9",
+      "pr": 318,
+      "date": "2026-12-29T23:04:24Z",
+      "status": "pending",
+      "runId": "52633209619"
     }
   ],
   "repository": {
