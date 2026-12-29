@@ -1154,6 +1154,33 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-29T20:11:24.151Z"
+        },
+        {
+          "id": "283c284c3204a3c3d664dca1f856926e419447bb",
+          "commit": "283c284c3204a3c3d664dca1f856926e419447bb",
+          "date": "2026-12-29T20:03:07Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/283c284c3204a3c3d664dca1f856926e419447bb.json",
+          "pr": 289,
+          "title": "[P0-07-manifest] 원본과 검증 도구의 Git 기준점 재검증",
+          "originalTitle": "[P0-07-manifest] 원본과 검증 도구의 Git 기준점 재검증",
+          "runId": "52602711413",
+          "measuredAt": "2026-12-29T20:10:08.083Z",
+          "parent": "e77ad03a31a74be6ed99b3dd266a3e45251b4489",
+          "changes": {
+            "added": 3,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-29T20:13:17.318Z"
         }
       ],
       "status": "active",
@@ -1201,14 +1228,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "283c284c3204a3c3d664dca1f856926e419447bb",
-      "pr": 289,
-      "date": "2026-12-29T20:03:07Z",
-      "status": "pending",
-      "runId": "52602711413"
     },
     {
       "branch": "migration/fsd",
