@@ -1208,6 +1208,33 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-29T20:19:05.241Z"
+        },
+        {
+          "id": "3b9feb455187107a8244299ca070826f67319dfb",
+          "commit": "3b9feb455187107a8244299ca070826f67319dfb",
+          "date": "2026-12-29T20:13:33Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/3b9feb455187107a8244299ca070826f67319dfb.json",
+          "pr": 291,
+          "title": "[P0-07-evidence] 오류 처리와 입력 보존 근거를 검증 목록에 연결",
+          "originalTitle": "[P0-07-evidence] 오류 처리와 입력 보존 근거를 검증 목록에 연결",
+          "runId": "52604559123",
+          "measuredAt": "2026-12-29T20:21:13.780Z",
+          "parent": "0c3eae0c5aef9a6c83597eeb31ab31d87f468159",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T20:24:30.061Z"
         }
       ],
       "status": "active",
@@ -1255,14 +1282,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "3b9feb455187107a8244299ca070826f67319dfb",
-      "pr": 291,
-      "date": "2026-12-29T20:13:33Z",
-      "status": "pending",
-      "runId": "52604559123"
     },
     {
       "branch": "migration/fsd",
