@@ -13,3 +13,4 @@ export {
   setTokens,
   clearTokens,
 } from "./tokenStorage";
+export { authClient, configureAuthClient } from "./authClient";

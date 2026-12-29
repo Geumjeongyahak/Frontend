@@ -36,7 +36,6 @@
           "confirmPasswordReset",
           "login",
           "adminLogin",
-          "refreshToken",
           "logout",
           "logoutAllDevices",
           "googleSignup",
@@ -44,6 +43,10 @@
           "connectLocalAccount",
           "connectGoogleToLocalAccount"
         ]
+      },
+      {
+        "module": "src/entities/organization/user/api/session.api.ts",
+        "functions": ["refreshSession"]
       }
     ],
     "A03": [
@@ -922,7 +925,7 @@
       "file": "api/auth/auth.api.ts",
       "functions": {
         "signup": {
-          "line": 21,
+          "line": 22,
           "requests": [
             {
               "method": "POST",
@@ -931,7 +934,7 @@
           ]
         },
         "confirmEmailVerification": {
-          "line": 27,
+          "line": 28,
           "requests": [
             {
               "method": "POST",
@@ -940,7 +943,7 @@
           ]
         },
         "resendEmailVerification": {
-          "line": 36,
+          "line": 37,
           "requests": [
             {
               "method": "POST",
@@ -949,7 +952,7 @@
           ]
         },
         "requestPasswordReset": {
-          "line": 45,
+          "line": 46,
           "requests": [
             {
               "method": "POST",
@@ -958,7 +961,7 @@
           ]
         },
         "confirmPasswordReset": {
-          "line": 54,
+          "line": 55,
           "requests": [
             {
               "method": "POST",
@@ -967,7 +970,7 @@
           ]
         },
         "login": {
-          "line": 63,
+          "line": 64,
           "requests": [
             {
               "method": "POST",
@@ -976,7 +979,7 @@
           ]
         },
         "adminLogin": {
-          "line": 70,
+          "line": 71,
           "requests": [
             {
               "method": "POST",
@@ -984,17 +987,8 @@
             }
           ]
         },
-        "refreshToken": {
-          "line": 80,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/refresh\""
-            }
-          ]
-        },
         "logout": {
-          "line": 87,
+          "line": 85,
           "requests": [
             {
               "method": "POST",
@@ -1003,7 +997,7 @@
           ]
         },
         "logoutAllDevices": {
-          "line": 93,
+          "line": 91,
           "requests": [
             {
               "method": "POST",
@@ -1012,7 +1006,7 @@
           ]
         },
         "googleSignup": {
-          "line": 99,
+          "line": 97,
           "requests": [
             {
               "method": "POST",
@@ -1021,7 +1015,7 @@
           ]
         },
         "googleLogin": {
-          "line": 105,
+          "line": 103,
           "requests": [
             {
               "method": "POST",
@@ -1030,7 +1024,7 @@
           ]
         },
         "connectLocalAccount": {
-          "line": 111,
+          "line": 109,
           "requests": [
             {
               "method": "POST",
@@ -1039,7 +1033,7 @@
           ]
         },
         "connectGoogleToLocalAccount": {
-          "line": 118,
+          "line": 116,
           "requests": [
             {
               "method": "POST",
@@ -3105,6 +3099,20 @@
           ]
         }
       }
+    },
+    "src/entities/organization/user/api/session.api.ts": {
+      "file": "src/entities/organization/user/api/session.api.ts",
+      "functions": {
+        "refreshSession": {
+          "line": 5,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/refresh\""
+            }
+          ]
+        }
+      }
     }
   },
   "callsites": {
@@ -3452,68 +3460,6 @@
         "effects": []
       }
     ],
-    "request.getAbsenceRequests": [
-      {
-        "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
-        "line": 40,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 626,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/class-management/absence-request/AbsenceListPageClient.tsx",
-        "line": 52,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobileClassRequestsPage.tsx",
-        "line": 83,
-        "context": "getAllFilteredAbsenceRequests",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobileClassRequestsPage.tsx",
-        "line": 97,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobileClassRequestsPage.tsx",
-        "line": 264,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "request.approveAbsenceRequest": [
-      {
-        "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
-        "line": 64,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "request.rejectAbsenceRequest": [
-      {
-        "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
-        "line": 79,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "user.getUsers": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
@@ -3655,6 +3601,50 @@
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 740,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.getAbsenceRequests": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 626,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
+        "line": 40,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/class-management/absence-request/AbsenceListPageClient.tsx",
+        "line": 52,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassRequestsPage.tsx",
+        "line": 83,
+        "context": "getAllFilteredAbsenceRequests",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassRequestsPage.tsx",
+        "line": 97,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassRequestsPage.tsx",
+        "line": 264,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4002,7 +3992,7 @@
         "line": 135,
         "context": "callback",
         "conditions": [
-          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
         ],
         "effects": []
       },
@@ -4039,7 +4029,7 @@
         "line": 272,
         "context": "callback",
         "conditions": [
-          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
         ],
         "effects": []
       },
@@ -4064,7 +4054,7 @@
         "line": 134,
         "context": "callback",
         "conditions": [
-          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
         ],
         "effects": []
       },
@@ -4113,7 +4103,7 @@
         "line": 268,
         "context": "callback",
         "conditions": [
-          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
         ],
         "effects": []
       },
@@ -4175,7 +4165,7 @@
         "context": "callback",
         "conditions": [
           "canPinPost && visibleIsPinned !== (isEditMode ? initialPinned : false)",
-          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
         ],
         "effects": []
       },
@@ -4366,6 +4356,24 @@
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1603,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.approveAbsenceRequest": [
+      {
+        "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
+        "line": 64,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.rejectAbsenceRequest": [
+      {
+        "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
+        "line": 79,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5358,7 +5366,7 @@
         "line": 142,
         "context": "callback",
         "conditions": [
-          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
         ],
         "effects": []
       },
@@ -5374,7 +5382,7 @@
         "line": 279,
         "context": "callback",
         "conditions": [
-          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
         ],
         "effects": []
       }
@@ -5408,7 +5416,7 @@
         "line": 154,
         "context": "callback",
         "conditions": [
-          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
         ],
         "effects": []
       },
@@ -5424,7 +5432,7 @@
         "line": 291,
         "context": "callback",
         "conditions": [
-          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
         ],
         "effects": []
       }
@@ -5989,7 +5997,7 @@
         "line": 705,
         "context": "callback",
         "conditions": [
-          "isAdmin &&\r\n        request.status === \"PENDING\" &&\r\n        editAffiliationValue !== requestAffiliationValue &&\r\n        selectedAffiliation"
+          "isAdmin &&\n        request.status === \"PENDING\" &&\n        editAffiliationValue !== requestAffiliationValue &&\n        selectedAffiliation"
         ],
         "effects": []
       }
@@ -6189,6 +6197,20 @@
         "context": "callback",
         "conditions": [],
         "effects": []
+      }
+    ],
+    "src/entities/organization/user/api/session.api.ts.refreshSession": [
+      {
+        "file": "api/auth/auth.api.ts",
+        "line": 79,
+        "context": "refreshToken",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 80,
+            "action": "setTokens"
+          }
+        ]
       }
     ]
   }

@@ -1,3 +1,4 @@
+import { refreshSession } from "@fsd/entities/organization/user";
 import authClient from "../client/authClient";
 import publicClient from "../client/publicClient";
 import { clearTokens, setTokens } from "../client/tokenStorage";
@@ -68,19 +69,16 @@ export async function login(body: LoginRequestDto) {
 
 // 관리자 로그인 후 토큰을 발급받는 요청
 export async function adminLogin(body: AdminLoginRequestDto) {
-  const response = await publicClient.post<TokenResponseDto>(
-    "/api/v1/auth/admin/login",
-    body,
-  );
+  const response = await publicClient.post<TokenResponseDto>("/api/v1/auth/admin/login", body);
   setTokens(response.data.accessToken, response.data.refreshToken);
   return response.data;
 }
 
 // Refresh Token으로 액세스 토큰을 재발급받는 요청
 export async function refreshToken(body: RefreshTokenRequestDto) {
-  const response = await publicClient.post<TokenResponseDto>("/api/v1/auth/refresh", body);
-  setTokens(response.data.accessToken, response.data.refreshToken);
-  return response.data;
+  const tokens = await refreshSession(body);
+  setTokens(tokens.accessToken, tokens.refreshToken);
+  return tokens;
 }
 
 // 현재 인증 상태를 종료하고 저장된 토큰을 정리하는 요청

@@ -47,12 +47,18 @@
       "actual": [
         "src/entities/organization/user/index.ts",
         "src/entities/organization/user/model/authSessionStatus.ts",
-        "src/entities/organization/user/model/canAccessAdmin.ts"
+        "src/entities/organization/user/model/canAccessAdmin.ts",
+        "src/entities/organization/user/api/session.api.ts",
+        "src/entities/organization/user/api/session.dto.ts"
       ],
       "decisions": [
         {
           "task": "P2-13",
           "reason": "세션 상태 타입을 사용자 Entity에 배치하고 기존 훅의 공개 타입을 유지한다."
+        },
+        {
+          "task": "P2-15",
+          "reason": "갱신 요청과 응답 계약은 사용자 Entity가 소유한다. 앱이 갱신 함수를 등록하고 Shared가 동시 요청을 조율한다."
         }
       ],
       "legacy": [
