@@ -36,3 +36,4 @@ npx playwright test --config tools/quality/verification/inspector.config.ts
 - 관리자 모달은 `AdminLessonScheduleTables.tsx`의 복사 모달 렌더 범위, 교원은 `WeeklySchedulePageClient.tsx`의 주간 이동 영역, 모바일은 `MobileWeeklySchedulePage.tsx`의 다음 주 버튼을 연결한다. 세 영역은 기존 경로로 표시한다.
 - 업무 B02의 시나리오·API·상태 ID와 소스 범위는 정적 검사로 확인한다. 업무 흐름도 파일은 현재 확인되지 않아 `flowPath`를 null로 남긴다.
 - 소스 파일이 측정 SHA에서 변경되었으면 수집을 중단한다. standalone 빌드가 같은 커밋인지와 화면·매핑의 개인정보 유무는 실행자와 공개 검토자가 확인해야 한다.
+- JSX 속성 앵커가 유일한 요소의 시작·종료 줄을 측정 소스에서 계산한다. 줄 이동은 반영하며 앵커가 없거나 중복되면 수집을 중단한다.

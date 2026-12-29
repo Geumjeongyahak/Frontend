@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- Node CommonJS metadata. */
 const fs = require("node:fs");
 const path = require("node:path");
+const ts = require("typescript");
 
 const links = {
   workId: "B02",
@@ -24,8 +25,6 @@ const screens = [
         locator: 'role=dialog[name="시간표 복사"]',
         source: {
           path: "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
-          startLine: 1004,
-          endLine: 1078,
           layer: "legacy",
           slice: "lesson-management",
           segment: "ui",
@@ -53,8 +52,6 @@ const screens = [
         locator: 'label="주간 시간표 이동"',
         source: {
           path: "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
-          startLine: 368,
-          endLine: 404,
           layer: "legacy",
           slice: "weekly-schedule",
           segment: "ui",
@@ -78,8 +75,6 @@ const screens = [
         locator: 'role=button[name="다음 주"]',
         source: {
           path: "pwa/components/MobileWeeklySchedulePage.tsx",
-          startLine: 414,
-          endLine: 436,
           layer: "legacy",
           slice: "mobile-weekly-schedule",
           segment: "ui",
@@ -107,6 +102,37 @@ function validateBox(box, viewport) {
     throw new Error("Region must be inside the viewport");
 }
 
+function resolveSourceRange(text, anchor, file = "source.tsx") {
+  const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  if (source.parseDiagnostics.length) throw new Error("Invalid JSX source: " + file);
+  const matches = [];
+  function visit(node) {
+    const opening = ts.isJsxElement(node)
+      ? node.openingElement
+      : ts.isJsxSelfClosingElement(node)
+        ? node
+        : null;
+    if (
+      opening &&
+      opening.attributes.properties.some(
+        (attribute) =>
+          ts.isJsxAttribute(attribute) &&
+          attribute.getText(source).replace(/\s*=\s*/g, "=") === anchor,
+      )
+    ) {
+      matches.push({
+        startLine: source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1,
+        endLine: source.getLineAndCharacterOfPosition(node.end - 1).line + 1,
+      });
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(source);
+  if (matches.length !== 1)
+    throw new Error("Expected one JSX anchor: " + file + " (" + matches.length + ")");
+  return matches[0];
+}
+
 function validateSources(root, items) {
   const matrix = JSON.parse(
     fs.readFileSync(path.join(root, "docs/migration/verification-matrix.json"), "utf8"),
@@ -115,20 +141,12 @@ function validateSources(root, items) {
   const state = JSON.parse(
     fs.readFileSync(path.join(root, "docs/migration/state-map.json"), "utf8"),
   );
-  for (const screen of items)
-    for (const region of screen.regions) {
+  return items.map((screen) => ({
+    ...screen,
+    regions: screen.regions.map((region) => {
       const source = region.source;
-      const lines = fs.readFileSync(path.join(root, source.path), "utf8").split(/\r?\n/);
-      if (
-        source.startLine < 1 ||
-        source.endLine > lines.length ||
-        source.endLine < source.startLine ||
-        !lines
-          .slice(source.startLine - 1, source.endLine)
-          .join("\n")
-          .includes(region.anchor)
-      )
-        throw new Error("Source anchor missing: " + source.path);
+      const text = fs.readFileSync(path.join(root, source.path), "utf8");
+      const range = resolveSourceRange(text, region.anchor, source.path);
       if (
         !matrix.businesses.some((b) => b.id === region.links.workId) ||
         !state.businesses[region.links.workId] ||
@@ -141,19 +159,23 @@ function validateSources(root, items) {
         })
       )
         throw new Error("Business reference missing: " + region.id);
-    }
+      return { ...region, source: { ...source, ...range } };
+    }),
+  }));
 }
 
-function makeManifest(revision, runId, samples) {
+function makeManifest(revision, runId, samples, resolved) {
   if (
     !/^[a-f0-9]{40}$/.test(revision) ||
     !/^[a-z0-9-]+$/.test(runId) ||
+    !Array.isArray(resolved) ||
+    resolved.length !== screens.length ||
     samples.length !== screens.length ||
     screens.some((s) => !samples.some((v) => v.id === s.id))
   )
     throw new Error("Incomplete capture");
   const result = samples.map((sample) => {
-    const definition = screens.find((s) => s.id === sample.id);
+    const definition = resolved.find((s) => s.id === sample.id);
     if (
       !definition ||
       !/^images\/[a-z0-9-]+\.png$/.test(sample.image?.path) ||
@@ -166,6 +188,13 @@ function makeManifest(revision, runId, samples) {
     const regions = definition.regions.map((region) => {
       const measured = sample.regions.find((r) => r.id === region.id);
       validateBox(measured?.box, definition.viewport);
+      if (
+        !Number.isSafeInteger(region.source.startLine) ||
+        !Number.isSafeInteger(region.source.endLine) ||
+        region.source.startLine < 1 ||
+        region.source.endLine < region.source.startLine
+      )
+        throw new Error("Unresolved source range");
       return {
         id: region.id,
         label: region.label,
@@ -190,4 +219,4 @@ function makeManifest(revision, runId, samples) {
   return { schemaVersion: 1, revision, runId, publication: { status: "pending" }, screens: result };
 }
 
-module.exports = { screens, validateBox, validateSources, makeManifest };
+module.exports = { screens, validateBox, validateSources, makeManifest, resolveSourceRange };

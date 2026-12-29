@@ -152,7 +152,7 @@ async function measure(
 
 test("P3-03 isolated inspector capture", async ({ browser }) => {
   verifyStack();
-  validateSources(process.cwd(), screens);
+  const resolved = validateSources(process.cwd(), screens);
   const sha256Revision = revision();
   if (fs.existsSync(path.join(output, "manifest.json")))
     throw new Error("Archive the previous inspector capture first");
@@ -188,7 +188,7 @@ test("P3-03 isolated inspector capture", async ({ browser }) => {
     });
   }
   if (revision() !== sha256Revision) throw new Error("Revision changed during capture");
-  const manifest = makeManifest(sha256Revision, runId, samples);
+  const manifest = makeManifest(sha256Revision, runId, samples, resolved);
   fs.writeFileSync(
     path.join(output, "manifest.json"),
     JSON.stringify(
