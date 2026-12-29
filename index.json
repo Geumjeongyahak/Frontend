@@ -883,6 +883,34 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-29T19:33:25.320Z"
+        },
+        {
+          "id": "8e6c02e4c6f06691ea3d0b9e54a53f9eb881b00b",
+          "commit": "8e6c02e4c6f06691ea3d0b9e54a53f9eb881b00b",
+          "date": "2026-12-29T19:39:32Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/8e6c02e4c6f06691ea3d0b9e54a53f9eb881b00b.json",
+          "pr": 281,
+          "title": "[P0-05-guest] 방문자 로그인과 비밀번호 변경의 실패·복귀 경계 검증",
+          "originalTitle": "[P0-05-guest] 방문자 로그인과 비밀번호 변경의 실패·복귀 경계 검증",
+          "runId": "52598592621",
+          "measuredAt": "2026-12-29T19:47:16.767Z",
+          "gapBefore": true,
+          "parent": "673b02b604655a7c550401f83ef65abbcb2e89d3",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T19:50:24.349Z"
         }
       ],
       "status": "active",
@@ -941,10 +969,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "8e6c02e4c6f06691ea3d0b9e54a53f9eb881b00b",
-      "pr": 281,
-      "date": "2026-12-29T19:39:32Z",
-      "status": "missing"
+      "commit": "14e78a6bc5a5a129bdafed65b99d9821225d56ed",
+      "pr": 283,
+      "date": "2026-12-29T19:47:23Z",
+      "status": "pending",
+      "runId": "52599975530"
     }
   ],
   "repository": {
