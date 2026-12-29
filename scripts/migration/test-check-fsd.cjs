@@ -140,3 +140,23 @@ test("entity cross references require the named consumer and documented exceptio
     ["same-layer-slice"],
   );
 });
+
+test("checks missing FSD imports from legacy routes including dotted module names", () => {
+  assert.deepEqual(
+    findings(
+      "app/page.tsx",
+      [
+        "import '@fsd/shared/api/missing';",
+        "import type { A } from '@fsd/entities/learning/lesson/api/absent.dto';",
+        "import '@fsd/shared/styles/base.css';",
+        "import '@/legacy-only';",
+      ].join("\n"),
+    ),
+    ["unresolved-internal", "unresolved-internal"],
+  );
+});
+test("App and Shared public entries require explicit exports", () => {
+  for (const file of ["src/_app/providers/index.ts", "src/shared/ui/button/index.ts"]) {
+    assert.deepEqual(findings(file, "export * from 'some-package';"), ["wildcard-public-export"]);
+  }
+});

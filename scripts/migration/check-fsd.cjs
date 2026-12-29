@@ -71,9 +71,9 @@ function check(files, entityExceptions = []) {
     const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
     const fromSlice = sliceOf(file, files);
     if (
-      fromSlice &&
+      (fromSlice || from?.name === "shared" || from?.name === "_app") &&
       /^index(?:\.server)?\.tsx?$/.test(path.posix.basename(file)) &&
-      path.posix.dirname(file) === fromSlice
+      (!fromSlice || path.posix.dirname(file) === fromSlice)
     ) {
       for (const statement of sf.statements) {
         if (ts.isExportDeclaration(statement) && !statement.exportClause)
@@ -89,9 +89,10 @@ function check(files, entityExceptions = []) {
       const target = resolveImport(file, specifier, files);
       if (!target) {
         if (
-          from &&
-          /^(?:@fsd\/|@\/|\.)/.test(specifier) &&
-          (!path.posix.extname(specifier) || /\.[cm]?[jt]sx?$/.test(specifier))
+          (specifier.startsWith("@fsd/") || (from && /^(?:@\/|\.)/.test(specifier))) &&
+          !/\.(?:s?css|less|sass|svg|png|jpe?g|webp|gif|avif|ico|json|woff2?|ttf|otf|mp4|webm|wasm)$/i.test(
+            specifier,
+          )
         )
           report("unresolved-internal", specifier, node);
         return;
