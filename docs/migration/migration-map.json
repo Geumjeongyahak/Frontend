@@ -222,12 +222,17 @@
       "actual": [
         "src/entities/learning/subject/index.ts",
         "src/entities/learning/subject/model/selectSubjects.ts",
-        "src/entities/learning/subject/api/subject.dto.ts"
+        "src/entities/learning/subject/api/subject.dto.ts",
+        "src/entities/learning/subject/lib/subjectDisplay.ts"
       ],
       "decisions": [
         {
           "task": "P3-01",
           "reason": "과목 상세 응답과 요일 타입을 과목 Entity에 정의한다. 기존 배정 API의 타입 경로는 유지한다."
+        },
+        {
+          "task": "P3-05-display",
+          "reason": "활성 과목 필터와 교원명·기간 표시는 과목 Entity에서 공유하고 관리자 기존 경로로도 제공한다."
         }
       ],
       "legacy": [
@@ -254,12 +259,17 @@
       "actual": [
         "src/entities/learning/subject/index.ts",
         "src/entities/learning/subject/model/selectSubjects.ts",
-        "src/entities/learning/subject/api/subject.dto.ts"
+        "src/entities/learning/subject/api/subject.dto.ts",
+        "src/entities/learning/subject/lib/subjectDisplay.ts"
       ],
       "decisions": [
         {
           "task": "P3-01",
           "reason": "주간의 해당 날짜와 월간·복사의 기간에 같은 과목 선택 규칙을 적용한다. 날짜별 변동 처리는 기존 위치에 둔다."
+        },
+        {
+          "task": "P3-05-display",
+          "reason": "활성 과목 필터와 교원명·기간 표시는 과목 Entity에서 공유하고 관리자 기존 경로로도 제공한다."
         }
       ],
       "legacy": [
