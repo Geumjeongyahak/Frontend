@@ -79,8 +79,27 @@ test("staff landing states and invalid detail IDs as administrator", async ({ pa
     if (!route) throw Error("Missing route " + id);
     await test.step(id, async () => {
       const url =
-        site + route.url.replace("[postId]", "abc") + (id === "R47" ? "?date=2026-12-15" : "");
+        site +
+        route.url.replace("[postId]", "abc") +
+        (id === "R47" ? "?date=2026-12-15" : id === "R53" ? "?keyword=empty-journal-fixture" : "");
+      const journalResponse =
+        id === "R53"
+          ? page.waitForResponse((r) => {
+              const requestUrl = new URL(r.url());
+              return (
+                r.request().method() === "GET" &&
+                requestUrl.origin === api &&
+                requestUrl.pathname === "/api/v1/daily-schedules" &&
+                requestUrl.searchParams.get("keyword") === "empty-journal-fixture"
+              );
+            })
+          : null;
       await page.goto(url);
+      if (journalResponse) {
+        const response = await journalResponse;
+        expect(response.status()).toBe(200);
+        expect((await response.json()).content).toEqual([]);
+      }
       await expect(page).toHaveURL(url);
       for (const label of labels) await expect(page.locator("body")).toContainText(label);
       if (id === "R59") {
