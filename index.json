@@ -1640,6 +1640,34 @@
           "metadataPartial": false,
           "prTotal": 9,
           "metadataCheckedAt": "2026-12-29T22:14:58.502Z"
+        },
+        {
+          "id": "8d6662cab20d5df242e73078aa713cf052dc45e8",
+          "commit": "8d6662cab20d5df242e73078aa713cf052dc45e8",
+          "date": "2026-12-29T22:09:33Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/8d6662cab20d5df242e73078aa713cf052dc45e8.json",
+          "pr": 308,
+          "title": "[P2-07] 관리자 메뉴와 접근 권한 회귀 검사 추가",
+          "originalTitle": "[P2-07] 관리자 메뉴와 접근 권한 회귀 검사 추가",
+          "runId": "52624516471",
+          "measuredAt": "2026-12-29T22:16:59.895Z",
+          "gapBefore": true,
+          "parent": "36b31afa9f55e007323ce0b26a387dd83783f743",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T22:20:00.412Z"
         }
       ],
       "status": "active",
@@ -1698,19 +1726,27 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "8d6662cab20d5df242e73078aa713cf052dc45e8",
-      "pr": 308,
-      "date": "2026-12-29T22:09:33Z",
-      "status": "pending",
-      "runId": "52624516471"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "82b28539e76580a28effc7b3008ba901a6aa1cb4",
       "pr": 309,
       "date": "2026-12-29T22:10:19Z",
       "status": "pending",
       "runId": "52624634264"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "0b9fcaeaa99a4261fc0f6bd55d5d2044fbd685af",
+      "pr": 310,
+      "date": "2026-12-29T22:17:05Z",
+      "status": "pending",
+      "runId": "52625748072"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "fcd5ae521f8b46850e971cfcf8db01abe346eb29",
+      "pr": 311,
+      "date": "2026-12-29T22:19:16Z",
+      "status": "pending",
+      "runId": "52626098461"
     }
   ],
   "repository": {
