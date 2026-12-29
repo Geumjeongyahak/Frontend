@@ -63,7 +63,10 @@ const expectedIds = Object.entries({ A: 9, B: 8, C: 5, D: 7, E: 4, F: 2 }).flatM
 );
 
 function walk(root, dir) {
+  if (!fs.existsSync(path.join(root, dir))) return [];
   return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
+    if (["node_modules", ".next", "__tests__", "__mocks__", "test", "tests"].includes(entry.name))
+      return [];
     const file = dir + "/" + entry.name;
     if (entry.isDirectory()) return walk(root, file);
     return /\.[tj]sx?$/.test(file) && !/\.(test|spec)\./.test(file) ? [file] : [];
@@ -85,11 +88,17 @@ function visit(node, fn) {
 }
 
 function catalog(root) {
-  const files = walk(root, "api").filter((file) => file.endsWith(".api.ts"));
+  const files = [
+    ...walk(root, "api").filter((file) => file.endsWith(".api.ts")),
+    ...walk(root, "src").filter(
+      (file) => file.endsWith(".api.ts") || /\/api\/[^/]+\.tsx?$/.test(file),
+    ),
+  ];
   const modules = {};
   for (const file of files.sort()) {
     const sf = source(root, file);
-    const name = path.basename(file, ".api.ts");
+    // Keep legacy keys stable and identify new modules by their full path.
+    const name = file.startsWith("src/") ? file : path.basename(file, ".api.ts");
     const functions = {};
     const declarations = sf.statements.filter(
       (node) => ts.isFunctionDeclaration(node) && node.name && node.body,
@@ -141,39 +150,124 @@ function select(modules) {
     businesses[id] = [];
     for (const rule of rules) {
       const [module, pattern] = rule.split(":");
-      if (!modules[module]) throw new Error("Unknown API module: " + module);
       const regex = new RegExp(pattern, "i");
-      const names = Object.keys(modules[module].functions).filter((name) => regex.test(name));
-      if (!names.length) throw new Error("Empty API selection: " + id + " " + rule);
-      businesses[id].push({ module, functions: names });
+      const candidates = Object.keys(modules).filter(
+        (key) =>
+          key === module ||
+          (key.startsWith("src/") &&
+            path.basename(key).replace(/(?:\.api)?\.tsx?$/, "") === module),
+      );
+      if (!candidates.length) throw new Error("Unknown API module: " + module);
+      const selected = candidates.flatMap((key) => {
+        const names = Object.keys(modules[key].functions).filter((name) => regex.test(name));
+        return names.length ? [{ module: key, functions: names }] : [];
+      });
+      if (!selected.length) throw new Error("Empty API selection: " + id + " " + rule);
+      businesses[id].push(...selected);
     }
   }
   return businesses;
 }
 
+function resolveSource(root, from, specifier) {
+  const base = specifier.startsWith("@fsd/")
+    ? "src/" + specifier.slice(5)
+    : specifier.startsWith("@/")
+      ? specifier.slice(2)
+      : specifier.startsWith(".")
+        ? path.posix.normalize(path.posix.join(path.posix.dirname(from), specifier))
+        : null;
+  if (!base || base.startsWith("../") || path.posix.isAbsolute(base)) return null;
+  const candidates = [
+    base,
+    ...[".ts", ".tsx", ".js", ".jsx", "/index.ts", "/index.tsx"].map((s) => base + s),
+  ];
+  if (/\.js$/.test(base)) candidates.push(base.slice(0, -3) + ".ts", base.slice(0, -3) + ".tsx");
+  return (
+    candidates.find((file) => {
+      try {
+        return fs.statSync(path.join(root, file)).isFile();
+      } catch {
+        return false;
+      }
+    }) ?? null
+  );
+}
+
 function callsites(root, modules) {
   const result = {};
-  for (const file of ["app", "components", "hooks", "lib", "pwa"].flatMap((dir) =>
+  const moduleFiles = new Map(Object.entries(modules).map(([key, module]) => [module.file, key]));
+  const parsed = new Map();
+  function parsedSource(file) {
+    if (!parsed.has(file)) parsed.set(file, source(root, file));
+    return parsed.get(file);
+  }
+  function exported(file, name, seen = new Set()) {
+    if (!file) return null;
+    const identity = file + ":" + name;
+    if (seen.has(identity)) return null;
+    seen.add(identity);
+    const moduleKey = moduleFiles.get(file);
+    if (moduleKey && modules[moduleKey].functions[name]) return moduleKey + "." + name;
+    const sf = parsedSource(file);
+    for (const statement of sf.statements) {
+      if (
+        !ts.isExportDeclaration(statement) ||
+        statement.isTypeOnly ||
+        !statement.exportClause ||
+        !ts.isNamedExports(statement.exportClause)
+      )
+        continue;
+      for (const element of statement.exportClause.elements) {
+        if (element.isTypeOnly || element.name.text !== name) continue;
+        const original = (element.propertyName ?? element.name).text;
+        if (statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier))
+          return exported(
+            resolveSource(root, file, statement.moduleSpecifier.text),
+            original,
+            seen,
+          );
+        // An explicitly exported local import can also forward an API value.
+        for (const imp of sf.statements) {
+          if (
+            !ts.isImportDeclaration(imp) ||
+            imp.importClause?.isTypeOnly ||
+            !ts.isStringLiteral(imp.moduleSpecifier)
+          )
+            continue;
+          const bindings = imp.importClause?.namedBindings;
+          if (!bindings || !ts.isNamedImports(bindings)) continue;
+          const binding = bindings.elements.find(
+            (item) => !item.isTypeOnly && item.name.text === original,
+          );
+          if (binding)
+            return exported(
+              resolveSource(root, file, imp.moduleSpecifier.text),
+              (binding.propertyName ?? binding.name).text,
+              seen,
+            );
+        }
+      }
+    }
+    return null;
+  }
+  for (const file of ["app", "components", "hooks", "lib", "pwa", "src"].flatMap((dir) =>
     walk(root, dir),
   )) {
-    const sf = source(root, file);
+    const sf = parsedSource(file);
     const imports = new Map();
     for (const statement of sf.statements) {
       if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier))
         continue;
-      const spec = statement.moduleSpecifier.text;
-      const absolute = spec.startsWith("@/")
-        ? spec.slice(2)
-        : spec.startsWith(".")
-          ? path.posix.normalize(path.posix.join(path.posix.dirname(file), spec))
-          : "";
-      const apiModule = Object.keys(modules).find((key) => absolute + ".ts" === modules[key].file);
+      if (statement.importClause?.isTypeOnly) continue;
+      const target = resolveSource(root, file, statement.moduleSpecifier.text);
       const bindings = statement.importClause?.namedBindings;
-      if (!apiModule || !bindings || !ts.isNamedImports(bindings)) continue;
+      if (!target || !bindings || !ts.isNamedImports(bindings)) continue;
       for (const element of bindings.elements) {
+        if (element.isTypeOnly) continue;
         const name = (element.propertyName ?? element.name).text;
-        if (modules[apiModule].functions[name])
-          imports.set(element.name.text, apiModule + "." + name);
+        const key = exported(target, name);
+        if (key) imports.set(element.name.text, key);
       }
     }
     if (!imports.size) continue;
@@ -297,4 +391,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { generate, validate, validateMaps, expectedIds };
+module.exports = { generate, validate, validateMaps, expectedIds, catalog, callsites, select };
