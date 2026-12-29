@@ -64,3 +64,5 @@ PR을 생성한 뒤 정한 시간 범위 안에서 리뷰 응답을 확인한다
 [Phase 0 통합 검사와 원본 결함](reports/P0-07-checkpoint.md)
 
 [Phase 0 기준선과 사전 정리 진입 판정](reports/P0-07-final.md)
+
+[Phase 1 사전 정리 결과와 구조 비교](reports/P1.md)
