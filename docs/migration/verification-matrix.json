@@ -2018,11 +2018,11 @@
       "role": "지원자·관리자",
       "level": "integration",
       "expected": "필수 항목 누락 시 제출을 막고 입력을 유지한다",
-      "status": "NOT RUN",
-      "initialState": "격리 환경의 합성 계정과 교원 모집 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "status": "PASS",
+      "initialState": "합성 지원자와 모집 과목, jsdom·MSW",
+      "input": "필수 답변 한 개를 비워 제출 차단 후 해당 답변만 보충. 기존 입력 전체가 유지된 요청 본문과 1회 전송 대조",
+      "commit": "bc8e908d9076434e05b06a8ccfd7a60809107b2b",
+      "evidence": ["docs/migration/tasks/P0-05-testing-library.md"]
     },
     {
       "id": "A07-normal",
@@ -2474,11 +2474,11 @@
       "role": "교원",
       "level": "integration",
       "expected": "잘못된 글 ID는 상세로 표시하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 인수인계서 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "로그인 전 상세 주소에 0과 abc를 각각 입력. 404와 변경 요청 부재 확인",
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "D04-normal",
@@ -2498,11 +2498,11 @@
       "role": "교원",
       "level": "integration",
       "expected": "잘못된 글 ID는 상세로 표시하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 시험 문제 자료 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "로그인 전 상세 주소에 0과 abc를 각각 입력. 404와 변경 요청 부재 확인",
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "D05-normal",
@@ -2522,11 +2522,11 @@
       "role": "교원",
       "level": "integration",
       "expected": "잘못된 글 ID는 상세로 표시하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 서류 양식 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "로그인 전 상세 주소에 0과 abc를 각각 입력. 404와 변경 요청 부재 확인",
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "D06-normal",
@@ -2594,11 +2594,11 @@
       "role": "방문자·교원·관리자",
       "level": "integration",
       "expected": "잘못된 글 ID는 상세로 표시하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "로그인 전 상세 주소에 0과 abc를 각각 입력. 404와 변경 요청 부재 확인",
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "E02-normal",
@@ -3722,11 +3722,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "postId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교학회의록 데이터",
-      "input": "잘못된 경로 또는 검색 조건",
-      "reason": "#275에서 문자 ID의 기본 표시와 변경 요청 0건을 확인했다. 실제 상세 데이터가 있는 상태에서 잘못된 데이터가 노출되는지 추가 대조가 필요하다.",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "격리 관리자 로그인 후 abc 입력. NaN 경로 400과 조회 실패 문구 및 변경 요청 부재 확인",
+      "commit": "e35705d1da2b64e297cc6f74ce5879d62584851a",
+      "evidence": ["docs/migration/tasks/P0-05-staff-routes.md"]
     },
     {
       "id": "R44-invalid-id",
@@ -3770,11 +3770,11 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "postId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
-      "input": "잘못된 경로 또는 검색 조건",
-      "reason": "#275에서 문자 ID의 기본 표시와 변경 요청 0건을 확인했다. 실제 상세 데이터가 있는 상태에서 잘못된 데이터가 노출되는지 추가 대조가 필요하다.",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "격리 관리자 로그인 후 abc 입력. 기본 날짜와 제안 없음 문구 및 변경 요청 부재 확인",
+      "commit": "e35705d1da2b64e297cc6f74ce5879d62584851a",
+      "evidence": ["docs/migration/tasks/P0-05-staff-routes.md"]
     },
     {
       "id": "R55-invalid-id",
