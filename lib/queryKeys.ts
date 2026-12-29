@@ -1,3 +1,7 @@
+import { lessonQueryKeys } from "@fsd/entities/learning/lesson";
+
+import { classroomQueryKeys } from "@fsd/entities/organization/classroom";
+
 export const queryKeys = {
   posts: {
     noticeTop12: () => ["posts", "notice", "top12"] as const,
@@ -19,11 +23,7 @@ export const queryKeys = {
     boardDetail: (channelId: number, postId: number) =>
       ["comments", "board", "detail", { channelId, postId }] as const,
   },
-  lessons: {
-    monthly: (from: string, to: string) => ["lessons", "monthly", { from, to }] as const,
-    weekly: (from: string, to: string) => ["lessons", "weekly", { from, to }] as const,
-    myWeekly: (from: string, to: string) => ["lessons", "me", "weekly", { from, to }] as const,
-  },
+  lessons: lessonQueryKeys,
   events: {
     monthly: (from: string, to: string) => ["events", "monthly", { from, to }] as const,
     weekly: (from: string, to: string) => ["events", "weekly", { from, to }] as const,
@@ -31,9 +31,7 @@ export const queryKeys = {
   user: {
     me: () => ["users", "me"] as const,
   },
-  classrooms: {
-    list: () => ["classrooms", "list"] as const,
-  },
+  classrooms: classroomQueryKeys,
   vendors: {
     list: () => ["vendors", "list"] as const,
   },
