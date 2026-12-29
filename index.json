@@ -775,6 +775,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T19:25:16.939Z"
+        },
+        {
+          "id": "3636102fb93f3a5a3853bea09b9f7aeef53c14fe",
+          "commit": "3636102fb93f3a5a3853bea09b9f7aeef53c14fe",
+          "date": "2026-12-29T19:17:39Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/3636102fb93f3a5a3853bea09b9f7aeef53c14fe.json",
+          "pr": 270,
+          "title": "[P0-05-purchase] 관리자 구매 확인 재시도의 요청 순서와 모의 잔액 검증",
+          "originalTitle": "[P0-05-purchase] 관리자 구매 확인 재시도의 요청 순서와 모의 잔액 검증",
+          "runId": "52594716922",
+          "measuredAt": "2026-12-29T19:25:17.031Z",
+          "parent": "7179f42dcae2490c44946fd6e0f326679f82ce1f",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T19:28:44.815Z"
         }
       ],
       "status": "active",
@@ -783,14 +810,6 @@
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
   "gaps": [
-    {
-      "branch": "migration/fsd",
-      "commit": "3636102fb93f3a5a3853bea09b9f7aeef53c14fe",
-      "pr": 270,
-      "date": "2026-12-29T19:17:39Z",
-      "status": "pending",
-      "runId": "52594716922"
-    },
     {
       "branch": "migration/fsd",
       "commit": "e43d283313baaf69212df105af95db2e15898de4",
@@ -820,7 +839,8 @@
       "commit": "e41795024d34eec8d2b69708963cd242a3745da8",
       "pr": 275,
       "date": "2026-12-29T19:25:57Z",
-      "status": "missing"
+      "status": "pending",
+      "runId": "52596209550"
     }
   ],
   "repository": {
