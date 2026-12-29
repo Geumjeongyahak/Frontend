@@ -1,13 +1,22 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
   "phase": 0,
-  "task": "P0-00",
+  "task": "P0-01",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P0-00",
+  "branch": "work/fsd-P0-01",
   "pr": null,
-  "lastVerifiedCommit": null,
+  "lastVerifiedCommit": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
   "blockedReason": null,
   "resume": "작업 브랜치의 PR 병합과 검사 결과 확인",
-  "next": "P0-01"
+  "next": "P0-02",
+  "completed": [
+    {
+      "task": "P0-00",
+      "pr": 246,
+      "mergeCommit": "843a38c94fd75d18c7b253b1e6422f51c5b82573",
+      "checks": "browser, verify 통과",
+      "review": "Cloud 무응답, 자체 검토"
+    }
+  ]
 }
