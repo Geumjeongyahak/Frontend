@@ -649,7 +649,8 @@ export default function AdminDashboardPage() {
   const handoverConfig = archiveDocumentConfigs.handover;
   const handoverScopeLabel =
     postChannelTypeFilter === "CLASSROOM"
-      ? classroomsQuery.data?.content?.find((classroom) => String(classroom.id) === postScopeFilter)?.name
+      ? classroomsQuery.data?.content?.find((classroom) => String(classroom.id) === postScopeFilter)
+          ?.name
       : postChannelTypeFilter === "DEPARTMENT"
         ? departmentsQuery.data?.departments?.find(
             (department) => String(department.id) === postScopeFilter,
@@ -695,9 +696,7 @@ export default function AdminDashboardPage() {
   const useClientPostFiltering =
     (postCategoryFilter === "board" && postChannelTypeFilter === "all") ||
     (postCategoryFilter === "handover" &&
-      (!postChannelTypeFilter ||
-        postChannelTypeFilter === "all" ||
-        postScopeFilter === "all"));
+      (!postChannelTypeFilter || postChannelTypeFilter === "all" || postScopeFilter === "all"));
   const postsQueryPage = useClientPostFiltering ? 0 : postPage - 1;
   const postsQuerySize = useClientPostFiltering
     ? ADMIN_COMPOSITE_POST_FETCH_SIZE
@@ -988,8 +987,9 @@ export default function AdminDashboardPage() {
             (assignment) => typeof assignment.classroomId === "number",
           )?.classroomId === "number"
             ? String(
-                item.teacherAssignments?.find((assignment) => typeof assignment.classroomId === "number")
-                  ?.classroomId,
+                item.teacherAssignments?.find(
+                  (assignment) => typeof assignment.classroomId === "number",
+                )?.classroomId,
               )
             : "",
       }),
@@ -1092,7 +1092,9 @@ export default function AdminDashboardPage() {
           : typeof userDetailQuery.data?.departmentId === "number"
             ? userDetailQuery.data.departmentId
             : null;
-      const nextDepartmentId = userForm.departmentId ? (toNumber(userForm.departmentId) ?? null) : null;
+      const nextDepartmentId = userForm.departmentId
+        ? (toNumber(userForm.departmentId) ?? null)
+        : null;
       const updatePayload =
         previousDepartmentId !== null && nextDepartmentId === null
           ? {
