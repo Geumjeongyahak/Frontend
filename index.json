@@ -1181,6 +1181,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-29T20:13:17.318Z"
+        },
+        {
+          "id": "0c3eae0c5aef9a6c83597eeb31ab31d87f468159",
+          "commit": "0c3eae0c5aef9a6c83597eeb31ab31d87f468159",
+          "date": "2026-12-29T20:07:26Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/0c3eae0c5aef9a6c83597eeb31ab31d87f468159.json",
+          "pr": 290,
+          "title": "[P0-05-header] 이메일 인증 경로의 헤더 표시와 메뉴 복귀 검증",
+          "originalTitle": "[P0-05-header] 이메일 인증 경로의 헤더 표시와 메뉴 복귀 검증",
+          "runId": "52603471179",
+          "measuredAt": "2026-12-29T20:15:30.847Z",
+          "parent": "283c284c3204a3c3d664dca1f856926e419447bb",
+          "changes": {
+            "added": 4,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-29T20:19:05.241Z"
         }
       ],
       "status": "active",
@@ -1231,11 +1258,19 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "0c3eae0c5aef9a6c83597eeb31ab31d87f468159",
-      "pr": 290,
-      "date": "2026-12-29T20:07:26Z",
+      "commit": "3b9feb455187107a8244299ca070826f67319dfb",
+      "pr": 291,
+      "date": "2026-12-29T20:13:33Z",
       "status": "pending",
-      "runId": "52603471179"
+      "runId": "52604559123"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "6bee9d9f53c3454088f784ad70fde2ef65a5f880",
+      "pr": 292,
+      "date": "2026-12-29T20:18:29Z",
+      "status": "pending",
+      "runId": "52605452804"
     }
   ],
   "repository": {
