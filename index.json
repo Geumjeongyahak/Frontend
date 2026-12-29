@@ -559,6 +559,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T19:14:57.771Z"
+        },
+        {
+          "id": "b5647e5d3d88b8dbcf086633257d49a54bab45f2",
+          "commit": "b5647e5d3d88b8dbcf086633257d49a54bab45f2",
+          "date": "2026-12-29T19:05:12Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/b5647e5d3d88b8dbcf086633257d49a54bab45f2.json",
+          "pr": 262,
+          "title": "[P0-05-menu] 관리자 메뉴 전환 시 검색·페이지 유지와 편집 상태 초기화 검증",
+          "originalTitle": "[P0-05-menu] 관리자 메뉴 전환 시 검색·페이지 유지와 편집 상태 초기화 검증",
+          "runId": "52592498611",
+          "measuredAt": "2026-12-29T19:12:18.836Z",
+          "parent": "a89b7924a685f848a00d8cab97d9cc7dcece514f",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T19:15:34.521Z"
         }
       ],
       "status": "active",
@@ -567,14 +594,6 @@
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
   "gaps": [
-    {
-      "branch": "migration/fsd",
-      "commit": "b5647e5d3d88b8dbcf086633257d49a54bab45f2",
-      "pr": 262,
-      "date": "2026-12-29T19:05:12Z",
-      "status": "pending",
-      "runId": "52592498611"
-    },
     {
       "branch": "migration/fsd",
       "commit": "57e7b84cced61c52835f435990258255a04a40f0",
