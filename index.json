@@ -1856,6 +1856,33 @@
           "metadataPartial": false,
           "prTotal": 10,
           "metadataCheckedAt": "2026-12-29T22:39:46.586Z"
+        },
+        {
+          "id": "8314e6213c3fe71efa87228c7514beb508a0b66d",
+          "commit": "8314e6213c3fe71efa87228c7514beb508a0b66d",
+          "date": "2026-12-29T22:30:50Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/8314e6213c3fe71efa87228c7514beb508a0b66d.json",
+          "pr": 315,
+          "title": "[P2-14] 화면 영역과 소스 코드 연결 기준 확정",
+          "originalTitle": "[P2-14] 화면 영역과 소스 코드 연결 기준 확정",
+          "runId": "52627958887",
+          "measuredAt": "2026-12-29T22:38:38.905Z",
+          "parent": "e0254cff7cb12b7cc7b4d8210115304ae2cbc7a1",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T22:42:14.047Z"
         }
       ],
       "status": "active",
@@ -1903,14 +1930,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "8314e6213c3fe71efa87228c7514beb508a0b66d",
-      "pr": 315,
-      "date": "2026-12-29T22:30:50Z",
-      "status": "pending",
-      "runId": "52627958887"
     },
     {
       "branch": "migration/fsd",
