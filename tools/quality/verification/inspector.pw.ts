@@ -105,6 +105,13 @@ async function capture(browser: Browser, index: number, token: string) {
     } else {
       await expect(page.getByText("주중 시간표", { exact: true })).toBeVisible();
     }
+    if (screen.id === "teacher-weekly") {
+      await page
+        .getByLabel("주간 시간표 이동", { exact: true })
+        .locator('input[type="date"]')
+        .fill("2099-03-15", { force: true });
+      await expect(page.getByText("검증과목", { exact: true }).first()).toBeVisible();
+    }
     const locator =
       screen.id === "admin-copy"
         ? page.getByRole("dialog", { name: "시간표 복사", exact: true })
