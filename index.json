@@ -235,6 +235,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T18:25:38.927Z"
+        },
+        {
+          "id": "66b82299bc4d093c9cf0b9d65c0d484d97364fb3",
+          "commit": "66b82299bc4d093c9cf0b9d65c0d484d97364fb3",
+          "date": "2026-12-29T18:17:43Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/66b82299bc4d093c9cf0b9d65c0d484d97364fb3.json",
+          "pr": 250,
+          "title": "[P0-03] 원본 구조·품질 지표와 정적 분석 누락 기록",
+          "originalTitle": "[P0-03] 원본 구조·품질 지표와 정적 분석 누락 기록",
+          "runId": "52583969323",
+          "measuredAt": "2026-12-29T18:24:46.483Z",
+          "parent": "dfca925aaadefbc73f4810b82cf8b8c64ae7cadc",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T18:28:16.263Z"
         }
       ],
       "status": "active",
@@ -245,19 +272,26 @@
   "gaps": [
     {
       "branch": "migration/fsd",
-      "commit": "66b82299bc4d093c9cf0b9d65c0d484d97364fb3",
-      "pr": 250,
-      "date": "2026-12-29T18:17:43Z",
-      "status": "pending",
-      "runId": "52583969323"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "ac7dc8e4df68b994284eb3b0f245e93a3d0592d3",
       "pr": 251,
       "date": "2026-12-29T18:20:14Z",
       "status": "pending",
       "runId": "52584422618"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "88fa481baa4874e2fdf6c8f1813039f209afdccb",
+      "pr": 252,
+      "date": "2026-12-29T18:27:26Z",
+      "status": "pending",
+      "runId": "52585733691"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "d39fb9ba3b34267d09e2d67f37ed0977c760112a",
+      "pr": 253,
+      "date": "2026-12-29T18:28:16Z",
+      "status": "missing"
     }
   ],
   "repository": {
