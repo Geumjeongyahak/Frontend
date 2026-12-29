@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
-  "phase": 2,
-  "task": "P2-16",
+  "phase": 3,
+  "task": "P3-01",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P2-16",
+  "branch": "work/fsd-P3-01",
   "pr": null,
-  "lastVerifiedCommit": "286a630868bff3610b734af0f0bccfffd43d529c",
+  "lastVerifiedCommit": "9419defccbfd2377bc5226aebcfce4239ded4ed9",
   "blockedReason": null,
   "resume": "최신 PR과 원격 통합 브랜치를 대조한다. 일부 업무의 미검증 항목은 해당 변경 전에 보완한다.",
-  "next": "P2-16 병합 후 Phase 3 시간표 파일럿에서 과목 선택 규칙과 타입을 옮긴다.",
+  "next": "P3-01 병합 후 교원·모바일 주간 화면 이관 전에 과목 배정과 변경 표시를 검증한다.",
   "completed": [
     {
       "task": "P0-00",
@@ -512,6 +512,13 @@
       "task": "P2-15",
       "pr": 317,
       "mergeCommit": "286a630868bff3610b734af0f0bccfffd43d529c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P2-16",
+      "pr": 318,
+      "mergeCommit": "9419defccbfd2377bc5226aebcfce4239ded4ed9",
       "checks": "browser SUCCESS, verify SUCCESS",
       "review": "Cloud 무응답, 자체 검토"
     }
