@@ -1,12 +1,12 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
   "phase": 0,
-  "task": "P0-05-evidence",
+  "task": "P0-07-checkpoint",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P0-05-evidence",
+  "branch": "work/fsd-P0-07-checkpoint",
   "pr": null,
-  "lastVerifiedCommit": "9e1740500b28744e5845f8c461af2a97159040db",
+  "lastVerifiedCommit": "8e6c02e4c6f06691ea3d0b9e54a53f9eb881b00b",
   "blockedReason": null,
   "resume": "현재 PR과 병행 작업의 병합 상태를 확인하고 미검증 범위를 대조한다.",
   "next": "추가 기능·저장·화면·성능 검증과 오류 탐지 검증. 원본 결함과 미실행을 분리하고 P0-07 진입 조건 재확인",
@@ -115,64 +115,185 @@
       "mergeCommit": "9e1740500b28744e5845f8c461af2a97159040db",
       "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
       "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-journal-api",
+      "pr": 261,
+      "mergeCommit": "a89b7924a685f848a00d8cab97d9cc7dcece514f",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-menu",
+      "pr": 262,
+      "mergeCommit": "b5647e5d3d88b8dbcf086633257d49a54bab45f2",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-receipt",
+      "pr": 263,
+      "mergeCommit": "57e7b84cced61c52835f435990258255a04a40f0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-mobile",
+      "pr": 264,
+      "mergeCommit": "355fb086d459679c7f63cd242e0933d4f5df626c",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-board",
+      "pr": 265,
+      "mergeCommit": "940ae380bc831b6a69abeb15b0a7fd29246dbca1",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-exchange",
+      "pr": 266,
+      "mergeCommit": "a3ddf0385a6899d9abf4db13f2fbe90453ba5f35",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-06-public",
+      "pr": 267,
+      "mergeCommit": "2cfbfc6193ff3e738360b34e75712b2ef5b0e1f8",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-evidence",
+      "pr": 268,
+      "mergeCommit": "baaf4aecadf70b6dd5e35b13fcc95d848957d4df",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-session",
+      "pr": 269,
+      "mergeCommit": "7179f42dcae2490c44946fd6e0f326679f82ce1f",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-purchase",
+      "pr": 270,
+      "mergeCommit": "3636102fb93f3a5a3853bea09b9f7aeef53c14fe",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-copy-limit",
+      "pr": 271,
+      "mergeCommit": "e43d283313baaf69212df105af95db2e15898de4",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-admin-browser",
+      "pr": 272,
+      "mergeCommit": "58f62e34234ef00ea61399a23d4488c5bcc8b903",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-test-inventory",
+      "pr": 273,
+      "mergeCommit": "12fd55dc257a0bca3db90776d7c2bbdf3c37d58e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-04-structure",
+      "pr": 274,
+      "mergeCommit": "72811a51ed041119f11dbb45469b1e1a50081048",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-staff-routes",
+      "pr": 275,
+      "mergeCommit": "e41795024d34eec8d2b69708963cd242a3745da8",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-behavior",
+      "pr": 276,
+      "mergeCommit": "829ed472cdad7aa9ebb1592d12ed52c6ead38929",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-visual",
+      "pr": 277,
+      "mergeCommit": "79b618fcf7f822785e7dd9961968246a2b84eca1",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-06-compare",
+      "pr": 278,
+      "mergeCommit": "b9e13e551bcde48c7ef0d93f17b8be64df1e7f00",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-fsd-check",
+      "pr": 280,
+      "mergeCommit": "673b02b604655a7c550401f83ef65abbcb2e89d3",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-guest",
+      "pr": 281,
+      "mergeCommit": "8e6c02e4c6f06691ea3d0b9e54a53f9eb881b00b",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     }
   ],
   "parallel": [
     {
-      "task": "P0-05-journal-api",
-      "branch": "work/fsd-P0-05-journal-api",
-      "pr": 261,
+      "task": "P0-07-report",
+      "branch": "work/fsd-P0-07-report",
+      "pr": 279,
       "status": "review"
     },
     {
-      "task": "P0-05-menu",
-      "branch": "work/fsd-P0-05-menu",
-      "pr": 262,
+      "task": "P0-05-journal-stability",
+      "branch": "work/fsd-P0-05-journal-stability",
+      "pr": 282,
       "status": "review"
     },
     {
-      "task": "P0-05-receipt",
-      "branch": "work/fsd-P0-05-receipt",
-      "pr": 263,
-      "status": "review"
-    },
-    {
-      "task": "P0-05-mobile",
-      "branch": "work/fsd-P0-05-mobile",
-      "pr": 264,
-      "status": "review"
-    },
-    {
-      "task": "P0-05-board",
-      "branch": "work/fsd-P0-05-board",
-      "pr": 265,
-      "status": "review"
-    },
-    {
-      "task": "P0-05-exchange",
-      "branch": "work/fsd-P0-05-exchange",
-      "pr": 266,
-      "status": "review"
-    },
-    {
-      "task": "P0-06-public",
-      "branch": "work/fsd-P0-06-public",
-      "pr": 267,
+      "task": "P0-05-staff-isolation",
+      "branch": "work/fsd-P0-05-staff-isolation",
+      "pr": 283,
       "status": "review"
     },
     {
       "task": "P0-05-notifications",
       "branch": "work/fsd-P0-05-notifications",
+      "status": "local_only"
+    },
+    {
+      "task": "P0-05-header",
+      "branch": "work/fsd-P0-05-header",
       "status": "in_progress"
     },
     {
-      "task": "P0-05-session",
-      "branch": "work/fsd-P0-05-session",
+      "task": "P0-07-lint",
+      "branch": "work/fsd-P0-07-lint",
       "status": "in_progress"
     },
     {
-      "task": "P0-05-purchase",
-      "branch": "work/fsd-P0-05-purchase",
+      "task": "P0-06-motion",
+      "branch": "work/fsd-P0-06-motion",
       "status": "in_progress"
     }
   ]
