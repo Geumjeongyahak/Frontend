@@ -262,6 +262,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T18:28:16.263Z"
+        },
+        {
+          "id": "ac7dc8e4df68b994284eb3b0f245e93a3d0592d3",
+          "commit": "ac7dc8e4df68b994284eb3b0f245e93a3d0592d3",
+          "date": "2026-12-29T18:20:14Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/ac7dc8e4df68b994284eb3b0f245e93a3d0592d3.json",
+          "pr": 251,
+          "title": "[P0-02-pages] 통합 이력은 보존하고 dev에서만 Pages 게시",
+          "originalTitle": "[P0-02-pages] 통합 이력은 보존하고 dev에서만 Pages 게시",
+          "runId": "52584422618",
+          "measuredAt": "2026-12-29T18:27:14.163Z",
+          "parent": "66b82299bc4d093c9cf0b9d65c0d484d97364fb3",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T18:30:44.407Z"
         }
       ],
       "status": "active",
@@ -270,14 +297,6 @@
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
   "gaps": [
-    {
-      "branch": "migration/fsd",
-      "commit": "ac7dc8e4df68b994284eb3b0f245e93a3d0592d3",
-      "pr": 251,
-      "date": "2026-12-29T18:20:14Z",
-      "status": "pending",
-      "runId": "52584422618"
-    },
     {
       "branch": "migration/fsd",
       "commit": "88fa481baa4874e2fdf6c8f1813039f209afdccb",
@@ -291,7 +310,8 @@
       "commit": "d39fb9ba3b34267d09e2d67f37ed0977c760112a",
       "pr": 253,
       "date": "2026-12-29T18:28:16Z",
-      "status": "missing"
+      "status": "pending",
+      "runId": "52585886193"
     }
   ],
   "repository": {
