@@ -151,7 +151,7 @@ export function MigrationVerification({ onBack }: { onBack: () => void }) {
                 {results.length}개 시나리오
               </p>
               {results.length === 0 && <p>조건에 맞는 시나리오가 없습니다.</p>}
-              <div className="migration-list">
+              <div className="migration-list migration-scenarios">
                 {results.map((s) => {
                   const b = names.get(s.businessId);
                   const routes = data.routes.filter((r) => r.scenarioIds.includes(s.id));

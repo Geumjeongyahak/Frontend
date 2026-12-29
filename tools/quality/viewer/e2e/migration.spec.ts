@@ -7,6 +7,18 @@ const fixture = {
   baseline: sha,
   inventoryCommit: sha,
   pr: 42,
+  structure: {
+    available: true,
+    businesses: [
+      {
+        id: "B02",
+        status: "planned",
+        legacy: ["api/lesson/test.ts"],
+        targets: ["src/entities/lesson"],
+        actual: [],
+      },
+    ],
+  },
   businesses: [{ id: "B02", name: "시간표", role: "관리자", sources: ["api/lesson/test.ts"] }],
   routes: [
     {
@@ -51,12 +63,17 @@ test("separate build snapshot, filters, details and return", async ({ page }) =>
   await expect(
     page.getByText("선택한 공식 측정점의 검사 결과와 별도로 표시합니다.", { exact: false }),
   ).toBeVisible();
-  await expect(page.locator(".migration-list details")).toHaveCount(4);
+  await expect(page.locator(".migration-scenarios details")).toHaveCount(4);
+  const structure = page.getByRole("region", { name: "구조 이관 현황" });
+  await structure.getByLabel("구조 업무").selectOption("B02");
+  await structure.locator("summary").click();
+  await expect(structure.getByText("src/entities/lesson")).toBeVisible();
+  await expect(structure.getByText("미기록")).toBeVisible();
   await page.getByLabel("업무", { exact: true }).selectOption("B02");
   await page.getByLabel("역할", { exact: true }).selectOption("관리자");
   await page.getByLabel("상태", { exact: true }).selectOption("PASS");
-  await expect(page.locator(".migration-list details")).toHaveCount(1);
-  await page.locator(".migration-list summary").focus();
+  await expect(page.locator(".migration-scenarios details")).toHaveCount(1);
+  await page.locator(".migration-scenarios summary").focus();
   await page.keyboard.press("Enter");
   await expect(page.getByText("합성 계정 복원")).toBeVisible();
   await expect(page.getByRole("link", { name: "docs/migration/evidence.md" })).toHaveAttribute(
@@ -66,7 +83,7 @@ test("separate build snapshot, filters, details and return", async ({ page }) =>
   await page.getByLabel("시나리오 검색").fill("없는 검색어");
   await expect(page.getByText("조건에 맞는 시나리오가 없습니다.")).toBeVisible();
   await page.getByRole("button", { name: "필터 초기화" }).click();
-  await expect(page.locator(".migration-list details")).toHaveCount(4);
+  await expect(page.locator(".migration-scenarios details")).toHaveCount(4);
   await page.getByRole("button", { name: "뒤로" }).click();
   await expect(page.getByRole("heading", { name: "분석 정보" })).toBeVisible();
 });
