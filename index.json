@@ -967,6 +967,33 @@
           "metadataCheckedAt": "2026-12-29T19:56:42.620Z"
         },
         {
+          "id": "1edcb998f2483dc48c9a6ff680c9f3ac331d9d15",
+          "commit": "1edcb998f2483dc48c9a6ff680c9f3ac331d9d15",
+          "date": "2026-12-29T19:58:14Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1edcb998f2483dc48c9a6ff680c9f3ac331d9d15.json",
+          "pr": 279,
+          "title": "[P0-07-report] PR 검사 요약에 검증 상태 변화와 누락 표시",
+          "originalTitle": "[P0-07-report] PR 검사 요약에 검증 상태 변화와 누락 표시",
+          "runId": "52601851340",
+          "measuredAt": "2026-12-29T20:05:23.874Z",
+          "parent": "14e78a6bc5a5a129bdafed65b99d9821225d56ed",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-29T20:08:44.055Z"
+        },
+        {
           "id": "02ecde796463b1496ef9c9dbb64b5e668b5d364f",
           "commit": "02ecde796463b1496ef9c9dbb64b5e668b5d364f",
           "date": "2026-12-29T19:58:47Z",
@@ -991,8 +1018,7 @@
           "issues": [],
           "metadataPartial": false,
           "prTotal": 2,
-          "metadataCheckedAt": "2026-12-29T20:08:15.245Z",
-          "gapBefore": true
+          "metadataCheckedAt": "2026-12-29T20:08:15.245Z"
         }
       ],
       "status": "active",
@@ -1040,14 +1066,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "1edcb998f2483dc48c9a6ff680c9f3ac331d9d15",
-      "pr": 279,
-      "date": "2026-12-29T19:58:14Z",
-      "status": "pending",
-      "runId": "52601851340"
     },
     {
       "branch": "migration/fsd",
