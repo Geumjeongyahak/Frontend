@@ -343,6 +343,33 @@
           "metadataPartial": false,
           "prTotal": 5,
           "metadataCheckedAt": "2026-12-29T18:39:40.473Z"
+        },
+        {
+          "id": "0d7e3019573f4a82612991e74f416cb4bd030ee5",
+          "commit": "0d7e3019573f4a82612991e74f416cb4bd030ee5",
+          "date": "2026-12-29T18:40:33Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/0d7e3019573f4a82612991e74f416cb4bd030ee5.json",
+          "pr": 254,
+          "title": "[P0-05-schedule] 시간표 복사 한도와 실패 후 재시도 회귀 검사",
+          "originalTitle": "[P0-05-schedule] 시간표 복사 한도와 실패 후 재시도 회귀 검사",
+          "runId": "52588112886",
+          "measuredAt": "2026-12-29T18:47:32.529Z",
+          "parent": "d39fb9ba3b34267d09e2d67f37ed0977c760112a",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T18:51:19.659Z"
         }
       ],
       "status": "active",
@@ -350,7 +377,24 @@
     }
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
-  "gaps": [],
+  "gaps": [
+    {
+      "branch": "migration/fsd",
+      "commit": "2116d04b9bf2a90300c7f6e996d13f9308697e30",
+      "pr": 256,
+      "date": "2026-12-29T18:45:16Z",
+      "status": "pending",
+      "runId": "52588968020"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "e18f87dd46d469c2a86fbca828d1f06d9348278b",
+      "pr": 255,
+      "date": "2026-12-29T18:51:01Z",
+      "status": "pending",
+      "runId": "52589991397"
+    }
+  ],
   "repository": {
     "id": "1098216744",
     "name": "Geumjeongyahak/Frontend"
