@@ -133,6 +133,27 @@ function resolveSourceRange(text, anchor, file = "source.tsx") {
   return matches[0];
 }
 
+function resolveApiId(logicalId, workId, api) {
+  const match = /^([a-zA-Z0-9_-]+)\.([a-zA-Z0-9_]+)$/.exec(logicalId);
+  if (!match) throw new Error("Invalid logical API ID: " + logicalId);
+  const [, logicalModule, fn] = match;
+  const matches = (api.businesses[workId] ?? []).filter(({ module, functions }) => {
+    const name = module.startsWith("src/")
+      ? path.posix.basename(module).replace(/(?:\.api)?\.tsx?$/, "")
+      : module;
+    return (
+      name === logicalModule &&
+      functions.includes(fn) &&
+      Boolean(api.modules[module]?.functions[fn])
+    );
+  });
+  if (matches.length !== 1)
+    throw new Error(
+      "Expected one business API: " + workId + " " + logicalId + " (" + matches.length + ")",
+    );
+  return matches[0].module + "." + fn;
+}
+
 function validateSources(root, items) {
   const matrix = JSON.parse(
     fs.readFileSync(path.join(root, "docs/migration/verification-matrix.json"), "utf8"),
@@ -152,14 +173,13 @@ function validateSources(root, items) {
         !state.businesses[region.links.workId] ||
         !region.links.scenarioIds.every((id) =>
           matrix.scenarios.some((s) => s.id === id && s.businessId === region.links.workId),
-        ) ||
-        !region.links.apiIds.every((id) => {
-          const [module, fn] = id.split(".");
-          return Boolean(api.modules[module]?.functions[fn]);
-        })
+        )
       )
         throw new Error("Business reference missing: " + region.id);
-      return { ...region, source: { ...source, ...range } };
+      const apiIds = region.links.apiIds.map((id) => resolveApiId(id, region.links.workId, api));
+      if (new Set(apiIds).size !== apiIds.length)
+        throw new Error("Duplicate API reference: " + region.id);
+      return { ...region, source: { ...source, ...range }, links: { ...region.links, apiIds } };
     }),
   }));
 }
@@ -219,4 +239,11 @@ function makeManifest(revision, runId, samples, resolved) {
   return { schemaVersion: 1, revision, runId, publication: { status: "pending" }, screens: result };
 }
 
-module.exports = { screens, validateBox, validateSources, makeManifest, resolveSourceRange };
+module.exports = {
+  screens,
+  validateBox,
+  validateSources,
+  makeManifest,
+  resolveSourceRange,
+  resolveApiId,
+};

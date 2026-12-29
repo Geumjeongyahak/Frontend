@@ -7,6 +7,7 @@ const {
   validateSources,
   makeManifest,
   resolveSourceRange,
+  resolveApiId,
 } = require("./inspector-metadata.cjs");
 
 test("viewport coordinates must describe a visible region", () => {
@@ -24,6 +25,30 @@ test("viewport coordinates must describe a visible region", () => {
 
 test("all declared source anchors and business references exist", () => {
   assert.doesNotThrow(() => validateSources(process.cwd(), screens));
+});
+
+test("logical API references resolve only to a unique business-owned function", () => {
+  const moved = "src/entities/learning/lesson/api/lesson.api.ts";
+  const other = "src/features/lesson/api/lesson.api.ts";
+  const api = {
+    businesses: {
+      B02: [
+        { module: "lesson", functions: ["getMyLessons"] },
+        { module: moved, functions: ["getLessons"] },
+      ],
+    },
+    modules: {
+      lesson: { functions: { getMyLessons: {} } },
+      [moved]: { functions: { getLessons: {} } },
+      [other]: { functions: { getLessons: {} } },
+    },
+  };
+  assert.equal(resolveApiId("lesson.getLessons", "B02", api), moved + ".getLessons");
+  assert.equal(resolveApiId("lesson.getMyLessons", "B02", api), "lesson.getMyLessons");
+  assert.throws(() => resolveApiId("lesson.missing", "B02", api));
+  assert.throws(() => resolveApiId("lesson.getLessons", "B99", api));
+  api.businesses.B02.push({ module: other, functions: ["getLessons"] });
+  assert.throws(() => resolveApiId("lesson.getLessons", "B02", api));
 });
 
 test("JSX ranges follow moved anchors and include the matching closing element", () => {
@@ -55,6 +80,10 @@ test("manifest requires all screens and starts pending publication", () => {
   const manifest = makeManifest("b".repeat(40), "run-1", samples, resolved);
   assert.equal(manifest.publication.status, "pending");
   assert.equal(manifest.screens.length, 3);
+  assert.deepEqual(
+    manifest.screens[1].regions[0].links.apiIds,
+    resolved[1].regions[0].links.apiIds,
+  );
   assert.throws(() => makeManifest("bad", "run-1", samples, resolved));
   assert.throws(() => makeManifest("b".repeat(40), "run-1", samples.slice(1), resolved));
 });
