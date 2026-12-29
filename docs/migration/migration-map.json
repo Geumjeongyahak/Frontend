@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+  "planVersion": 286,
+  "businesses": {
+    "A01": {
+      "targets": [
+        "src/_pages/public/home",
+        "src/widgets/learning/schedule-summary",
+        "src/features/auth/require-login",
+        "src/entities/content/post",
+        "src/entities/content/channel",
+        "src/entities/meeting-record",
+        "src/entities/organization/user",
+        "src/entities/learning/lesson",
+        "src/entities/learning/event"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/dailySchedule/dailySchedule.api.ts",
+        "api/meetingRecord/meetingRecord.api.ts",
+        "api/post/post.api.ts",
+        "app/(public)/page.tsx",
+        "components/home/DesktopHomePage.tsx",
+        "components/home/HomePage.tsx"
+      ]
+    },
+    "A02": {
+      "targets": [
+        "src/_pages/public/home",
+        "src/_pages/auth/login",
+        "src/_pages/auth/register",
+        "src/_pages/auth/email-verification",
+        "src/_pages/auth/google-callback",
+        "src/_pages/auth/google-signup",
+        "src/_pages/auth/password-reset",
+        "src/_pages/account/my-page",
+        "src/widgets/navigation/site-header",
+        "src/features/auth/auth-by-email",
+        "src/features/auth/auth-by-google",
+        "src/features/auth/sign-out",
+        "src/entities/organization/user"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/auth/auth.api.ts",
+        "api/auth/auth.dto.ts",
+        "components/auth/EmailVerificationForm.tsx",
+        "components/auth/GoogleCallbackPage.tsx",
+        "components/auth/GoogleSignupForm.tsx",
+        "components/auth/LoginForm.tsx",
+        "components/auth/MyPage.tsx",
+        "components/auth/PasswordResetForm.tsx",
+        "components/auth/PasswordResetRequestForm.tsx",
+        "components/auth/RegisterForm.tsx",
+        "pwa/components/MobileLoginPage.tsx",
+        "pwa/components/MobileMyPage.tsx",
+        "pwa/components/MobileRegisterPage.tsx",
+        "styles/tokens.ts"
+      ]
+    },
+    "A03": {
+      "targets": [
+        "src/_pages/account/my-page",
+        "src/_pages/mobile/settings",
+        "src/features/auth/auth-by-google",
+        "src/features/auth/sign-out",
+        "src/entities/organization/user"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/user/user.api.ts",
+        "components/auth/MyPage.tsx",
+        "pwa/components/MobileMyPage.tsx",
+        "pwa/components/MobileSettingsPage.tsx",
+        "styles/tokens.ts"
+      ]
+    },
+    "A04": {
+      "targets": [
+        "src/_pages/public/school-history",
+        "src/_pages/public/school-departments",
+        "src/_pages/public/school-classes",
+        "src/entities/content/site-content"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/siteContent/siteContent.api.ts",
+        "components/info/classes/ClassesPage.tsx",
+        "components/info/departments/DepartmentsPage.tsx",
+        "components/info/history/HistoryPage.tsx"
+      ]
+    },
+    "A05": {
+      "targets": [
+        "src/_pages/public/school-events",
+        "src/features/content/write-post",
+        "src/entities/content/post",
+        "src/entities/content/channel"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/channel/channel.api.ts",
+        "api/channel/channel.dto.ts",
+        "api/post/post.api.ts",
+        "api/post/post.dto.ts",
+        "components/info/events/EventDetailPageClient.tsx",
+        "components/info/events/EventFormPageClient.tsx",
+        "components/info/events/EventListPageClient.tsx",
+        "components/info/events/eventUtils.ts"
+      ]
+    },
+    "A06": {
+      "targets": [
+        "src/_pages/public/teacher-application",
+        "src/_pages/admin/dashboard",
+        "src/widgets/admin/teacher-application-management",
+        "src/entities/organization/teacher-application",
+        "src/entities/organization/user"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/teacherApplication/teacherApplication.api.ts",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts",
+        "components/apply/TeacherApplyFormPage.tsx",
+        "components/apply/TeacherApplyIntroPage.tsx",
+        "components/apply/TeacherApplyStatusPage.tsx"
+      ]
+    },
+    "A07": {
+      "targets": [
+        "src/_pages/admin/dashboard",
+        "src/widgets/admin/user-management",
+        "src/entities/organization/user",
+        "src/entities/organization/classroom",
+        "src/entities/organization/department"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/user/user.api.ts",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts"
+      ]
+    },
+    "A08": {
+      "targets": [
+        "src/_pages/admin/dashboard",
+        "src/widgets/admin/classroom-management",
+        "src/entities/organization/student",
+        "src/entities/organization/classroom"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/classroom/classroom.api.ts",
+        "api/student/student.api.ts",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts",
+        "components/admin/classes/AdminClassroomsSection.tsx"
+      ]
+    },
+    "A09": {
+      "targets": [
+        "src/_pages/admin/dashboard",
+        "src/widgets/admin/department-management",
+        "src/widgets/admin/classroom-management",
+        "src/entities/organization/department",
+        "src/entities/organization/classroom",
+        "src/entities/organization/user"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/classroom/classroom.api.ts",
+        "api/department/department.api.ts",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts",
+        "components/admin/departments/AdminDepartmentsSection.tsx"
+      ]
+    },
+    "B01": {
+      "targets": [
+        "src/_pages/admin/dashboard",
+        "src/widgets/admin/timetable-management",
+        "src/entities/learning/subject",
+        "src/entities/organization/classroom",
+        "src/entities/organization/user"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/subject/subject.api.ts",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts",
+        "components/admin/subjects/detail/useAdminSubjectDetail.ts"
+      ]
+    },
+    "B02": {
+      "targets": [
+        "src/_pages/staff/weekly-schedule",
+        "src/_pages/mobile/weekly-schedule",
+        "src/_pages/admin/dashboard",
+        "src/widgets/learning/weekly-schedule",
+        "src/widgets/admin/timetable-management",
+        "src/features/auth/require-login",
+        "src/entities/learning/subject",
+        "src/entities/learning/lesson",
+        "src/entities/organization/classroom",
+        "src/entities/organization/user"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/lesson/lesson.api.ts",
+        "api/subject/subject.api.ts",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts",
+        "components/admin/lesson-management/lessonScheduleCopy.ts",
+        "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
+        "components/staff/class-management/weekly-schedule/weeklyScheduleState.ts",
+        "pwa/components/MobileWeeklySchedulePage.tsx"
+      ]
+    },
+    "B03": {
+      "targets": [
+        "src/_pages/staff/calendar",
+        "src/entities/learning/event",
+        "src/entities/organization/user"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": ["api/event/event.api.ts", "components/staff/calendar/StaffCalendarPage.tsx"]
+    },
+    "B04": {
+      "targets": [
+        "src/_pages/public/home",
+        "src/_pages/mobile/class-journal",
+        "src/widgets/learning/teacher-attendance-panel",
+        "src/features/attendance/check-out-teacher",
+        "src/entities/learning/daily-schedule",
+        "src/entities/learning/lesson"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/dailySchedule/dailySchedule.api.ts",
+        "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
+        "pwa/components/MobileClassJournalWritePage.tsx"
+      ]
+    },
+    "B05": {
+      "targets": [
+        "src/_pages/staff/class-journal",
+        "src/_pages/mobile/class-journal",
+        "src/features/attendance/record-student-attendance",
+        "src/entities/learning/daily-schedule",
+        "src/entities/organization/student"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/dailySchedule/dailySchedule.api.ts",
+        "api/student/student.api.ts",
+        "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
+        "components/staff/class-management/class-journal/ClassJournalDetailPageClient.tsx",
+        "components/staff/class-management/class-journal/ClassJournalListPageClient.tsx",
+        "pwa/components/MobileClassJournalListPage.tsx",
+        "pwa/components/MobileClassJournalWritePage.tsx"
+      ]
+    },
+    "B06": {
+      "targets": [
+        "src/_pages/staff/class-journal",
+        "src/_pages/mobile/class-journal",
+        "src/features/learning/write-class-journal",
+        "src/entities/learning/daily-schedule",
+        "src/entities/learning/lesson",
+        "src/entities/learning/subject",
+        "src/entities/organization/student"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/dailySchedule/dailySchedule.api.ts",
+        "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
+        "components/staff/class-management/class-journal/ClassJournalDetailPageClient.tsx",
+        "components/staff/class-management/class-journal/ClassJournalListPageClient.tsx",
+        "pwa/components/MobileClassJournalListPage.tsx",
+        "pwa/components/MobileClassJournalWritePage.tsx"
+      ]
+    },
+    "B07": {
+      "targets": [
+        "src/_pages/staff/exchange-request",
+        "src/_pages/mobile/class-requests",
+        "src/_pages/mobile/exchange-proposals",
+        "src/_pages/admin/dashboard",
+        "src/widgets/admin/exchange-management",
+        "src/features/lesson-requests/request-lesson-exchange",
+        "src/features/lesson-requests/manage-exchange-proposal",
+        "src/entities/requests/lesson-exchange",
+        "src/entities/organization/user"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/lessonExchange/lessonExchange.api.ts",
+        "api/request/request.api.ts",
+        "api/user/user.api.ts",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts",
+        "components/common/VariantButton.tsx",
+        "components/staff/class-management/exchange-request/ExchangeProposalList.tsx",
+        "components/staff/class-management/exchange-request/ExchangeRequestDetail.tsx",
+        "components/staff/class-management/exchange-request/ExchangeRequestPage.tsx",
+        "lib/extractApiErrorMessage.ts",
+        "lib/queryKeys.ts",
+        "pwa/components/MobileClassRequestsPage.tsx",
+        "pwa/components/MobileExchangeProposalsPage.tsx",
+        "styles/tokens.ts",
+        "utils/datePicker.ts",
+        "utils/kstShortDate.ts"
+      ]
+    },
+    "B08": {
+      "targets": [
+        "src/_pages/staff/absence-request",
+        "src/_pages/mobile/class-requests",
+        "src/_pages/admin/dashboard",
+        "src/widgets/admin/absence-management",
+        "src/features/lesson-requests/request-absence",
+        "src/entities/requests/absence-request",
+        "src/entities/organization/user"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/request/request.api.ts",
+        "api/request/request.dto.ts",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts",
+        "components/admin/absence-requests/useAdminAbsenceRequests.ts",
+        "components/common/VariantButton.tsx",
+        "components/staff/class-management/absence-request/AbsenceListPageClient.tsx",
+        "components/staff/class-management/absence-request/AbsenceRequestForm.tsx",
+        "components/staff/class-management/exchange-request/ExchangeRequestDetail.tsx",
+        "hooks/useAuthSession.ts",
+        "lib/extractApiErrorMessage.ts",
+        "lib/queryKeys.ts",
+        "pwa/components/MobileClassRequestsPage.tsx",
+        "styles/tokens.ts",
+        "utils/formatRequestStatus.ts",
+        "utils/formatUtcToKstShortDate.ts"
+      ]
+    },
+    "C01": {
+      "targets": [
+        "src/_pages/staff/purchase-request",
+        "src/_pages/mobile/payment-requests",
+        "src/features/purchasing/create-purchase-request",
+        "src/entities/requests/purchase-request",
+        "src/entities/vendor",
+        "src/entities/organization/classroom",
+        "src/entities/organization/department"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/request/request.api.ts",
+        "api/request/request.dto.ts",
+        "components/staff/finance-management/FinanceRequestCreatePage.tsx",
+        "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "components/staff/finance-management/FinanceRequestListPage.tsx",
+        "pwa/components/MobilePaymentRequestsPage.tsx"
+      ]
+    },
+    "C02": {
+      "targets": [
+        "src/_pages/admin/dashboard",
+        "src/widgets/admin/purchase-management",
+        "src/entities/requests/purchase-request",
+        "src/entities/vendor"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/request/request.api.ts",
+        "api/vendor/vendor.api.ts",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts",
+        "components/admin/purchase-requests/AdminPurchasesSection.tsx"
+      ]
+    },
+    "C03": {
+      "targets": [
+        "src/_pages/staff/purchase-request",
+        "src/_pages/mobile/payment-requests",
+        "src/features/purchasing/report-purchase",
+        "src/features/purchasing/submit-receipts",
+        "src/entities/requests/purchase-request",
+        "src/entities/vendor"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/file/file.api.ts",
+        "api/request/request.api.ts",
+        "api/request/request.dto.ts",
+        "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "components/staff/finance-management/FinanceRequestListPage.tsx",
+        "pwa/components/MobilePaymentRequestsPage.tsx"
+      ]
+    },
+    "C04": {
+      "targets": ["src/_pages/staff/purchase-request", "src/entities/requests/purchase-request"],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/request/request.api.ts",
+        "api/request/request.dto.ts",
+        "components/staff/finance-management/FinanceRequestCreatePage.tsx",
+        "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "components/staff/finance-management/FinanceRequestListPage.tsx"
+      ]
+    },
+    "C05": {
+      "targets": [
+        "src/_pages/admin/dashboard",
+        "src/_pages/staff/purchase-request",
+        "src/_pages/mobile/payment-requests",
+        "src/widgets/admin/purchase-management",
+        "src/entities/vendor"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/request/request.dto.ts",
+        "api/vendor/vendor.api.ts",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts",
+        "components/admin/purchase-requests/AdminPurchasesSection.tsx",
+        "components/staff/finance-management/FinanceRequestCreatePage.tsx",
+        "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "components/staff/finance-management/FinanceRequestListPage.tsx",
+        "pwa/components/MobilePaymentRequestsPage.tsx"
+      ]
+    },
+    "D01": {
+      "targets": [
+        "src/_pages/public/home",
+        "src/_pages/archive/meeting-records",
+        "src/features/auth/require-login",
+        "src/entities/meeting-record"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/meetingRecord/meetingRecord.api.ts",
+        "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx",
+        "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
+        "components/staff/archive/meeting-records/MeetingRecordsPage.tsx"
+      ]
+    },
+    "D02": {
+      "targets": ["src/_pages/archive/meeting-records", "src/entities/meeting-record"],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/meetingRecord/meetingRecord.api.ts",
+        "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
+        "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx",
+        "components/staff/archive/meeting-records/MeetingRecordsPage.tsx"
+      ]
+    },
+    "D03": {
+      "targets": [
+        "src/_pages/archive/documents",
+        "src/widgets/content/post-comments",
+        "src/features/content/write-post",
+        "src/entities/content/post",
+        "src/entities/content/channel",
+        "src/entities/organization/classroom",
+        "src/entities/organization/department"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/comment/comment.api.ts",
+        "api/post/post.api.ts",
+        "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
+        "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
+        "config/archiveDocuments.ts"
+      ]
+    },
+    "D04": {
+      "targets": [
+        "src/_pages/archive/documents",
+        "src/widgets/content/post-comments",
+        "src/features/content/write-post",
+        "src/entities/content/post",
+        "src/entities/content/channel"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/comment/comment.api.ts",
+        "api/post/post.api.ts",
+        "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
+        "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
+        "config/archiveDocuments.ts"
+      ]
+    },
+    "D05": {
+      "targets": [
+        "src/_pages/archive/documents",
+        "src/widgets/content/post-comments",
+        "src/features/content/write-post",
+        "src/entities/content/post",
+        "src/entities/content/channel"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/comment/comment.api.ts",
+        "api/post/post.api.ts",
+        "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
+        "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
+        "config/archiveDocuments.ts"
+      ]
+    },
+    "D06": {
+      "targets": [
+        "src/_pages/archive/school-rules",
+        "src/entities/content/post",
+        "src/entities/content/channel"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/post/post.api.ts",
+        "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
+        "components/staff/archive/school-rules/SchoolRulesPage.tsx"
+      ]
+    },
+    "D07": {
+      "targets": [
+        "src/_pages/archive/phone-book",
+        "src/entities/organization/user",
+        "src/entities/organization/student",
+        "src/entities/organization/classroom"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/student/student.api.ts",
+        "api/user/user.api.ts",
+        "components/staff/archive/phone-book/PhoneBookPage.tsx"
+      ]
+    },
+    "E01": {
+      "targets": [
+        "src/_pages/staff/board",
+        "src/_pages/admin/dashboard",
+        "src/widgets/admin/post-management",
+        "src/widgets/content/post-comments",
+        "src/features/content/write-post",
+        "src/entities/content/post",
+        "src/entities/content/channel",
+        "src/entities/organization/classroom",
+        "src/entities/organization/department"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/channel/channel.api.ts",
+        "api/comment/comment.api.ts",
+        "api/post/post.api.ts",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts",
+        "components/staff/board/BoardCommentSection.tsx",
+        "components/staff/board/BoardCreatePageClient.tsx",
+        "components/staff/board/BoardDetailPageClient.tsx",
+        "components/staff/board/BoardListPageClient.tsx",
+        "components/staff/board/boardOptions.ts"
+      ]
+    },
+    "E02": {
+      "targets": [
+        "src/_pages/admin/dashboard",
+        "src/widgets/admin/channel-management",
+        "src/entities/content/channel"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/channel/channel.api.ts",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts",
+        "components/admin/channels/AdminChannelsSection.tsx"
+      ]
+    },
+    "E03": {
+      "targets": [
+        "src/_pages/public/home",
+        "src/_pages/mobile/notifications",
+        "src/_pages/mobile/settings",
+        "src/features/notifications/subscribe-push",
+        "src/entities/notification"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "api/push/push.api.ts",
+        "pwa/components/MobileNotificationPage.tsx",
+        "pwa/components/MobileSettingsPage.tsx",
+        "pwa/lib/pushNotifications.ts"
+      ]
+    },
+    "E04": {
+      "targets": [
+        "src/_pages/auth/login",
+        "src/_pages/admin/access-denied",
+        "src/_pages/admin/dashboard",
+        "src/features/auth/auth-by-email",
+        "src/features/auth/sign-out",
+        "src/entities/organization/user"
+      ],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "components/admin/AdminAccessDeniedPage.tsx",
+        "components/admin/AdminDashboardPage.tsx",
+        "components/admin/AdminDashboardTypes.ts"
+      ]
+    },
+    "F01": {
+      "targets": ["src/widgets/navigation/staff-sidebar"],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": [
+        "app/staff/archive/layout.tsx",
+        "app/staff/class-management/layout.tsx",
+        "components/staff/common/StaffSidebar.tsx"
+      ]
+    },
+    "F02": {
+      "targets": ["src/widgets/navigation/site-header"],
+      "status": "planned",
+      "actual": [],
+      "decisions": [],
+      "legacy": ["app/layout.tsx", "components/layout/Header.tsx", "config/headerMenus.ts"]
+    }
+  }
+}
