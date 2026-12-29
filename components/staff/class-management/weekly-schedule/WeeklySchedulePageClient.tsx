@@ -10,7 +10,8 @@ import type { ClassroomListItemDto, ClassroomType } from "@/api/classroom/classr
 import { getLessons } from "@/api/lesson/lesson.api";
 import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
 import { getSubjects } from "@/api/subject/subject.api";
-import type { SubjectDetailResponseDto } from "@/api/subject/subject.dto";
+import { getPeriodSubject, getSubjectsForCell } from "@fsd/entities/learning/subject";
+import type { SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 import {
   filterActiveSubjects,
   formatSubjectDateRange,
@@ -28,8 +29,6 @@ import {
   formatWeeklyScheduleStatusLabel,
   formatRelatedLessonDate,
   getDateForColumn,
-  getPeriodSubject,
-  getSubjectsForCell,
   getWeekRange,
   type WeeklyScheduleAttendanceStatus,
   type WeeklyScheduleLessonStatus,
@@ -352,9 +351,9 @@ export default function WeeklySchedulePageClient() {
   const hasClassrooms = weekdayClassrooms.length > 0 || weekendClassrooms.length > 0;
   const requiresLogin = authStatus !== "loading" && !isAuthenticated;
   const isBaseLoading =
-    authStatus === "loading" || (isAuthenticated && (classroomsQuery.isLoading || subjectsQuery.isLoading));
+    authStatus === "loading" ||
+    (isAuthenticated && (classroomsQuery.isLoading || subjectsQuery.isLoading));
   const isBaseError = isAuthenticated && (classroomsQuery.isError || subjectsQuery.isError);
-
 
   return (
     <PageSection>
@@ -388,7 +387,11 @@ export default function WeeklySchedulePageClient() {
             ▶
           </WeekArrowButton>
           <DatePickerWrap>
-            <CalendarButton type="button" aria-label="날짜 선택" onClick={() => openDatePicker(datePickerRef.current)}>
+            <CalendarButton
+              type="button"
+              aria-label="날짜 선택"
+              onClick={() => openDatePicker(datePickerRef.current)}
+            >
               <IconCalendarMonth className="calendar-icon" stroke={1.8} />
             </CalendarButton>
             <HiddenDateInput
@@ -413,7 +416,11 @@ export default function WeeklySchedulePageClient() {
       {!requiresLogin && !isBaseLoading && !isBaseError && !hasClassrooms ? (
         <StateText>주중 또는 주말 분반이 없습니다.</StateText>
       ) : null}
-      {!requiresLogin && !isBaseLoading && !isBaseError && !lessonsQuery.isError && hasClassrooms ? (
+      {!requiresLogin &&
+      !isBaseLoading &&
+      !isBaseError &&
+      !lessonsQuery.isError &&
+      hasClassrooms ? (
         <ScheduleShell>
           <ScheduleStack>
             <ScheduleContentTrack>
@@ -459,8 +466,7 @@ export default function WeeklySchedulePageClient() {
                       {formatWeeklyScheduleStatusLabel(selectedCell.lessonStatus)}
                     </ModalStatusPill>
                   ) : null}
-                  {selectedCell.status &&
-                  selectedCell.status !== selectedCell.lessonStatus ? (
+                  {selectedCell.status && selectedCell.status !== selectedCell.lessonStatus ? (
                     <ModalStatusPill $status={selectedCell.status}>
                       {formatWeeklyScheduleStatusLabel(selectedCell.status)}
                     </ModalStatusPill>

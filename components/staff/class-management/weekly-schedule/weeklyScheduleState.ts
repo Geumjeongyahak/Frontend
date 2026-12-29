@@ -1,7 +1,11 @@
 import dayjs from "dayjs";
 import isoWeek from "dayjs/plugin/isoWeek";
 import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
-import type { SubjectDayOfWeek, SubjectDetailResponseDto } from "@/api/subject/subject.dto";
+import {
+  getPeriodSubject,
+  type SubjectDayOfWeek,
+  type SubjectDetailResponseDto,
+} from "@fsd/entities/learning/subject";
 
 dayjs.extend(isoWeek);
 
@@ -63,42 +67,6 @@ export function getWeekRange(anchorDate = new Date()) {
 
 export function getDateForColumn(weekStartDate: string, isoWeekday: number) {
   return dayjs(weekStartDate).isoWeekday(isoWeekday).format("YYYY-MM-DD");
-}
-
-export function getSubjectsForCell(
-  subjects: SubjectDetailResponseDto[],
-  classroomId: number | null,
-  dayOfWeek: SubjectDayOfWeek,
-  date?: string,
-  endDate = date,
-) {
-  if (classroomId == null) return [];
-
-  // 같은 교시가 여러 개면 가장 늦게 시작한 과목이 앞에 온다 (getPeriodSubject가 첫 항목을 고른다)
-  return subjects
-    .filter((subject) => {
-      if (subject.classroomId !== classroomId || subject.dayOfWeek !== dayOfWeek) {
-        return false;
-      }
-
-      if (endDate && subject.startAt && subject.startAt > endDate) {
-        return false;
-      }
-
-      if (date && subject.endAt && subject.endAt < date) {
-        return false;
-      }
-
-      return true;
-    })
-    .sort(
-      (a, b) =>
-        (a.period ?? 0) - (b.period ?? 0) || (b.startAt ?? "").localeCompare(a.startAt ?? ""),
-    );
-}
-
-export function getPeriodSubject(subjects: SubjectDetailResponseDto[], period: number) {
-  return subjects.find((subject) => subject.period === period);
 }
 
 function hasLessonStarted(date?: string, startTime?: string) {
@@ -175,7 +143,11 @@ export function buildScheduleOverrides(
   if (classroomId == null) return overrides;
 
   for (const lesson of lessons) {
-    if (lesson.classroomId !== classroomId || lesson.date !== date || typeof lesson.period !== "number") {
+    if (
+      lesson.classroomId !== classroomId ||
+      lesson.date !== date ||
+      typeof lesson.period !== "number"
+    ) {
       continue;
     }
 

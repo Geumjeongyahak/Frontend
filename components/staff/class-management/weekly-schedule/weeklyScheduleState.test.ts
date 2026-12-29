@@ -1,11 +1,14 @@
 import dayjs from "dayjs";
 import { describe, expect, it } from "vitest";
 import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
-import type { SubjectDetailResponseDto } from "@/api/subject/subject.dto";
+import {
+  getPeriodSubject,
+  getSubjectsForCell,
+  type SubjectDetailResponseDto,
+} from "@fsd/entities/learning/subject";
 import {
   buildScheduleOverrides,
   formatTeacherAttendanceTime,
-  getSubjectsForCell,
   getWeekRange,
 } from "./weeklyScheduleState";
 
@@ -389,4 +392,39 @@ describe("weeklyScheduleState", () => {
     expect(formatTeacherAttendanceTime("2026-06-15T18:55:00")).toBe("18:55");
     expect(formatTeacherAttendanceTime(undefined)).toBe("");
   });
+});
+
+it("includes date endpoints and undated subjects while preserving period and tie ordering", () => {
+  const subjects: SubjectDetailResponseDto[] = [
+    {
+      id: 1,
+      classroomId: 10,
+      dayOfWeek: "MONDAY",
+      period: 2,
+      startAt: "2026-06-01",
+      endAt: "2026-06-15",
+    },
+    {
+      id: 2,
+      classroomId: 10,
+      dayOfWeek: "MONDAY",
+      period: 2,
+      startAt: "2026-06-15",
+      endAt: "2026-06-30",
+    },
+    { id: 3, classroomId: 10, dayOfWeek: "MONDAY", period: 1 },
+    { id: 4, classroomId: 10, dayOfWeek: "MONDAY", period: 2, startAt: "2026-06-15" },
+    { id: 5, classroomId: 11, dayOfWeek: "MONDAY", period: 1 },
+    { id: 6, classroomId: 10, dayOfWeek: "TUESDAY", period: 1 },
+    { id: 7, classroomId: 10, dayOfWeek: "MONDAY", period: 1, endAt: "2026-06-14" },
+    { id: 8, classroomId: 10, dayOfWeek: "MONDAY", period: 1, startAt: "2026-06-16" },
+  ];
+  const selected = getSubjectsForCell(subjects, 10, "MONDAY", "2026-06-15");
+  expect(selected.map(({ id }) => id)).toEqual([3, 2, 4, 1]);
+  expect(getPeriodSubject(selected, 2)).toBe(subjects[1]);
+  expect(getPeriodSubject(selected, 3)).toBeUndefined();
+  expect(getSubjectsForCell(subjects, null, "MONDAY")).toEqual([]);
+  expect(getSubjectsForCell(subjects, 10, "MONDAY").map(({ id }) => id)).toEqual([
+    8, 3, 7, 2, 4, 1,
+  ]);
 });

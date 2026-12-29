@@ -11,7 +11,8 @@ import type { ClassroomListItemDto, ClassroomType } from "@/api/classroom/classr
 import { getLessons } from "@/api/lesson/lesson.api";
 import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
 import { getSubjects } from "@/api/subject/subject.api";
-import type { SubjectDetailResponseDto } from "@/api/subject/subject.dto";
+import { getPeriodSubject, getSubjectsForCell } from "@fsd/entities/learning/subject";
+import type { SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 import {
   filterActiveSubjects,
   formatSubjectDateRange,
@@ -31,8 +32,6 @@ import {
   formatWeeklyScheduleStatusLabel,
   formatRelatedLessonDate,
   getDateForColumn,
-  getPeriodSubject,
-  getSubjectsForCell,
   getWeekRange,
   type WeeklyScheduleAttendanceStatus,
   type WeeklyScheduleLessonStatus,
@@ -365,7 +364,6 @@ export default function MobileWeeklySchedulePage() {
     isAuthLoading || (isAuthenticated && (classroomsQuery.isLoading || subjectsQuery.isLoading));
   const isBaseError = isAuthenticated && (classroomsQuery.isError || subjectsQuery.isError);
 
-
   return (
     <MobileRequestShell backHref="/" title="시간표">
       {!isAuthenticated ? (
@@ -396,7 +394,11 @@ export default function MobileWeeklySchedulePage() {
                 </Description>
               </HeaderCopy>
               <DatePickerWrap>
-                <CalendarButton type="button" aria-label="날짜 선택" onClick={() => openDatePicker(datePickerRef.current)}>
+                <CalendarButton
+                  type="button"
+                  aria-label="날짜 선택"
+                  onClick={() => openDatePicker(datePickerRef.current)}
+                >
                   <IconCalendarMonth size={18} stroke={1.8} />
                 </CalendarButton>
                 <HiddenDateInput
@@ -503,8 +505,7 @@ export default function MobileWeeklySchedulePage() {
                       {formatWeeklyScheduleStatusLabel(selectedCell.lessonStatus)}
                     </ModalStatusPill>
                   ) : null}
-                  {selectedCell.status &&
-                  selectedCell.status !== selectedCell.lessonStatus ? (
+                  {selectedCell.status && selectedCell.status !== selectedCell.lessonStatus ? (
                     <ModalStatusPill $status={selectedCell.status}>
                       {formatWeeklyScheduleStatusLabel(selectedCell.status)}
                     </ModalStatusPill>

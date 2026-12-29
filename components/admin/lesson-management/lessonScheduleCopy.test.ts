@@ -1,6 +1,6 @@
 import { AxiosError, AxiosHeaders } from "axios";
 import { describe, expect, it } from "vitest";
-import type { SubjectDetailResponseDto } from "@/api/subject/subject.dto";
+import type { SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 import {
   extractCopyFailures,
   formatCopyFailure,

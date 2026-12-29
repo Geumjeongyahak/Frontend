@@ -6,7 +6,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import dayjs from "dayjs";
 import { toast } from "react-toastify";
 import styled from "styled-components";
-import { IconArrowBackUp, IconChevronLeft, IconChevronRight, IconSettings } from "@tabler/icons-react";
+import {
+  IconArrowBackUp,
+  IconChevronLeft,
+  IconChevronRight,
+  IconSettings,
+} from "@tabler/icons-react";
 import { getClassrooms } from "@/api/classroom/classroom.api";
 import type { ClassroomListItemDto, ClassroomType } from "@/api/classroom/classroom.dto";
 import {
@@ -18,11 +23,7 @@ import {
   updateSubject,
   updateSubjectSchedule,
 } from "@/api/subject/subject.api";
-import type {
-  CopySubjectFailureDto,
-  SubjectDayOfWeek,
-  SubjectDetailResponseDto,
-} from "@/api/subject/subject.dto";
+import type { CopySubjectFailureDto } from "@/api/subject/subject.dto";
 import { getUsers } from "@/api/user/user.api";
 import type { UserListItemDto } from "@/api/user/user.dto";
 import {
@@ -56,10 +57,8 @@ import {
   filterActiveSubjects,
   formatSubjectTeacherName,
 } from "@/components/admin/subjects/shared/subjectDisplay";
-import {
-  getPeriodSubject,
-  getSubjectsForCell,
-} from "@/components/staff/class-management/weekly-schedule/weeklyScheduleState";
+import { getPeriodSubject, getSubjectsForCell } from "@fsd/entities/learning/subject";
+import type { SubjectDayOfWeek, SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 import { queryKeys } from "@/lib/queryKeys";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import { colors, layout, radii, spacing, typography } from "@/styles/tokens";
