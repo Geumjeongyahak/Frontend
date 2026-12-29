@@ -668,6 +668,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T19:19:43.061Z"
+        },
+        {
+          "id": "2cfbfc6193ff3e738360b34e75712b2ef5b0e1f8",
+          "commit": "2cfbfc6193ff3e738360b34e75712b2ef5b0e1f8",
+          "date": "2026-12-29T19:10:47Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/2cfbfc6193ff3e738360b34e75712b2ef5b0e1f8.json",
+          "pr": 267,
+          "title": "[P0-06-public] 공개 화면 7개에서 경계 너비별 이미지와 성능 기준 수집",
+          "originalTitle": "[P0-06-public] 공개 화면 7개에서 경계 너비별 이미지와 성능 기준 수집",
+          "runId": "52593494627",
+          "measuredAt": "2026-12-29T19:17:49.787Z",
+          "parent": "a3ddf0385a6899d9abf4db13f2fbe90453ba5f35",
+          "changes": {
+            "added": 6,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 0,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-29T19:20:44.868Z"
         }
       ],
       "status": "active",
@@ -683,14 +710,6 @@
       "date": "2026-12-29T19:09:24Z",
       "status": "pending",
       "runId": "52593250834"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "2cfbfc6193ff3e738360b34e75712b2ef5b0e1f8",
-      "pr": 267,
-      "date": "2026-12-29T19:10:47Z",
-      "status": "pending",
-      "runId": "52593494627"
     },
     {
       "branch": "migration/fsd",
