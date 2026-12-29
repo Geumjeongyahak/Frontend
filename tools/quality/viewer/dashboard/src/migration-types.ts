@@ -1,5 +1,15 @@
 export type MigrationStatus = "NOT RUN" | "FAIL" | "PASS" | "N/A";
 export interface MigrationData {
+  structure: {
+    available: boolean;
+    businesses: {
+      id: string;
+      status: "planned" | "in_progress" | "migrated" | "unknown";
+      legacy: string[];
+      targets: string[];
+      actual: string[];
+    }[];
+  };
   available: boolean;
   buildCommit: string | null;
   baseline: string | null;
