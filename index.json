@@ -1075,6 +1075,33 @@
           "metadataCheckedAt": "2026-12-29T20:10:30.396Z"
         },
         {
+          "id": "453813c64043f162fa6ba16cdaa4f4563d33f232",
+          "commit": "453813c64043f162fa6ba16cdaa4f4563d33f232",
+          "date": "2026-12-29T20:00:10Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/453813c64043f162fa6ba16cdaa4f4563d33f232.json",
+          "pr": 286,
+          "title": "[P0-07-checkpoint] 통합 검증 중간 결과와 미실행 항목 기록",
+          "originalTitle": "[P0-07-checkpoint] 통합 검증 중간 결과와 미실행 항목 기록",
+          "runId": "52602178634",
+          "measuredAt": "2026-12-29T20:08:45.914Z",
+          "parent": "ea8d22d2eb2df222a3fbca2a0abc1b94427ed58a",
+          "changes": {
+            "added": 2,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 0,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-29T20:12:41.280Z"
+        },
+        {
           "id": "a23817ec301d21fd3186f24af029816d68b91ed8",
           "commit": "a23817ec301d21fd3186f24af029816d68b91ed8",
           "date": "2026-12-29T20:00:37Z",
@@ -1084,7 +1111,6 @@
           "originalTitle": "[P0-07-lint] 검사 도구에서 추가된 lint 오류 정리",
           "runId": "52602268030",
           "measuredAt": "2026-12-29T20:08:40.405Z",
-          "gapBefore": true,
           "parent": "453813c64043f162fa6ba16cdaa4f4563d33f232",
           "changes": {
             "added": 1,
@@ -1175,14 +1201,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "453813c64043f162fa6ba16cdaa4f4563d33f232",
-      "pr": 286,
-      "date": "2026-12-29T20:00:10Z",
-      "status": "pending",
-      "runId": "52602178634"
     },
     {
       "branch": "migration/fsd",
