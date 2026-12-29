@@ -1910,11 +1910,11 @@
       "role": "방문자·회원",
       "level": "integration",
       "expected": "인증 성공 후 허용된 복귀 경로로 이동한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 인증 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "dfca925aaadefbc73f4810b82cf8b8c64ae7cadc",
+      "evidence": ["docs/migration/reports/P0-01-browser.md"]
     },
     {
       "id": "A02-boundary",
@@ -1922,11 +1922,11 @@
       "role": "방문자·회원",
       "level": "integration",
       "expected": "잘못된 코드나 외부 복귀 주소는 인증 또는 외부 이동에 사용하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 인증 데이터",
       "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "A03-normal",
@@ -1994,11 +1994,11 @@
       "role": "방문자·작성 권한 회원",
       "level": "integration",
       "expected": "잘못된 글 ID는 상세로 표시하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 행사 정보 데이터",
       "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "A06-normal",
@@ -2138,11 +2138,11 @@
       "role": "교원·관리자",
       "level": "integration",
       "expected": "시간표 복사 충돌 시 실패 내용을 안내한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 시간표 데이터",
       "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "a04a228b0242245e24c14ead45befd36baf32642",
+      "evidence": ["docs/migration/tasks/P0-05-copy-api.md"]
     },
     {
       "id": "B03-normal",
@@ -2666,11 +2666,11 @@
       "role": "관리자·일반 회원",
       "level": "integration",
       "expected": "접근 권한이 없으면 접근 거부 또는 로그인으로 이동한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 관리자 운영 데이터",
       "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "F01-normal",
@@ -2894,11 +2894,11 @@
       "role": "방문자·회원",
       "level": "browser",
       "expected": "/info 진입 시 /info/history로 이동한다. 검색 조건을 포함한 목적지를 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 공통 헤더와 이동 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "R15-route",
@@ -2930,11 +2930,11 @@
       "role": "방문자·회원",
       "level": "browser",
       "expected": "로그인 후 안전한 복귀 경로로 이동한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 인증 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "dfca925aaadefbc73f4810b82cf8b8c64ae7cadc",
+      "evidence": ["docs/migration/reports/P0-01-browser.md"]
     },
     {
       "id": "R18-route",
@@ -3050,11 +3050,11 @@
       "role": "관리자·일반 회원",
       "level": "browser",
       "expected": "접근 거부 안내와 이동 경로를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 관리자 운영 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "R28-route",
@@ -3062,11 +3062,11 @@
       "role": "관리자·일반 회원",
       "level": "browser",
       "expected": "/admin/login 진입 시 /login?returnTo=/admin로 이동한다. 검색 조건을 포함한 목적지를 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 관리자 운영 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "R29-route",
@@ -3422,11 +3422,11 @@
       "role": "방문자·회원",
       "level": "browser",
       "expected": "/staff/class-management 진입 시 /staff/class-management/weekly-schedule로 이동한다. 검색 조건을 포함한 목적지를 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 공통 헤더와 이동 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "R59-route",
@@ -3482,11 +3482,11 @@
       "role": "방문자·회원",
       "level": "browser",
       "expected": "/staff 진입 시 /staff/class-management/weekly-schedule로 이동한다. 검색 조건을 포함한 목적지를 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 공통 헤더와 이동 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "MENU-dashboard",
@@ -3626,11 +3626,11 @@
       "role": "방문자·작성 권한 회원",
       "level": "browser",
       "expected": "postId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 행사 정보 데이터",
       "input": "잘못된 경로 또는 검색 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R22-invalid-id",
@@ -3638,11 +3638,11 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "requestId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
       "input": "잘못된 경로 또는 검색 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R30-invalid-id",
@@ -3650,11 +3650,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "postId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 서류 양식 데이터",
       "input": "잘못된 경로 또는 검색 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R32-invalid-page",
@@ -3662,11 +3662,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "page=0 또는 page=abc이면 검색 조건 없는 /staff/archive/document-forms로 이동한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 서류 양식 데이터",
       "input": "잘못된 경로 또는 검색 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R33-invalid-id",
@@ -3674,11 +3674,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "postId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 시험 문제 자료 데이터",
       "input": "잘못된 경로 또는 검색 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R35-invalid-page",
@@ -3686,11 +3686,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "page=0 또는 page=abc이면 검색 조건 없는 /staff/archive/exam-materials로 이동한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 시험 문제 자료 데이터",
       "input": "잘못된 경로 또는 검색 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R36-invalid-id",
@@ -3698,11 +3698,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "postId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 인수인계서 데이터",
       "input": "잘못된 경로 또는 검색 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R38-invalid-page",
@@ -3710,11 +3710,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "page=0 또는 page=abc이면 검색 조건 없는 /staff/archive/handover-documents로 이동한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 인수인계서 데이터",
       "input": "잘못된 경로 또는 검색 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R39-invalid-id",
@@ -3734,11 +3734,11 @@
       "role": "방문자·교원·관리자",
       "level": "browser",
       "expected": "postId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
       "input": "잘못된 경로 또는 검색 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R48-invalid-id",
@@ -3794,11 +3794,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "requestId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 결제 신청 데이터",
       "input": "잘못된 경로 또는 검색 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "SCHEDULE-COPY-003",
@@ -3808,9 +3808,9 @@
       "initialState": "대상 기간에 일부 과목과 겹치는 수업이 있음",
       "input": "충돌 과목과 비충돌 과목을 함께 복사",
       "expected": "409 충돌 내역을 표시하고 원본 유지 및 대상 추가 0건을 재조회한다.",
-      "status": "NOT RUN",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 검사를 실행한다."
+      "status": "PASS",
+      "commit": "a04a228b0242245e24c14ead45befd36baf32642",
+      "evidence": ["docs/migration/tasks/P0-05-copy-api.md"]
     },
     {
       "id": "SCHEDULE-COPY-004",
