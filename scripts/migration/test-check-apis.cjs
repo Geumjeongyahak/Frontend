@@ -116,3 +116,61 @@ test("type-only re-exports and circular exports do not produce runtime API calls
   }
   assert.deepEqual(callsites(fixture, catalog(fixture)), {});
 });
+
+test("session refresh remains mapped to authentication through the legacy adapter", (t) => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "fsd-session-"));
+  t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
+  const session = "src/entities/organization/user/api/session.api.ts";
+  const files = {
+    [session]:
+      "export function refreshSession(body) { return publicClient.post('/api/v1/auth/refresh', body); }",
+    "src/entities/organization/user/index.ts":
+      "export { refreshSession } from './api/session.api';",
+    "api/auth/auth.api.ts":
+      "import { refreshSession } from '@fsd/entities/organization/user'; export function refreshToken(body) {return refreshSession(body);}",
+    "app/page.tsx":
+      "import { refreshSession } from '@fsd/entities/organization/user';\nif (enabled &&\n  ready) refreshSession(body);",
+  };
+  for (const [file, content] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(fixture, file)), { recursive: true });
+    fs.writeFileSync(path.join(fixture, file), content);
+  }
+  const modules = catalog(fixture);
+  const calls = callsites(fixture, modules);
+  fs.writeFileSync(
+    path.join(fixture, "app/page.tsx"),
+    files["app/page.tsx"].replaceAll("\n", "\r\n"),
+  );
+  assert.deepEqual(callsites(fixture, modules), calls);
+  assert.ok(
+    calls[session + ".refreshSession"].some((entry) => entry.file === "api/auth/auth.api.ts"),
+  );
+  assert.ok(
+    select({ ...expected.modules, [session]: modules[session] }).A02.some(
+      (item) => item.module === session && item.functions.includes("refreshSession"),
+    ),
+  );
+});
+
+test("callsite order does not depend on filesystem enumeration", (t) => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "fsd-order-"));
+  t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(fixture, "api"), { recursive: true });
+  fs.mkdirSync(path.join(fixture, "components"), { recursive: true });
+  fs.writeFileSync(
+    path.join(fixture, "api/session.api.ts"),
+    "export function load() { return publicClient.get('/me'); }",
+  );
+  for (const file of ["Z.ts", "a.ts"]) {
+    fs.writeFileSync(
+      path.join(fixture, "components", file),
+      "import { load } from '@/api/session.api'; load();",
+    );
+  }
+  const modules = catalog(fixture);
+  const first = callsites(fixture, modules);
+  assert.equal(first["session.load"].length, 2);
+  const read = fs.readdirSync;
+  t.mock.method(fs, "readdirSync", (...args) => read(...args).reverse());
+  assert.deepEqual(callsites(fixture, modules), first);
+});

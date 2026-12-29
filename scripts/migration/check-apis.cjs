@@ -76,7 +76,7 @@ function walk(root, dir) {
 function source(root, file) {
   return ts.createSourceFile(
     file,
-    fs.readFileSync(path.join(root, file), "utf8"),
+    fs.readFileSync(path.join(root, file), "utf8").replace(/\r\n/g, "\n"),
     ts.ScriptTarget.Latest,
     true,
   );
@@ -154,6 +154,7 @@ function select(modules) {
       const candidates = Object.keys(modules).filter(
         (key) =>
           key === module ||
+          (module === "auth" && key === "src/entities/organization/user/api/session.api.ts") ||
           (key.startsWith("src/") &&
             path.basename(key).replace(/(?:\.api)?\.tsx?$/, "") === module),
       );
@@ -251,8 +252,8 @@ function callsites(root, modules) {
     }
     return null;
   }
-  for (const file of ["app", "components", "hooks", "lib", "pwa", "src"].flatMap((dir) =>
-    walk(root, dir),
+  for (const file of ["app", "components", "hooks", "lib", "pwa", "src", "api"].flatMap((dir) =>
+    walk(root, dir).sort(),
   )) {
     const sf = parsedSource(file);
     const imports = new Map();
