@@ -38,6 +38,7 @@ export interface PhaseEvidence {
   }[];
 }
 export interface MigrationData {
+  inspector?: InspectorData;
   phaseEvidence?: PhaseEvidence;
   structure: {
     available: boolean;
@@ -67,5 +68,42 @@ export interface MigrationData {
     reason: string;
     resumeWhen: string;
     evidence: { commit: string; paths: string[] } | null;
+  }[];
+}
+
+export interface InspectorData {
+  status: "available" | "unavailable";
+  revision?: string;
+  screens: {
+    id: string;
+    title: string;
+    route: string;
+    role: string;
+    state: string;
+    viewport: { width: number; height: number };
+    scroll: { x: number; y: number };
+    image: string;
+    imageSha256: string;
+    regions: {
+      id: string;
+      label: string;
+      box: { x: number; y: number; width: number; height: number };
+      source: {
+        path: string;
+        startLine: number;
+        endLine: number;
+        layer: string;
+        slice: string;
+        segment: string;
+        dependencies: { path: string; typeOnly: boolean }[];
+      } | null;
+      links: {
+        workId: string;
+        scenarioIds: string[];
+        apiIds: string[];
+        stateIds: string[];
+        flowPath: string | null;
+      } | null;
+    }[];
   }[];
 }

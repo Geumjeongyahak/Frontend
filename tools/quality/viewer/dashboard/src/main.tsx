@@ -1,4 +1,6 @@
 import { MigrationVerification } from "./MigrationVerification";
+import { ArchitectureInspector } from "./ArchitectureInspector";
+import migrationData from "virtual:migration-data";
 import { EvaluationContext, EvaluationToggle, useEvaluationMode } from "./Evaluation";
 import { useCoverageData } from "./useDetailData";
 import { BrowserEvidence } from "./BrowserEvidence";
@@ -117,9 +119,14 @@ function Toolbar({
 }
 function RunInfo({ report, onBack }: { report: Report; onBack: () => void }) {
   const [migration, setMigration] = useState(false);
+  const [inspector, setInspector] = useState(false);
   const a = report.snapshot.analysis,
     v = toolVersions(a.versions);
   if (migration) return <MigrationVerification onBack={() => setMigration(false)} />;
+  if (inspector)
+    return (
+      <ArchitectureInspector data={migrationData.inspector} onBack={() => setInspector(false)} />
+    );
   return (
     <div className="v1-fullpage">
       <header className="v1-page-header">
@@ -131,6 +138,11 @@ function RunInfo({ report, onBack }: { report: Report; onBack: () => void }) {
         </p>
       </header>
       <main className="v1-page-content">
+        <Section title="아키텍처 탐색">
+          <button type="button" onClick={() => setInspector(true)}>
+            Architecture Inspector 보기
+          </button>
+        </Section>
         <Section title="마이그레이션 검증">
           <button type="button" onClick={() => setMigration(true)}>
             마이그레이션 검증 보기

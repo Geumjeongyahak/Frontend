@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { readPhaseEvidence } from "./phase-evidence.mjs";
+import { readInspector } from "./inspector-data.mjs";
 
 // Only publish the fields needed by this view. Never embed the source JSON.
 const statuses = new Set(["NOT RUN", "FAIL", "PASS", "N/A"]);
@@ -147,5 +148,6 @@ export function readMigrationData(root, buildCommit) {
       read("migration-map.json"),
     ),
     phaseEvidence: readPhaseEvidence(root),
+    inspector: readInspector(root, buildCommit),
   };
 }
