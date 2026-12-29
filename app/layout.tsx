@@ -1,10 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import AppToastContainer from "@/components/providers/AppToastContainer";
-import QueryProvider from "@/components/providers/QueryProvider";
+import { QueryProvider, StyledComponentsRegistry } from "@fsd/_app/providers";
 import Header from "@/components/layout/Header";
 import AppBackNavigationGuard from "@/components/navigation/AppBackNavigationGuard";
-import StyledComponentsRegistry from "@/lib/styled-components-registry";
 import MobileBootstrap from "@/pwa/bootstrap/MobileBootstrap";
 import "react-toastify/dist/ReactToastify.css";
 import "@toast-ui/editor/dist/toastui-editor.css";

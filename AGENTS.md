@@ -17,8 +17,8 @@
 ## 경로와 기술
 
 - 실제 URL은 `app/(public)`, `app/admin`, `app/staff`에서 관리한다. 루트 `app/`과 계획된 FSD App 계층은 구분한다.
-- FSD 목표 경로는 `src/_app`, `src/_pages`, `src/widgets`, `src/features`, `src/entities`, `src/shared`다. 현재 코드는 기존 경로에도 있으므로 실제 파일과 설정을 확인하고 이관한다.
+- 기존 `@/`는 루트, `@fsd/`는 `src/`로 연결한다. FSD 목표 경로는 `src/_app`, `src/_pages`, `src/widgets`, `src/features`, `src/entities`, `src/shared`다. 현재 코드는 기존 경로에도 있으므로 실제 파일과 설정을 확인하고 이관한다.
 - 상위 계층에서 하위 계층의 공개 API를 사용한다. 서로 다른 같은 계층 Slice의 직접 참조와 외부의 내부 파일 참조를 피한다. Entity의 제한된 `@x` 예외는 의존성 문서를 따른다.
 - Next.js 16 관련 변경 전 설치된 `node_modules/next/dist/docs/`의 해당 문서를 확인한다. 서버·클라이언트 경계와 기존 URL, 권한, 캐시 및 화면 동작을 유지한다.
-- styled-components 설정은 현재 `lib/styled-components-registry.tsx`, 디자인 토큰은 `styles/tokens.ts`를 확인한다. 파일 이동 시 참조 문서도 갱신한다.
+- styled-components 설정은 현재 `src/_app/providers/StyledComponentsRegistry.tsx`, 디자인 토큰은 `styles/tokens.ts`를 확인한다. 파일 이동 시 참조 문서도 갱신한다.
 - Vitest·MSW 초기화는 `test/setup.ts`와 `mocks/`를 확인한다. 관련 테스트의 setup 사용 여부와 기존 초기화 방식을 유지한다.
