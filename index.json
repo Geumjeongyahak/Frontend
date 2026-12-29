@@ -1829,6 +1829,33 @@
           "metadataPartial": false,
           "prTotal": 10,
           "metadataCheckedAt": "2026-12-29T22:36:58.640Z"
+        },
+        {
+          "id": "e0254cff7cb12b7cc7b4d8210115304ae2cbc7a1",
+          "commit": "e0254cff7cb12b7cc7b4d8210115304ae2cbc7a1",
+          "date": "2026-12-29T22:29:46Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/e0254cff7cb12b7cc7b4d8210115304ae2cbc7a1.json",
+          "pr": 314,
+          "title": "[P2-13] 세션 상태 타입과 관리자 접근 판정 통합",
+          "originalTitle": "[P2-13] 세션 상태 타입과 관리자 접근 판정 통합",
+          "runId": "52627773817",
+          "measuredAt": "2026-12-29T22:36:58.673Z",
+          "parent": "be3f2d957db43e5317baa33f9427386cd0d96e09",
+          "changes": {
+            "added": 5,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 10,
+            "measured": 6,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-29T22:39:46.586Z"
         }
       ],
       "status": "active",
@@ -1876,14 +1903,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "e0254cff7cb12b7cc7b4d8210115304ae2cbc7a1",
-      "pr": 314,
-      "date": "2026-12-29T22:29:46Z",
-      "status": "pending",
-      "runId": "52627773817"
     },
     {
       "branch": "migration/fsd",
