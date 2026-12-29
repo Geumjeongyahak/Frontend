@@ -29,10 +29,18 @@ test("SCHEDULE-COPY-003 rejects a mixed conflict without saving the free period"
       (a, b) => Number(a.id) - Number(b.id),
     );
   }
-  // Only the original, empty timetable is a valid starting point.
-  expect(await readSubjects()).toHaveLength(0);
+
   const source = { startAt: "2099-03-01", endAt: "2099-03-31" };
   const target = { startAt: "2099-04-01", endAt: "2099-04-30" };
+  // Journal cases can run first. Preserve their subjects and require both test months to be empty.
+  const existing = await readSubjects();
+  for (const row of existing) {
+    requireIsolation(
+      Boolean(
+        row.startAt && row.endAt && (row.endAt < source.startAt || row.startAt > target.endAt),
+      ),
+    );
+  }
   const ids: number[] = [];
   for (const [period, startTime, endTime] of [
     [1, "19:20:00", "20:00:00"],
@@ -58,12 +66,14 @@ test("SCHEDULE-COPY-003 rejects a mixed conflict without saving the free period"
     ids.push(id);
   }
   const originals = await readSubjects();
-  expect(originals.map((row) => row.id)).toEqual(ids);
+  expect(originals).toHaveLength(existing.length + 2);
+  expect(originals.slice(0, existing.length)).toEqual(existing);
+  expect(originals.slice(existing.length).map((row) => row.id)).toEqual(ids);
   const copy = (subjectIds: number[]) =>
     apiRequest("POST", "subjects/copy", { ...target, subjectIds }, admin);
   expect((await copy([ids[0]])).status).toBe(201);
   const before = await readSubjects();
-  expect(before).toHaveLength(3);
+  expect(before).toHaveLength(existing.length + 3);
   expect(before).toEqual(
     expect.arrayContaining([
       ...originals,
@@ -114,7 +124,7 @@ test("SCHEDULE-COPY-003 rejects a mixed conflict without saving the free period"
   expect(await readSubjects()).toEqual(before);
   expect((await copy([ids[1]])).status).toBe(201);
   const after = await readSubjects();
-  expect(after).toHaveLength(4);
+  expect(after).toHaveLength(existing.length + 4);
   expect(after).toEqual(
     expect.arrayContaining([
       ...before,
