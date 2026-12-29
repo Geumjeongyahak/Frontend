@@ -1478,6 +1478,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T21:39:54.385Z"
+        },
+        {
+          "id": "d5f2b44e58c94106d1330375b062e803e670fc22",
+          "commit": "d5f2b44e58c94106d1330375b062e803e670fc22",
+          "date": "2026-12-29T21:30:03Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/d5f2b44e58c94106d1330375b062e803e670fc22.json",
+          "pr": 301,
+          "title": "[P1-06] 리다이렉트에서 사용하지 않는 이전 관리자 로그인 폼 제거",
+          "originalTitle": "[P1-06] 리다이렉트에서 사용하지 않는 이전 관리자 로그인 폼 제거",
+          "runId": "52617896185",
+          "measuredAt": "2026-12-29T21:39:25.295Z",
+          "parent": "7cfa58d627bc8646014a7ce227f0654a50d17b61",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 1,
+            "renamed": 0,
+            "total": 3,
+            "measured": 1,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-29T21:43:18.706Z"
         }
       ],
       "status": "active",
@@ -1528,11 +1555,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "d5f2b44e58c94106d1330375b062e803e670fc22",
-      "pr": 301,
-      "date": "2026-12-29T21:30:03Z",
+      "commit": "236dbd63fff31d911f16b6c34e3a6e9015ec36eb",
+      "pr": 302,
+      "date": "2026-12-29T21:41:05Z",
       "status": "pending",
-      "runId": "52617896185"
+      "runId": "52619775424"
     }
   ],
   "repository": {
