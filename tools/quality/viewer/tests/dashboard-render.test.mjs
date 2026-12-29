@@ -25,7 +25,12 @@ const compiled = buildSync({
 });
 const module = { exports: {} };
 new Function("require", "module", "exports", compiled.outputFiles[0].text)(
-  (specifier) => (specifier.endsWith(".css") ? {} : require(specifier)),
+  (specifier) =>
+    specifier === "virtual:migration-data"
+      ? { available: false }
+      : specifier.endsWith(".css")
+        ? {}
+        : require(specifier),
   module,
   module.exports,
 );
