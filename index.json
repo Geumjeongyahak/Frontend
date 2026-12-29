@@ -1721,6 +1721,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-29T22:21:10.557Z"
+        },
+        {
+          "id": "0b9fcaeaa99a4261fc0f6bd55d5d2044fbd685af",
+          "commit": "0b9fcaeaa99a4261fc0f6bd55d5d2044fbd685af",
+          "date": "2026-12-29T22:17:05Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/0b9fcaeaa99a4261fc0f6bd55d5d2044fbd685af.json",
+          "pr": 310,
+          "title": "[P2-08] 인증 갱신 동시 요청과 뒤늦은 응답 회귀 검사",
+          "originalTitle": "[P2-08] 인증 갱신 동시 요청과 뒤늦은 응답 회귀 검사",
+          "runId": "52625748072",
+          "measuredAt": "2026-12-29T22:24:17.228Z",
+          "parent": "82b28539e76580a28effc7b3008ba901a6aa1cb4",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T22:27:36.296Z"
         }
       ],
       "status": "active",
@@ -1771,14 +1798,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "0b9fcaeaa99a4261fc0f6bd55d5d2044fbd685af",
-      "pr": 310,
-      "date": "2026-12-29T22:17:05Z",
-      "status": "pending",
-      "runId": "52625748072"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "fcd5ae521f8b46850e971cfcf8db01abe346eb29",
       "pr": 311,
       "date": "2026-12-29T22:19:16Z",
@@ -1792,6 +1811,14 @@
       "date": "2026-12-29T22:20:43Z",
       "status": "pending",
       "runId": "52626339548"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "be3f2d957db43e5317baa33f9427386cd0d96e09",
+      "pr": 313,
+      "date": "2026-12-29T22:24:38Z",
+      "status": "pending",
+      "runId": "52626974105"
     }
   ],
   "repository": {
