@@ -1,5 +1,5 @@
 import { lessonQueryKeys } from "@fsd/entities/learning/lesson";
-
+import { subjectQueryKeys } from "@fsd/entities/learning/subject";
 import { classroomQueryKeys } from "@fsd/entities/organization/classroom";
 
 export const queryKeys = {
@@ -94,7 +94,7 @@ export const queryKeys = {
     classrooms: () => ["admin", "classrooms"] as const,
     classroomDetail: (classroomId: number) =>
       ["admin", "classrooms", "detail", classroomId] as const,
-    subjects: (classroomId?: number) => ["admin", "subjects", { classroomId }] as const,
+    subjects: subjectQueryKeys.admin.subjects,
     activeAssignableTeachers: () => ["admin", "users", "active-assignable-teachers"] as const,
     purchaseRequests: (
       params?:
