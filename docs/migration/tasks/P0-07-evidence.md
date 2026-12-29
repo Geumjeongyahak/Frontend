@@ -1,16 +1,15 @@
 ---
-
 required_docs:
-
-- AGENTS.md
-- CONTRIBUTING.md
-- docs/migration/README.md
-- docs/migration/model-routing.md
-- docs/migration/phases/P0.md
-- docs/architecture/overview.md
-- docs/architecture/testing-conventions.md
-- docs/architecture/fsd-conventions.md
-- docs/architecture/dependency-rules.md
+  - AGENTS.md
+  - CONTRIBUTING.md
+  - docs/migration/README.md
+  - docs/migration/model-routing.md
+  - docs/migration/phases/P0.md
+  - docs/architecture/overview.md
+  - docs/architecture/testing-conventions.md
+  - docs/architecture/fsd-conventions.md
+  - docs/architecture/dependency-rules.md
+---
 
 # P0-07 · 기존 원본 검증과 판정 근거 대조
 
