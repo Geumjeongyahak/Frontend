@@ -1,0 +1,13 @@
+{
+  "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+  "phase": 0,
+  "task": "P0-00",
+  "owner": "Orchestrator",
+  "status": "in_progress",
+  "branch": "work/fsd-P0-00",
+  "pr": null,
+  "lastVerifiedCommit": null,
+  "blockedReason": null,
+  "resume": "작업 브랜치의 PR 병합과 검사 결과 확인",
+  "next": "P0-01"
+}
