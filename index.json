@@ -642,6 +642,33 @@
           "metadataCheckedAt": "2026-12-29T19:18:04.728Z"
         },
         {
+          "id": "940ae380bc831b6a69abeb15b0a7fd29246dbca1",
+          "commit": "940ae380bc831b6a69abeb15b0a7fd29246dbca1",
+          "date": "2026-12-29T19:09:24Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/940ae380bc831b6a69abeb15b0a7fd29246dbca1.json",
+          "pr": 265,
+          "title": "[P0-05-board] 게시글 첨부 취소와 타인 글 변경 요청 차단 검증",
+          "originalTitle": "[P0-05-board] 게시글 첨부 취소와 타인 글 변경 요청 차단 검증",
+          "runId": "52593250834",
+          "measuredAt": "2026-12-29T19:21:53.353Z",
+          "parent": "355fb086d459679c7f63cd242e0933d4f5df626c",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T19:25:45.165Z"
+        },
+        {
           "id": "a3ddf0385a6899d9abf4db13f2fbe90453ba5f35",
           "commit": "a3ddf0385a6899d9abf4db13f2fbe90453ba5f35",
           "date": "2026-12-29T19:10:21Z",
@@ -651,7 +678,6 @@
           "originalTitle": "[P0-05-exchange] 교환 수락 화면에서 제안 ID 전환과 누락 처리 검증",
           "runId": "52593418980",
           "measuredAt": "2026-12-29T19:16:57.153Z",
-          "gapBefore": true,
           "parent": "940ae380bc831b6a69abeb15b0a7fd29246dbca1",
           "changes": {
             "added": 2,
@@ -731,14 +757,6 @@
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
   "gaps": [
-    {
-      "branch": "migration/fsd",
-      "commit": "940ae380bc831b6a69abeb15b0a7fd29246dbca1",
-      "pr": 265,
-      "date": "2026-12-29T19:09:24Z",
-      "status": "pending",
-      "runId": "52593250834"
-    },
     {
       "branch": "migration/fsd",
       "commit": "baaf4aecadf70b6dd5e35b13fcc95d848957d4df",
