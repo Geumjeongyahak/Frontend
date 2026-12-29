@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { getBackNavigationTarget, shouldConfirmExitOnBack } from "./backNavigation";
-import { layout } from "@fsd/shared/config";
+import { layout } from "../config";
 
 function isMobileViewport() {
   if (typeof window === "undefined") {

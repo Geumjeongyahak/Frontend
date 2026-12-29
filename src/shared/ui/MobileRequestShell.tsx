@@ -3,8 +3,8 @@
 import type { ReactNode } from "react";
 import { IconChevronLeft } from "@tabler/icons-react";
 import styled from "styled-components";
-import { useAppBackNavigation } from "@fsd/shared/lib";
-import { colors, spacing, typography } from "@fsd/shared/config";
+import { useAppBackNavigation } from "../lib";
+import { colors, spacing, typography } from "../config";
 
 type MobileRequestShellProps = {
   eyebrow?: string;
