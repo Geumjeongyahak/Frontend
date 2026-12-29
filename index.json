@@ -1748,6 +1748,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T22:27:36.296Z"
+        },
+        {
+          "id": "fcd5ae521f8b46850e971cfcf8db01abe346eb29",
+          "commit": "fcd5ae521f8b46850e971cfcf8db01abe346eb29",
+          "date": "2026-12-29T22:19:16Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/fcd5ae521f8b46850e971cfcf8db01abe346eb29.json",
+          "pr": 311,
+          "title": "[P2-09] 공통 API 오류 메시지 처리 이관",
+          "originalTitle": "[P2-09] 공통 API 오류 메시지 처리 이관",
+          "runId": "52626098461",
+          "measuredAt": "2026-12-29T22:25:58.943Z",
+          "parent": "0b9fcaeaa99a4261fc0f6bd55d5d2044fbd685af",
+          "changes": {
+            "added": 3,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 3,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-29T22:28:50.009Z"
         }
       ],
       "status": "active",
@@ -1795,14 +1822,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "fcd5ae521f8b46850e971cfcf8db01abe346eb29",
-      "pr": 311,
-      "date": "2026-12-29T22:19:16Z",
-      "status": "pending",
-      "runId": "52626098461"
     },
     {
       "branch": "migration/fsd",
