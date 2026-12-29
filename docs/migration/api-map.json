@@ -4371,210 +4371,6 @@
         "effects": []
       }
     ],
-    "auth.login": [
-      {
-        "file": "components/admin/AdminLoginPage.tsx",
-        "line": 60,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 56,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 57,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 71,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 75,
-            "action": "router.replace"
-          },
-          {
-            "line": 76,
-            "action": "catch"
-          },
-          {
-            "line": 78,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 80,
-            "action": "setIsSubmitting"
-          }
-        ]
-      },
-      {
-        "file": "components/auth/LoginForm.tsx",
-        "line": 61,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 57,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 58,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 65,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 66,
-            "action": "router.replace"
-          },
-          {
-            "line": 67,
-            "action": "catch"
-          },
-          {
-            "line": 68,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 70,
-            "action": "setIsSubmitting"
-          }
-        ]
-      },
-      {
-        "file": "components/home/LoginCard.tsx",
-        "line": 56,
-        "context": "handleLogin",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 52,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 53,
-            "action": "setErrorMessage"
-          },
-          {
-            "line": 60,
-            "action": "setForm"
-          },
-          {
-            "line": 61,
-            "action": "catch"
-          },
-          {
-            "line": 62,
-            "action": "setErrorMessage"
-          },
-          {
-            "line": 64,
-            "action": "setIsSubmitting"
-          }
-        ]
-      },
-      {
-        "file": "pwa/components/MobileLoginPage.tsx",
-        "line": 45,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 41,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 42,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 49,
-            "action": "router.replace"
-          },
-          {
-            "line": 50,
-            "action": "catch"
-          },
-          {
-            "line": 51,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 53,
-            "action": "setIsSubmitting"
-          }
-        ]
-      }
-    ],
-    "user.getCurrentUser": [
-      {
-        "file": "components/admin/AdminLoginPage.tsx",
-        "line": 65,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 56,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 57,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 71,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 75,
-            "action": "router.replace"
-          },
-          {
-            "line": 76,
-            "action": "catch"
-          },
-          {
-            "line": 78,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 80,
-            "action": "setIsSubmitting"
-          }
-        ]
-      },
-      {
-        "file": "hooks/useAuthSession.ts",
-        "line": 49,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 39,
-            "action": "setState"
-          },
-          {
-            "line": 43,
-            "action": "setState"
-          },
-          {
-            "line": 50,
-            "action": "setState"
-          },
-          {
-            "line": 51,
-            "action": "catch"
-          },
-          {
-            "line": 52,
-            "action": "setState"
-          }
-        ]
-      }
-    ],
     "lessonExchange.approveLessonExchangeRequest": [
       {
         "file": "components/admin/lesson-exchange/useAdminLessonExchangeRequests.ts",
@@ -5096,6 +4892,108 @@
           },
           {
             "line": 80,
+            "action": "setIsSubmitting"
+          }
+        ]
+      }
+    ],
+    "auth.login": [
+      {
+        "file": "components/auth/LoginForm.tsx",
+        "line": 61,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 57,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 58,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 65,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 66,
+            "action": "router.replace"
+          },
+          {
+            "line": 67,
+            "action": "catch"
+          },
+          {
+            "line": 68,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 70,
+            "action": "setIsSubmitting"
+          }
+        ]
+      },
+      {
+        "file": "components/home/LoginCard.tsx",
+        "line": 56,
+        "context": "handleLogin",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 52,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 53,
+            "action": "setErrorMessage"
+          },
+          {
+            "line": 60,
+            "action": "setForm"
+          },
+          {
+            "line": 61,
+            "action": "catch"
+          },
+          {
+            "line": 62,
+            "action": "setErrorMessage"
+          },
+          {
+            "line": 64,
+            "action": "setIsSubmitting"
+          }
+        ]
+      },
+      {
+        "file": "pwa/components/MobileLoginPage.tsx",
+        "line": 45,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 41,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 42,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 49,
+            "action": "router.replace"
+          },
+          {
+            "line": 50,
+            "action": "catch"
+          },
+          {
+            "line": 51,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 53,
             "action": "setIsSubmitting"
           }
         ]
@@ -6194,6 +6092,36 @@
         "context": "callback",
         "conditions": [],
         "effects": []
+      }
+    ],
+    "user.getCurrentUser": [
+      {
+        "file": "hooks/useAuthSession.ts",
+        "line": 49,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 39,
+            "action": "setState"
+          },
+          {
+            "line": 43,
+            "action": "setState"
+          },
+          {
+            "line": 50,
+            "action": "setState"
+          },
+          {
+            "line": 51,
+            "action": "catch"
+          },
+          {
+            "line": 52,
+            "action": "setState"
+          }
+        ]
       }
     ],
     "auth.logout": [
