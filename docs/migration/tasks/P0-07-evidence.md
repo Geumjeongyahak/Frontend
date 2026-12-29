@@ -1,14 +1,16 @@
 ---
+
 required_docs:
-  - docs/migration/phases/P0.md
-  - docs/architecture/testing-conventions.md
----
 
-# P0-05 · Testing Library 교사 신청 경계
-
-## 범위
-
-A06 교원 모집의 신청서 필수 답변과 제출 요청을 실제 화면에서 확인한다. 기존 테스트와 서비스 코드는 유지한다. 인증 세션과 시간표·신청 API는 합성 데이터와 MSW로 대체한다.
+- AGENTS.md
+- CONTRIBUTING.md
+- docs/migration/README.md
+- docs/migration/model-routing.md
+- docs/migration/phases/P0.md
+- docs/architecture/overview.md
+- docs/architecture/testing-conventions.md
+- docs/architecture/fsd-conventions.md
+- docs/architecture/dependency-rules.md
 
 # P0-07 · 기존 원본 검증과 판정 근거 대조
 
