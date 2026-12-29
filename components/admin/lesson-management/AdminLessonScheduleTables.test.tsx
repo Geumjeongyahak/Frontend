@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AxiosError, AxiosHeaders } from "axios";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { copySubjects, getSubjects } from "@/api/subject/subject.api";
+import type { SubjectDetailResponseDto } from "@/api/subject/subject.dto";
 import { queryKeys } from "@/lib/queryKeys";
 import { AdminLessonScheduleTables } from "./AdminLessonScheduleTables";
 
@@ -76,6 +77,33 @@ async function flushMutation() {
   await act(async () => {
     await new Promise((resolve) => setTimeout(resolve, 30));
   });
+}
+
+async function setCopySourceCount(count: number) {
+  const days = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"] as const;
+  const classrooms = Array.from({ length: Math.ceil(count / 15) }, (_, index) => ({
+    id: index + 1,
+    name: `분반 ${index + 1}`,
+    type: "WEEKDAY",
+  }));
+  const source: SubjectDetailResponseDto[] = Array.from({ length: count }, (_, index) => ({
+    ...subjects[0],
+    id: index + 1,
+    classroomId: Math.floor(index / 15) + 1,
+    dayOfWeek: days[Math.floor((index % 15) / 3)],
+    period: (index % 3) + 1,
+  }));
+  vi.mocked(getSubjects).mockResolvedValue(source);
+  await act(async () => {
+    client.setQueryData(queryKeys.admin.classrooms(), { content: classrooms });
+    client.setQueryData(queryKeys.admin.subjects(), source);
+  });
+}
+
+async function openCopyDialog() {
+  await click("시간표 설정");
+  await click("시간표 복사");
+  return expectDialog("시간표 복사");
 }
 
 beforeEach(async () => {
@@ -231,5 +259,82 @@ describe("schedule settings", () => {
     expect(container.querySelector('[role="dialog"]')).toBeNull();
     expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe("2027년 4월");
     expect(getSubjects).toHaveBeenCalled();
+  });
+
+  it("copies 200 displayed periods and refreshes the subject cache", async () => {
+    await setCopySourceCount(200);
+    vi.mocked(copySubjects).mockResolvedValue({ copiedCount: 200, subjects: [] });
+    const invalidate = vi.spyOn(client, "invalidateQueries");
+    await openCopyDialog();
+    await click("복사");
+    await flushMutation();
+    expect(copySubjects).toHaveBeenCalledTimes(1);
+    expect(copySubjects).toHaveBeenCalledWith({
+      subjectIds: Array.from({ length: 200 }, (_, index) => index + 1),
+      startAt: "2027-01-01",
+      endAt: "2027-01-31",
+    });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.admin.subjects() });
+    expect(getSubjects).toHaveBeenCalled();
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    invalidate.mockRestore();
+  });
+
+  it("rejects 201 displayed periods before sending a copy request", async () => {
+    await setCopySourceCount(201);
+    await openCopyDialog();
+    await click("복사");
+    await flushMutation();
+    expect(copySubjects).not.toHaveBeenCalled();
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "한 번에 200개까지 복사할 수 있습니다. 지금은 201개입니다.",
+    );
+    expectDialog("시간표 복사");
+  });
+
+  it("rejects missing and reversed dates without sending a request", async () => {
+    await openCopyDialog();
+    const dates = container.querySelectorAll<HTMLInputElement>('input[type="date"]');
+    await changeInput(dates[0], "");
+    await click("복사");
+    await flushMutation();
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "새 기간을 입력해 주세요.",
+    );
+    await changeInput(dates[0], "2027-02-01");
+    await changeInput(dates[1], "2027-01-31");
+    await click("복사");
+    await flushMutation();
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "시작일은 종료일보다 늦을 수 없습니다.",
+    );
+    expect(copySubjects).not.toHaveBeenCalled();
+    expectDialog("시간표 복사");
+  });
+
+  it("preserves the target after a general failure and invalidates only on retry success", async () => {
+    vi.mocked(copySubjects)
+      .mockRejectedValueOnce(new Error("서버 연결 실패"))
+      .mockResolvedValueOnce({ copiedCount: 1, subjects: [] });
+    const invalidate = vi.spyOn(client, "invalidateQueries");
+    await openCopyDialog();
+    const dates = container.querySelectorAll<HTMLInputElement>('input[type="date"]');
+    await changeInput(dates[0], "2027-04-01");
+    await changeInput(dates[1], "2027-04-30");
+    await click("복사");
+    await flushMutation();
+    expectDialog("시간표 복사");
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain("서버 연결 실패");
+    expect(dates[0].value).toBe("2027-04-01");
+    expect(dates[1].value).toBe("2027-04-30");
+    expect(invalidate).not.toHaveBeenCalled();
+    await click("복사");
+    await flushMutation();
+    expect(copySubjects).toHaveBeenCalledTimes(2);
+    expect(vi.mocked(copySubjects).mock.calls[1]).toEqual(vi.mocked(copySubjects).mock.calls[0]);
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.admin.subjects() });
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe("2027년 4월");
+    invalidate.mockRestore();
   });
 });
