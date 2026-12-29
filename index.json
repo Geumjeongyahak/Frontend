@@ -1075,6 +1075,34 @@
           "metadataCheckedAt": "2026-12-29T20:10:30.396Z"
         },
         {
+          "id": "a23817ec301d21fd3186f24af029816d68b91ed8",
+          "commit": "a23817ec301d21fd3186f24af029816d68b91ed8",
+          "date": "2026-12-29T20:00:37Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/a23817ec301d21fd3186f24af029816d68b91ed8.json",
+          "pr": 287,
+          "title": "[P0-07-lint] 검사 도구에서 추가된 lint 오류 정리",
+          "originalTitle": "[P0-07-lint] 검사 도구에서 추가된 lint 오류 정리",
+          "runId": "52602268030",
+          "measuredAt": "2026-12-29T20:08:40.405Z",
+          "gapBefore": true,
+          "parent": "453813c64043f162fa6ba16cdaa4f4563d33f232",
+          "changes": {
+            "added": 1,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 7,
+            "measured": 0,
+            "prTotal": 7
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 7,
+          "metadataCheckedAt": "2026-12-29T20:12:23.433Z"
+        },
+        {
           "id": "e77ad03a31a74be6ed99b3dd266a3e45251b4489",
           "commit": "e77ad03a31a74be6ed99b3dd266a3e45251b4489",
           "date": "2026-12-29T20:00:40Z",
@@ -1084,7 +1112,6 @@
           "originalTitle": "[P0-05-testing-library] 교사 지원서 필수 입력과 단일 제출 확인",
           "runId": "52602278710",
           "measuredAt": "2026-12-29T20:08:02.544Z",
-          "gapBefore": true,
           "parent": "a23817ec301d21fd3186f24af029816d68b91ed8",
           "changes": {
             "added": 2,
@@ -1156,14 +1183,6 @@
       "date": "2026-12-29T20:00:10Z",
       "status": "pending",
       "runId": "52602178634"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "a23817ec301d21fd3186f24af029816d68b91ed8",
-      "pr": 287,
-      "date": "2026-12-29T20:00:37Z",
-      "status": "pending",
-      "runId": "52602268030"
     },
     {
       "branch": "migration/fsd",
