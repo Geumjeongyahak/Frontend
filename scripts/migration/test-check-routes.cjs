@@ -1,8 +1,10 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Node CommonJS entry point. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { validate, routeUrl } = require("./check-routes.cjs");
+/* eslint-enable @typescript-eslint/no-require-imports */
 
 const root = path.resolve(__dirname, "../..");
 const matrix = JSON.parse(

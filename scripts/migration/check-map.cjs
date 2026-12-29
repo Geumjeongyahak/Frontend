@@ -1,6 +1,8 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Node CommonJS entry point. */
 const { execFileSync } = require("node:child_process");
 
 const path = require("node:path");
+/* eslint-enable @typescript-eslint/no-require-imports */
 const root = path.resolve(__dirname, "../..");
 
 function validate(map, matrix, original, current) {
@@ -49,7 +51,9 @@ function validate(map, matrix, original, current) {
   return issues;
 }
 if (require.main === module) {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- CommonJS JSON fixture
   const map = require("../../docs/migration/migration-map.json");
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- CommonJS JSON fixture
   const matrix = require("../../docs/migration/verification-matrix.json");
   if (!/^[0-9a-f]{40}$/.test(matrix.baseline)) throw new Error("Invalid baseline SHA");
   const gitFiles = (...args) =>

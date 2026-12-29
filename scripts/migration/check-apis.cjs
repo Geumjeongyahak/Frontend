@@ -1,6 +1,8 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Node CommonJS entry point. */
 const fs = require("node:fs");
 const path = require("node:path");
 const ts = require("typescript");
+/* eslint-enable @typescript-eslint/no-require-imports */
 
 // 업무별로 확인할 API 범위다. 공유 모듈은 함수 이름으로 범위를 좁힌다.
 const scopes = {
@@ -165,12 +167,13 @@ function callsites(root, modules) {
         : spec.startsWith(".")
           ? path.posix.normalize(path.posix.join(path.posix.dirname(file), spec))
           : "";
-      const module = Object.keys(modules).find((key) => absolute + ".ts" === modules[key].file);
+      const apiModule = Object.keys(modules).find((key) => absolute + ".ts" === modules[key].file);
       const bindings = statement.importClause?.namedBindings;
-      if (!module || !bindings || !ts.isNamedImports(bindings)) continue;
+      if (!apiModule || !bindings || !ts.isNamedImports(bindings)) continue;
       for (const element of bindings.elements) {
         const name = (element.propertyName ?? element.name).text;
-        if (modules[module].functions[name]) imports.set(element.name.text, module + "." + name);
+        if (modules[apiModule].functions[name])
+          imports.set(element.name.text, apiModule + "." + name);
       }
     }
     if (!imports.size) continue;
