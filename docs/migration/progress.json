@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
   "phase": 0,
-  "task": "P0-03",
+  "task": "P0-04-map",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P0-03",
+  "branch": "work/fsd-P0-04-map",
   "pr": null,
-  "lastVerifiedCommit": "40972fb66d6da15026752b52b65143414388c33f",
+  "lastVerifiedCommit": "d39fb9ba3b34267d09e2d67f37ed0977c760112a",
   "blockedReason": null,
   "resume": "현재 PR과 병행 작업의 병합 상태를 확인하고 미검증 범위를 대조한다.",
-  "next": "P0-02 환경 검증 결과 정리 및 P0-04 시나리오 연결",
+  "next": "시나리오별 회귀 검사와 기준 화면 수집, 미검증 상태 및 대시보드 연결",
   "completed": [
     {
       "task": "P0-00",
@@ -31,18 +31,64 @@
       "mergeCommit": "40972fb66d6da15026752b52b65143414388c33f",
       "checks": "browser, verify 통과. 자동 로드 비활성, 실제 실행 모델 확인 불가",
       "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-02-roles",
+      "pr": 249,
+      "mergeCommit": "dfca925aaadefbc73f4810b82cf8b8c64ae7cadc",
+      "checks": "browser, verify, dashboard 통과",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-03",
+      "pr": 250,
+      "mergeCommit": "66b82299bc4d093c9cf0b9d65c0d484d97364fb3",
+      "checks": "browser, verify 통과",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-02-pages",
+      "pr": 251,
+      "mergeCommit": "ac7dc8e4df68b994284eb3b0f245e93a3d0592d3",
+      "checks": "browser, verify, dashboard 통과",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-04-routes",
+      "pr": 252,
+      "mergeCommit": "88fa481baa4874e2fdf6c8f1813039f209afdccb",
+      "checks": "browser, verify 통과",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-04-api",
+      "pr": 253,
+      "mergeCommit": "d39fb9ba3b34267d09e2d67f37ed0977c760112a",
+      "checks": "browser, verify 통과",
+      "review": "Cloud 무응답, 자체 검토"
     }
   ],
   "parallel": [
     {
-      "task": "P0-02-roles",
-      "branch": "work/fsd-P0-02-roles",
-      "pr": 249,
+      "task": "P0-05-schedule",
+      "branch": "work/fsd-P0-05-schedule",
+      "pr": 254,
       "status": "review"
     },
     {
-      "task": "P0-04-routes",
-      "branch": "work/fsd-P0-04-routes",
+      "task": "P0-05-copy-api",
+      "branch": "work/fsd-P0-05-copy-api",
+      "pr": 255,
+      "status": "review"
+    },
+    {
+      "task": "P0-06-public",
+      "branch": "work/fsd-P0-06-public",
+      "status": "in_progress"
+    },
+    {
+      "task": "P0-04-dashboard",
+      "branch": "work/fsd-P0-04-dashboard",
       "status": "in_progress"
     }
   ]
