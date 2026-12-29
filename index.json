@@ -1235,6 +1235,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T20:24:30.061Z"
+        },
+        {
+          "id": "6bee9d9f53c3454088f784ad70fde2ef65a5f880",
+          "commit": "6bee9d9f53c3454088f784ad70fde2ef65a5f880",
+          "date": "2026-12-29T20:18:29Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/6bee9d9f53c3454088f784ad70fde2ef65a5f880.json",
+          "pr": 292,
+          "title": "[P0-06-schedule] 홈과 역할별 시간표 첫 방문·재방문 성능 측정",
+          "originalTitle": "[P0-06-schedule] 홈과 역할별 시간표 첫 방문·재방문 성능 측정",
+          "runId": "52605452804",
+          "measuredAt": "2026-12-29T20:26:20.580Z",
+          "parent": "3b9feb455187107a8244299ca070826f67319dfb",
+          "changes": {
+            "added": 4,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-29T20:29:39.238Z"
         }
       ],
       "status": "active",
@@ -1282,14 +1309,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "6bee9d9f53c3454088f784ad70fde2ef65a5f880",
-      "pr": 292,
-      "date": "2026-12-29T20:18:29Z",
-      "status": "pending",
-      "runId": "52605452804"
     }
   ],
   "repository": {
