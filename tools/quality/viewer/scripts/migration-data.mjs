@@ -15,7 +15,7 @@ const label = (v) =>
     : "";
 const source = (v) =>
   typeof v === "string" &&
-  /^(?:app|components|api|hooks|lib|utils|types|pwa|config|src)\/[\w().\/[\]-]+\.(?:tsx?|jsx?)$/.test(
+  /^(?:app|components|api|hooks|lib|utils|types|pwa|config|styles|src)\/[\w().\/[\]-]+\.(?:tsx?|jsx?)$/.test(
     v,
   ) &&
   !v.split("/").includes("..")
@@ -34,13 +34,46 @@ const unique = (v) => [...new Set(v.filter(Boolean))];
 const route = (v) =>
   typeof v === "string" && /^\/[\w/()[\]@.-]*$/.test(v) && !v.includes("..") ? v : "";
 
-export function sanitizeMigrationData(matrix, progress, buildCommit) {
+const target = (v) =>
+  typeof v === "string" &&
+  /^src\/(?:_app|_pages|widgets|features|entities|shared)\/[A-Za-z0-9_/-]+$/.test(v) &&
+  !v.includes("//")
+    ? v
+    : "";
+const actual = (v) => (source(v) && target(v.slice(0, v.lastIndexOf("/"))) ? v : "");
+
+export function sanitizeStructure(map) {
+  if (
+    map?.schemaVersion !== 1 ||
+    !map.businesses ||
+    typeof map.businesses !== "object" ||
+    Array.isArray(map.businesses)
+  )
+    return { available: false, businesses: [] };
+  return {
+    available: true,
+    businesses: Object.entries(map.businesses)
+      .filter(([key, item]) => id(key) && item && typeof item === "object")
+      .map(([key, item]) => ({
+        id: key,
+        status: ["planned", "in_progress", "migrated"].includes(item.status)
+          ? item.status
+          : "unknown",
+        legacy: unique(list(item.legacy).map(source)),
+        targets: unique(list(item.targets).map(target)),
+        actual: unique(list(item.actual).map(actual)),
+      })),
+  };
+}
+
+export function sanitizeMigrationData(matrix, progress, buildCommit, map = null) {
   const base = {
     buildCommit: sha(buildCommit),
     baseline: sha(matrix?.baseline),
     inventoryCommit: sha(matrix?.inventoryCommit),
     pr: null,
     lastMerged: null,
+    structure: sanitizeStructure(map),
   };
   const merged = list(progress?.completed)
     .filter((x) => Number.isSafeInteger(x?.pr) && x.pr > 0 && sha(x.mergeCommit))
@@ -109,5 +142,6 @@ export function readMigrationData(root, buildCommit) {
     read("verification-matrix.json"),
     read("progress.json"),
     buildCommit,
+    read("migration-map.json"),
   );
 }

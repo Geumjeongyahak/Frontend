@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import data from "virtual:migration-data";
 import { Back } from "./ui";
+import { StructureVerification } from "./StructureVerification";
 import "./migration-verification.css";
 
 const statuses = ["NOT RUN", "FAIL", "PASS", "N/A"] as const;
@@ -92,6 +93,7 @@ export function MigrationVerification({ onBack }: { onBack: () => void }) {
                 ))}
               </ul>
             </section>
+            <StructureVerification data={data} />
             <section aria-labelledby="migration-scenarios">
               <h2 id="migration-scenarios">시나리오 조회</h2>
               <div className="migration-filters">
@@ -149,7 +151,7 @@ export function MigrationVerification({ onBack }: { onBack: () => void }) {
                 {results.length}개 시나리오
               </p>
               {results.length === 0 && <p>조건에 맞는 시나리오가 없습니다.</p>}
-              <div className="migration-list">
+              <div className="migration-list migration-scenarios">
                 {results.map((s) => {
                   const b = names.get(s.businessId);
                   const routes = data.routes.filter((r) => r.scenarioIds.includes(s.id));

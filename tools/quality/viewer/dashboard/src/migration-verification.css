@@ -59,6 +59,10 @@
   display: block;
   overflow-wrap: anywhere;
 }
+.migration-verify details dd code {
+  display: block;
+  overflow-wrap: anywhere;
+}
 .migration-verify :focus-visible {
   outline: 2px solid #79aaff;
   outline-offset: 3px;
