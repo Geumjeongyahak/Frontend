@@ -2047,6 +2047,34 @@
           "metadataCheckedAt": "2026-12-29T23:39:58.479Z"
         },
         {
+          "id": "e8b13abdafc54c8d6d772f93f88f0d84f7da2ac4",
+          "commit": "e8b13abdafc54c8d6d772f93f88f0d84f7da2ac4",
+          "date": "2026-12-29T23:43:10Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/e8b13abdafc54c8d6d772f93f88f0d84f7da2ac4.json",
+          "pr": 322,
+          "title": "[P3-02] 월 중 과목 교체와 교원 배정 전후를 격리 브라우저로 검증",
+          "originalTitle": "[P3-02] 월 중 과목 교체와 교원 배정 전후를 격리 브라우저로 검증",
+          "runId": "52639176873",
+          "measuredAt": "2026-12-29T23:52:07.990Z",
+          "parent": "34b5892f75f2dd91a44fc85fd988a7da42447ca8",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "titleUpdatedAt": "2026-12-29T23:32:54Z",
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-29T23:56:15.129Z"
+        },
+        {
           "id": "4fd4c351ff8c472628dc0f74e929729fe05bfcd6",
           "commit": "4fd4c351ff8c472628dc0f74e929729fe05bfcd6",
           "date": "2026-12-29T23:43:37Z",
@@ -2056,7 +2084,6 @@
           "originalTitle": "[P3-05] 주간 시간표 공통 과목 표시 규칙을 과목 Entity로 이동",
           "runId": "52639247639",
           "measuredAt": "2026-12-29T23:51:45.252Z",
-          "gapBefore": true,
           "parent": "e8b13abdafc54c8d6d772f93f88f0d84f7da2ac4",
           "changes": {
             "added": 3,
@@ -2152,14 +2179,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "e8b13abdafc54c8d6d772f93f88f0d84f7da2ac4",
-      "pr": 322,
-      "date": "2026-12-29T23:43:10Z",
-      "status": "pending",
-      "runId": "52639176873"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "e521e2de5dd5a034e12730f0de62937f032bfc96",
       "pr": 326,
       "date": "2026-12-29T23:48:21Z",
@@ -2173,6 +2192,22 @@
       "date": "2026-12-29T23:49:00Z",
       "status": "pending",
       "runId": "52640059421"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "9e8f672611b3e99ea0cc5ec6b50ef845dec7a070",
+      "pr": 328,
+      "date": "2026-12-29T23:55:36Z",
+      "status": "pending",
+      "runId": "52641050266"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "b24cd89dbe250166fc853b9b9f7c2ecc47e07e9c",
+      "pr": 329,
+      "date": "2026-12-29T23:56:02Z",
+      "status": "pending",
+      "runId": "52641112629"
     }
   ],
   "repository": {
