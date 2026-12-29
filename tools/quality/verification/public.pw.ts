@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from "@playwright/test";
-import { createHash } from "node:crypto";
+import { pixels, sha, verifyReference, overflowPx } from "./image-checks";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -46,49 +46,9 @@ const viewports = [
   { width: 769, height: 1024 },
   { width: 1440, height: 960 },
 ];
-const sha = (data: Buffer) => createHash("sha256").update(data).digest("hex");
+
 const median = (values: number[]) =>
   [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
-
-async function pixels(page: Page, a: Buffer, b: Buffer) {
-  return page.evaluate(
-    async ([left, right]) => {
-      async function decode(value: string) {
-        const bytes = Uint8Array.from(atob(value), (c) => c.charCodeAt(0));
-        return createImageBitmap(new Blob([bytes], { type: "image/png" }));
-      }
-      const [first, second] = await Promise.all([decode(left), decode(right)]);
-      if (first.width !== second.width || first.height !== second.height)
-        throw new Error("Image size mismatch");
-      const canvas = document.createElement("canvas");
-      canvas.width = first.width;
-      canvas.height = first.height;
-      const ctx = canvas.getContext("2d")!;
-      ctx.drawImage(first, 0, 0);
-      const x = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(second, 0, 0);
-      const y = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      let changed = 0;
-      for (let i = 0; i < x.data.length; i += 4) {
-        const different = [0, 1, 2, 3].some((offset) => x.data[i + offset] !== y.data[i + offset]);
-        if (different) changed++;
-        x.data[i] = different ? 255 : 235;
-        x.data[i + 1] = different ? 0 : 235;
-        x.data[i + 2] = different ? 0 : 235;
-        x.data[i + 3] = 255;
-      }
-      ctx.putImageData(x, 0, 0);
-      first.close();
-      second.close();
-      return {
-        changed,
-        total: canvas.width * canvas.height,
-        png: canvas.toDataURL("image/png").split(",")[1],
-      };
-    },
-    [a.toString("base64"), b.toString("base64")],
-  );
-}
 
 async function visit(page: Page, url: string, final: string, ready: string) {
   await page.goto(site + url, { waitUntil: "load" });
@@ -98,7 +58,8 @@ async function visit(page: Page, url: string, final: string, ready: string) {
     await document.fonts.ready;
   });
   await page.waitForLoadState("networkidle");
-  return page.evaluate(() => {
+  const overflow = await overflowPx(page);
+  return page.evaluate((widthOverflow) => {
     const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming;
     const resources = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
     const scripts = resources.filter(
@@ -109,12 +70,9 @@ async function visit(page: Page, url: string, final: string, ready: string) {
       requests: resources.length + 1,
       transferBytes: [nav, ...resources].reduce((sum, entry) => sum + entry.transferSize, 0),
       jsEncodedBytes: scripts.reduce((sum, entry) => sum + entry.encodedBodySize, 0),
-      overflowPx: Math.max(
-        0,
-        document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      ),
+      overflowPx: widthOverflow,
     };
-  });
+  }, overflow);
 }
 
 async function collect(
@@ -222,6 +180,7 @@ async function collect(
           throw new Error("Reference environment does not match");
         }
         const base = fs.readFileSync(previous);
+        verifyReference(base, metadata.captureSha);
         const result = await pixels(page, base, screenshots[0]);
         fs.writeFileSync(path.join(dir, "reference-diff.png"), Buffer.from(result.png, "base64"));
         comparison = {
