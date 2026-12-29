@@ -36,7 +36,6 @@
           "confirmPasswordReset",
           "login",
           "adminLogin",
-          "logout",
           "logoutAllDevices",
           "googleSignup",
           "googleLogin",
@@ -47,6 +46,10 @@
       {
         "module": "src/entities/organization/user/api/session.api.ts",
         "functions": ["refreshSession"]
+      },
+      {
+        "module": "src/features/auth/sign-out/api/auth.api.ts",
+        "functions": ["logout"]
       }
     ],
     "A03": [
@@ -56,12 +59,11 @@
       },
       {
         "module": "auth",
-        "functions": [
-          "logout",
-          "logoutAllDevices",
-          "connectLocalAccount",
-          "connectGoogleToLocalAccount"
-        ]
+        "functions": ["logoutAllDevices", "connectLocalAccount", "connectGoogleToLocalAccount"]
+      },
+      {
+        "module": "src/features/auth/sign-out/api/auth.api.ts",
+        "functions": ["logout"]
       },
       {
         "module": "file",
@@ -934,7 +936,11 @@
     "E04": [
       {
         "module": "auth",
-        "functions": ["adminLogin", "logout", "logoutAllDevices"]
+        "functions": ["adminLogin", "logoutAllDevices"]
+      },
+      {
+        "module": "src/features/auth/sign-out/api/auth.api.ts",
+        "functions": ["logout"]
       },
       {
         "module": "user",
@@ -945,7 +951,11 @@
     "F02": [
       {
         "module": "auth",
-        "functions": ["logout", "logoutAllDevices"]
+        "functions": ["logoutAllDevices"]
+      },
+      {
+        "module": "src/features/auth/sign-out/api/auth.api.ts",
+        "functions": ["logout"]
       },
       {
         "module": "user",
@@ -1020,17 +1030,8 @@
             }
           ]
         },
-        "logout": {
-          "line": 85,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/logout\""
-            }
-          ]
-        },
         "logoutAllDevices": {
-          "line": 91,
+          "line": 84,
           "requests": [
             {
               "method": "POST",
@@ -1039,7 +1040,7 @@
           ]
         },
         "googleSignup": {
-          "line": 97,
+          "line": 90,
           "requests": [
             {
               "method": "POST",
@@ -1048,7 +1049,7 @@
           ]
         },
         "googleLogin": {
-          "line": 103,
+          "line": 96,
           "requests": [
             {
               "method": "POST",
@@ -1057,7 +1058,7 @@
           ]
         },
         "connectLocalAccount": {
-          "line": 109,
+          "line": 102,
           "requests": [
             {
               "method": "POST",
@@ -1066,7 +1067,7 @@
           ]
         },
         "connectGoogleToLocalAccount": {
-          "line": 116,
+          "line": 109,
           "requests": [
             {
               "method": "POST",
@@ -3152,6 +3153,20 @@
             {
               "method": "POST",
               "endpoint": "\"/api/v1/auth/refresh\""
+            }
+          ]
+        }
+      }
+    },
+    "src/features/auth/sign-out/api/auth.api.ts": {
+      "file": "src/features/auth/sign-out/api/auth.api.ts",
+      "functions": {
+        "logout": {
+          "line": 8,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/logout\""
             }
           ]
         }
@@ -6148,50 +6163,50 @@
     "user.getCurrentUser": [
       {
         "file": "hooks/useAuthSession.ts",
-        "line": 45,
+        "line": 44,
         "context": "callback",
         "conditions": [],
         "effects": [
           {
-            "line": 35,
+            "line": 34,
             "action": "setState"
           },
           {
-            "line": 39,
+            "line": 38,
+            "action": "setState"
+          },
+          {
+            "line": 45,
             "action": "setState"
           },
           {
             "line": 46,
-            "action": "setState"
-          },
-          {
-            "line": 47,
             "action": "catch"
           },
           {
-            "line": 48,
+            "line": 47,
             "action": "setState"
           }
         ]
       }
     ],
-    "auth.logout": [
+    "src/features/auth/sign-out/api/auth.api.ts.logout": [
       {
         "file": "hooks/useAuthSession.ts",
-        "line": 62,
+        "line": 61,
         "context": "callback",
         "conditions": [],
         "effects": [
           {
-            "line": 57,
+            "line": 56,
             "action": "setState"
           },
           {
-            "line": 63,
+            "line": 62,
             "action": "catch"
           },
           {
-            "line": 66,
+            "line": 65,
             "action": "setState"
           }
         ]
