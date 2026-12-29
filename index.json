@@ -1316,6 +1316,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T20:52:14.986Z"
+        },
+        {
+          "id": "f8fa754165ea502213fab97cf6a92a8900914dd8",
+          "commit": "f8fa754165ea502213fab97cf6a92a8900914dd8",
+          "date": "2026-12-29T20:49:26Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/f8fa754165ea502213fab97cf6a92a8900914dd8.json",
+          "pr": 295,
+          "title": "[P1-04] 수업·교환·구매 API의 실제 호출과 유지 조건 정리",
+          "originalTitle": "[P1-04] 수업·교환·구매 API의 실제 호출과 유지 조건 정리",
+          "runId": "52610895118",
+          "measuredAt": "2026-12-29T20:56:45.656Z",
+          "parent": "05835ba12c3d98c4e185a55990d361bf7efea6ab",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T20:59:39.198Z"
         }
       ],
       "status": "active",
@@ -1363,14 +1390,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "f8fa754165ea502213fab97cf6a92a8900914dd8",
-      "pr": 295,
-      "date": "2026-12-29T20:49:26Z",
-      "status": "pending",
-      "runId": "52610895118"
     },
     {
       "branch": "migration/fsd",
