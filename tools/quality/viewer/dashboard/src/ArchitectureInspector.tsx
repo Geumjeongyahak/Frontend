@@ -114,6 +114,31 @@ export function ArchitectureInspector({
                       {region.source.path}:{region.source.startLine}–{region.source.endLine}
                     </a>
                     <details>
+                      <summary>시간표 선택 함수 호출 근거</summary>
+                      <p>화면 파일의 명시적 import와 함수 호출을 측정 SHA에서 확인합니다.</p>
+                      <ul>
+                        {region.source.functions?.map(({ name, declaration }) => (
+                          <li key={name}>
+                            {declaration ? (
+                              <a
+                                href={github(
+                                  data.revision!,
+                                  declaration.path,
+                                  "#L" + declaration.startLine + "-L" + declaration.endLine,
+                                )}
+                              >
+                                {name} · {declaration.path}:{declaration.startLine}–
+                                {declaration.endLine}
+                              </a>
+                            ) : (
+                              <>{name} · 미확인</>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                      {!region.source.functions?.length && <p>함수 호출 연결 미확인</p>}
+                    </details>
+                    <details>
                       <summary>파일의 정적 import 의존 관계</summary>
                       {region.source.dependencies?.length ? (
                         <ul>
