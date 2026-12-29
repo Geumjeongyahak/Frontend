@@ -1,9 +1,11 @@
 # 기여 안내
 
 ## 작업 준비
+
 Node 버전은 `.nvmrc`를 따르고 `npm ci`로 설치한다. [AGENTS.md](AGENTS.md)와 [아키텍처 개요](docs/architecture/overview.md)를 읽는다. FSD 이관 작업의 브랜치와 재개 절차는 [이관 안내](docs/migration/README.md)를 확인한다.
 
 ## PR 작성과 리뷰
+
 - 제목에 작업 ID와 실제 변경 내용을 적는다. 이관 작업은 계획의 ID를 사용한다.
 - 목적, 범위, 제외 사항과 코드 이동·분리·통합·삭제 내역을 [PR 양식](.github/pull_request_template.md)에 기록한다.
 - 참조 문서와 적용 규칙, 검증 명령·결과·기준 커밋, 관련 품질 변화와 리뷰 결과를 연결한다. 해당 없는 항목은 이유를 적는다.
@@ -13,4 +15,5 @@ Node 버전은 `.nvmrc`를 따르고 `npm ci`로 설치한다. [AGENTS.md](AGENT
 - 기존 저장소 보호 규칙과 필수 리뷰를 준수한다. 이관 중 새 검사 결과는 공개하고 누락을 기록한다. 신규 검사에 대한 병합 차단 정책은 별도 결정한다.
 
 ## 검증
+
 `npm test`, `npm run typecheck`, `npm run lint`, `npm run format:check`를 실행한다. 필요하면 `npm run build`로 빌드를 확인한다. 실패와 미실행 항목은 원인과 영향 범위를 함께 기록한다.

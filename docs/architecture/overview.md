@@ -2,14 +2,14 @@
 
 FSD는 책임별 Layer, 업무·화면별 Slice, 역할별 Segment로 코드를 구성한다. 목표 구조는 아래와 같다. 현재 라우트와 기존 `components/`, `api/`, `pwa/` 등의 코드는 이관 진행에 따라 함께 존재할 수 있다.
 
-| 계층 | 책임 |
-| --- | --- |
-| App | 서비스 초기화, 전역 스타일, 공급자 설정 |
-| Pages | 완성된 화면과 화면 전용 로직 |
-| Widgets | 독립적인 복합 화면 영역 |
-| Features | 재사용되는 사용자 행동 |
-| Entities | 업무 데이터와 관련 규칙 |
-| Shared | 업무와 무관한 UI와 기술 기반 |
+| 계층     | 책임                                    |
+| -------- | --------------------------------------- |
+| App      | 서비스 초기화, 전역 스타일, 공급자 설정 |
+| Pages    | 완성된 화면과 화면 전용 로직            |
+| Widgets  | 독립적인 복합 화면 영역                 |
+| Features | 재사용되는 사용자 행동                  |
+| Entities | 업무 데이터와 관련 규칙                 |
+| Shared   | 업무와 무관한 UI와 기술 기반            |
 
 목표 경로는 `src/_app`, `src/_pages`, `src/widgets`, `src/features`, `src/entities`, `src/shared`다. 루트 `app/`은 Next.js 라우팅을 담당한다. Processes 계층은 사용하지 않는다.
 
