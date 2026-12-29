@@ -1073,6 +1073,34 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T20:10:30.396Z"
+        },
+        {
+          "id": "e77ad03a31a74be6ed99b3dd266a3e45251b4489",
+          "commit": "e77ad03a31a74be6ed99b3dd266a3e45251b4489",
+          "date": "2026-12-29T20:00:40Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/e77ad03a31a74be6ed99b3dd266a3e45251b4489.json",
+          "pr": 288,
+          "title": "[P0-05-testing-library] 교사 지원서 필수 입력과 단일 제출 확인",
+          "originalTitle": "[P0-05-testing-library] 교사 지원서 필수 입력과 단일 제출 확인",
+          "runId": "52602278710",
+          "measuredAt": "2026-12-29T20:08:02.544Z",
+          "gapBefore": true,
+          "parent": "a23817ec301d21fd3186f24af029816d68b91ed8",
+          "changes": {
+            "added": 2,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-29T20:11:24.151Z"
         }
       ],
       "status": "active",
@@ -1136,14 +1164,6 @@
       "date": "2026-12-29T20:00:37Z",
       "status": "pending",
       "runId": "52602268030"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "e77ad03a31a74be6ed99b3dd266a3e45251b4489",
-      "pr": 288,
-      "date": "2026-12-29T20:00:40Z",
-      "status": "pending",
-      "runId": "52602278710"
     },
     {
       "branch": "migration/fsd",
