@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
-  "phase": 0,
-  "task": "P0-07-final",
+  "phase": 1,
+  "task": "P1-01",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P0-07-final",
+  "branch": "work/fsd-P1-01",
   "pr": null,
-  "lastVerifiedCommit": "6bee9d9f53c3454088f784ad70fde2ef65a5f880",
+  "lastVerifiedCommit": "ba04107df5c881cfcb264a3b4a08d0f0f7443106",
   "blockedReason": null,
-  "resume": "이 보고서의 PR 상태와 원격 통합 브랜치의 병합 커밋을 대조한 뒤 Phase 1 진행 상태를 기록한다.",
-  "next": "P0-07-final 병합과 원본 동일성 확인 후 Phase 1 사전 정리. 헤더 동작과 모바일 분기, 기존 경로를 유지하고 변경 전후를 대조한다.",
+  "resume": "최신 PR과 원격 통합 브랜치를 대조한다. 일부 업무의 미검증 항목은 해당 변경 전에 보완한다.",
+  "next": "미사용 UI와 패키지·API 검토, 구매 요청 회귀와 관리자 미사용 경로 정리 후 Phase 0과 같은 조건으로 측정한다.",
   "completed": [
     {
       "task": "P0-00",
@@ -339,12 +339,41 @@
       "mergeCommit": "6bee9d9f53c3454088f784ad70fde2ef65a5f880",
       "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
       "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-final",
+      "pr": 293,
+      "mergeCommit": "85d6c8480e69de8ab1975ad0c0ae61f0d6e4b92d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     }
   ],
   "parallel": [
     {
+      "task": "P0-05-purchase-entry",
+      "branch": "work/fsd-P0-05-purchase-entry",
+      "pr": 294,
+      "status": "review"
+    },
+    {
+      "task": "P1-04",
+      "branch": "work/fsd-P1-04",
+      "pr": 295,
+      "status": "review"
+    },
+    {
       "task": "P0-05-notifications",
       "status": "local_only"
+    },
+    {
+      "task": "P1-02",
+      "branch": "work/fsd-P1-02",
+      "status": "in_progress"
+    },
+    {
+      "task": "P1-03",
+      "branch": "work/fsd-P1-03",
+      "status": "in_progress"
     }
   ]
 }
