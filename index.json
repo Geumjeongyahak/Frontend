@@ -2129,6 +2129,34 @@
           "titleUpdatedAt": "2026-12-29T23:33:42Z",
           "prTotal": 5,
           "metadataCheckedAt": "2026-12-29T23:53:36.147Z"
+        },
+        {
+          "id": "09fa48ca92a32e72787ca61585b97fc8b89de208",
+          "commit": "09fa48ca92a32e72787ca61585b97fc8b89de208",
+          "date": "2026-12-29T23:49:00Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/09fa48ca92a32e72787ca61585b97fc8b89de208.json",
+          "pr": 327,
+          "title": "[P3-09] 교원과 모바일 주간 시간표의 화면 동작과 재시도 차이 검증",
+          "originalTitle": "[P3-09] 교원과 모바일 주간 시간표의 화면 동작과 재시도 차이 검증",
+          "runId": "52640059421",
+          "measuredAt": "2026-12-29T23:56:31.287Z",
+          "gapBefore": true,
+          "parent": "e521e2de5dd5a034e12730f0de62937f032bfc96",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T23:59:32.971Z"
         }
       ],
       "status": "active",
@@ -2187,14 +2215,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "09fa48ca92a32e72787ca61585b97fc8b89de208",
-      "pr": 327,
-      "date": "2026-12-29T23:49:00Z",
-      "status": "pending",
-      "runId": "52640059421"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "9e8f672611b3e99ea0cc5ec6b50ef845dec7a070",
       "pr": 328,
       "date": "2026-12-29T23:55:36Z",
@@ -2208,6 +2228,14 @@
       "date": "2026-12-29T23:56:02Z",
       "status": "pending",
       "runId": "52641112629"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "ff9f593004644227f2cd62c55dba0b5863ae69e6",
+      "pr": 330,
+      "date": "2026-12-29T23:56:42Z",
+      "status": "pending",
+      "runId": "52641207120"
     }
   ],
   "repository": {
