@@ -1991,6 +1991,33 @@
           "metadataPartial": false,
           "prTotal": 18,
           "metadataCheckedAt": "2026-12-29T23:31:41.632Z"
+        },
+        {
+          "id": "481f513635c4185ae301e8055d3a855af533c55d",
+          "commit": "481f513635c4185ae301e8055d3a855af533c55d",
+          "date": "2026-12-29T23:26:49Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/481f513635c4185ae301e8055d3a855af533c55d.json",
+          "pr": 320,
+          "title": "[P3-03-view] 시간표 Inspector에 화면과 소스 연결 추가",
+          "originalTitle": "[P3-03-view] 시간표 Inspector에 화면과 소스 연결 추가",
+          "runId": "52636703525",
+          "measuredAt": "2026-12-29T23:34:02.625Z",
+          "parent": "4c8749e6d374eb2fa09728296ae9d7bc20f5be31",
+          "changes": {
+            "added": 6,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 9,
+            "measured": 0,
+            "prTotal": 9
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 9,
+          "metadataCheckedAt": "2026-12-29T23:37:12.337Z"
         }
       ],
       "status": "active",
@@ -2038,14 +2065,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "481f513635c4185ae301e8055d3a855af533c55d",
-      "pr": 320,
-      "date": "2026-12-29T23:26:49Z",
-      "status": "pending",
-      "runId": "52636703525"
     },
     {
       "branch": "migration/fsd",
