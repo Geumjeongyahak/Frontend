@@ -154,6 +154,33 @@
           "metadataPartial": false,
           "prTotal": 25,
           "metadataCheckedAt": "2026-12-29T18:02:04.195Z"
+        },
+        {
+          "id": "20eb1b1d1c9b227c3897dbf82fb534d72c65f795",
+          "commit": "20eb1b1d1c9b227c3897dbf82fb534d72c65f795",
+          "date": "2026-12-29T18:03:04Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/20eb1b1d1c9b227c3897dbf82fb534d72c65f795.json",
+          "pr": 247,
+          "title": "[P0-01] 원본 64개 경로와 검사 결과 및 격리 환경 재현 기록",
+          "originalTitle": "[P0-01] 원본 64개 경로와 검사 결과 및 격리 환경 재현 기록",
+          "runId": "52581292602",
+          "measuredAt": "2026-12-29T18:10:18.400Z",
+          "parent": "843a38c94fd75d18c7b253b1e6422f51c5b82573",
+          "changes": {
+            "added": 2,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-29T18:13:56.532Z"
         }
       ],
       "status": "active",
@@ -161,7 +188,16 @@
     }
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
-  "gaps": [],
+  "gaps": [
+    {
+      "branch": "migration/fsd",
+      "commit": "40972fb66d6da15026752b52b65143414388c33f",
+      "pr": 248,
+      "date": "2026-12-29T18:05:41Z",
+      "status": "pending",
+      "runId": "52581775107"
+    }
+  ],
   "repository": {
     "id": "1098216744",
     "name": "Geumjeongyahak/Frontend"
