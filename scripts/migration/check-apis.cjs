@@ -1,0 +1,297 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const ts = require("typescript");
+
+// 업무별로 확인할 API 범위다. 공유 모듈은 함수 이름으로 범위를 좁힌다.
+const scopes = {
+  A01: [
+    "post:getPublic|getPosts",
+    "meetingRecord:getMeetingRecords",
+    "dailySchedule:getDaily",
+    "event:getEvents",
+  ],
+  A02: ["auth:."],
+  A03: ["user:getCurrentUser|updateCurrentUser", "auth:connect|logout", "file:uploadProfileImage"],
+  A04: ["siteContent:.", "file:uploadSiteContentImage"],
+  A05: ["post:.", "channel:get", "file:uploadPost|uploadAttachment"],
+  A06: ["teacherApplication:."],
+  A07: ["user:.", "department:get", "classroom:get"],
+  A08: ["student:.", "classroom:get"],
+  A09: ["department:.", "classroom:.", "user:getUsers"],
+  B01: ["subject:.", "lesson:get", "user:getTeacher"],
+  B02: [
+    "subject:.",
+    "lesson:.",
+    "dailySchedule:get|updateStatus",
+    "classroom:get",
+    "request:LessonExchange|Absence",
+  ],
+  B03: ["event:."],
+  B04: ["dailySchedule:getDaily|updateTeacher|checkOut|correctTeacher", "lesson:get"],
+  B05: ["dailySchedule:getDaily|updateStudent|AttendanceSheet", "student:get"],
+  B06: ["dailySchedule:getDaily|Journal|updateStatus", "lesson:get", "subject:get"],
+  B07: ["lessonExchange:.", "request:LessonExchange", "user:get"],
+  B08: ["request:Absence", "user:get"],
+  C01: ["request:PurchaseRequest|PurchaseItem", "vendor:get", "classroom:get", "department:get"],
+  C02: ["request:PurchaseRequest|confirmPurchase|reportAdminPurchase", "vendor:get|charge"],
+  C03: ["request:report|Receipt|Reconfirmation", "file:uploadPurchase|uploadAdminPurchase"],
+  C04: ["request:Proposal|Resolution|ExpenseDocument", "file:uploadAdminPurchase"],
+  C05: ["vendor:."],
+  D01: [
+    "meetingRecord:getMeeting|createMeeting|updateMeeting|deleteMeeting|linkMeeting|attachMeeting",
+    "file:upload",
+  ],
+  D02: ["meetingRecord:AbsenceReport"],
+  D03: ["post:.", "comment:.", "channel:get", "file:upload"],
+  D04: ["post:.", "comment:.", "channel:get", "file:upload"],
+  D05: ["post:.", "comment:.", "channel:get", "file:upload"],
+  D06: ["post:.", "channel:get"],
+  D07: ["user:getTeacherContacts", "student:get", "classroom:get"],
+  E01: ["post:.", "comment:.", "channel:get", "file:upload"],
+  E02: ["channel:."],
+  E03: ["push:."],
+  E04: ["auth:adminLogin|logout", "user:getCurrentUser"],
+  F01: [],
+  F02: ["auth:logout", "user:getCurrentUser"],
+};
+
+const expectedIds = Object.entries({ A: 9, B: 8, C: 5, D: 7, E: 4, F: 2 }).flatMap(
+  ([letter, count]) =>
+    Array.from({ length: count }, (_, i) => letter + String(i + 1).padStart(2, "0")),
+);
+
+function walk(root, dir) {
+  return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
+    const file = dir + "/" + entry.name;
+    if (entry.isDirectory()) return walk(root, file);
+    return /\.[tj]sx?$/.test(file) && !/\.(test|spec)\./.test(file) ? [file] : [];
+  });
+}
+
+function source(root, file) {
+  return ts.createSourceFile(
+    file,
+    fs.readFileSync(path.join(root, file), "utf8"),
+    ts.ScriptTarget.Latest,
+    true,
+  );
+}
+
+function visit(node, fn) {
+  fn(node);
+  ts.forEachChild(node, (child) => visit(child, fn));
+}
+
+function catalog(root) {
+  const files = walk(root, "api").filter((file) => file.endsWith(".api.ts"));
+  const modules = {};
+  for (const file of files.sort()) {
+    const sf = source(root, file);
+    const name = path.basename(file, ".api.ts");
+    const functions = {};
+    const declarations = sf.statements.filter(
+      (node) => ts.isFunctionDeclaration(node) && node.name && node.body,
+    );
+    const direct = {};
+    for (const fn of declarations) {
+      const calls = [];
+      visit(fn.body, (node) => {
+        if (!ts.isCallExpression(node) || !ts.isPropertyAccessExpression(node.expression)) return;
+        const method = node.expression.name.text;
+        if (!["get", "post", "put", "patch", "delete"].includes(method)) return;
+        if (!/Client$/.test(node.expression.expression.getText(sf))) return;
+        calls.push({
+          method: method.toUpperCase(),
+          endpoint: node.arguments[0]?.getText(sf) ?? null,
+        });
+      });
+      if (calls.length) direct[fn.name.text] = calls;
+    }
+    for (const fn of declarations) {
+      const calls = [...(direct[fn.name.text] ?? [])];
+      visit(fn.body, (node) => {
+        if (!ts.isCallExpression(node) || !ts.isIdentifier(node.expression)) return;
+        const delegate = direct[node.expression.text];
+        if (!delegate) return;
+        for (const request of delegate) {
+          const argument = node.arguments[0]?.getText(sf);
+          calls.push({
+            method: request.method,
+            endpoint: request.endpoint === "endpoint" && argument ? argument : request.endpoint,
+            via: node.expression.text,
+          });
+        }
+      });
+      if (!calls.length) continue;
+      functions[fn.name.text] = {
+        line: sf.getLineAndCharacterOfPosition(fn.getStart(sf)).line + 1,
+        requests: calls,
+      };
+    }
+    modules[name] = { file, functions };
+  }
+  return modules;
+}
+
+function select(modules) {
+  const businesses = {};
+  for (const [id, rules] of Object.entries(scopes)) {
+    businesses[id] = [];
+    for (const rule of rules) {
+      const [module, pattern] = rule.split(":");
+      if (!modules[module]) throw new Error("Unknown API module: " + module);
+      const regex = new RegExp(pattern, "i");
+      const names = Object.keys(modules[module].functions).filter((name) => regex.test(name));
+      if (!names.length) throw new Error("Empty API selection: " + id + " " + rule);
+      businesses[id].push({ module, functions: names });
+    }
+  }
+  return businesses;
+}
+
+function callsites(root, modules) {
+  const result = {};
+  for (const file of ["app", "components", "hooks", "lib", "pwa"].flatMap((dir) =>
+    walk(root, dir),
+  )) {
+    const sf = source(root, file);
+    const imports = new Map();
+    for (const statement of sf.statements) {
+      if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier))
+        continue;
+      const spec = statement.moduleSpecifier.text;
+      const absolute = spec.startsWith("@/")
+        ? spec.slice(2)
+        : spec.startsWith(".")
+          ? path.posix.normalize(path.posix.join(path.posix.dirname(file), spec))
+          : "";
+      const module = Object.keys(modules).find((key) => absolute + ".ts" === modules[key].file);
+      const bindings = statement.importClause?.namedBindings;
+      if (!module || !bindings || !ts.isNamedImports(bindings)) continue;
+      for (const element of bindings.elements) {
+        const name = (element.propertyName ?? element.name).text;
+        if (modules[module].functions[name]) imports.set(element.name.text, module + "." + name);
+      }
+    }
+    if (!imports.size) continue;
+    visit(sf, (node) => {
+      if (!ts.isCallExpression(node) || !ts.isIdentifier(node.expression)) return;
+      const key = imports.get(node.expression.text);
+      if (!key) return;
+      let owner = node.parent;
+      const conditions = [];
+      while (owner && !ts.isSourceFile(owner) && !ts.isFunctionLike(owner)) {
+        if (ts.isIfStatement(owner)) conditions.push(owner.expression.getText(sf).slice(0, 160));
+        owner = owner.parent;
+      }
+      const entry = {
+        file,
+        line: sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1,
+        context:
+          owner && !ts.isSourceFile(owner) ? (owner.name?.getText(sf) ?? "callback") : "module",
+        conditions,
+      };
+      if (owner && !ts.isSourceFile(owner)) {
+        const effects = [];
+        visit(owner, (child) => {
+          if (ts.isCallExpression(child)) {
+            const expression = child.expression.getText(sf);
+            if (
+              /^(?:set[A-Z]\w*|.*\.(?:invalidateQueries|setQueryData|resetQueries|removeQueries|reset|replace|push))$/.test(
+                expression,
+              )
+            ) {
+              effects.push({
+                line: sf.getLineAndCharacterOfPosition(child.getStart(sf)).line + 1,
+                action: expression,
+                ...(expression.endsWith(".invalidateQueries")
+                  ? { query: child.arguments[0]?.getText(sf).slice(0, 200) ?? null }
+                  : {}),
+              });
+            }
+          } else if (ts.isCatchClause(child)) {
+            effects.push({
+              line: sf.getLineAndCharacterOfPosition(child.getStart(sf)).line + 1,
+              action: "catch",
+            });
+          }
+        });
+        entry.effects = effects.slice(0, 30);
+      }
+      (result[key] ??= []).push(entry);
+    });
+  }
+  return result;
+}
+
+function generate(root) {
+  const modules = catalog(root);
+  const businesses = select(modules);
+  const used = new Set(
+    Object.values(businesses).flatMap((items) => items.map((item) => item.module)),
+  );
+  const selected = Object.fromEntries(Object.entries(modules).filter(([name]) => used.has(name)));
+  const calls = callsites(root, selected);
+  return {
+    schemaVersion: 1,
+    baseline: "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+    businesses,
+    modules: selected,
+    callsites: calls,
+  };
+}
+
+function validate(root) {
+  const actual = JSON.parse(
+    fs.readFileSync(path.join(root, "docs/migration/api-map.json"), "utf8"),
+  );
+  const states = JSON.parse(
+    fs.readFileSync(path.join(root, "docs/migration/state-map.json"), "utf8"),
+  );
+  const expected = generate(root);
+  return validateMaps(root, actual, states, expected);
+}
+
+function validateMaps(root, actual, states, expected) {
+  const errors = [];
+  if (JSON.stringify(actual) !== JSON.stringify(expected))
+    errors.push("API map differs from source");
+  for (const id of expectedIds) {
+    const state = states.businesses?.[id];
+    if (
+      !state ||
+      !state.trigger ||
+      !state.success ||
+      !state.failure ||
+      !state.reset ||
+      !state.refs?.length
+    ) {
+      errors.push("Missing state evidence: " + id);
+      continue;
+    }
+    for (const ref of state.refs) {
+      if (!fs.existsSync(path.join(root, ref))) errors.push("Missing reference: " + ref);
+    }
+  }
+  for (const id of Object.keys(states.businesses ?? {}))
+    if (!expectedIds.includes(id)) errors.push("Unknown state: " + id);
+  return errors;
+}
+
+if (require.main === module) {
+  const root = process.cwd();
+  if (process.argv.includes("--generate")) {
+    fs.writeFileSync(
+      path.join(root, "docs/migration/api-map.json"),
+      JSON.stringify(generate(root), null, 2) + "\n",
+    );
+  } else {
+    const errors = validate(root);
+    if (errors.length) {
+      console.error(errors.join("\n"));
+      process.exitCode = 1;
+    } else console.log("API/state maps validated for " + expectedIds.length + " businesses");
+  }
+}
+
+module.exports = { generate, validate, validateMaps, expectedIds };

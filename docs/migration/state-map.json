@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+  "evidence": "정적 소스 검토. 실행 결과와 서버 상태 전이는 미확인. 호출부별 조건과 효과는 api-map.json의 callsites를 함께 확인한다.",
+  "businesses": {
+    "A01": {
+      "trigger": "홈 진입 시 카드별 조회",
+      "success": "조회 결과를 카드에 표시",
+      "failure": "카드별 오류 표현은 실행 미확인",
+      "reset": "화면 재진입 시 조회 범위 재평가",
+      "refs": ["components/home/DesktopHomePage.tsx"],
+      "verification": "source-review"
+    },
+    "A02": {
+      "trigger": "입력 검증 후 로그인 제출",
+      "success": "토큰 저장 후 세션 조회와 이동",
+      "failure": "인증 오류 메시지 표시",
+      "reset": "로그아웃 시 토큰과 세션 제거",
+      "refs": ["components/auth/LoginForm.tsx"],
+      "verification": "source-review"
+    },
+    "A03": {
+      "trigger": "인증된 내 정보 화면과 수정 제출",
+      "success": "사용자 응답으로 표시 갱신",
+      "failure": "수정 실패 시 오류 표시",
+      "reset": "로그아웃은 세션 초기화",
+      "refs": ["components/auth/MyPage.tsx"],
+      "verification": "source-review"
+    },
+    "A04": {
+      "trigger": "기관 정보 화면 진입 및 편집 제출",
+      "success": "변경 후 해당 조회 캐시 무효화",
+      "failure": "편집 오류 표시",
+      "reset": "편집 종료 시 입력 상태 정리",
+      "refs": ["components/info/history/HistoryPage.tsx"],
+      "verification": "source-review"
+    },
+    "A05": {
+      "trigger": "행사 작성·수정 제출과 목록 진입",
+      "success": "게시글 저장 후 화면 이동",
+      "failure": "업로드·저장 오류 처리 확인 필요",
+      "reset": "화면 이동 시 폼 상태 종료",
+      "refs": ["components/info/events/EventFormPageClient.tsx"],
+      "verification": "source-review"
+    },
+    "A06": {
+      "trigger": "지원 폼 제출과 심사 선택",
+      "success": "신청 저장 또는 심사 결과 갱신",
+      "failure": "입력·요청 오류 표시",
+      "reset": "취소·이동 시 폼 종료",
+      "refs": ["components/apply/TeacherApplyFormPage.tsx"],
+      "verification": "source-review"
+    },
+    "A07": {
+      "trigger": "교원 메뉴 선택 및 계정 저장",
+      "success": "사용자 목록·상세 캐시 갱신",
+      "failure": "저장 오류를 호출부에서 처리",
+      "reset": "메뉴 전환 시 선택·편집 상태 초기화",
+      "refs": ["components/admin/AdminDashboardPage.tsx"],
+      "verification": "source-review"
+    },
+    "A08": {
+      "trigger": "분반 선택 후 학생 조회·소속 변경",
+      "success": "학생·분반 조회 결과 갱신",
+      "failure": "실패 시 오류 처리 확인 필요",
+      "reset": "선택 분반 변경 시 상세 재조회",
+      "refs": ["components/admin/classes/AdminClassroomsSection.tsx"],
+      "verification": "source-review"
+    },
+    "A09": {
+      "trigger": "부서·분반 선택과 저장",
+      "success": "부서·분반 목록과 상세 갱신",
+      "failure": "권한·저장 오류 표시 확인 필요",
+      "reset": "선택 변경 시 상세 상태 교체",
+      "refs": ["components/admin/departments/AdminDepartmentsSection.tsx"],
+      "verification": "source-review"
+    },
+    "B01": {
+      "trigger": "과목 선택 후 이름·일정·교원 저장",
+      "success": "변경 항목별 요청 후 상세 갱신",
+      "failure": "부분 실패 시 재조회 범위 확인 필요",
+      "reset": "선택 과목 변경 시 편집 상태 교체",
+      "refs": ["components/admin/subjects/detail/useAdminSubjectDetail.ts"],
+      "verification": "source-review"
+    },
+    "B02": {
+      "trigger": "주간 날짜 변경과 셀 선택",
+      "success": "일정 변동을 반영해 표시",
+      "failure": "조회 실패 표현은 실행 미확인",
+      "reset": "주 이동 시 기준 날짜, 닫기 시 셀 선택 초기화",
+      "refs": ["components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx"],
+      "verification": "source-review"
+    },
+    "B03": {
+      "trigger": "월 이동 또는 행사 폼 제출",
+      "success": "행사 목록 갱신",
+      "failure": "저장 실패 표시 확인 필요",
+      "reset": "월·선택 행사 변경 시 상세 교체",
+      "refs": ["components/staff/calendar/StaffCalendarPage.tsx"],
+      "verification": "source-review"
+    },
+    "B04": {
+      "trigger": "교원 출퇴근 또는 일지 제출 조건 충족",
+      "success": "출퇴근 상태와 일정 조회 갱신",
+      "failure": "위치·시간·요청 실패 조건 확인 필요",
+      "reset": "화면 종료 시 일지 폼 상태 종료",
+      "refs": ["pwa/components/MobileClassJournalWritePage.tsx"],
+      "verification": "source-review"
+    },
+    "B05": {
+      "trigger": "일정 상세에서 학생 출석 저장",
+      "success": "학생 출석 결과 반영 및 일정 재조회",
+      "failure": "저장 오류 표시 확인 필요",
+      "reset": "일정 변경 시 출석 입력 교체",
+      "refs": ["components/staff/class-management/class-journal/ClassJournalDetailPageClient.tsx"],
+      "verification": "source-review"
+    },
+    "B06": {
+      "trigger": "일지 작성·수정·삭제",
+      "success": "일정 목록·상세 갱신",
+      "failure": "저장 실패 표시 확인 필요",
+      "reset": "이동 시 폼 상태 종료",
+      "refs": ["components/staff/class-management/class-journal/ClassJournalCreatePage.tsx"],
+      "verification": "source-review"
+    },
+    "B07": {
+      "trigger": "교환 신청·제안·심사 실행",
+      "success": "목록·상세와 제안 상태 재조회",
+      "failure": "실패 시 오류 표시 확인 필요",
+      "reset": "취소·이동 시 선택 상태 종료",
+      "refs": ["components/staff/class-management/exchange-request/ExchangeRequestPage.tsx"],
+      "verification": "source-review"
+    },
+    "B08": {
+      "trigger": "결강 신청 승인·반려",
+      "success": "결강 목록 캐시 무효화",
+      "failure": "심사 오류를 호출부에서 처리",
+      "reset": "선택 변경 시 상세 재조회",
+      "refs": ["components/admin/absence-requests/useAdminAbsenceRequests.ts"],
+      "verification": "source-review"
+    },
+    "C01": {
+      "trigger": "결제 유형과 소속 입력 후 제출",
+      "success": "신청 저장 후 목록으로 이동",
+      "failure": "입력·요청 실패 표시 확인 필요",
+      "reset": "이동 시 폼 종료",
+      "refs": ["components/staff/finance-management/FinanceRequestCreatePage.tsx"],
+      "verification": "source-review"
+    },
+    "C02": {
+      "trigger": "관리자 심사·구매 확정",
+      "success": "신청과 거래처 잔액 조회 갱신",
+      "failure": "심사 실패 표시 확인 필요",
+      "reset": "선택 신청 변경 시 상세 교체",
+      "refs": ["components/admin/purchase-requests/AdminPurchasesSection.tsx"],
+      "verification": "source-review"
+    },
+    "C03": {
+      "trigger": "구매 보고와 영수증 업로드",
+      "success": "신청 상세·목록·거래처 캐시 무효화",
+      "failure": "업로드와 저장 실패를 구분해 처리",
+      "reset": "편집 취소 시 임시 파일 상태 정리",
+      "refs": ["components/staff/finance-management/FinanceRequestDetailPage.tsx"],
+      "verification": "source-review"
+    },
+    "C04": {
+      "trigger": "기안 저장·문서 생성·다운로드",
+      "success": "문서 응답 또는 저장된 품의 반영",
+      "failure": "파일·저장 오류 표시 확인 필요",
+      "reset": "편집 종료 시 입력 상태 정리",
+      "refs": ["components/staff/finance-management/FinanceRequestDetailPage.tsx"],
+      "verification": "source-review"
+    },
+    "C05": {
+      "trigger": "거래처 선택·등록·충전",
+      "success": "거래처 목록과 잔액 갱신",
+      "failure": "실패 표시 확인 필요",
+      "reset": "선택 변경 시 잔액 상세 교체",
+      "refs": ["components/admin/purchase-requests/AdminPurchasesSection.tsx"],
+      "verification": "source-review"
+    },
+    "D01": {
+      "trigger": "회의록 조회·편집·첨부 변경",
+      "success": "회의록 상세와 목록 갱신",
+      "failure": "첨부·저장 오류 확인 필요",
+      "reset": "상세 이동 시 편집 상태 종료",
+      "refs": ["components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx"],
+      "verification": "source-review"
+    },
+    "D02": {
+      "trigger": "불참 사유 등록·수정·삭제",
+      "success": "불참 사유 목록 반영",
+      "failure": "요청 실패 표시 확인 필요",
+      "reset": "편집 종료 시 입력 정리",
+      "refs": ["components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx"],
+      "verification": "source-review"
+    },
+    "D03": {
+      "trigger": "인수인계 채널 선택 후 게시·첨부",
+      "success": "게시글 저장 후 상세·목록 이동",
+      "failure": "첨부·게시 실패 표시 확인 필요",
+      "reset": "채널·게시글 변경 시 폼 교체",
+      "refs": ["components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx"],
+      "verification": "source-review"
+    },
+    "D04": {
+      "trigger": "시험 자료 채널 선택과 검색",
+      "success": "채널별 게시글 목록 표시",
+      "failure": "조회 오류 표시 확인 필요",
+      "reset": "채널 변경 시 목록 재조회",
+      "refs": ["components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx"],
+      "verification": "source-review"
+    },
+    "D05": {
+      "trigger": "서류 양식 상세와 댓글 조작",
+      "success": "댓글·게시글 상세 갱신",
+      "failure": "요청 오류 표시 확인 필요",
+      "reset": "게시글 변경 시 상세 교체",
+      "refs": ["components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx"],
+      "verification": "source-review"
+    },
+    "D06": {
+      "trigger": "관리자 교칙 편집 제출",
+      "success": "교칙 게시글 저장 후 조회 갱신",
+      "failure": "저장 오류 표시 확인 필요",
+      "reset": "편집 종료 시 입력 상태 정리",
+      "refs": ["components/staff/archive/school-rules/SchoolRulesEditor.tsx"],
+      "verification": "source-review"
+    },
+    "D07": {
+      "trigger": "분반 선택 후 연락망 조회",
+      "success": "교원·학생 연락처 표시",
+      "failure": "조회 실패 표현 확인 필요",
+      "reset": "분반 선택 변경 시 재조회",
+      "refs": ["components/staff/archive/phone-book/PhoneBookPage.tsx"],
+      "verification": "source-review"
+    },
+    "E01": {
+      "trigger": "게시판 조회와 댓글 작성·수정·삭제",
+      "success": "댓글 조회 캐시 무효화",
+      "failure": "댓글 요청 오류 표시 확인 필요",
+      "reset": "게시글 이동 시 댓글 입력 종료",
+      "refs": ["components/staff/board/BoardCommentSection.tsx"],
+      "verification": "source-review"
+    },
+    "E02": {
+      "trigger": "채널 선택과 관리 폼 저장",
+      "success": "채널 목록·상세 갱신",
+      "failure": "저장 오류 표시 확인 필요",
+      "reset": "선택 변경 시 폼 교체",
+      "refs": ["components/admin/channels/AdminChannelsSection.tsx"],
+      "verification": "source-review"
+    },
+    "E03": {
+      "trigger": "브라우저 지원·권한·설정 확인 후 구독 동기화",
+      "success": "토큰 변경 시 로컬 저장과 구독 요청",
+      "failure": "지원·권한 부족 시 중단",
+      "reset": "토큰 저장과 구독 해지 경로는 별도 확인",
+      "refs": ["pwa/lib/pushNotifications.ts"],
+      "verification": "source-review"
+    },
+    "E04": {
+      "trigger": "관리자 경로 접근 시 세션·권한 판정",
+      "success": "권한에 따라 관리자 또는 거부 화면 표시",
+      "failure": "세션 오류는 인증 상태에 반영",
+      "reset": "로그아웃 시 세션 초기화",
+      "refs": ["components/admin/AdminAccessDeniedPage.tsx"],
+      "verification": "source-review"
+    },
+    "F01": {
+      "trigger": "경로와 로그인 역할에 따라 메뉴 구성",
+      "success": "현재 경로의 메뉴 펼침·강조",
+      "failure": "독립 API 없음",
+      "reset": "경로 변경 시 펼침 상태 재계산",
+      "refs": ["components/staff/common/StaffSidebar.tsx"],
+      "verification": "source-review"
+    },
+    "F02": {
+      "trigger": "경로·세션에 따라 헤더 메뉴 표시",
+      "success": "로그인·로그아웃 후 메뉴 변경",
+      "failure": "세션 오류는 인증 훅에서 처리",
+      "reset": "로그아웃 시 토큰·세션 초기화",
+      "refs": ["components/layout/Header.tsx"],
+      "verification": "source-review"
+    }
+  }
+}
