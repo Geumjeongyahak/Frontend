@@ -289,6 +289,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T18:30:44.407Z"
+        },
+        {
+          "id": "88fa481baa4874e2fdf6c8f1813039f209afdccb",
+          "commit": "88fa481baa4874e2fdf6c8f1813039f209afdccb",
+          "date": "2026-12-29T18:27:26Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/88fa481baa4874e2fdf6c8f1813039f209afdccb.json",
+          "pr": 252,
+          "title": "[P0-04-routes] 64개 라우트와 업무별 검증 계획 연결",
+          "originalTitle": "[P0-04-routes] 64개 라우트와 업무별 검증 계획 연결",
+          "runId": "52585733691",
+          "measuredAt": "2026-12-29T18:34:22.002Z",
+          "parent": "ac7dc8e4df68b994284eb3b0f245e93a3d0592d3",
+          "changes": {
+            "added": 4,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-29T18:38:04.778Z"
         }
       ],
       "status": "active",
@@ -297,14 +324,6 @@
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
   "gaps": [
-    {
-      "branch": "migration/fsd",
-      "commit": "88fa481baa4874e2fdf6c8f1813039f209afdccb",
-      "pr": 252,
-      "date": "2026-12-29T18:27:26Z",
-      "status": "pending",
-      "runId": "52585733691"
-    },
     {
       "branch": "migration/fsd",
       "commit": "d39fb9ba3b34267d09e2d67f37ed0977c760112a",
