@@ -181,6 +181,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-29T18:13:56.532Z"
+        },
+        {
+          "id": "40972fb66d6da15026752b52b65143414388c33f",
+          "commit": "40972fb66d6da15026752b52b65143414388c33f",
+          "date": "2026-12-29T18:05:41Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/40972fb66d6da15026752b52b65143414388c33f.json",
+          "pr": 248,
+          "title": "[P0-02-model] 역할별 모델 설정과 시험 호출 결과 기록",
+          "originalTitle": "[P0-02-model] 역할별 모델 설정과 시험 호출 결과 기록",
+          "runId": "52581775107",
+          "measuredAt": "2026-12-29T18:12:01.735Z",
+          "parent": "20eb1b1d1c9b227c3897dbf82fb534d72c65f795",
+          "changes": {
+            "added": 8,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 0,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-29T18:15:08.507Z"
         }
       ],
       "status": "active",
@@ -188,16 +215,7 @@
     }
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
-  "gaps": [
-    {
-      "branch": "migration/fsd",
-      "commit": "40972fb66d6da15026752b52b65143414388c33f",
-      "pr": 248,
-      "date": "2026-12-29T18:05:41Z",
-      "status": "pending",
-      "runId": "52581775107"
-    }
-  ],
+  "gaps": [],
   "repository": {
     "id": "1098216744",
     "name": "Geumjeongyahak/Frontend"
