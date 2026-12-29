@@ -8,7 +8,10 @@ export default defineConfig({
   retries: 0,
   timeout: 45000,
   outputDir: path.resolve(".quality-results/header/artifacts"),
-  reporter: [["list"], ["json", { outputFile: ".quality-results/header/playwright.json" }]],
+  reporter: [
+    ["list"],
+    ["json", { outputFile: path.resolve(".quality-results/header/playwright.json") }],
+  ],
   use: {
     baseURL: "http://127.0.0.1:3003",
     browserName: "chromium",
