@@ -127,5 +127,12 @@
   "repository": {
     "id": "1098216744",
     "name": "Geumjeongyahak/Frontend"
-  }
+  },
+  "lifecycle": [
+    {
+      "kind": "create",
+      "branch": "migration/fsd",
+      "date": "2026-12-29T17:31:52Z"
+    }
+  ]
 }
