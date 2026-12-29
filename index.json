@@ -1399,6 +1399,33 @@
           "metadataCheckedAt": "2026-12-29T21:17:27.412Z"
         },
         {
+          "id": "9c5553cc70279bdecf9e602a076cbeeaf00ae4b4",
+          "commit": "9c5553cc70279bdecf9e602a076cbeeaf00ae4b4",
+          "date": "2026-12-29T21:09:11Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/9c5553cc70279bdecf9e602a076cbeeaf00ae4b4.json",
+          "pr": 298,
+          "title": "[P1-02] 사용되지 않는 결강·교환 UI와 공통 파일 6개 정리",
+          "originalTitle": "[P1-02] 사용되지 않는 결강·교환 UI와 공통 파일 6개 정리",
+          "runId": "52614311998",
+          "measuredAt": "2026-12-29T21:18:28.239Z",
+          "parent": "79645675f98731bec03f428998673f788a6fe00b",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 6,
+            "renamed": 0,
+            "total": 8,
+            "measured": 6,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-29T21:22:20.129Z"
+        },
+        {
           "id": "99d2fa3626afc1ced60ab96da060de824b3a7407",
           "commit": "99d2fa3626afc1ced60ab96da060de824b3a7407",
           "date": "2026-12-29T21:10:17Z",
@@ -1408,7 +1435,6 @@
           "originalTitle": "[P1-03] 사용하지 않는 개발 의존성 두 개 제거",
           "runId": "52614508207",
           "measuredAt": "2026-12-29T21:17:25.366Z",
-          "gapBefore": true,
           "parent": "9c5553cc70279bdecf9e602a076cbeeaf00ae4b4",
           "changes": {
             "added": 1,
@@ -1472,14 +1498,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "9c5553cc70279bdecf9e602a076cbeeaf00ae4b4",
-      "pr": 298,
-      "date": "2026-12-29T21:09:11Z",
-      "status": "pending",
-      "runId": "52614311998"
     }
   ],
   "repository": {
