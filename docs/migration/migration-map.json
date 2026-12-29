@@ -243,7 +243,9 @@
         "src/entities/learning/subject/index.ts",
         "src/entities/learning/subject/model/selectSubjects.ts",
         "src/entities/learning/subject/api/subject.dto.ts",
-        "src/entities/learning/subject/lib/subjectDisplay.ts"
+        "src/entities/learning/subject/lib/subjectDisplay.ts",
+        "src/entities/learning/subject/api/subject.api.ts",
+        "src/entities/learning/subject/api/query-keys.ts"
       ],
       "decisions": [
         {
@@ -253,6 +255,10 @@
         {
           "task": "P3-05",
           "reason": "활성 과목 필터와 교원명·기간 표시는 과목 Entity에서 공유하고 관리자 기존 경로로도 제공한다."
+        },
+        {
+          "task": "P3-12",
+          "reason": "과목 요청과 기존 관리자 과목 키를 주간·월간 화면이 같은 공개 경로로 참조하도록 제공한다."
         }
       ],
       "legacy": [
@@ -288,7 +294,9 @@
         "src/entities/organization/classroom/index.ts",
         "src/entities/organization/classroom/api/classroom.api.ts",
         "src/entities/organization/classroom/api/classroom.dto.ts",
-        "src/entities/organization/classroom/api/classroom.queryKeys.ts"
+        "src/entities/organization/classroom/api/classroom.queryKeys.ts",
+        "src/entities/learning/subject/api/subject.api.ts",
+        "src/entities/learning/subject/api/query-keys.ts"
       ],
       "decisions": [
         {
@@ -302,6 +310,10 @@
         {
           "task": "P3-06",
           "reason": "수업과 분반 목록 조회 및 캐시 키를 각 Entity가 소유한다. 기존 경로와 인증 초기화 순서를 유지한다."
+        },
+        {
+          "task": "P3-12",
+          "reason": "과목 요청과 기존 관리자 과목 키를 주간·월간 화면이 같은 공개 경로로 참조하도록 제공한다."
         }
       ],
       "legacy": [
