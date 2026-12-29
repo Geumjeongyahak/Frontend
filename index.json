@@ -856,6 +856,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T19:32:24.228Z"
+        },
+        {
+          "id": "12fd55dc257a0bca3db90776d7c2bbdf3c37d58e",
+          "commit": "12fd55dc257a0bca3db90776d7c2bbdf3c37d58e",
+          "date": "2026-12-29T19:21:27Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/12fd55dc257a0bca3db90776d7c2bbdf3c37d58e.json",
+          "pr": 273,
+          "title": "[P0-07-test-inventory] 원본 테스트 파일과 개별 검사 누락 탐지",
+          "originalTitle": "[P0-07-test-inventory] 원본 테스트 파일과 개별 검사 누락 탐지",
+          "runId": "52595403068",
+          "measuredAt": "2026-12-29T19:29:47.251Z",
+          "parent": "58f62e34234ef00ea61399a23d4488c5bcc8b903",
+          "changes": {
+            "added": 3,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-29T19:33:25.320Z"
         }
       ],
       "status": "active",
@@ -864,14 +891,6 @@
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
   "gaps": [
-    {
-      "branch": "migration/fsd",
-      "commit": "12fd55dc257a0bca3db90776d7c2bbdf3c37d58e",
-      "pr": 273,
-      "date": "2026-12-29T19:21:27Z",
-      "status": "pending",
-      "runId": "52595403068"
-    },
     {
       "branch": "migration/fsd",
       "commit": "e41795024d34eec8d2b69708963cd242a3745da8",
