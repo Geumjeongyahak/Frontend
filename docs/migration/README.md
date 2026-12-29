@@ -62,3 +62,5 @@ PR을 생성한 뒤 정한 시간 범위 안에서 리뷰 응답을 확인한다
 [Phase 0 중간 판정과 실행 근거](reports/P0-05-evidence.md)
 
 [Phase 0 통합 검사와 원본 결함](reports/P0-07-checkpoint.md)
+
+[Phase 0 기준선과 사전 정리 진입 판정](reports/P0-07-final.md)

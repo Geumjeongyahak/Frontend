@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
   "phase": 0,
-  "task": "P0-07-checkpoint",
+  "task": "P0-07-final",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P0-07-checkpoint",
+  "branch": "work/fsd-P0-07-final",
   "pr": null,
-  "lastVerifiedCommit": "8e6c02e4c6f06691ea3d0b9e54a53f9eb881b00b",
+  "lastVerifiedCommit": "6bee9d9f53c3454088f784ad70fde2ef65a5f880",
   "blockedReason": null,
-  "resume": "현재 PR과 병행 작업의 병합 상태를 확인하고 미검증 범위를 대조한다.",
-  "next": "추가 기능·저장·화면·성능 검증과 오류 탐지 검증. 원본 결함과 미실행을 분리하고 P0-07 진입 조건 재확인",
+  "resume": "이 보고서의 PR 상태와 원격 통합 브랜치의 병합 커밋을 대조한 뒤 Phase 1 진행 상태를 기록한다.",
+  "next": "P0-07-final 병합과 원본 동일성 확인 후 Phase 1 사전 정리. 헤더 동작과 모바일 분기, 기존 경로를 유지하고 변경 전후를 대조한다.",
   "completed": [
     {
       "task": "P0-00",
@@ -255,46 +255,96 @@
       "mergeCommit": "8e6c02e4c6f06691ea3d0b9e54a53f9eb881b00b",
       "checks": "browser SUCCESS, verify SUCCESS",
       "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-report",
+      "pr": 279,
+      "mergeCommit": "1edcb998f2483dc48c9a6ff680c9f3ac331d9d15",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-journal-stability",
+      "pr": 282,
+      "mergeCommit": "02ecde796463b1496ef9c9dbb64b5e668b5d364f",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-staff-isolation",
+      "pr": 283,
+      "mergeCommit": "14e78a6bc5a5a129bdafed65b99d9821225d56ed",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-06-motion",
+      "pr": 284,
+      "mergeCommit": "883fdad6282351796e3405a0982763245fac65be",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-sequence",
+      "pr": 285,
+      "mergeCommit": "ea8d22d2eb2df222a3fbca2a0abc1b94427ed58a",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-checkpoint",
+      "pr": 286,
+      "mergeCommit": "453813c64043f162fa6ba16cdaa4f4563d33f232",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-lint",
+      "pr": 287,
+      "mergeCommit": "a23817ec301d21fd3186f24af029816d68b91ed8",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-testing-library",
+      "pr": 288,
+      "mergeCommit": "e77ad03a31a74be6ed99b3dd266a3e45251b4489",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-manifest",
+      "pr": 289,
+      "mergeCommit": "283c284c3204a3c3d664dca1f856926e419447bb",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-header",
+      "pr": 290,
+      "mergeCommit": "0c3eae0c5aef9a6c83597eeb31ab31d87f468159",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-evidence",
+      "pr": 291,
+      "mergeCommit": "3b9feb455187107a8244299ca070826f67319dfb",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-06-schedule",
+      "pr": 292,
+      "mergeCommit": "6bee9d9f53c3454088f784ad70fde2ef65a5f880",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     }
   ],
   "parallel": [
     {
-      "task": "P0-07-report",
-      "branch": "work/fsd-P0-07-report",
-      "pr": 279,
-      "status": "review"
-    },
-    {
-      "task": "P0-05-journal-stability",
-      "branch": "work/fsd-P0-05-journal-stability",
-      "pr": 282,
-      "status": "review"
-    },
-    {
-      "task": "P0-05-staff-isolation",
-      "branch": "work/fsd-P0-05-staff-isolation",
-      "pr": 283,
-      "status": "review"
-    },
-    {
       "task": "P0-05-notifications",
-      "branch": "work/fsd-P0-05-notifications",
       "status": "local_only"
-    },
-    {
-      "task": "P0-05-header",
-      "branch": "work/fsd-P0-05-header",
-      "status": "in_progress"
-    },
-    {
-      "task": "P0-07-lint",
-      "branch": "work/fsd-P0-07-lint",
-      "status": "in_progress"
-    },
-    {
-      "task": "P0-06-motion",
-      "branch": "work/fsd-P0-06-motion",
-      "status": "in_progress"
     }
   ]
 }
