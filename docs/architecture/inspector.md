@@ -16,7 +16,7 @@ Phase 2에서는 수집 규칙을 정한다. Phase 3에서 관리자 시간표 �
 
 | 화면                       | 확인할 경로                                                                                                                                                                                                          |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 관리자 수업 관리·복사 모달 | `app/admin/page.tsx` → `components/admin/AdminDashboardPage.tsx` → `components/admin/lesson-management/AdminLessonManagementSection.tsx` → `AdminLessonScheduleTables.tsx`; 복사 대상 선택은 `lessonScheduleCopy.ts` |
+| 관리자 수업 관리·복사 모달 | `app/admin/page.tsx` → `components/admin/AdminDashboardPage.tsx` → `components/admin/lesson-management/AdminLessonManagementSection.tsx` → `AdminLessonScheduleTables.tsx`, 복사 대상 선택은 `lessonScheduleCopy.ts` |
 | 교원 주간 시간표           | `app/staff/class-management/weekly-schedule/page.tsx` → `components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx` → `weeklyScheduleState.ts`                                                  |
 | 모바일 시간표              | `app/(public)/schedule/page.tsx` → `pwa/components/MobileWeeklySchedulePage.tsx`                                                                                                                                     |
 
