@@ -904,7 +904,7 @@
       "commit": "72811a51ed041119f11dbb45469b1e1a50081048",
       "pr": 274,
       "date": "2026-12-29T19:29:47Z",
-      "status": "pending",
+      "status": "failed",
       "runId": "52596866051"
     },
     {
