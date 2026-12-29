@@ -2047,6 +2047,35 @@
           "metadataCheckedAt": "2026-12-29T23:39:58.479Z"
         },
         {
+          "id": "4fd4c351ff8c472628dc0f74e929729fe05bfcd6",
+          "commit": "4fd4c351ff8c472628dc0f74e929729fe05bfcd6",
+          "date": "2026-12-29T23:43:37Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/4fd4c351ff8c472628dc0f74e929729fe05bfcd6.json",
+          "pr": 323,
+          "title": "[P3-05] 주간 시간표 공통 과목 표시 규칙을 과목 Entity로 이동",
+          "originalTitle": "[P3-05] 주간 시간표 공통 과목 표시 규칙을 과목 Entity로 이동",
+          "runId": "52639247639",
+          "measuredAt": "2026-12-29T23:51:45.252Z",
+          "gapBefore": true,
+          "parent": "e8b13abdafc54c8d6d772f93f88f0d84f7da2ac4",
+          "changes": {
+            "added": 3,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 3,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "titleUpdatedAt": "2026-12-29T23:33:16Z",
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-29T23:55:25.208Z"
+        },
+        {
           "id": "9120ee844d750b0cdc0dfdb18dcb50b938a5bb5d",
           "commit": "9120ee844d750b0cdc0dfdb18dcb50b938a5bb5d",
           "date": "2026-12-29T23:44:03Z",
@@ -2072,8 +2101,7 @@
           "metadataPartial": false,
           "titleUpdatedAt": "2026-12-29T23:33:42Z",
           "prTotal": 5,
-          "metadataCheckedAt": "2026-12-29T23:53:36.147Z",
-          "gapBefore": true
+          "metadataCheckedAt": "2026-12-29T23:53:36.147Z"
         }
       ],
       "status": "active",
@@ -2129,14 +2157,6 @@
       "date": "2026-12-29T23:43:10Z",
       "status": "pending",
       "runId": "52639176873"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "4fd4c351ff8c472628dc0f74e929729fe05bfcd6",
-      "pr": 323,
-      "date": "2026-12-29T23:43:37Z",
-      "status": "pending",
-      "runId": "52639247639"
     },
     {
       "branch": "migration/fsd",
