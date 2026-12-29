@@ -3,7 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AxiosError, AxiosHeaders } from "axios";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { copySubjects, getSubjects } from "@/api/subject/subject.api";
+import { assignSubjectTeacher, copySubjects, getSubjects } from "@/api/subject/subject.api";
 import type { SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 import { queryKeys } from "@/lib/queryKeys";
 import { AdminLessonScheduleTables } from "./AdminLessonScheduleTables";
@@ -225,6 +225,7 @@ describe("schedule settings", () => {
   });
 
   it("keeps a conflicting copy open with failure details and permits a successful retry", async () => {
+    const invalidate = vi.spyOn(client, "invalidateQueries");
     const config = { headers: new AxiosHeaders() };
     vi.mocked(copySubjects)
       .mockRejectedValueOnce(
@@ -254,11 +255,76 @@ describe("schedule settings", () => {
     });
     expectDialog("시간표 복사");
     expect(container.querySelector('[role="alert"]')?.textContent).toContain("기간이 겹칩니다.");
+    expect(container.querySelector('[role="alert"] li')?.textContent).toContain("국어");
+    expect(container.querySelectorAll<HTMLInputElement>('input[type="date"]')[0].value).toBe(
+      "2027-04-01",
+    );
+    expect(container.querySelectorAll<HTMLInputElement>('input[type="date"]')[1].value).toBe(
+      "2027-04-30",
+    );
+    expect(invalidate).not.toHaveBeenCalled();
     await click("복사");
     await flushMutation();
+    expect(copySubjects).toHaveBeenCalledTimes(2);
+    expect(vi.mocked(copySubjects).mock.calls[1]).toEqual(vi.mocked(copySubjects).mock.calls[0]);
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.admin.subjects() });
     expect(container.querySelector('[role="dialog"]')).toBeNull();
     expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe("2027년 4월");
     expect(getSubjects).toHaveBeenCalled();
+    invalidate.mockRestore();
+  });
+
+  it("retries only the remaining teacher assignment after a partial period save", async () => {
+    const initial = [
+      { ...subjects[0], id: 7, period: 1 },
+      { ...subjects[0], id: 8, period: 2, name: "영어", startTime: "20:00", endTime: "21:00" },
+    ];
+    let saved = initial.map((s) => ({ ...s }));
+    let failed = false;
+    vi.mocked(getSubjects).mockImplementation(async () => saved);
+    vi.mocked(assignSubjectTeacher).mockImplementation(async ({ subjectId }, { teacherId }) => {
+      if (subjectId === 8 && !saved.some((s) => s.id === 8 && s.teacherId === 4)) {
+        if (!failed) {
+          failed = true;
+          throw new Error("교사 배정 실패");
+        }
+      }
+      saved = saved.map((s) => (s.id === subjectId ? { ...s, teacherId: teacherId ?? 0 } : s));
+      return saved.find((s) => s.id === subjectId)!;
+    });
+    await act(async () => {
+      client.setQueryData(queryKeys.admin.subjects(), initial);
+      client.setQueryData(queryKeys.admin.activeAssignableTeachers(), {
+        content: [{ id: 4, name: "이교사", role: "VOLUNTEER" }],
+      });
+    });
+    const cell = [...container.querySelectorAll<HTMLButtonElement>("button")].find((element) =>
+      element.textContent?.includes("김교사"),
+    )!;
+    await act(async () => cell.click());
+    expectDialog("중등반 월요일 시간표");
+    const select = container.querySelector<HTMLSelectElement>("select")!;
+    await act(async () => {
+      select.value = "4";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    const invalidate = vi.spyOn(client, "invalidateQueries");
+    await click("저장");
+    await flushMutation();
+    expect(assignSubjectTeacher).toHaveBeenNthCalledWith(1, { subjectId: 7 }, { teacherId: 4 });
+    expect(assignSubjectTeacher).toHaveBeenNthCalledWith(2, { subjectId: 8 }, { teacherId: 4 });
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain(
+      "1교시는 저장됐고 2교시에서 멈췄습니다. 교사 배정 실패",
+    );
+    expectDialog("중등반 월요일 시간표");
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.admin.subjects() });
+    await click("저장");
+    await flushMutation();
+    expect(assignSubjectTeacher).toHaveBeenCalledTimes(3);
+    expect(assignSubjectTeacher).toHaveBeenNthCalledWith(3, { subjectId: 8 }, { teacherId: 4 });
+    expect(saved.map((s) => s.teacherId)).toEqual([4, 4]);
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    invalidate.mockRestore();
   });
 
   it("copies 200 displayed periods and refreshes the subject cache", async () => {
@@ -325,6 +391,7 @@ describe("schedule settings", () => {
     await flushMutation();
     expectDialog("시간표 복사");
     expect(container.querySelector('[role="alert"]')?.textContent).toContain("서버 연결 실패");
+    expect(container.querySelector('[role="alert"] li')).toBeNull();
     expect(dates[0].value).toBe("2027-04-01");
     expect(dates[1].value).toBe("2027-04-30");
     expect(invalidate).not.toHaveBeenCalled();
