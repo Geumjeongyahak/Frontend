@@ -1937,6 +1937,33 @@
           "metadataPartial": false,
           "prTotal": 21,
           "metadataCheckedAt": "2026-12-29T23:06:12.356Z"
+        },
+        {
+          "id": "9419defccbfd2377bc5226aebcfce4239ded4ed9",
+          "commit": "9419defccbfd2377bc5226aebcfce4239ded4ed9",
+          "date": "2026-12-29T23:04:24Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/9419defccbfd2377bc5226aebcfce4239ded4ed9.json",
+          "pr": 318,
+          "title": "[P2-16] 공통 기반 통합 검증과 시간표 파일럿 진입 기록",
+          "originalTitle": "[P2-16] 공통 기반 통합 검증과 시간표 파일럿 진입 기록",
+          "runId": "52633209619",
+          "measuredAt": "2026-12-29T23:13:27.300Z",
+          "parent": "286a630868bff3610b734af0f0bccfffd43d529c",
+          "changes": {
+            "added": 2,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-29T23:17:17.531Z"
         }
       ],
       "status": "active",
@@ -1984,14 +2011,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "9419defccbfd2377bc5226aebcfce4239ded4ed9",
-      "pr": 318,
-      "date": "2026-12-29T23:04:24Z",
-      "status": "pending",
-      "runId": "52633209619"
     }
   ],
   "repository": {
