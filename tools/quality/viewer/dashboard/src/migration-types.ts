@@ -1,5 +1,44 @@
 export type MigrationStatus = "NOT RUN" | "FAIL" | "PASS" | "N/A";
+export interface PhaseEvidence {
+  fsd: { status: "pass" | "findings" | "unknown"; count: number | null };
+  progress: {
+    available: boolean;
+    phase: number | null;
+    task: string | null;
+    pr: number | null;
+    status: string | null;
+    completed: {
+      task: string;
+      pr: number;
+      commit: string;
+      checks: string | null;
+      review: string | null;
+    }[];
+  };
+  performance: {
+    phase: string;
+    route: string;
+    width: number;
+    height: number;
+    revision: string;
+    cold: {
+      loadMs: number;
+      requests: number;
+      transferBytes: number;
+      jsEncodedBytes: number;
+      overflowPx: number;
+    };
+    warm: {
+      loadMs: number;
+      requests: number;
+      transferBytes: number;
+      jsEncodedBytes: number;
+      overflowPx: number;
+    };
+  }[];
+}
 export interface MigrationData {
+  phaseEvidence?: PhaseEvidence;
   structure: {
     available: boolean;
     businesses: {

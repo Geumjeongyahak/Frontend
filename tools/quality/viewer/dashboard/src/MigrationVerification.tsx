@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import data from "virtual:migration-data";
 import { Back } from "./ui";
 import { StructureVerification } from "./StructureVerification";
+import { PhaseEvidenceView } from "./PhaseEvidenceView";
 import "./migration-verification.css";
 
 const statuses = ["NOT RUN", "FAIL", "PASS", "N/A"] as const;
@@ -53,6 +54,7 @@ export function MigrationVerification({ onBack }: { onBack: () => void }) {
         </p>
       </header>
       <main className="v1-page-content">
+        <PhaseEvidenceView evidence={data.phaseEvidence} />
         {!data.available ? (
           <p role="status">검증 매트릭스가 없거나 형식을 확인할 수 없습니다.</p>
         ) : (

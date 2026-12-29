@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { readPhaseEvidence } from "./phase-evidence.mjs";
 
 // Only publish the fields needed by this view. Never embed the source JSON.
 const statuses = new Set(["NOT RUN", "FAIL", "PASS", "N/A"]);
@@ -138,10 +139,13 @@ export function readMigrationData(root, buildCommit) {
       return null;
     }
   };
-  return sanitizeMigrationData(
-    read("verification-matrix.json"),
-    read("progress.json"),
-    buildCommit,
-    read("migration-map.json"),
-  );
+  return {
+    ...sanitizeMigrationData(
+      read("verification-matrix.json"),
+      read("progress.json"),
+      buildCommit,
+      read("migration-map.json"),
+    ),
+    phaseEvidence: readPhaseEvidence(root),
+  };
 }
