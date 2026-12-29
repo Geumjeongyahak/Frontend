@@ -198,8 +198,11 @@ jobs:
 
   pages:
     needs: record
+    # The github-pages environment only accepts dev. Its scheduled run
+    # compares the public revision with history recorded on all branches.
     if: >-
-      always() && !cancelled() && needs.record.result == 'success' &&
+      always() && !cancelled() && github.ref == 'refs/heads/dev' &&
+      needs.record.result == 'success' &&
       (needs.record.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.republish))
     concurrency: quality-pages
     runs-on: ubuntu-24.04
