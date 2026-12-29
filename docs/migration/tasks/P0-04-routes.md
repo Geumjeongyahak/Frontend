@@ -26,7 +26,7 @@ required_docs:
 ## 검사
 
 - `node scripts/migration/check-routes.cjs`로 누락·잘못된 경로, 중복 ID, 업무·시나리오 연결, 소스 경로, 리다이렉트와 관리자 메뉴를 검사한다.
-- `node --test scripts/migration/check-routes.test.cjs`로 정상 매핑과 누락·중복·잘못된 링크·실행 증거 검사를 확인한다.
+- `node --test scripts/migration/test-check-routes.cjs`로 정상 매핑과 누락·중복·잘못된 링크·실행 증거 검사를 확인한다.
 - 서비스 코드와 배포 설정은 변경하지 않는다. 실행 검증과 API·상태 전이의 실제 결과 확인은 후속 P0-05 및 격리 환경 검증에 남긴다. 이 기록은 P0-04 전체 완료 판정이 아니다.
 
 모델 정책 v1에 따라 baseline에 Luna High 조사를 요청했다. 총괄은 라우트 연결과 복사 경계를 확인하고 API 목록의 중복을 제거했다. 실제 실행 모델·추론 수준·사용량은 확인 불가이며 상향 전환은 없었다.
