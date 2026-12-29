@@ -2018,6 +2018,33 @@
           "metadataPartial": false,
           "prTotal": 9,
           "metadataCheckedAt": "2026-12-29T23:37:12.337Z"
+        },
+        {
+          "id": "34b5892f75f2dd91a44fc85fd988a7da42447ca8",
+          "commit": "34b5892f75f2dd91a44fc85fd988a7da42447ca8",
+          "date": "2026-12-29T23:28:37Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/34b5892f75f2dd91a44fc85fd988a7da42447ca8.json",
+          "pr": 321,
+          "title": "[P3-04-base] 디자인 토큰과 날짜 선택기를 Shared로 이동",
+          "originalTitle": "[P3-04-base] 디자인 토큰과 날짜 선택기를 Shared로 이동",
+          "runId": "52636970273",
+          "measuredAt": "2026-12-29T23:36:10.821Z",
+          "parent": "481f513635c4185ae301e8055d3a855af533c55d",
+          "changes": {
+            "added": 7,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 9,
+            "measured": 6,
+            "prTotal": 9
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 9,
+          "metadataCheckedAt": "2026-12-29T23:39:58.479Z"
         }
       ],
       "status": "active",
@@ -2065,14 +2092,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "34b5892f75f2dd91a44fc85fd988a7da42447ca8",
-      "pr": 321,
-      "date": "2026-12-29T23:28:37Z",
-      "status": "pending",
-      "runId": "52636970273"
     }
   ],
   "repository": {
