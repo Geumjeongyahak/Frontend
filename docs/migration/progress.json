@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
   "phase": 0,
-  "task": "P0-01",
+  "task": "P0-03",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P0-01",
+  "branch": "work/fsd-P0-03",
   "pr": null,
-  "lastVerifiedCommit": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+  "lastVerifiedCommit": "40972fb66d6da15026752b52b65143414388c33f",
   "blockedReason": null,
-  "resume": "작업 브랜치의 PR 병합과 검사 결과 확인",
-  "next": "P0-02",
+  "resume": "현재 PR과 병행 작업의 병합 상태를 확인하고 미검증 범위를 대조한다.",
+  "next": "P0-02 환경 검증 결과 정리 및 P0-04 시나리오 연결",
   "completed": [
     {
       "task": "P0-00",
@@ -17,6 +17,33 @@
       "mergeCommit": "843a38c94fd75d18c7b253b1e6422f51c5b82573",
       "checks": "browser, verify 통과",
       "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-01",
+      "pr": 247,
+      "mergeCommit": "20eb1b1d1c9b227c3897dbf82fb534d72c65f795",
+      "checks": "browser, verify 통과. 원본 lint 실패, 기본 test 시간 초과 후 동시 실행 2개로 통과",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-02-model",
+      "pr": 248,
+      "mergeCommit": "40972fb66d6da15026752b52b65143414388c33f",
+      "checks": "browser, verify 통과. 자동 로드 비활성, 실제 실행 모델 확인 불가",
+      "review": "Cloud 무응답, 자체 검토"
+    }
+  ],
+  "parallel": [
+    {
+      "task": "P0-02-roles",
+      "branch": "work/fsd-P0-02-roles",
+      "pr": 249,
+      "status": "review"
+    },
+    {
+      "task": "P0-04-routes",
+      "branch": "work/fsd-P0-04-routes",
+      "status": "in_progress"
     }
   ]
 }
