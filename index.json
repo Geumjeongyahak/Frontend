@@ -1505,6 +1505,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-29T21:43:18.706Z"
+        },
+        {
+          "id": "236dbd63fff31d911f16b6c34e3a6e9015ec36eb",
+          "commit": "236dbd63fff31d911f16b6c34e3a6e9015ec36eb",
+          "date": "2026-12-29T21:41:05Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/236dbd63fff31d911f16b6c34e3a6e9015ec36eb.json",
+          "pr": 302,
+          "title": "[P1-08] Phase 1 전후 성능·구조·검증 결과 기록",
+          "originalTitle": "[P1-08] Phase 1 전후 성능·구조·검증 결과 기록",
+          "runId": "52619775424",
+          "measuredAt": "2026-12-29T21:50:01.225Z",
+          "parent": "d5f2b44e58c94106d1330375b062e803e670fc22",
+          "changes": {
+            "added": 3,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 0,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-29T21:53:55.890Z"
         }
       ],
       "status": "active",
@@ -1552,14 +1579,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "236dbd63fff31d911f16b6c34e3a6e9015ec36eb",
-      "pr": 302,
-      "date": "2026-12-29T21:41:05Z",
-      "status": "pending",
-      "runId": "52619775424"
     }
   ],
   "repository": {
