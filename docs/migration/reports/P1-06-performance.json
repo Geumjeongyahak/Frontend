@@ -1,0 +1,378 @@
+[
+  {
+    "runId": "e4aadaad-36d9-434e-9c43-34c46d5299d9",
+    "revision": "17546e15e2d05f425bf37c7ef51f6bc63390579d",
+    "browser": "145.0.7632.6",
+    "route": "/admin",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "locale": "ko-KR",
+    "timezone": "Asia/Seoul",
+    "clock": "2025-01-15T03:00:00Z",
+    "executionDateKst": "2026-12-30",
+    "repetitions": 3,
+    "termination": "load, visible readiness, fonts ready, network idle",
+    "cold": {
+      "samples": [
+        {
+          "loadMs": 92.60000014305115,
+          "readyMs": 605,
+          "requests": 37,
+          "transferBytes": 2502182,
+          "jsEncodedBytes": 286893,
+          "overflowPx": 0,
+          "pngSha256": "38ebea98f24a96fec496dc578adcf6a72be376018899c746478dec2a3f9ed98b"
+        },
+        {
+          "loadMs": 86.90000009536743,
+          "readyMs": 591,
+          "requests": 37,
+          "transferBytes": 2502182,
+          "jsEncodedBytes": 286893,
+          "overflowPx": 0,
+          "pngSha256": "38ebea98f24a96fec496dc578adcf6a72be376018899c746478dec2a3f9ed98b"
+        },
+        {
+          "loadMs": 92.29999995231628,
+          "readyMs": 600,
+          "requests": 37,
+          "transferBytes": 2502182,
+          "jsEncodedBytes": 286893,
+          "overflowPx": 0,
+          "pngSha256": "38ebea98f24a96fec496dc578adcf6a72be376018899c746478dec2a3f9ed98b"
+        }
+      ],
+      "median": {
+        "loadMs": 92.29999995231628,
+        "readyMs": 600,
+        "requests": 37,
+        "transferBytes": 2502182,
+        "jsEncodedBytes": 286893,
+        "overflowPx": 0
+      }
+    },
+    "warm": {
+      "samples": [
+        {
+          "loadMs": 42.299999952316284,
+          "readyMs": 540,
+          "requests": 37,
+          "transferBytes": 600,
+          "jsEncodedBytes": 286893,
+          "overflowPx": 0,
+          "pngSha256": "38ebea98f24a96fec496dc578adcf6a72be376018899c746478dec2a3f9ed98b"
+        },
+        {
+          "loadMs": 42.700000047683716,
+          "readyMs": 557,
+          "requests": 37,
+          "transferBytes": 600,
+          "jsEncodedBytes": 286893,
+          "overflowPx": 0,
+          "pngSha256": "38ebea98f24a96fec496dc578adcf6a72be376018899c746478dec2a3f9ed98b"
+        },
+        {
+          "loadMs": 39.59999990463257,
+          "readyMs": 556,
+          "requests": 37,
+          "transferBytes": 600,
+          "jsEncodedBytes": 286893,
+          "overflowPx": 0,
+          "pngSha256": "38ebea98f24a96fec496dc578adcf6a72be376018899c746478dec2a3f9ed98b"
+        }
+      ],
+      "median": {
+        "loadMs": 42.299999952316284,
+        "readyMs": 556,
+        "requests": 37,
+        "transferBytes": 600,
+        "jsEncodedBytes": 286893,
+        "overflowPx": 0
+      }
+    }
+  },
+  {
+    "runId": "e4aadaad-36d9-434e-9c43-34c46d5299d9",
+    "revision": "17546e15e2d05f425bf37c7ef51f6bc63390579d",
+    "browser": "145.0.7632.6",
+    "route": "/",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "locale": "ko-KR",
+    "timezone": "Asia/Seoul",
+    "clock": "2025-01-15T03:00:00Z",
+    "executionDateKst": "2026-12-30",
+    "repetitions": 3,
+    "termination": "load, visible readiness, fonts ready, network idle",
+    "cold": {
+      "samples": [
+        {
+          "loadMs": 407.60000014305115,
+          "readyMs": 654,
+          "requests": 43,
+          "transferBytes": 2532066,
+          "jsEncodedBytes": 292570,
+          "overflowPx": 0,
+          "pngSha256": "8cb86dbc2cbcab2ad53f5ac594c00424d5694bdca00b2acaed21e351b1bc9389"
+        },
+        {
+          "loadMs": 190.30000019073486,
+          "readyMs": 318,
+          "requests": 43,
+          "transferBytes": 2532068,
+          "jsEncodedBytes": 292570,
+          "overflowPx": 0,
+          "pngSha256": "8cb86dbc2cbcab2ad53f5ac594c00424d5694bdca00b2acaed21e351b1bc9389"
+        },
+        {
+          "loadMs": 179.40000009536743,
+          "readyMs": 305,
+          "requests": 43,
+          "transferBytes": 2532068,
+          "jsEncodedBytes": 292570,
+          "overflowPx": 0,
+          "pngSha256": "8cb86dbc2cbcab2ad53f5ac594c00424d5694bdca00b2acaed21e351b1bc9389"
+        }
+      ],
+      "median": {
+        "loadMs": 190.30000019073486,
+        "readyMs": 318,
+        "requests": 43,
+        "transferBytes": 2532068,
+        "jsEncodedBytes": 292570,
+        "overflowPx": 0
+      }
+    },
+    "warm": {
+      "samples": [
+        {
+          "loadMs": 46.5,
+          "readyMs": 132,
+          "requests": 43,
+          "transferBytes": 15493,
+          "jsEncodedBytes": 292570,
+          "overflowPx": 0,
+          "pngSha256": "939dac60e877af4df9d736ee366bda827f14323cb5989b17b9abaa5bbf6298a5"
+        },
+        {
+          "loadMs": 49.10000014305115,
+          "readyMs": 134,
+          "requests": 43,
+          "transferBytes": 15493,
+          "jsEncodedBytes": 292570,
+          "overflowPx": 0,
+          "pngSha256": "939dac60e877af4df9d736ee366bda827f14323cb5989b17b9abaa5bbf6298a5"
+        },
+        {
+          "loadMs": 50.09999990463257,
+          "readyMs": 133,
+          "requests": 43,
+          "transferBytes": 15494,
+          "jsEncodedBytes": 292570,
+          "overflowPx": 0,
+          "pngSha256": "939dac60e877af4df9d736ee366bda827f14323cb5989b17b9abaa5bbf6298a5"
+        }
+      ],
+      "median": {
+        "loadMs": 49.10000014305115,
+        "readyMs": 133,
+        "requests": 43,
+        "transferBytes": 15493,
+        "jsEncodedBytes": 292570,
+        "overflowPx": 0
+      }
+    }
+  },
+  {
+    "runId": "e4aadaad-36d9-434e-9c43-34c46d5299d9",
+    "revision": "17546e15e2d05f425bf37c7ef51f6bc63390579d",
+    "browser": "145.0.7632.6",
+    "route": "/schedule",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "locale": "ko-KR",
+    "timezone": "Asia/Seoul",
+    "clock": "2025-01-15T03:00:00Z",
+    "executionDateKst": "2026-12-30",
+    "repetitions": 3,
+    "termination": "load, visible readiness, fonts ready, network idle",
+    "cold": {
+      "samples": [
+        {
+          "loadMs": 272.7000000476837,
+          "readyMs": 693,
+          "requests": 25,
+          "transferBytes": 2456208,
+          "jsEncodedBytes": 238677,
+          "overflowPx": 0,
+          "pngSha256": "31c2e91fb5102aa097580865bf95fdd93280d0c91f6dbcb5f3237d21cec756fe"
+        },
+        {
+          "loadMs": 152.40000009536743,
+          "readyMs": 328,
+          "requests": 25,
+          "transferBytes": 2456208,
+          "jsEncodedBytes": 238677,
+          "overflowPx": 0,
+          "pngSha256": "31c2e91fb5102aa097580865bf95fdd93280d0c91f6dbcb5f3237d21cec756fe"
+        },
+        {
+          "loadMs": 132.79999995231628,
+          "readyMs": 564,
+          "requests": 25,
+          "transferBytes": 2456208,
+          "jsEncodedBytes": 238677,
+          "overflowPx": 0,
+          "pngSha256": "31c2e91fb5102aa097580865bf95fdd93280d0c91f6dbcb5f3237d21cec756fe"
+        }
+      ],
+      "median": {
+        "loadMs": 152.40000009536743,
+        "readyMs": 564,
+        "requests": 25,
+        "transferBytes": 2456208,
+        "jsEncodedBytes": 238677,
+        "overflowPx": 0
+      }
+    },
+    "warm": {
+      "samples": [
+        {
+          "loadMs": 36.799999952316284,
+          "readyMs": 170,
+          "requests": 25,
+          "transferBytes": 600,
+          "jsEncodedBytes": 238677,
+          "overflowPx": 0,
+          "pngSha256": "31c2e91fb5102aa097580865bf95fdd93280d0c91f6dbcb5f3237d21cec756fe"
+        },
+        {
+          "loadMs": 42.30000019073486,
+          "readyMs": 179,
+          "requests": 25,
+          "transferBytes": 600,
+          "jsEncodedBytes": 238677,
+          "overflowPx": 0,
+          "pngSha256": "31c2e91fb5102aa097580865bf95fdd93280d0c91f6dbcb5f3237d21cec756fe"
+        },
+        {
+          "loadMs": 39.299999952316284,
+          "readyMs": 185,
+          "requests": 25,
+          "transferBytes": 600,
+          "jsEncodedBytes": 238677,
+          "overflowPx": 0,
+          "pngSha256": "31c2e91fb5102aa097580865bf95fdd93280d0c91f6dbcb5f3237d21cec756fe"
+        }
+      ],
+      "median": {
+        "loadMs": 39.299999952316284,
+        "readyMs": 179,
+        "requests": 25,
+        "transferBytes": 600,
+        "jsEncodedBytes": 238677,
+        "overflowPx": 0
+      }
+    }
+  },
+  {
+    "runId": "e4aadaad-36d9-434e-9c43-34c46d5299d9",
+    "revision": "17546e15e2d05f425bf37c7ef51f6bc63390579d",
+    "browser": "145.0.7632.6",
+    "route": "/staff/class-management/weekly-schedule",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "locale": "ko-KR",
+    "timezone": "Asia/Seoul",
+    "clock": "browser current time",
+    "executionDateKst": "2026-12-30",
+    "repetitions": 3,
+    "termination": "load, visible readiness, fonts ready, network idle",
+    "cold": {
+      "samples": [
+        {
+          "loadMs": 230.40000009536743,
+          "readyMs": 677,
+          "requests": 72,
+          "transferBytes": 2586332,
+          "jsEncodedBytes": 335264,
+          "overflowPx": 0,
+          "pngSha256": "22a4c9970c2ad3b212ef5cb1e3d7a25803024c08fb49f9b2ac3dcbacedad754e"
+        },
+        {
+          "loadMs": 232.19999980926514,
+          "readyMs": 416,
+          "requests": 71,
+          "transferBytes": 2585153,
+          "jsEncodedBytes": 335264,
+          "overflowPx": 0,
+          "pngSha256": "22a4c9970c2ad3b212ef5cb1e3d7a25803024c08fb49f9b2ac3dcbacedad754e"
+        },
+        {
+          "loadMs": 194.20000004768372,
+          "readyMs": 653,
+          "requests": 71,
+          "transferBytes": 2585153,
+          "jsEncodedBytes": 335264,
+          "overflowPx": 0,
+          "pngSha256": "22a4c9970c2ad3b212ef5cb1e3d7a25803024c08fb49f9b2ac3dcbacedad754e"
+        }
+      ],
+      "median": {
+        "loadMs": 230.40000009536743,
+        "readyMs": 653,
+        "requests": 71,
+        "transferBytes": 2585153,
+        "jsEncodedBytes": 335264,
+        "overflowPx": 0
+      }
+    },
+    "warm": {
+      "samples": [
+        {
+          "loadMs": 44.799999952316284,
+          "readyMs": 450,
+          "requests": 71,
+          "transferBytes": 28398,
+          "jsEncodedBytes": 335264,
+          "overflowPx": 0,
+          "pngSha256": "22a4c9970c2ad3b212ef5cb1e3d7a25803024c08fb49f9b2ac3dcbacedad754e"
+        },
+        {
+          "loadMs": 43.200000047683716,
+          "readyMs": 452,
+          "requests": 71,
+          "transferBytes": 28398,
+          "jsEncodedBytes": 335264,
+          "overflowPx": 0,
+          "pngSha256": "22a4c9970c2ad3b212ef5cb1e3d7a25803024c08fb49f9b2ac3dcbacedad754e"
+        },
+        {
+          "loadMs": 45.09999990463257,
+          "readyMs": 454,
+          "requests": 71,
+          "transferBytes": 28398,
+          "jsEncodedBytes": 335264,
+          "overflowPx": 0,
+          "pngSha256": "22a4c9970c2ad3b212ef5cb1e3d7a25803024c08fb49f9b2ac3dcbacedad754e"
+        }
+      ],
+      "median": {
+        "loadMs": 44.799999952316284,
+        "readyMs": 452,
+        "requests": 71,
+        "transferBytes": 28398,
+        "jsEncodedBytes": 335264,
+        "overflowPx": 0
+      }
+    }
+  }
+]

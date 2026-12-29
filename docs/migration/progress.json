@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
   "phase": 1,
-  "task": "P1-01",
+  "task": "P1-08",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P1-01",
+  "branch": "work/fsd-P1-08",
   "pr": null,
-  "lastVerifiedCommit": "ba04107df5c881cfcb264a3b4a08d0f0f7443106",
+  "lastVerifiedCommit": "d5f2b44e58c94106d1330375b062e803e670fc22",
   "blockedReason": null,
   "resume": "최신 PR과 원격 통합 브랜치를 대조한다. 일부 업무의 미검증 항목은 해당 변경 전에 보완한다.",
-  "next": "미사용 UI와 패키지·API 검토, 구매 요청 회귀와 관리자 미사용 경로 정리 후 Phase 0과 같은 조건으로 측정한다.",
+  "next": "P1-08 병합 후 Phase 2 별칭과 FSD 검사 기반을 연결한다.",
   "completed": [
     {
       "task": "P0-00",
@@ -346,34 +346,68 @@
       "mergeCommit": "85d6c8480e69de8ab1975ad0c0ae61f0d6e4b92d",
       "checks": "browser SUCCESS, verify SUCCESS",
       "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-purchase-entry",
+      "pr": 294,
+      "mergeCommit": "05835ba12c3d98c4e185a55990d361bf7efea6ab",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-04",
+      "pr": 295,
+      "mergeCommit": "f8fa754165ea502213fab97cf6a92a8900914dd8",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-01",
+      "pr": 296,
+      "mergeCommit": "afd18c4d38263bf3943a2f3b122847fe515f7f00",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-05",
+      "pr": 297,
+      "mergeCommit": "79645675f98731bec03f428998673f788a6fe00b",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-02",
+      "pr": 298,
+      "mergeCommit": "9c5553cc70279bdecf9e602a076cbeeaf00ae4b4",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-03",
+      "pr": 299,
+      "mergeCommit": "99d2fa3626afc1ced60ab96da060de824b3a7407",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-07",
+      "pr": 300,
+      "mergeCommit": "7cfa58d627bc8646014a7ce227f0654a50d17b61",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-06",
+      "pr": 301,
+      "mergeCommit": "d5f2b44e58c94106d1330375b062e803e670fc22",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     }
   ],
   "parallel": [
     {
-      "task": "P0-05-purchase-entry",
-      "branch": "work/fsd-P0-05-purchase-entry",
-      "pr": 294,
-      "status": "review"
-    },
-    {
-      "task": "P1-04",
-      "branch": "work/fsd-P1-04",
-      "pr": 295,
-      "status": "review"
-    },
-    {
       "task": "P0-05-notifications",
       "status": "local_only"
-    },
-    {
-      "task": "P1-02",
-      "branch": "work/fsd-P1-02",
-      "status": "in_progress"
-    },
-    {
-      "task": "P1-03",
-      "branch": "work/fsd-P1-03",
-      "status": "in_progress"
     }
   ]
 }
