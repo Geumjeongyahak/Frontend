@@ -1343,6 +1343,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T20:59:39.198Z"
+        },
+        {
+          "id": "afd18c4d38263bf3943a2f3b122847fe515f7f00",
+          "commit": "afd18c4d38263bf3943a2f3b122847fe515f7f00",
+          "date": "2026-12-29T20:51:47Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/afd18c4d38263bf3943a2f3b122847fe515f7f00.json",
+          "pr": 296,
+          "title": "[P1-01] 미사용 경로 헤더와 인증 레이아웃 제거",
+          "originalTitle": "[P1-01] 미사용 경로 헤더와 인증 레이아웃 제거",
+          "runId": "52611303658",
+          "measuredAt": "2026-12-29T20:58:38.791Z",
+          "parent": "f8fa754165ea502213fab97cf6a92a8900914dd8",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 2,
+            "renamed": 0,
+            "total": 4,
+            "measured": 2,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-29T21:02:09.050Z"
         }
       ],
       "status": "active",
@@ -1390,14 +1417,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "afd18c4d38263bf3943a2f3b122847fe515f7f00",
-      "pr": 296,
-      "date": "2026-12-29T20:51:47Z",
-      "status": "pending",
-      "runId": "52611303658"
     }
   ],
   "repository": {
