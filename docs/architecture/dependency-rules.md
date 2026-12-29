@@ -17,4 +17,4 @@ Entity 간 불가피한 참조는 제공 Entity의 `@x` 공개 API로 제한한�
 
 ## 현재 적용 범위
 
-위 경로와 `@fsd/` 별칭은 목표 설계다. 현재 `tsconfig.json`의 `@/*`는 저장소 루트를 가리킨다. 별칭과 자동 검사는 실제 도입 시 설정 및 검증 결과를 확인한다.
+`tsconfig.json`에서 `@/*`는 저장소 루트를, `@fsd/*`는 `src/*`를 가리킨다. 루트 레이아웃은 `@fsd/_app/providers`에서 스타일 등록과 Query 제공자를 가져온다. 기존 경로에서 신규 코드로만 연결한다. `node scripts/migration/check-fsd.cjs`로 경계와 공개 경로를 검사한다.
