@@ -1802,6 +1802,33 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-29T22:33:24.648Z"
+        },
+        {
+          "id": "be3f2d957db43e5317baa33f9427386cd0d96e09",
+          "commit": "be3f2d957db43e5317baa33f9427386cd0d96e09",
+          "date": "2026-12-29T22:24:38Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/be3f2d957db43e5317baa33f9427386cd0d96e09.json",
+          "pr": 313,
+          "title": "[P2-11] 공개 HTTP 요청과 토큰 저장소 이관",
+          "originalTitle": "[P2-11] 공개 HTTP 요청과 토큰 저장소 이관",
+          "runId": "52626974105",
+          "measuredAt": "2026-12-29T22:33:16.372Z",
+          "parent": "08362ed953bb71cf405cc90c37e56c0601e14ca2",
+          "changes": {
+            "added": 7,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 10,
+            "measured": 6,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-29T22:36:58.640Z"
         }
       ],
       "status": "active",
@@ -1849,14 +1876,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "be3f2d957db43e5317baa33f9427386cd0d96e09",
-      "pr": 313,
-      "date": "2026-12-29T22:24:38Z",
-      "status": "pending",
-      "runId": "52626974105"
     },
     {
       "branch": "migration/fsd",
