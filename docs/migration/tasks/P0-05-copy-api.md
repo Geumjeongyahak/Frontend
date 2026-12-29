@@ -17,7 +17,7 @@ required_docs:
 
 ## 결과와 한계
 
-Windows, Node 22.22.0, BE dc1f480의 격리된 Spring Boot·PostgreSQL에서 `npx playwright test --config=tools/quality/browser/playwright.config.ts`로 4건을 실행했다. 모두 통과했다. 테스트 파일과 공유 모듈의 TypeScript strict 검사도 통과했다. 초기 데이터는 tmpfs 종료로 폐기했다. 교사 배정과 연동되는 수업 행, 화면에서 충돌을 표시하는 동작은 이 API 검사의 범위에서 제외한다.
+Windows, Node 22.22.0, BE dc1f480의 격리된 Spring Boot·PostgreSQL에서 `npx playwright test --config=tools/quality/browser/playwright.config.ts`로 4건을 실행했다. 모두 통과했다. 테스트 파일과 공유 모듈의 TypeScript strict 검사도 통과했다. 초기 데이터는 tmpfs 종료로 폐기했다. 이후 새 격리 환경에서 관리자 화면을 포함한 copy.pw.ts를 다시 실행해 1건이 통과했다. 화면 시계를 2099년 3월로 고정하고 충돌 안내와 입력값 유지, 저장 전후의 목록을 확인했다. 교사 배정과 연동되는 수업 행은 검사하지 않았다.
 
 baseline에 Luna High로 API 계약 조사를 요청했다. 총괄이 원본 컨트롤러와 기존 충돌 검사를 대조하고 구현·실행했다. 실제 실행 모델과 사용량은 확인 불가다. 전환 없음. PR에 CI 결과와 리뷰를 기록한다.
 
