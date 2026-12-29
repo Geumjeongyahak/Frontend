@@ -370,6 +370,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T18:51:19.659Z"
+        },
+        {
+          "id": "2116d04b9bf2a90300c7f6e996d13f9308697e30",
+          "commit": "2116d04b9bf2a90300c7f6e996d13f9308697e30",
+          "date": "2026-12-29T18:45:16Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/2116d04b9bf2a90300c7f6e996d13f9308697e30.json",
+          "pr": 256,
+          "title": "[P0-04-map] 35개 업무의 기존 파일과 FSD 목표 모듈 연결",
+          "originalTitle": "[P0-04-map] 35개 업무의 기존 파일과 FSD 목표 모듈 연결",
+          "runId": "52588968020",
+          "measuredAt": "2026-12-29T18:50:55.646Z",
+          "parent": "0d7e3019573f4a82612991e74f416cb4bd030ee5",
+          "changes": {
+            "added": 4,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 0,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-29T18:53:41.602Z"
         }
       ],
       "status": "active",
@@ -378,14 +405,6 @@
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
   "gaps": [
-    {
-      "branch": "migration/fsd",
-      "commit": "2116d04b9bf2a90300c7f6e996d13f9308697e30",
-      "pr": 256,
-      "date": "2026-12-29T18:45:16Z",
-      "status": "pending",
-      "runId": "52588968020"
-    },
     {
       "branch": "migration/fsd",
       "commit": "e18f87dd46d469c2a86fbca828d1f06d9348278b",
