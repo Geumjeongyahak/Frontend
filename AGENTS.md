@@ -1,55 +1,21 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# 프로젝트 개발 지침
 
-This project uses Next.js 16.
-Before applying older App Router conventions, check the relevant guide in `node_modules/next/dist/docs/`.
-Prefer the current version's docs and deprecation guidance over memory.
-<!-- END:nextjs-agent-rules -->
+## 작업 시작
+- 기존 업무는 관련 화면과 호출부, 공개 API, 영향받는 시나리오를 먼저 확인한다. 신규 업무는 Pages-first로 시작한다.
+- 설계 기준은 [아키텍처 개요](docs/architecture/overview.md), [FSD 규칙](docs/architecture/fsd-conventions.md), [의존성 규칙](docs/architecture/dependency-rules.md), [테스트 규칙](docs/architecture/testing-conventions.md)을 따른다.
+- FSD 이관 작업은 [이관 안내](docs/migration/README.md)와 안내가 지정하는 단계·작업별 지침을 확인한다. 브랜치, 재개, 공존 및 모델 라우팅은 이관 문서에서 관리한다.
+- PR과 리뷰 절차는 [CONTRIBUTING.md](CONTRIBUTING.md)를 따른다.
 
-# Project AGENTS.md
+## 실행과 검증
+- `npm ci`로 잠금 파일의 의존성을 설치한다. Node 버전은 `.nvmrc`를 따른다.
+- 개발은 `npm run dev`, 빌드는 `npm run build`, 빌드 실행은 `npm run start`를 사용한다.
+- 검증은 `npm test`, `npm run typecheck`, `npm run lint`, `npm run format:check`를 사용한다. 반복 테스트는 `npm run test:watch`로 실행한다.
+- 변경 관련 테스트를 먼저 실행하고 결과와 미실행 사유를 PR에 기록한다. 기존 위반도 구분해 기록한다.
 
-## 프로젝트 고유 정보
-- 이 저장소는 Next.js App Router + TypeScript + React 기반 프론트엔드 프로젝트다.
-- 현재 주요 스타일링은 `styled-components` 흐름을 사용한다.
-- 테스트는 Vitest + jsdom + MSW 흐름을 사용한다.
-- Tailwind CSS 4가 설치되어 있어도, 실제 구현은 기존 코드 패턴을 먼저 확인한다.
-
-## 실행 / 검증 명령어
-- 개발 서버: `npm run dev`
-- 빌드: `npm run build`
-- 실행: `npm run start`
-- 린트: `npm run lint`
-- 테스트: `npm run test`
-- 테스트 watch: `npm run test:watch`
-
-## 프로젝트 구조 포인트
-- `app/`: App Router 라우트 엔트리
-- `app/(admin)`, `app/(public)`, `app/staff`: 주요 라우트 구역
-- `components/`: UI 컴포넌트
-- `components/common`: 공용 컴포넌트
-- `components/home`: 홈 전용 컴포넌트
-- `components/layout`: 레이아웃 관련 컴포넌트
-- `api/`: 도메인별 API 계층
-- `api/client`: 공통 API 클라이언트 계층
-- `lib/`: 런타임/프레임워크 연동 유틸
-- `styles/`: 전역 스타일 자원
-- `styles/tokens.ts`: 우선 확인해야 하는 토큰 정의 위치
-- `mocks/`: mock 및 MSW 관련 구성
-- `test/`: 테스트 설정
-- `types/`: 타입 정의
-
-## 프로젝트 로컬 규칙
-- 새 페이지 작업은 반드시 `app/` 하위 기존 라우트 그룹 구조를 먼저 따른다.
-- `(admin)`, `(public)`, `staff` 중 어느 맥락에 속하는지 먼저 판단한다.
-- import는 가능하면 `@/*` alias를 우선 사용한다.
-- API 작업은 먼저 `api/` 하위 기존 도메인 구조와 `api/client` 재사용 가능성을 확인한다.
-- 스타일 값은 먼저 `styles/tokens.ts`를 확인한다.
-- styled-components 관련 설정은 `lib/styled-components-registry.tsx` 흐름을 존중한다.
-- 테스트는 `test/setup.ts`와 `mocks/`의 기존 흐름에 맞춘다.
-
-## 프로젝트에서 특히 피할 것
-- Next.js 구버전 관습을 현재 구조에 그대로 적용하기
-- `app/` 구조를 무시하고 임의 위치에 페이지를 추가하기
-- `api/` 계층을 우회해 페이지/컴포넌트 안에 직접 API 호출을 난립시키기
-- 기존 styled-components / tokens 흐름을 무시하고 임시 스타일만 덧붙이기
-- 기존 테스트 흐름과 무관한 임시 검증 코드를 추가하기
+## 경로와 기술
+- 실제 URL은 `app/(public)`, `app/admin`, `app/staff`에서 관리한다. 루트 `app/`과 계획된 FSD App 계층은 구분한다.
+- FSD 목표 경로는 `src/_app`, `src/_pages`, `src/widgets`, `src/features`, `src/entities`, `src/shared`다. 현재 코드는 기존 경로에도 있으므로 실제 파일과 설정을 확인하고 이관한다.
+- 상위 계층에서 하위 계층의 공개 API를 사용한다. 서로 다른 같은 계층 Slice의 직접 참조와 외부의 내부 파일 참조를 피한다. Entity의 제한된 `@x` 예외는 의존성 문서를 따른다.
+- Next.js 16 관련 변경 전 설치된 `node_modules/next/dist/docs/`의 해당 문서를 확인한다. 서버·클라이언트 경계와 기존 URL, 권한, 캐시 및 화면 동작을 유지한다.
+- styled-components 설정은 현재 `lib/styled-components-registry.tsx`, 디자인 토큰은 `styles/tokens.ts`를 확인한다. 파일 이동 시 참조 문서도 갱신한다.
+- Vitest·MSW 초기화는 `test/setup.ts`와 `mocks/`를 확인한다. 관련 테스트의 setup 사용 여부와 기존 초기화 방식을 유지한다.
