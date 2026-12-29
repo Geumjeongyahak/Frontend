@@ -1451,6 +1451,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-29T21:20:21.725Z"
+        },
+        {
+          "id": "7cfa58d627bc8646014a7ce227f0654a50d17b61",
+          "commit": "7cfa58d627bc8646014a7ce227f0654a50d17b61",
+          "date": "2026-12-29T21:29:37Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/7cfa58d627bc8646014a7ce227f0654a50d17b61.json",
+          "pr": 300,
+          "title": "[P1-07] 세션 훅의 사용자 조회 횟수와 토큰 처리 검증",
+          "originalTitle": "[P1-07] 세션 훅의 사용자 조회 횟수와 토큰 처리 검증",
+          "runId": "52617822705",
+          "measuredAt": "2026-12-29T21:37:03.700Z",
+          "parent": "99d2fa3626afc1ced60ab96da060de824b3a7407",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T21:39:54.385Z"
         }
       ],
       "status": "active",
@@ -1498,6 +1525,14 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "d5f2b44e58c94106d1330375b062e803e670fc22",
+      "pr": 301,
+      "date": "2026-12-29T21:30:03Z",
+      "status": "pending",
+      "runId": "52617896185"
     }
   ],
   "repository": {
