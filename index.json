@@ -505,6 +505,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T19:11:33.855Z"
+        },
+        {
+          "id": "9e1740500b28744e5845f8c461af2a97159040db",
+          "commit": "9e1740500b28744e5845f8c461af2a97159040db",
+          "date": "2026-12-29T19:01:47Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/9e1740500b28744e5845f8c461af2a97159040db.json",
+          "pr": 260,
+          "title": "[P0-05-entry] 로그인 재시도와 접근 거부 및 복귀 경로 검증",
+          "originalTitle": "[P0-05-entry] 로그인 재시도와 접근 거부 및 복귀 경로 검증",
+          "runId": "52591877416",
+          "measuredAt": "2026-12-29T19:08:51.821Z",
+          "parent": "41b747275f4ed2829ba7604e39b24afe12ebf8a6",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T19:12:11.258Z"
         }
       ],
       "status": "active",
@@ -513,14 +540,6 @@
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
   "gaps": [
-    {
-      "branch": "migration/fsd",
-      "commit": "9e1740500b28744e5845f8c461af2a97159040db",
-      "pr": 260,
-      "date": "2026-12-29T19:01:47Z",
-      "status": "pending",
-      "runId": "52591877416"
-    },
     {
       "branch": "migration/fsd",
       "commit": "a89b7924a685f848a00d8cab97d9cc7dcece514f",
