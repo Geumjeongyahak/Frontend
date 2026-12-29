@@ -1,3 +1,4 @@
+import { MigrationVerification } from "./MigrationVerification";
 import { EvaluationContext, EvaluationToggle, useEvaluationMode } from "./Evaluation";
 import { useCoverageData } from "./useDetailData";
 import { BrowserEvidence } from "./BrowserEvidence";
@@ -115,8 +116,10 @@ function Toolbar({
   );
 }
 function RunInfo({ report, onBack }: { report: Report; onBack: () => void }) {
+  const [migration, setMigration] = useState(false);
   const a = report.snapshot.analysis,
     v = toolVersions(a.versions);
+  if (migration) return <MigrationVerification onBack={() => setMigration(false)} />;
   return (
     <div className="v1-fullpage">
       <header className="v1-page-header">
@@ -128,6 +131,11 @@ function RunInfo({ report, onBack }: { report: Report; onBack: () => void }) {
         </p>
       </header>
       <main className="v1-page-content">
+        <Section title="마이그레이션 검증">
+          <button type="button" onClick={() => setMigration(true)}>
+            마이그레이션 검증 보기
+          </button>
+        </Section>
         <Section title="분석 실행">
           <div className="v1-inputs">
             {[
