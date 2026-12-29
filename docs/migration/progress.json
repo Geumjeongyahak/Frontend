@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
   "phase": 0,
-  "task": "P0-04-map",
+  "task": "P0-05-evidence",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P0-04-map",
+  "branch": "work/fsd-P0-05-evidence",
   "pr": null,
-  "lastVerifiedCommit": "d39fb9ba3b34267d09e2d67f37ed0977c760112a",
+  "lastVerifiedCommit": "9e1740500b28744e5845f8c461af2a97159040db",
   "blockedReason": null,
   "resume": "현재 PR과 병행 작업의 병합 상태를 확인하고 미검증 범위를 대조한다.",
-  "next": "시나리오별 회귀 검사와 기준 화면 수집, 미검증 상태 및 대시보드 연결",
+  "next": "추가 기능·저장·화면·성능 검증과 오류 탐지 검증. 원본 결함과 미실행을 분리하고 P0-07 진입 조건 재확인",
   "completed": [
     {
       "task": "P0-00",
@@ -66,29 +66,113 @@
       "mergeCommit": "d39fb9ba3b34267d09e2d67f37ed0977c760112a",
       "checks": "browser, verify 통과",
       "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-schedule",
+      "pr": 254,
+      "mergeCommit": "0d7e3019573f4a82612991e74f416cb4bd030ee5",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-copy-api",
+      "pr": 255,
+      "mergeCommit": "e18f87dd46d469c2a86fbca828d1f06d9348278b",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-04-map",
+      "pr": 256,
+      "mergeCommit": "2116d04b9bf2a90300c7f6e996d13f9308697e30",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-04-dashboard",
+      "pr": 257,
+      "mergeCommit": "c2baf7062350e30d520ec0319a539ffe34d11c86",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-boundaries",
+      "pr": 258,
+      "mergeCommit": "a7df8b18d46b9a6aeb8e0faa012a941092ce9468",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-journal",
+      "pr": 259,
+      "mergeCommit": "41b747275f4ed2829ba7604e39b24afe12ebf8a6",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-entry",
+      "pr": 260,
+      "mergeCommit": "9e1740500b28744e5845f8c461af2a97159040db",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     }
   ],
   "parallel": [
     {
-      "task": "P0-05-schedule",
-      "branch": "work/fsd-P0-05-schedule",
-      "pr": 254,
+      "task": "P0-05-journal-api",
+      "branch": "work/fsd-P0-05-journal-api",
+      "pr": 261,
       "status": "review"
     },
     {
-      "task": "P0-05-copy-api",
-      "branch": "work/fsd-P0-05-copy-api",
-      "pr": 255,
+      "task": "P0-05-menu",
+      "branch": "work/fsd-P0-05-menu",
+      "pr": 262,
+      "status": "review"
+    },
+    {
+      "task": "P0-05-receipt",
+      "branch": "work/fsd-P0-05-receipt",
+      "pr": 263,
+      "status": "review"
+    },
+    {
+      "task": "P0-05-mobile",
+      "branch": "work/fsd-P0-05-mobile",
+      "pr": 264,
+      "status": "review"
+    },
+    {
+      "task": "P0-05-board",
+      "branch": "work/fsd-P0-05-board",
+      "pr": 265,
+      "status": "review"
+    },
+    {
+      "task": "P0-05-exchange",
+      "branch": "work/fsd-P0-05-exchange",
+      "pr": 266,
       "status": "review"
     },
     {
       "task": "P0-06-public",
       "branch": "work/fsd-P0-06-public",
+      "pr": 267,
+      "status": "review"
+    },
+    {
+      "task": "P0-05-notifications",
+      "branch": "work/fsd-P0-05-notifications",
       "status": "in_progress"
     },
     {
-      "task": "P0-04-dashboard",
-      "branch": "work/fsd-P0-04-dashboard",
+      "task": "P0-05-session",
+      "branch": "work/fsd-P0-05-session",
+      "status": "in_progress"
+    },
+    {
+      "task": "P0-05-purchase",
+      "branch": "work/fsd-P0-05-purchase",
       "status": "in_progress"
     }
   ]
