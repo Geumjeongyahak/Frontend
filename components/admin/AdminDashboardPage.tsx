@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ToastContainer, toast } from "react-toastify";
 import styled from "styled-components";
+import { canAccessAdmin } from "@fsd/entities/organization/user";
 import { AdminMainDashboardSection } from "@/components/admin/AdminMainDashboardSection";
 import { StatePanel } from "@/components/admin/AdminDashboardSectionParts";
 import { AdminChannelsSection } from "@/components/admin/channels/AdminChannelsSection";
@@ -454,8 +455,7 @@ export default function AdminDashboardPage() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { status, user, signOut } = useAuthSession();
-  const hasAdminAccess =
-    status === "authenticated" && (user?.role === "ADMIN" || user?.role === "MANAGER");
+  const hasAdminAccess = canAccessAdmin(status, user?.role);
   const studentPermissions = user?.permissions?.map(
     (permission) => permission.permissionCode ?? permission.code,
   );

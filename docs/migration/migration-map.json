@@ -43,9 +43,18 @@
         "src/features/auth/sign-out",
         "src/entities/organization/user"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/organization/user/index.ts",
+        "src/entities/organization/user/model/authSessionStatus.ts",
+        "src/entities/organization/user/model/canAccessAdmin.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P2-13",
+          "reason": "세션 상태 타입을 사용자 Entity에 배치하고 기존 훅의 공개 타입을 유지한다."
+        }
+      ],
       "legacy": [
         "api/auth/auth.api.ts",
         "api/auth/auth.dto.ts",
@@ -668,9 +677,18 @@
         "src/features/auth/sign-out",
         "src/entities/organization/user"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/organization/user/index.ts",
+        "src/entities/organization/user/model/authSessionStatus.ts",
+        "src/entities/organization/user/model/canAccessAdmin.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P2-13",
+          "reason": "관리자 접근 판정을 사용자 Entity로 연결한다. 학생 권한과 화면 동작은 유지한다."
+        }
+      ],
       "legacy": [
         "components/admin/AdminAccessDeniedPage.tsx",
         "components/admin/AdminDashboardPage.tsx",
