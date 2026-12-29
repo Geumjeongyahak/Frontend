@@ -1532,6 +1532,33 @@
           "metadataPartial": false,
           "prTotal": 5,
           "metadataCheckedAt": "2026-12-29T21:53:55.890Z"
+        },
+        {
+          "id": "a2b3cf9daf6f536c5b1c2e2dace39837a0bf14ce",
+          "commit": "a2b3cf9daf6f536c5b1c2e2dace39837a0bf14ce",
+          "date": "2026-12-29T21:58:41Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/a2b3cf9daf6f536c5b1c2e2dace39837a0bf14ce.json",
+          "pr": 303,
+          "title": "[P2-03] PR 문서와 모델 실행 기록 검사 추가",
+          "originalTitle": "[P2-03] PR 문서와 모델 실행 기록 검사 추가",
+          "runId": "52622666053",
+          "measuredAt": "2026-12-29T22:05:37.028Z",
+          "parent": "236dbd63fff31d911f16b6c34e3a6e9015ec36eb",
+          "changes": {
+            "added": 3,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-29T22:08:43.706Z"
         }
       ],
       "status": "active",
@@ -1579,6 +1606,30 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "0ad75731e31db1e5a07ef9780710ed9aef58c9ff",
+      "pr": 304,
+      "date": "2026-12-29T21:59:26Z",
+      "status": "pending",
+      "runId": "52622781293"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "1692d3e33fdc94d56300acc99306162a1c3aadd0",
+      "pr": 306,
+      "date": "2026-12-29T22:01:51Z",
+      "status": "pending",
+      "runId": "52623202925"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "f4f14e318e70f544efca74ee6c7d78c936de9b64",
+      "pr": 307,
+      "date": "2026-12-29T22:03:06Z",
+      "status": "pending",
+      "runId": "52623412703"
     }
   ],
   "repository": {
