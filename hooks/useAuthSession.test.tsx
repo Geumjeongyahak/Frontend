@@ -5,8 +5,10 @@ import { HttpResponse, http } from "msw";
 import { afterEach, expect, it } from "vitest";
 import {
   ACCESS_TOKEN_STORAGE_KEY,
+  AUTH_TOKEN_CHANGE_EVENT,
   getAccessToken,
   getRefreshToken,
+  setAccessToken,
   setTokens,
 } from "@/api/client/tokenStorage";
 import {
@@ -119,5 +121,61 @@ it("clears local tokens even when logout fails", async () => {
   expect(session.result.current.user).toBeNull();
   expect(getAccessToken()).toBeNull();
   expect(getRefreshToken()).toBeNull();
+  session.unmount();
+});
+
+it("sends the refresh token before clearing local tokens on successful logout", async () => {
+  setTokens(VALID_ACCESS_TOKEN, VALID_REFRESH_TOKEN);
+  const observed: unknown[] = [];
+  server.use(
+    http.get(meUrl, () => HttpResponse.json(user)),
+    http.post(API_BASE_URL + "/api/v1/auth/logout", async ({ request }) => {
+      observed.push({
+        body: await request.json(),
+        access: getAccessToken(),
+        refresh: getRefreshToken(),
+      });
+      return HttpResponse.json({ message: "Logged out" });
+    }),
+  );
+  const onChange = () => observed.push({ access: getAccessToken(), refresh: getRefreshToken() });
+  window.addEventListener(AUTH_TOKEN_CHANGE_EVENT, onChange);
+  const session = renderHook(() => useAuthSession());
+  try {
+    await waitFor(() => expect(session.result.current.status).toBe("authenticated"));
+    await act(async () => session.result.current.signOut());
+    expect(observed).toEqual([
+      {
+        body: { refreshToken: VALID_REFRESH_TOKEN },
+        access: VALID_ACCESS_TOKEN,
+        refresh: VALID_REFRESH_TOKEN,
+      },
+      { access: null, refresh: null },
+    ]);
+    expect(session.result.current.status).toBe("unauthenticated");
+    expect(session.result.current.user).toBeNull();
+  } finally {
+    window.removeEventListener(AUTH_TOKEN_CHANGE_EVENT, onChange);
+    session.unmount();
+  }
+});
+
+it("clears an access-only session without sending logout", async () => {
+  setAccessToken(VALID_ACCESS_TOKEN);
+  let requests = 0;
+  server.use(
+    http.get(meUrl, () => HttpResponse.json(user)),
+    http.post(API_BASE_URL + "/api/v1/auth/logout", () => {
+      requests += 1;
+      return HttpResponse.json({});
+    }),
+  );
+  const session = renderHook(() => useAuthSession());
+  await waitFor(() => expect(session.result.current.status).toBe("authenticated"));
+  await act(async () => session.result.current.signOut());
+  expect(requests).toBe(0);
+  expect(getAccessToken()).toBeNull();
+  expect(getRefreshToken()).toBeNull();
+  expect(session.result.current.status).toBe("unauthenticated");
   session.unmount();
 });

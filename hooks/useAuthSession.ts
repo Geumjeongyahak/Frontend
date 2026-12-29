@@ -1,10 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { logout as requestLogout } from "@/api/auth/auth.api";
+import { clearLocalSession, logout as requestLogout } from "@fsd/features/auth/sign-out";
 import {
   AUTH_TOKEN_CHANGE_EVENT,
-  clearTokens,
   getAccessToken,
   getRefreshToken,
 } from "@/api/client/tokenStorage";
@@ -53,7 +52,7 @@ export function useAuthSession() {
     const refreshToken = getRefreshToken();
 
     if (!refreshToken) {
-      clearTokens();
+      clearLocalSession();
       setState({ status: "unauthenticated", user: null });
       return;
     }
@@ -61,7 +60,7 @@ export function useAuthSession() {
     try {
       await requestLogout({ refreshToken });
     } catch {
-      clearTokens();
+      clearLocalSession();
     } finally {
       setState({ status: "unauthenticated", user: null });
     }

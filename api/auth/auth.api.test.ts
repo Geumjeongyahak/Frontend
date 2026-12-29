@@ -196,6 +196,20 @@ describe("auth.api", () => {
     expect(getRefreshToken()).toBeNull();
   });
 
+  it("leaves token cleanup to the caller when the logout request fails", async () => {
+    setTokens(VALID_ACCESS_TOKEN, VALID_REFRESH_TOKEN);
+    server.use(
+      http.post(API_BASE_URL + "/api/v1/auth/logout", () =>
+        HttpResponse.json({ message: "temporary" }, { status: 500 }),
+      ),
+    );
+    await expect(logout({ refreshToken: VALID_REFRESH_TOKEN })).rejects.toMatchObject({
+      response: { status: 500 },
+    });
+    expect(getAccessToken()).toBe(VALID_ACCESS_TOKEN);
+    expect(getRefreshToken()).toBe(VALID_REFRESH_TOKEN);
+  });
+
   it("calls logout-all successfully and clears stored tokens", async () => {
     setTokens(VALID_ACCESS_TOKEN, VALID_REFRESH_TOKEN);
 
