@@ -17,7 +17,7 @@ required_docs:
 
 ## 검증 범위
 
-`node scripts/migration/check-apis.cjs`와 `node --test scripts/migration/check-apis.test.cjs`로 35개 업무, API 선언·경로·호출부 및 상태 근거 누락을 검사한다. 소스의 관련 변경 시 `node scripts/migration/check-apis.cjs --generate`로 API 지도를 갱신한 후 `npx prettier --write docs/migration/api-map.json`을 실행하고 업무 범위와 상태 근거를 다시 검토한다.
+`node scripts/migration/check-apis.cjs`와 `node --test scripts/migration/test-check-apis.cjs`로 35개 업무, API 선언·경로·호출부 및 상태 근거 누락을 검사한다. 소스의 관련 변경 시 `node scripts/migration/check-apis.cjs --generate`로 API 지도를 갱신한 후 `npx prettier --write docs/migration/api-map.json`을 실행하고 업무 범위와 상태 근거를 다시 검토한다.
 
 정적 추출은 직접 import와 호출을 중심으로 한다. 콜백 전달, 간접 호출, 외부 조건과 실제 실행 순서, 서버 저장 결과는 전수 확인하지 못했다. 직접 호출을 찾지 못한 API도 삭제 대상에 포함하지 않는다. 화면별 권한, 오류·부분 성공 및 캐시 갱신은 후속 회귀 검증에서 실행으로 확인한다.
 
