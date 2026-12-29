@@ -1,0 +1,6274 @@
+{
+  "schemaVersion": 1,
+  "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+  "businesses": {
+    "A01": [
+      {
+        "module": "post",
+        "functions": ["getPosts", "getPublicPosts", "getPublicPost"]
+      },
+      {
+        "module": "meetingRecord",
+        "functions": ["getMeetingRecords"]
+      },
+      {
+        "module": "dailySchedule",
+        "functions": [
+          "getDailySchedules",
+          "getDailySchedule",
+          "getDailyScheduleDetail",
+          "getDailyScheduleDetailIfExists"
+        ]
+      },
+      {
+        "module": "event",
+        "functions": ["getEvents"]
+      }
+    ],
+    "A02": [
+      {
+        "module": "auth",
+        "functions": [
+          "signup",
+          "confirmEmailVerification",
+          "resendEmailVerification",
+          "requestPasswordReset",
+          "confirmPasswordReset",
+          "login",
+          "adminLogin",
+          "refreshToken",
+          "logout",
+          "logoutAllDevices",
+          "googleSignup",
+          "googleLogin",
+          "connectLocalAccount",
+          "connectGoogleToLocalAccount"
+        ]
+      }
+    ],
+    "A03": [
+      {
+        "module": "user",
+        "functions": ["getCurrentUser", "updateCurrentUser"]
+      },
+      {
+        "module": "auth",
+        "functions": [
+          "logout",
+          "logoutAllDevices",
+          "connectLocalAccount",
+          "connectGoogleToLocalAccount"
+        ]
+      },
+      {
+        "module": "file",
+        "functions": ["uploadProfileImage"]
+      }
+    ],
+    "A04": [
+      {
+        "module": "siteContent",
+        "functions": [
+          "getHistories",
+          "createHistory",
+          "updateHistory",
+          "deleteHistory",
+          "getDepartmentInfos",
+          "createDepartmentInfo",
+          "updateDepartmentInfo",
+          "deleteDepartmentInfo",
+          "getClassInfos",
+          "createClassInfo",
+          "updateClassInfo",
+          "deleteClassInfo"
+        ]
+      },
+      {
+        "module": "file",
+        "functions": ["uploadSiteContentImage"]
+      }
+    ],
+    "A05": [
+      {
+        "module": "post",
+        "functions": [
+          "uploadPostMultipart",
+          "getPosts",
+          "getPublicPosts",
+          "getChannelPosts",
+          "createPost",
+          "getPost",
+          "getPublicPost",
+          "updatePost",
+          "deletePost",
+          "createDraft",
+          "getMyDrafts",
+          "saveDraft",
+          "publishPost",
+          "pinPost",
+          "attachPostImage",
+          "attachPostFile",
+          "attachPostAttachment",
+          "detachPostAttachment",
+          "attachAdminPostImage",
+          "attachAdminPostAttachment",
+          "detachAdminPostAttachment"
+        ]
+      },
+      {
+        "module": "channel",
+        "functions": ["getChannels", "getChannel"]
+      },
+      {
+        "module": "file",
+        "functions": ["uploadPostImage", "uploadAttachment"]
+      }
+    ],
+    "A06": [
+      {
+        "module": "teacherApplication",
+        "functions": [
+          "createTeacherApplication",
+          "getMyTeacherApplication",
+          "getAvailableTeacherSchedules",
+          "updateTeacherApplication",
+          "cancelTeacherApplication",
+          "getTeacherApplications",
+          "getTeacherApplication",
+          "approveTeacherApplication",
+          "rejectTeacherApplication"
+        ]
+      }
+    ],
+    "A07": [
+      {
+        "module": "user",
+        "functions": [
+          "getUsers",
+          "createUser",
+          "getUserDetail",
+          "updateUser",
+          "assignUserClassroom",
+          "releaseUserClassroom",
+          "releaseUserDepartment",
+          "deleteUser",
+          "getCurrentUser",
+          "updateCurrentUser",
+          "getUserPermissions",
+          "addUserPermission",
+          "removeUserPermission",
+          "getAssignablePermissions",
+          "getTeacherContacts"
+        ]
+      },
+      {
+        "module": "department",
+        "functions": ["getDepartments", "getDepartmentDetail"]
+      },
+      {
+        "module": "classroom",
+        "functions": ["getClassrooms", "getClassroomDetail"]
+      }
+    ],
+    "A08": [
+      {
+        "module": "student",
+        "functions": [
+          "getStudents",
+          "createStudent",
+          "getStudentDetail",
+          "updateStudent",
+          "deleteStudent",
+          "addStudentToClassroom",
+          "removeStudentFromClassroom"
+        ]
+      },
+      {
+        "module": "classroom",
+        "functions": ["getClassrooms", "getClassroomDetail"]
+      }
+    ],
+    "A09": [
+      {
+        "module": "department",
+        "functions": [
+          "getDepartments",
+          "createDepartment",
+          "getDepartmentDetail",
+          "updateDepartment",
+          "deleteDepartment",
+          "updateDepartmentPermissions"
+        ]
+      },
+      {
+        "module": "classroom",
+        "functions": [
+          "getClassrooms",
+          "createClassroom",
+          "getClassroomDetail",
+          "updateClassroom",
+          "deleteClassroom"
+        ]
+      },
+      {
+        "module": "user",
+        "functions": ["getUsers"]
+      }
+    ],
+    "B01": [
+      {
+        "module": "subject",
+        "functions": [
+          "getSubjects",
+          "getUnassignedSubjects",
+          "getMyAssignedSubjects",
+          "createSubject",
+          "copySubjects",
+          "getSubjectDetail",
+          "updateSubject",
+          "assignSubjectTeacher",
+          "updateSubjectSchedule",
+          "assignTeacherToSchedule",
+          "unassignTeacherSchedule",
+          "deleteSubject"
+        ]
+      },
+      {
+        "module": "lesson",
+        "functions": ["getLessons", "getMyLessons", "getLessonDetail"]
+      },
+      {
+        "module": "user",
+        "functions": ["getTeacherContacts"]
+      }
+    ],
+    "B02": [
+      {
+        "module": "subject",
+        "functions": [
+          "getSubjects",
+          "getUnassignedSubjects",
+          "getMyAssignedSubjects",
+          "createSubject",
+          "copySubjects",
+          "getSubjectDetail",
+          "updateSubject",
+          "assignSubjectTeacher",
+          "updateSubjectSchedule",
+          "assignTeacherToSchedule",
+          "unassignTeacherSchedule",
+          "deleteSubject"
+        ]
+      },
+      {
+        "module": "lesson",
+        "functions": [
+          "getLessons",
+          "getMyLessons",
+          "createLesson",
+          "getLessonDetail",
+          "updateLesson",
+          "deleteLesson",
+          "updateLessonStatus"
+        ]
+      },
+      {
+        "module": "dailySchedule",
+        "functions": [
+          "getDailySchedules",
+          "getDailySchedule",
+          "getDailyScheduleDetail",
+          "getDailyScheduleDetailIfExists",
+          "getVolunteerHours",
+          "getJournalSheetLink",
+          "getStudentAttendanceSheet",
+          "updateStatus"
+        ]
+      },
+      {
+        "module": "classroom",
+        "functions": ["getClassrooms", "getClassroomDetail"]
+      },
+      {
+        "module": "request",
+        "functions": [
+          "getAbsenceRequests",
+          "createAbsenceRequest",
+          "getAbsenceRequestDetail",
+          "updateAbsenceRequest",
+          "approveAbsenceRequest",
+          "rejectAbsenceRequest",
+          "deleteAbsenceRequest",
+          "getLessonExchangeRequests",
+          "createLessonExchangeRequest",
+          "getLessonExchangeRequestDetail",
+          "approveLessonExchangeRequest",
+          "rejectLessonExchangeRequest"
+        ]
+      }
+    ],
+    "B03": [
+      {
+        "module": "event",
+        "functions": [
+          "getEvents",
+          "getAllEvents",
+          "getEvent",
+          "createEvent",
+          "updateEvent",
+          "deleteEvent"
+        ]
+      }
+    ],
+    "B04": [
+      {
+        "module": "dailySchedule",
+        "functions": [
+          "getDailySchedules",
+          "getDailySchedule",
+          "getDailyScheduleDetail",
+          "getDailyScheduleDetailIfExists",
+          "updateTeacherAttendance",
+          "checkOutTeacherAttendance",
+          "correctTeacherAttendance"
+        ]
+      },
+      {
+        "module": "lesson",
+        "functions": ["getLessons", "getMyLessons", "getLessonDetail"]
+      }
+    ],
+    "B05": [
+      {
+        "module": "dailySchedule",
+        "functions": [
+          "getDailySchedules",
+          "getDailySchedule",
+          "getDailyScheduleDetail",
+          "getDailyScheduleDetailIfExists",
+          "getStudentAttendanceSheet",
+          "updateStudentAttendances"
+        ]
+      },
+      {
+        "module": "student",
+        "functions": ["getStudents", "getStudentDetail"]
+      }
+    ],
+    "B06": [
+      {
+        "module": "dailySchedule",
+        "functions": [
+          "getDailySchedules",
+          "getDailySchedule",
+          "getDailyScheduleDetail",
+          "getDailyScheduleDetailIfExists",
+          "getJournalSheetLink",
+          "createJournal",
+          "updateJournal",
+          "deleteJournal",
+          "updateStatus"
+        ]
+      },
+      {
+        "module": "lesson",
+        "functions": ["getLessons", "getMyLessons", "getLessonDetail"]
+      },
+      {
+        "module": "subject",
+        "functions": [
+          "getSubjects",
+          "getUnassignedSubjects",
+          "getMyAssignedSubjects",
+          "getSubjectDetail"
+        ]
+      }
+    ],
+    "B07": [
+      {
+        "module": "lessonExchange",
+        "functions": [
+          "getLessonExchangeRequests",
+          "createLessonExchangeRequest",
+          "getLessonExchangeRequestDetail",
+          "updateLessonExchangeRequest",
+          "rejectLessonExchangeRequest",
+          "cancelLessonExchangeRequest",
+          "approveLessonExchangeRequest",
+          "getLessonExchangeProposals",
+          "createLessonExchangeProposal",
+          "updateLessonExchangeProposal",
+          "withdrawLessonExchangeProposal",
+          "acceptLessonExchangeProposal"
+        ]
+      },
+      {
+        "module": "request",
+        "functions": [
+          "getLessonExchangeRequests",
+          "createLessonExchangeRequest",
+          "getLessonExchangeRequestDetail",
+          "approveLessonExchangeRequest",
+          "rejectLessonExchangeRequest"
+        ]
+      },
+      {
+        "module": "user",
+        "functions": [
+          "getUsers",
+          "getUserDetail",
+          "getCurrentUser",
+          "getUserPermissions",
+          "getAssignablePermissions",
+          "getTeacherContacts"
+        ]
+      }
+    ],
+    "B08": [
+      {
+        "module": "request",
+        "functions": [
+          "getAbsenceRequests",
+          "createAbsenceRequest",
+          "getAbsenceRequestDetail",
+          "updateAbsenceRequest",
+          "approveAbsenceRequest",
+          "rejectAbsenceRequest",
+          "deleteAbsenceRequest"
+        ]
+      },
+      {
+        "module": "user",
+        "functions": [
+          "getUsers",
+          "getUserDetail",
+          "getCurrentUser",
+          "getUserPermissions",
+          "getAssignablePermissions",
+          "getTeacherContacts"
+        ]
+      }
+    ],
+    "C01": [
+      {
+        "module": "request",
+        "functions": [
+          "getPurchaseRequests",
+          "createPurchaseRequest",
+          "getPurchaseRequestDetail",
+          "updatePurchaseRequest",
+          "generatePurchaseRequestDocument",
+          "savePurchaseRequestProposal",
+          "saveAdminPurchaseRequestProposal",
+          "attachPurchaseRequestProposalReceipt",
+          "attachAdminPurchaseRequestProposalReceipt",
+          "deletePurchaseRequestProposalReceipt",
+          "deleteAdminPurchaseRequestProposalReceipt",
+          "generatePurchaseRequestProposalDocument",
+          "generateAdminPurchaseRequestProposalDocument",
+          "generatePurchaseRequestResolutionDocument",
+          "generateAdminPurchaseRequestResolutionDocument",
+          "approvePurchaseRequest",
+          "deletePurchaseRequest",
+          "rejectPurchaseRequest",
+          "getAllPurchaseRequests",
+          "createAdminPurchaseRequest",
+          "getAdminPurchaseRequestDetail",
+          "deleteAdminPurchaseRequest",
+          "updateAdminPurchaseRequest",
+          "approveAdminPurchaseRequest",
+          "rejectAdminPurchaseRequest",
+          "updatePurchaseItemReceipts",
+          "updateAdminPurchaseItemReceipts"
+        ]
+      },
+      {
+        "module": "vendor",
+        "functions": ["getVendors", "getVendor", "getVendorHistories"]
+      },
+      {
+        "module": "classroom",
+        "functions": ["getClassrooms", "getClassroomDetail"]
+      },
+      {
+        "module": "department",
+        "functions": ["getDepartments", "getDepartmentDetail"]
+      }
+    ],
+    "C02": [
+      {
+        "module": "request",
+        "functions": [
+          "getPurchaseRequests",
+          "createPurchaseRequest",
+          "getPurchaseRequestDetail",
+          "updatePurchaseRequest",
+          "generatePurchaseRequestDocument",
+          "savePurchaseRequestProposal",
+          "saveAdminPurchaseRequestProposal",
+          "attachPurchaseRequestProposalReceipt",
+          "attachAdminPurchaseRequestProposalReceipt",
+          "deletePurchaseRequestProposalReceipt",
+          "deleteAdminPurchaseRequestProposalReceipt",
+          "generatePurchaseRequestProposalDocument",
+          "generateAdminPurchaseRequestProposalDocument",
+          "generatePurchaseRequestResolutionDocument",
+          "generateAdminPurchaseRequestResolutionDocument",
+          "approvePurchaseRequest",
+          "deletePurchaseRequest",
+          "rejectPurchaseRequest",
+          "getAllPurchaseRequests",
+          "createAdminPurchaseRequest",
+          "getAdminPurchaseRequestDetail",
+          "deleteAdminPurchaseRequest",
+          "updateAdminPurchaseRequest",
+          "approveAdminPurchaseRequest",
+          "rejectAdminPurchaseRequest",
+          "confirmPurchase",
+          "reportAdminPurchase"
+        ]
+      },
+      {
+        "module": "vendor",
+        "functions": ["getVendors", "getVendor", "chargeVendor", "getVendorHistories"]
+      }
+    ],
+    "C03": [
+      {
+        "module": "request",
+        "functions": [
+          "attachPurchaseRequestProposalReceipt",
+          "attachAdminPurchaseRequestProposalReceipt",
+          "deletePurchaseRequestProposalReceipt",
+          "deleteAdminPurchaseRequestProposalReceipt",
+          "reportPurchase",
+          "reportAdminPurchase",
+          "updatePurchaseItemReceipts",
+          "updateAdminPurchaseItemReceipts",
+          "requestReconfirmation"
+        ]
+      },
+      {
+        "module": "file",
+        "functions": ["uploadPurchaseItemImage", "uploadAdminPurchaseRequestReceiptImage"]
+      }
+    ],
+    "C04": [
+      {
+        "module": "request",
+        "functions": [
+          "savePurchaseRequestProposal",
+          "saveAdminPurchaseRequestProposal",
+          "attachPurchaseRequestProposalReceipt",
+          "attachAdminPurchaseRequestProposalReceipt",
+          "deletePurchaseRequestProposalReceipt",
+          "deleteAdminPurchaseRequestProposalReceipt",
+          "generatePurchaseRequestProposalDocument",
+          "generateAdminPurchaseRequestProposalDocument",
+          "generatePurchaseRequestResolutionDocument",
+          "generateAdminPurchaseRequestResolutionDocument",
+          "generateExpenseDocument"
+        ]
+      },
+      {
+        "module": "file",
+        "functions": ["uploadAdminPurchaseRequestReceiptImage"]
+      }
+    ],
+    "C05": [
+      {
+        "module": "vendor",
+        "functions": [
+          "getVendors",
+          "createVendor",
+          "getVendor",
+          "updateVendor",
+          "deleteVendor",
+          "chargeVendor",
+          "getVendorHistories"
+        ]
+      }
+    ],
+    "D01": [
+      {
+        "module": "meetingRecord",
+        "functions": [
+          "getMeetingRecords",
+          "createMeetingRecord",
+          "getMeetingRecord",
+          "updateMeetingRecord",
+          "deleteMeetingRecord",
+          "attachMeetingRecordFile",
+          "linkMeetingRecordAttachment",
+          "deleteMeetingRecordAttachment"
+        ]
+      },
+      {
+        "module": "file",
+        "functions": [
+          "uploadImage",
+          "uploadPurchaseItemImage",
+          "uploadProfileImage",
+          "uploadPostImage",
+          "uploadSiteContentImage",
+          "uploadAdminVendorReceiptImage",
+          "uploadAdminPurchaseRequestReceiptImage",
+          "uploadDriveFile",
+          "uploadAttachment"
+        ]
+      }
+    ],
+    "D02": [
+      {
+        "module": "meetingRecord",
+        "functions": ["createAbsenceReport", "updateAbsenceReport", "deleteAbsenceReport"]
+      }
+    ],
+    "D03": [
+      {
+        "module": "post",
+        "functions": [
+          "uploadPostMultipart",
+          "getPosts",
+          "getPublicPosts",
+          "getChannelPosts",
+          "createPost",
+          "getPost",
+          "getPublicPost",
+          "updatePost",
+          "deletePost",
+          "createDraft",
+          "getMyDrafts",
+          "saveDraft",
+          "publishPost",
+          "pinPost",
+          "attachPostImage",
+          "attachPostFile",
+          "attachPostAttachment",
+          "detachPostAttachment",
+          "attachAdminPostImage",
+          "attachAdminPostAttachment",
+          "detachAdminPostAttachment"
+        ]
+      },
+      {
+        "module": "comment",
+        "functions": ["getComments", "createComment", "updateComment", "deleteComment"]
+      },
+      {
+        "module": "channel",
+        "functions": ["getChannels", "getChannel"]
+      },
+      {
+        "module": "file",
+        "functions": [
+          "uploadImage",
+          "uploadPurchaseItemImage",
+          "uploadProfileImage",
+          "uploadPostImage",
+          "uploadSiteContentImage",
+          "uploadAdminVendorReceiptImage",
+          "uploadAdminPurchaseRequestReceiptImage",
+          "uploadDriveFile",
+          "uploadAttachment"
+        ]
+      }
+    ],
+    "D04": [
+      {
+        "module": "post",
+        "functions": [
+          "uploadPostMultipart",
+          "getPosts",
+          "getPublicPosts",
+          "getChannelPosts",
+          "createPost",
+          "getPost",
+          "getPublicPost",
+          "updatePost",
+          "deletePost",
+          "createDraft",
+          "getMyDrafts",
+          "saveDraft",
+          "publishPost",
+          "pinPost",
+          "attachPostImage",
+          "attachPostFile",
+          "attachPostAttachment",
+          "detachPostAttachment",
+          "attachAdminPostImage",
+          "attachAdminPostAttachment",
+          "detachAdminPostAttachment"
+        ]
+      },
+      {
+        "module": "comment",
+        "functions": ["getComments", "createComment", "updateComment", "deleteComment"]
+      },
+      {
+        "module": "channel",
+        "functions": ["getChannels", "getChannel"]
+      },
+      {
+        "module": "file",
+        "functions": [
+          "uploadImage",
+          "uploadPurchaseItemImage",
+          "uploadProfileImage",
+          "uploadPostImage",
+          "uploadSiteContentImage",
+          "uploadAdminVendorReceiptImage",
+          "uploadAdminPurchaseRequestReceiptImage",
+          "uploadDriveFile",
+          "uploadAttachment"
+        ]
+      }
+    ],
+    "D05": [
+      {
+        "module": "post",
+        "functions": [
+          "uploadPostMultipart",
+          "getPosts",
+          "getPublicPosts",
+          "getChannelPosts",
+          "createPost",
+          "getPost",
+          "getPublicPost",
+          "updatePost",
+          "deletePost",
+          "createDraft",
+          "getMyDrafts",
+          "saveDraft",
+          "publishPost",
+          "pinPost",
+          "attachPostImage",
+          "attachPostFile",
+          "attachPostAttachment",
+          "detachPostAttachment",
+          "attachAdminPostImage",
+          "attachAdminPostAttachment",
+          "detachAdminPostAttachment"
+        ]
+      },
+      {
+        "module": "comment",
+        "functions": ["getComments", "createComment", "updateComment", "deleteComment"]
+      },
+      {
+        "module": "channel",
+        "functions": ["getChannels", "getChannel"]
+      },
+      {
+        "module": "file",
+        "functions": [
+          "uploadImage",
+          "uploadPurchaseItemImage",
+          "uploadProfileImage",
+          "uploadPostImage",
+          "uploadSiteContentImage",
+          "uploadAdminVendorReceiptImage",
+          "uploadAdminPurchaseRequestReceiptImage",
+          "uploadDriveFile",
+          "uploadAttachment"
+        ]
+      }
+    ],
+    "D06": [
+      {
+        "module": "post",
+        "functions": [
+          "uploadPostMultipart",
+          "getPosts",
+          "getPublicPosts",
+          "getChannelPosts",
+          "createPost",
+          "getPost",
+          "getPublicPost",
+          "updatePost",
+          "deletePost",
+          "createDraft",
+          "getMyDrafts",
+          "saveDraft",
+          "publishPost",
+          "pinPost",
+          "attachPostImage",
+          "attachPostFile",
+          "attachPostAttachment",
+          "detachPostAttachment",
+          "attachAdminPostImage",
+          "attachAdminPostAttachment",
+          "detachAdminPostAttachment"
+        ]
+      },
+      {
+        "module": "channel",
+        "functions": ["getChannels", "getChannel"]
+      }
+    ],
+    "D07": [
+      {
+        "module": "user",
+        "functions": ["getTeacherContacts"]
+      },
+      {
+        "module": "student",
+        "functions": ["getStudents", "getStudentDetail"]
+      },
+      {
+        "module": "classroom",
+        "functions": ["getClassrooms", "getClassroomDetail"]
+      }
+    ],
+    "E01": [
+      {
+        "module": "post",
+        "functions": [
+          "uploadPostMultipart",
+          "getPosts",
+          "getPublicPosts",
+          "getChannelPosts",
+          "createPost",
+          "getPost",
+          "getPublicPost",
+          "updatePost",
+          "deletePost",
+          "createDraft",
+          "getMyDrafts",
+          "saveDraft",
+          "publishPost",
+          "pinPost",
+          "attachPostImage",
+          "attachPostFile",
+          "attachPostAttachment",
+          "detachPostAttachment",
+          "attachAdminPostImage",
+          "attachAdminPostAttachment",
+          "detachAdminPostAttachment"
+        ]
+      },
+      {
+        "module": "comment",
+        "functions": ["getComments", "createComment", "updateComment", "deleteComment"]
+      },
+      {
+        "module": "channel",
+        "functions": ["getChannels", "getChannel"]
+      },
+      {
+        "module": "file",
+        "functions": [
+          "uploadImage",
+          "uploadPurchaseItemImage",
+          "uploadProfileImage",
+          "uploadPostImage",
+          "uploadSiteContentImage",
+          "uploadAdminVendorReceiptImage",
+          "uploadAdminPurchaseRequestReceiptImage",
+          "uploadDriveFile",
+          "uploadAttachment"
+        ]
+      }
+    ],
+    "E02": [
+      {
+        "module": "channel",
+        "functions": [
+          "getChannels",
+          "createChannel",
+          "getChannel",
+          "updateChannel",
+          "deleteChannel"
+        ]
+      }
+    ],
+    "E03": [
+      {
+        "module": "push",
+        "functions": [
+          "subscribePush",
+          "unsubscribePush",
+          "getAdminPushConfig",
+          "sendAdminPushDiagnostics",
+          "subscribeAdminPush",
+          "unsubscribeAdminPush"
+        ]
+      }
+    ],
+    "E04": [
+      {
+        "module": "auth",
+        "functions": ["adminLogin", "logout", "logoutAllDevices"]
+      },
+      {
+        "module": "user",
+        "functions": ["getCurrentUser"]
+      }
+    ],
+    "F01": [],
+    "F02": [
+      {
+        "module": "auth",
+        "functions": ["logout", "logoutAllDevices"]
+      },
+      {
+        "module": "user",
+        "functions": ["getCurrentUser"]
+      }
+    ]
+  },
+  "modules": {
+    "auth": {
+      "file": "api/auth/auth.api.ts",
+      "functions": {
+        "signup": {
+          "line": 21,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/signup\""
+            }
+          ]
+        },
+        "confirmEmailVerification": {
+          "line": 27,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/email-verification/confirm\""
+            }
+          ]
+        },
+        "resendEmailVerification": {
+          "line": 36,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/email-verification/resend\""
+            }
+          ]
+        },
+        "requestPasswordReset": {
+          "line": 45,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/password-reset/request\""
+            }
+          ]
+        },
+        "confirmPasswordReset": {
+          "line": 54,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/password-reset/confirm\""
+            }
+          ]
+        },
+        "login": {
+          "line": 63,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/login\""
+            }
+          ]
+        },
+        "adminLogin": {
+          "line": 70,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/admin/login\""
+            }
+          ]
+        },
+        "refreshToken": {
+          "line": 80,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/refresh\""
+            }
+          ]
+        },
+        "logout": {
+          "line": 87,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/logout\""
+            }
+          ]
+        },
+        "logoutAllDevices": {
+          "line": 93,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/logout-all\""
+            }
+          ]
+        },
+        "googleSignup": {
+          "line": 99,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/google/signup\""
+            }
+          ]
+        },
+        "googleLogin": {
+          "line": 105,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/google/login\""
+            }
+          ]
+        },
+        "connectLocalAccount": {
+          "line": 111,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/google/connect\""
+            }
+          ]
+        },
+        "connectGoogleToLocalAccount": {
+          "line": 118,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/google/connect\""
+            }
+          ]
+        }
+      }
+    },
+    "channel": {
+      "file": "api/channel/channel.api.ts",
+      "functions": {
+        "getChannels": {
+          "line": 11,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/channels\""
+            }
+          ]
+        },
+        "createChannel": {
+          "line": 19,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/channels\""
+            }
+          ]
+        },
+        "getChannel": {
+          "line": 25,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/channels/${pathParams.id}`"
+            }
+          ]
+        },
+        "updateChannel": {
+          "line": 33,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/channels/${pathParams.id}`"
+            }
+          ]
+        },
+        "deleteChannel": {
+          "line": 45,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/channels/${pathParams.id}`"
+            }
+          ]
+        }
+      }
+    },
+    "classroom": {
+      "file": "api/classroom/classroom.api.ts",
+      "functions": {
+        "getClassrooms": {
+          "line": 12,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/classrooms\""
+            }
+          ]
+        },
+        "createClassroom": {
+          "line": 20,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/classrooms\""
+            }
+          ]
+        },
+        "getClassroomDetail": {
+          "line": 26,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/classrooms/${pathParams.id}`"
+            }
+          ]
+        },
+        "updateClassroom": {
+          "line": 34,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/classrooms/${pathParams.id}`"
+            }
+          ]
+        },
+        "deleteClassroom": {
+          "line": 46,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/classrooms/${pathParams.id}`"
+            }
+          ]
+        }
+      }
+    },
+    "comment": {
+      "file": "api/comment/comment.api.ts",
+      "functions": {
+        "getComments": {
+          "line": 11,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments`"
+            }
+          ]
+        },
+        "createComment": {
+          "line": 19,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments`"
+            }
+          ]
+        },
+        "updateComment": {
+          "line": 31,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments/${pathParams.commentId}`"
+            }
+          ]
+        },
+        "deleteComment": {
+          "line": 43,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments/${pathParams.commentId}`"
+            }
+          ]
+        }
+      }
+    },
+    "dailySchedule": {
+      "file": "api/dailySchedule/dailySchedule.api.ts",
+      "functions": {
+        "getDailySchedules": {
+          "line": 23,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/daily-schedules\""
+            }
+          ]
+        },
+        "getDailySchedule": {
+          "line": 32,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}`"
+            }
+          ]
+        },
+        "getDailyScheduleDetail": {
+          "line": 41,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/daily-schedules/detail\""
+            }
+          ]
+        },
+        "getDailyScheduleDetailIfExists": {
+          "line": 51,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/daily-schedules/detail\"",
+              "via": "getDailyScheduleDetail"
+            }
+          ]
+        },
+        "getVolunteerHours": {
+          "line": 63,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/daily-schedules/volunteer-hours\""
+            }
+          ]
+        },
+        "getJournalSheetLink": {
+          "line": 75,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/daily-schedules/journal-sheet-link\""
+            }
+          ]
+        },
+        "getStudentAttendanceSheet": {
+          "line": 84,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/attendance-sheets\""
+            }
+          ]
+        },
+        "createJournal": {
+          "line": 96,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/daily-schedules/journal\""
+            }
+          ]
+        },
+        "updateJournal": {
+          "line": 106,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/journal`"
+            }
+          ]
+        },
+        "deleteJournal": {
+          "line": 119,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/journal`"
+            }
+          ]
+        },
+        "updateStatus": {
+          "line": 124,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/status`"
+            }
+          ]
+        },
+        "updateTeacherAttendance": {
+          "line": 137,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/teacher-attendance`"
+            }
+          ]
+        },
+        "checkOutTeacherAttendance": {
+          "line": 150,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/teacher-attendance/check-out`"
+            }
+          ]
+        },
+        "correctTeacherAttendance": {
+          "line": 159,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/teacher-attendance/adjustment`"
+            }
+          ]
+        },
+        "updateStudentAttendances": {
+          "line": 172,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/student-attendances`"
+            }
+          ]
+        }
+      }
+    },
+    "department": {
+      "file": "api/department/department.api.ts",
+      "functions": {
+        "getDepartments": {
+          "line": 13,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/departments\""
+            }
+          ]
+        },
+        "createDepartment": {
+          "line": 18,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/departments\""
+            }
+          ]
+        },
+        "getDepartmentDetail": {
+          "line": 23,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/departments/${pathParams.id}`"
+            }
+          ]
+        },
+        "updateDepartment": {
+          "line": 30,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/departments/${pathParams.id}`"
+            }
+          ]
+        },
+        "deleteDepartment": {
+          "line": 41,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/departments/${pathParams.id}`"
+            }
+          ]
+        },
+        "updateDepartmentPermissions": {
+          "line": 82,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/departments/${pathParams.id}`",
+              "via": "getDepartmentDetail"
+            },
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/departments/${pathParams.id}`",
+              "via": "updateDepartment"
+            }
+          ]
+        }
+      }
+    },
+    "event": {
+      "file": "api/event/event.api.ts",
+      "functions": {
+        "getEvents": {
+          "line": 13,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/events\""
+            }
+          ]
+        },
+        "getAllEvents": {
+          "line": 20,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/events\"",
+              "via": "getEvents"
+            },
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/events\"",
+              "via": "getEvents"
+            }
+          ]
+        },
+        "getEvent": {
+          "line": 59,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/events/${pathParams.eventId}`"
+            }
+          ]
+        },
+        "createEvent": {
+          "line": 67,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/admin/events\""
+            }
+          ]
+        },
+        "updateEvent": {
+          "line": 73,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/events/${pathParams.eventId}`"
+            }
+          ]
+        },
+        "deleteEvent": {
+          "line": 85,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/admin/events/${pathParams.eventId}`"
+            }
+          ]
+        }
+      }
+    },
+    "file": {
+      "file": "api/file/file.api.ts",
+      "functions": {
+        "uploadImage": {
+          "line": 22,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "endpoint"
+            }
+          ]
+        },
+        "uploadPurchaseItemImage": {
+          "line": 37,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/files/images/purchase-items\"",
+              "via": "uploadImage"
+            }
+          ]
+        },
+        "uploadProfileImage": {
+          "line": 42,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/files/images/profile\"",
+              "via": "uploadImage"
+            }
+          ]
+        },
+        "uploadPostImage": {
+          "line": 47,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/files/images/posts\"",
+              "via": "uploadImage"
+            }
+          ]
+        },
+        "uploadSiteContentImage": {
+          "line": 52,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/files/images/site-contents\"",
+              "via": "uploadImage"
+            }
+          ]
+        },
+        "uploadAdminVendorReceiptImage": {
+          "line": 57,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/admin/request/purchase/vendors/receipt-images\"",
+              "via": "uploadImage"
+            }
+          ]
+        },
+        "uploadAdminPurchaseRequestReceiptImage": {
+          "line": 62,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/admin/request/purchase/purchase-requests/receipt-images\"",
+              "via": "uploadImage"
+            }
+          ]
+        },
+        "uploadDriveFile": {
+          "line": 67,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/files/drive/${pathParams.target}`"
+            }
+          ]
+        },
+        "uploadAttachment": {
+          "line": 88,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/files/attachments\""
+            }
+          ]
+        },
+        "getAttachmentDownloadUrl": {
+          "line": 104,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/files/attachments/${pathParams.fileId}/download-url`"
+            }
+          ]
+        },
+        "deleteAttachment": {
+          "line": 113,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/files/attachments/${pathParams.fileId}`"
+            }
+          ]
+        }
+      }
+    },
+    "lesson": {
+      "file": "api/lesson/lesson.api.ts",
+      "functions": {
+        "getLessons": {
+          "line": 13,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/lessons\""
+            }
+          ]
+        },
+        "getMyLessons": {
+          "line": 21,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/lessons/me\""
+            }
+          ]
+        },
+        "createLesson": {
+          "line": 29,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/lessons\""
+            }
+          ]
+        },
+        "getLessonDetail": {
+          "line": 35,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/lessons/${pathParams.lessonId}`"
+            }
+          ]
+        },
+        "updateLesson": {
+          "line": 43,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lessons/${pathParams.lessonId}`"
+            }
+          ]
+        },
+        "deleteLesson": {
+          "line": 52,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/lessons/${pathParams.lessonId}`"
+            }
+          ]
+        },
+        "updateLessonStatus": {
+          "line": 57,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lessons/${pathParams.lessonId}/status`"
+            }
+          ]
+        }
+      }
+    },
+    "lessonExchange": {
+      "file": "api/lessonExchange/lessonExchange.api.ts",
+      "functions": {
+        "getLessonExchangeRequests": {
+          "line": 19,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/lesson-exchange-requests\""
+            }
+          ]
+        },
+        "createLessonExchangeRequest": {
+          "line": 30,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/lesson-exchange-requests\""
+            }
+          ]
+        },
+        "getLessonExchangeRequestDetail": {
+          "line": 39,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "updateLessonExchangeRequest": {
+          "line": 47,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "rejectLessonExchangeRequest": {
+          "line": 59,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/reject`"
+            }
+          ]
+        },
+        "cancelLessonExchangeRequest": {
+          "line": 71,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/cancel`"
+            }
+          ]
+        },
+        "approveLessonExchangeRequest": {
+          "line": 79,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/approve`"
+            }
+          ]
+        },
+        "getLessonExchangeProposals": {
+          "line": 91,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals`"
+            }
+          ]
+        },
+        "createLessonExchangeProposal": {
+          "line": 99,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals`"
+            }
+          ]
+        },
+        "updateLessonExchangeProposal": {
+          "line": 111,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals/${pathParams.proposalId}`"
+            }
+          ]
+        },
+        "withdrawLessonExchangeProposal": {
+          "line": 123,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals/${pathParams.proposalId}/withdraw`"
+            }
+          ]
+        },
+        "acceptLessonExchangeProposal": {
+          "line": 133,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals/${pathParams.proposalId}/accept`"
+            }
+          ]
+        }
+      }
+    },
+    "meetingRecord": {
+      "file": "api/meetingRecord/meetingRecord.api.ts",
+      "functions": {
+        "getMeetingRecords": {
+          "line": 18,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/meeting-records\""
+            }
+          ]
+        },
+        "createMeetingRecord": {
+          "line": 27,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/meeting-records\""
+            }
+          ]
+        },
+        "getMeetingRecord": {
+          "line": 36,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}`"
+            }
+          ]
+        },
+        "updateMeetingRecord": {
+          "line": 44,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}`"
+            }
+          ]
+        },
+        "deleteMeetingRecord": {
+          "line": 56,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}`"
+            }
+          ]
+        },
+        "createAbsenceReport": {
+          "line": 61,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/absence-reports`"
+            }
+          ]
+        },
+        "updateAbsenceReport": {
+          "line": 73,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/absence-reports/${pathParams.absenceReportId}`"
+            }
+          ]
+        },
+        "deleteAbsenceReport": {
+          "line": 85,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/absence-reports/${pathParams.absenceReportId}`"
+            }
+          ]
+        },
+        "attachMeetingRecordFile": {
+          "line": 92,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/attachments`"
+            }
+          ]
+        },
+        "linkMeetingRecordAttachment": {
+          "line": 108,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/attachments`"
+            }
+          ]
+        },
+        "deleteMeetingRecordAttachment": {
+          "line": 120,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/attachments/${pathParams.fileId}`"
+            }
+          ]
+        }
+      }
+    },
+    "post": {
+      "file": "api/post/post.api.ts",
+      "functions": {
+        "uploadPostMultipart": {
+          "line": 31,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "endpoint"
+            }
+          ]
+        },
+        "getPosts": {
+          "line": 46,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/posts\""
+            }
+          ]
+        },
+        "getPublicPosts": {
+          "line": 53,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/posts\""
+            }
+          ]
+        },
+        "getChannelPosts": {
+          "line": 61,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts`"
+            }
+          ]
+        },
+        "createPost": {
+          "line": 75,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts`"
+            }
+          ]
+        },
+        "getPost": {
+          "line": 84,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}`"
+            }
+          ]
+        },
+        "getPublicPost": {
+          "line": 91,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}`"
+            }
+          ]
+        },
+        "updatePost": {
+          "line": 99,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}`"
+            }
+          ]
+        },
+        "deletePost": {
+          "line": 108,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}`"
+            }
+          ]
+        },
+        "createDraft": {
+          "line": 115,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/drafts`"
+            }
+          ]
+        },
+        "getMyDrafts": {
+          "line": 123,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/me/drafts`"
+            }
+          ]
+        },
+        "saveDraft": {
+          "line": 131,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/draft`"
+            }
+          ]
+        },
+        "publishPost": {
+          "line": 140,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/publish`"
+            }
+          ]
+        },
+        "pinPost": {
+          "line": 149,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/pin`"
+            }
+          ]
+        },
+        "attachPostImage": {
+          "line": 158,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/images`",
+              "via": "uploadPostMultipart"
+            }
+          ]
+        },
+        "attachPostFile": {
+          "line": 171,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/attachments`"
+            }
+          ]
+        },
+        "attachPostAttachment": {
+          "line": 183,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/attachments`",
+              "via": "uploadPostMultipart"
+            }
+          ]
+        },
+        "detachPostAttachment": {
+          "line": 196,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/attachments/${pathParams.fileId}`"
+            }
+          ]
+        },
+        "attachAdminPostImage": {
+          "line": 203,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/admin/channel/${pathParams.channelId}/posts/${pathParams.postId}/images`",
+              "via": "uploadPostMultipart"
+            }
+          ]
+        },
+        "attachAdminPostAttachment": {
+          "line": 216,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/admin/channel/${pathParams.channelId}/posts/${pathParams.postId}/attachments`",
+              "via": "uploadPostMultipart"
+            }
+          ]
+        },
+        "detachAdminPostAttachment": {
+          "line": 229,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/admin/channel/${pathParams.channelId}/posts/${pathParams.postId}/attachments/${pathParams.fileId}`"
+            }
+          ]
+        }
+      }
+    },
+    "push": {
+      "file": "api/push/push.api.ts",
+      "functions": {
+        "subscribePush": {
+          "line": 11,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/push/subscriptions\""
+            }
+          ]
+        },
+        "unsubscribePush": {
+          "line": 21,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/push/subscriptions/${pathParams.subscriptionId}`"
+            }
+          ]
+        },
+        "getAdminPushConfig": {
+          "line": 26,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/admin/push/config\""
+            }
+          ]
+        },
+        "sendAdminPushDiagnostics": {
+          "line": 32,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/admin/push/diagnostics\""
+            }
+          ]
+        },
+        "subscribeAdminPush": {
+          "line": 37,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/admin/push/subscriptions\""
+            }
+          ]
+        },
+        "unsubscribeAdminPush": {
+          "line": 47,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/admin/push/subscriptions/${pathParams.subscriptionId}`"
+            }
+          ]
+        }
+      }
+    },
+    "request": {
+      "file": "api/request/request.api.ts",
+      "functions": {
+        "getAbsenceRequests": {
+          "line": 33,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/absence-requests\""
+            }
+          ]
+        },
+        "createAbsenceRequest": {
+          "line": 44,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/absence-requests\""
+            }
+          ]
+        },
+        "getAbsenceRequestDetail": {
+          "line": 53,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "updateAbsenceRequest": {
+          "line": 61,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "approveAbsenceRequest": {
+          "line": 73,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}/approve`"
+            }
+          ]
+        },
+        "rejectAbsenceRequest": {
+          "line": 81,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}/reject`"
+            }
+          ]
+        },
+        "deleteAbsenceRequest": {
+          "line": 93,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "getPurchaseRequests": {
+          "line": 98,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/purchase-requests\""
+            }
+          ]
+        },
+        "createPurchaseRequest": {
+          "line": 109,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/purchase-requests\""
+            }
+          ]
+        },
+        "getPurchaseRequestDetail": {
+          "line": 131,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/purchase-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "updatePurchaseRequest": {
+          "line": 139,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/purchase-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "generatePurchaseRequestDocument": {
+          "line": 157,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "endpoint"
+            }
+          ]
+        },
+        "savePurchaseRequestProposal": {
+          "line": 165,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/purchase-requests/${pathParams.requestId}/proposal`"
+            }
+          ]
+        },
+        "saveAdminPurchaseRequestProposal": {
+          "line": 177,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/proposal`"
+            }
+          ]
+        },
+        "attachPurchaseRequestProposalReceipt": {
+          "line": 189,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/purchase-requests/${pathParams.requestId}/proposal/receipts`"
+            }
+          ]
+        },
+        "attachAdminPurchaseRequestProposalReceipt": {
+          "line": 201,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/proposal/receipts`"
+            }
+          ]
+        },
+        "deletePurchaseRequestProposalReceipt": {
+          "line": 213,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/purchase-requests/${pathParams.requestId}/proposal/receipts/${pathParams.receiptId}`"
+            }
+          ]
+        },
+        "deleteAdminPurchaseRequestProposalReceipt": {
+          "line": 222,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/proposal/receipts/${pathParams.receiptId}`"
+            }
+          ]
+        },
+        "generatePurchaseRequestProposalDocument": {
+          "line": 231,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/purchase-requests/${pathParams.requestId}/proposal-document`",
+              "via": "generatePurchaseRequestDocument"
+            }
+          ]
+        },
+        "generateAdminPurchaseRequestProposalDocument": {
+          "line": 238,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/proposal-document`",
+              "via": "generatePurchaseRequestDocument"
+            }
+          ]
+        },
+        "generatePurchaseRequestResolutionDocument": {
+          "line": 247,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/purchase-requests/${pathParams.requestId}/resolution-document`",
+              "via": "generatePurchaseRequestDocument"
+            }
+          ]
+        },
+        "generateAdminPurchaseRequestResolutionDocument": {
+          "line": 254,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/resolution-document`",
+              "via": "generatePurchaseRequestDocument"
+            }
+          ]
+        },
+        "approvePurchaseRequest": {
+          "line": 263,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/approve`"
+            }
+          ]
+        },
+        "deletePurchaseRequest": {
+          "line": 275,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/purchase-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "rejectPurchaseRequest": {
+          "line": 280,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/reject`"
+            }
+          ]
+        },
+        "getAllPurchaseRequests": {
+          "line": 292,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/admin/purchase-requests\""
+            }
+          ]
+        },
+        "createAdminPurchaseRequest": {
+          "line": 303,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/admin/purchase-requests\""
+            }
+          ]
+        },
+        "getAdminPurchaseRequestDetail": {
+          "line": 319,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "deleteAdminPurchaseRequest": {
+          "line": 327,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "updateAdminPurchaseRequest": {
+          "line": 332,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "approveAdminPurchaseRequest": {
+          "line": 351,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/approve`"
+            }
+          ]
+        },
+        "rejectAdminPurchaseRequest": {
+          "line": 363,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/reject`"
+            }
+          ]
+        },
+        "confirmPurchase": {
+          "line": 375,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/confirm`"
+            }
+          ]
+        },
+        "generateExpenseDocument": {
+          "line": 383,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/expense-document`"
+            }
+          ]
+        },
+        "reportPurchase": {
+          "line": 399,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/purchase-requests/${pathParams.requestId}/report`"
+            }
+          ]
+        },
+        "reportAdminPurchase": {
+          "line": 411,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/report`"
+            }
+          ]
+        },
+        "updatePurchaseItemReceipts": {
+          "line": 423,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/purchase-requests/${pathParams.requestId}/item-receipts`"
+            }
+          ]
+        },
+        "updateAdminPurchaseItemReceipts": {
+          "line": 435,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/purchase-requests/${pathParams.requestId}/item-receipts`"
+            }
+          ]
+        },
+        "requestReconfirmation": {
+          "line": 447,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/purchase-requests/${pathParams.requestId}/reconfirmation`"
+            }
+          ]
+        },
+        "getLessonExchangeRequests": {
+          "line": 455,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/lesson-exchange-requests\""
+            }
+          ]
+        },
+        "createLessonExchangeRequest": {
+          "line": 466,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/lesson-exchange-requests\""
+            }
+          ]
+        },
+        "getLessonExchangeRequestDetail": {
+          "line": 475,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "approveLessonExchangeRequest": {
+          "line": 483,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/approve`"
+            }
+          ]
+        },
+        "rejectLessonExchangeRequest": {
+          "line": 495,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/reject`"
+            }
+          ]
+        }
+      }
+    },
+    "siteContent": {
+      "file": "api/siteContent/siteContent.api.ts",
+      "functions": {
+        "getHistories": {
+          "line": 19,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/site-contents/history\""
+            }
+          ]
+        },
+        "createHistory": {
+          "line": 27,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/site-contents/history\""
+            }
+          ]
+        },
+        "updateHistory": {
+          "line": 36,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/site-contents/history/${pathParams.historyId}`"
+            }
+          ]
+        },
+        "deleteHistory": {
+          "line": 48,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/site-contents/history/${pathParams.historyId}`"
+            }
+          ]
+        },
+        "getDepartmentInfos": {
+          "line": 53,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/site-contents/departments\""
+            }
+          ]
+        },
+        "createDepartmentInfo": {
+          "line": 61,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/site-contents/departments\""
+            }
+          ]
+        },
+        "updateDepartmentInfo": {
+          "line": 70,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/site-contents/departments/${pathParams.departmentInfoId}`"
+            }
+          ]
+        },
+        "deleteDepartmentInfo": {
+          "line": 82,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/site-contents/departments/${pathParams.departmentInfoId}`"
+            }
+          ]
+        },
+        "getClassInfos": {
+          "line": 89,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/site-contents/classes\""
+            }
+          ]
+        },
+        "createClassInfo": {
+          "line": 97,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/site-contents/classes\""
+            }
+          ]
+        },
+        "updateClassInfo": {
+          "line": 106,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/site-contents/classes/${pathParams.classInfoId}`"
+            }
+          ]
+        },
+        "deleteClassInfo": {
+          "line": 118,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/site-contents/classes/${pathParams.classInfoId}`"
+            }
+          ]
+        }
+      }
+    },
+    "student": {
+      "file": "api/student/student.api.ts",
+      "functions": {
+        "getStudents": {
+          "line": 13,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/students\""
+            }
+          ]
+        },
+        "createStudent": {
+          "line": 21,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/students\""
+            }
+          ]
+        },
+        "getStudentDetail": {
+          "line": 27,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/students/${pathParams.studentId}`"
+            }
+          ]
+        },
+        "updateStudent": {
+          "line": 35,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/students/${pathParams.studentId}`"
+            }
+          ]
+        },
+        "deleteStudent": {
+          "line": 47,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/students/${pathParams.studentId}`"
+            }
+          ]
+        },
+        "addStudentToClassroom": {
+          "line": 51,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/students/${studentId}/classrooms/${classroomId}`"
+            }
+          ]
+        },
+        "removeStudentFromClassroom": {
+          "line": 61,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/students/${studentId}/classrooms/${classroomId}`"
+            }
+          ]
+        }
+      }
+    },
+    "subject": {
+      "file": "api/subject/subject.api.ts",
+      "functions": {
+        "getSubjects": {
+          "line": 17,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/subjects\""
+            }
+          ]
+        },
+        "getUnassignedSubjects": {
+          "line": 25,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/subjects/unassigned\""
+            }
+          ]
+        },
+        "getMyAssignedSubjects": {
+          "line": 31,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/subjects/me\""
+            }
+          ]
+        },
+        "createSubject": {
+          "line": 37,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/subjects\""
+            }
+          ]
+        },
+        "copySubjects": {
+          "line": 43,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/subjects/copy\""
+            }
+          ]
+        },
+        "getSubjectDetail": {
+          "line": 49,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}`"
+            }
+          ]
+        },
+        "updateSubject": {
+          "line": 57,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}`"
+            }
+          ]
+        },
+        "assignSubjectTeacher": {
+          "line": 69,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}/teacher`"
+            }
+          ]
+        },
+        "updateSubjectSchedule": {
+          "line": 81,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}/schedule`"
+            }
+          ]
+        },
+        "assignTeacherToSchedule": {
+          "line": 93,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "\"/api/v1/admin/teacher-schedule-assignments\""
+            }
+          ]
+        },
+        "unassignTeacherSchedule": {
+          "line": 102,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "\"/api/v1/admin/teacher-schedule-assignments\""
+            }
+          ]
+        },
+        "deleteSubject": {
+          "line": 111,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}`"
+            }
+          ]
+        }
+      }
+    },
+    "teacherApplication": {
+      "file": "api/teacherApplication/teacherApplication.api.ts",
+      "functions": {
+        "createTeacherApplication": {
+          "line": 16,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/teacher-applications\""
+            }
+          ]
+        },
+        "getMyTeacherApplication": {
+          "line": 25,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/teacher-applications/me\""
+            }
+          ]
+        },
+        "getAvailableTeacherSchedules": {
+          "line": 33,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/teacher-applications/available-schedules\""
+            }
+          ]
+        },
+        "updateTeacherApplication": {
+          "line": 41,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/teacher-applications/${pathParams.applicationId}`"
+            }
+          ]
+        },
+        "cancelTeacherApplication": {
+          "line": 53,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/teacher-applications/${pathParams.applicationId}`"
+            }
+          ]
+        },
+        "getTeacherApplications": {
+          "line": 58,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/admin/teacher-applications\""
+            }
+          ]
+        },
+        "getTeacherApplication": {
+          "line": 67,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/admin/teacher-applications/${pathParams.applicationId}`"
+            }
+          ]
+        },
+        "approveTeacherApplication": {
+          "line": 75,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/teacher-applications/${pathParams.applicationId}/approve`"
+            }
+          ]
+        },
+        "rejectTeacherApplication": {
+          "line": 87,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/teacher-applications/${pathParams.applicationId}/reject`"
+            }
+          ]
+        }
+      }
+    },
+    "user": {
+      "file": "api/user/user.api.ts",
+      "functions": {
+        "getUsers": {
+          "line": 32,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/users\""
+            }
+          ]
+        },
+        "createUser": {
+          "line": 43,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/users\""
+            }
+          ]
+        },
+        "getUserDetail": {
+          "line": 49,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/users/${pathParams.userId}`"
+            }
+          ]
+        },
+        "updateUser": {
+          "line": 55,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/users/${pathParams.userId}`"
+            }
+          ]
+        },
+        "assignUserClassroom": {
+          "line": 64,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/users/${pathParams.userId}/classroom`"
+            }
+          ]
+        },
+        "releaseUserClassroom": {
+          "line": 76,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/users/${pathParams.userId}/classroom`"
+            }
+          ]
+        },
+        "releaseUserDepartment": {
+          "line": 81,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/users/${pathParams.userId}/department`"
+            }
+          ]
+        },
+        "deleteUser": {
+          "line": 86,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/users/${pathParams.userId}`"
+            }
+          ]
+        },
+        "getCurrentUser": {
+          "line": 91,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/users/me\""
+            }
+          ]
+        },
+        "updateCurrentUser": {
+          "line": 97,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "\"/api/v1/users/me\""
+            }
+          ]
+        },
+        "getUserPermissions": {
+          "line": 103,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/users/${pathParams.userId}/permissions`"
+            }
+          ]
+        },
+        "addUserPermission": {
+          "line": 111,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/users/${pathParams.userId}/permissions`"
+            }
+          ]
+        },
+        "removeUserPermission": {
+          "line": 123,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/users/${pathParams.userId}/permissions`"
+            }
+          ]
+        },
+        "getAssignablePermissions": {
+          "line": 137,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/permission-registry\""
+            }
+          ]
+        },
+        "getTeacherContacts": {
+          "line": 145,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/teachers/contact-list\""
+            }
+          ]
+        }
+      }
+    },
+    "vendor": {
+      "file": "api/vendor/vendor.api.ts",
+      "functions": {
+        "getVendors": {
+          "line": 13,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/admin/vendors\""
+            }
+          ]
+        },
+        "createVendor": {
+          "line": 21,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/admin/vendors\""
+            }
+          ]
+        },
+        "getVendor": {
+          "line": 27,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}`"
+            }
+          ]
+        },
+        "updateVendor": {
+          "line": 35,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}`"
+            }
+          ]
+        },
+        "deleteVendor": {
+          "line": 47,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}`"
+            }
+          ]
+        },
+        "chargeVendor": {
+          "line": 52,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}/charges`"
+            }
+          ]
+        },
+        "getVendorHistories": {
+          "line": 64,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}/histories`"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "callsites": {
+    "channel.getChannels": [
+      {
+        "file": "app/(public)/info/events/page.tsx",
+        "line": 26,
+        "context": "Page",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 38,
+            "action": "catch"
+          }
+        ]
+      },
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 659,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/home/EventPhotoCard.tsx",
+        "line": 37,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/info/events/EventFormPageClient.tsx",
+        "line": 72,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/info/events/EventListPageClient.tsx",
+        "line": 44,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
+        "line": 74,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "line": 230,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
+        "line": 105,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
+        "line": 74,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 86,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardListPageClient.tsx",
+        "line": 152,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "post.getPosts": [
+      {
+        "file": "app/(public)/info/events/page.tsx",
+        "line": 30,
+        "context": "Page",
+        "conditions": ["typeof eventChannel?.id === \"number\""],
+        "effects": [
+          {
+            "line": 38,
+            "action": "catch"
+          }
+        ]
+      },
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 739,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/home/EventPhotoCard.tsx",
+        "line": 46,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/info/events/EventListPageClient.tsx",
+        "line": 54,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
+        "line": 193,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardListPageClient.tsx",
+        "line": 87,
+        "context": "getAllBoardPosts",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardListPageClient.tsx",
+        "line": 102,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardListPageClient.tsx",
+        "line": 215,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardListPageClient.tsx",
+        "line": 248,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.updateAbsenceRequest": [
+      {
+        "file": "app/staff/class-management/absence-request/[postId]/page.tsx",
+        "line": 65,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.getAbsenceRequestDetail": [
+      {
+        "file": "app/staff/class-management/absence-request/[postId]/page.tsx",
+        "line": 79,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassRequestsPage.tsx",
+        "line": 316,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lessonExchange.getLessonExchangeRequests": [
+      {
+        "file": "app/staff/class-management/exchange-request/ExchangeListPageClient.tsx",
+        "line": 52,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 649,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/lesson-exchange/useAdminLessonExchangeRequests.ts",
+        "line": 52,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassRequestsPage.tsx",
+        "line": 219,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassRequestsPage.tsx",
+        "line": 244,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lessonExchange.getLessonExchangeRequestDetail": [
+      {
+        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
+        "line": 92,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/lesson-exchange/useAdminLessonExchangeRequests.ts",
+        "line": 74,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassRequestsPage.tsx",
+        "line": 304,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileExchangeProposalsPage.tsx",
+        "line": 151,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lessonExchange.getLessonExchangeProposals": [
+      {
+        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
+        "line": 99,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileExchangeProposalsPage.tsx",
+        "line": 174,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lessonExchange.createLessonExchangeProposal": [
+      {
+        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
+        "line": 116,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileExchangeProposalsPage.tsx",
+        "line": 186,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lessonExchange.updateLessonExchangeRequest": [
+      {
+        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
+        "line": 133,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lessonExchange.acceptLessonExchangeProposal": [
+      {
+        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
+        "line": 152,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileExchangeProposalsPage.tsx",
+        "line": 204,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lessonExchange.updateLessonExchangeProposal": [
+      {
+        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
+        "line": 178,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileExchangeProposalsPage.tsx",
+        "line": 237,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lessonExchange.withdrawLessonExchangeProposal": [
+      {
+        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
+        "line": 198,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileExchangeProposalsPage.tsx",
+        "line": 256,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lessonExchange.cancelLessonExchangeRequest": [
+      {
+        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
+        "line": 217,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.getAbsenceRequests": [
+      {
+        "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
+        "line": 40,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 644,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/class-management/absence-request/AbsenceListPageClient.tsx",
+        "line": 52,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassRequestsPage.tsx",
+        "line": 83,
+        "context": "getAllFilteredAbsenceRequests",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassRequestsPage.tsx",
+        "line": 97,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassRequestsPage.tsx",
+        "line": 264,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.approveAbsenceRequest": [
+      {
+        "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
+        "line": 64,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.rejectAbsenceRequest": [
+      {
+        "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
+        "line": 79,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "user.getUsers": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 618,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
+        "line": 370,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/lesson-management/useLessonCreateOptions.ts",
+        "line": 26,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/subject-teachers/useAdminSubjectTeacherAssign.ts",
+        "line": 52,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/subjects/create/AdminSubjectCreateForm.tsx",
+        "line": 161,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "classroom.getClassrooms": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 633,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
+        "line": 360,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/subjects/create/AdminSubjectCreateForm.tsx",
+        "line": 156,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "line": 236,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
+        "line": 111,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/phone-book/useStudentContactSection.ts",
+        "line": 11,
+        "context": "getStudentContactClasses",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 91,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardListPageClient.tsx",
+        "line": 158,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
+        "line": 325,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
+        "line": 266,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 599,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 261,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileWeeklySchedulePage.tsx",
+        "line": 333,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.getAllPurchaseRequests": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 639,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 759,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "teacherApplication.getTeacherApplications": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 654,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
+        "line": 78,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "vendor.getVendors": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 770,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1597,
+        "context": "callback",
+        "conditions": ["prepaidTargetBalances.size > 0"],
+        "effects": [
+          {
+            "line": 1581,
+            "action": "queryClient.setQueryData"
+          },
+          {
+            "line": 1619,
+            "action": "queryClient.setQueryData"
+          }
+        ]
+      },
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1618,
+        "context": "callback",
+        "conditions": ["prepaidTargetBalances.size > 0"],
+        "effects": [
+          {
+            "line": 1581,
+            "action": "queryClient.setQueryData"
+          },
+          {
+            "line": 1619,
+            "action": "queryClient.setQueryData"
+          }
+        ]
+      },
+      {
+        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
+        "line": 276,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 592,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 268,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "user.getUserDetail": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 782,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1128,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/lesson-management/useLessonCreateOptions.ts",
+        "line": 40,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "user.getUserPermissions": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 789,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "channel.getChannel": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 796,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "post.getPost": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 803,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/info/events/EventDetailPageClient.tsx",
+        "line": 41,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/info/events/EventFormPageClient.tsx",
+        "line": 77,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
+        "line": 108,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "line": 249,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
+        "line": 105,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 101,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardDetailPageClient.tsx",
+        "line": 77,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "department.getDepartmentDetail": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 810,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "classroom.getClassroomDetail": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 817,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "student.getStudents": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 825,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/classes/AdminClassroomsSection.tsx",
+        "line": 189,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/phone-book/useStudentContactSection.ts",
+        "line": 19,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
+        "line": 172,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassJournalWritePage.tsx",
+        "line": 203,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.getAdminPurchaseRequestDetail": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 832,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "user.createUser": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1094,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "user.updateUser": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1122,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
+        "line": 117,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "user.releaseUserDepartment": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1125,
+        "context": "callback",
+        "conditions": ["previousDepartmentId !== null && nextDepartmentId === null"],
+        "effects": []
+      }
+    ],
+    "user.deleteUser": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1166,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "user.addUserPermission": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1180,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "user.removeUserPermission": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1196,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "channel.createChannel": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1209,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "channel.updateChannel": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1220,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "channel.deleteChannel": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1234,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "post.createPost": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1248,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/info/events/EventFormPageClient.tsx",
+        "line": 135,
+        "context": "callback",
+        "conditions": [
+          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+        ],
+        "effects": []
+      },
+      {
+        "file": "components/info/events/EventFormPageClient.tsx",
+        "line": 164,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "line": 414,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/archiveDocumentUpload.ts",
+        "line": 43,
+        "context": "publishArchivePostWithNewFiles",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
+        "line": 135,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 272,
+        "context": "callback",
+        "conditions": [
+          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+        ],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 313,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "post.updatePost": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1271,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/info/events/EventFormPageClient.tsx",
+        "line": 134,
+        "context": "callback",
+        "conditions": [
+          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+        ],
+        "effects": []
+      },
+      {
+        "file": "components/info/events/EventFormPageClient.tsx",
+        "line": 158,
+        "context": "callback",
+        "conditions": ["isEditMode"],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
+        "line": 166,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 140,
+            "action": "setIsUploadingFiles"
+          }
+        ]
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "line": 402,
+        "context": "callback",
+        "conditions": ["isEditMode"],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/archiveDocumentUpload.ts",
+        "line": 44,
+        "context": "publishArchivePostWithNewFiles",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
+        "line": 124,
+        "context": "callback",
+        "conditions": ["typeof postId === \"number\""],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 268,
+        "context": "callback",
+        "conditions": [
+          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+        ],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 301,
+        "context": "callback",
+        "conditions": ["isEditMode"],
+        "effects": []
+      }
+    ],
+    "post.pinPost": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1281,
+        "context": "callback",
+        "conditions": ["postEdit.isPinned !== currentPinned"],
+        "effects": []
+      },
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1315,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
+        "line": 172,
+        "context": "callback",
+        "conditions": ["canPinPost && editIsPinned !== (visiblePost?.isPinned ?? false)"],
+        "effects": [
+          {
+            "line": 140,
+            "action": "setIsUploadingFiles"
+          }
+        ]
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "line": 408,
+        "context": "callback",
+        "conditions": [
+          "canPinPost && visibleIsPinned !== (postDetailQuery.data?.isPinned ?? false)",
+          "isEditMode"
+        ],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/archiveDocumentUpload.ts",
+        "line": 76,
+        "context": "publishArchivePostWithNewFiles",
+        "conditions": ["shouldUpdatePinned"],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 294,
+        "context": "callback",
+        "conditions": [
+          "canPinPost && visibleIsPinned !== (isEditMode ? initialPinned : false)",
+          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+        ],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 307,
+        "context": "callback",
+        "conditions": ["canPinPost && visibleIsPinned !== initialPinned", "isEditMode"],
+        "effects": []
+      }
+    ],
+    "post.deletePost": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1303,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/info/events/EventDetailPageClient.tsx",
+        "line": 59,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
+        "line": 85,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
+        "line": 173,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardDetailPageClient.tsx",
+        "line": 50,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "department.createDepartment": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1329,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "department.updateDepartment": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1339,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "department.deleteDepartment": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1353,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "classroom.createClassroom": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1401,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "classroom.updateClassroom": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1411,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "classroom.deleteClassroom": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1425,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "student.createStudent": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1439,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "student.updateStudent": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1487,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.createPurchaseRequest": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1504,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
+        "line": 332,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 409,
+            "action": "catch"
+          },
+          {
+            "line": 414,
+            "action": "catch"
+          }
+        ]
+      },
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 274,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.approveAdminPurchaseRequest": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1531,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.rejectAdminPurchaseRequest": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1545,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "vendor.chargeVendor": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1571,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 1581,
+            "action": "queryClient.setQueryData"
+          }
+        ]
+      },
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1608,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.confirmPurchase": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1594,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 1581,
+            "action": "queryClient.setQueryData"
+          },
+          {
+            "line": 1619,
+            "action": "queryClient.setQueryData"
+          }
+        ]
+      }
+    ],
+    "request.deleteAdminPurchaseRequest": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1637,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "vendor.createVendor": [
+      {
+        "file": "components/admin/AdminDashboardPage.tsx",
+        "line": 1646,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "auth.login": [
+      {
+        "file": "components/admin/AdminLoginPage.tsx",
+        "line": 60,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 56,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 57,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 71,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 75,
+            "action": "router.replace"
+          },
+          {
+            "line": 76,
+            "action": "catch"
+          },
+          {
+            "line": 78,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 80,
+            "action": "setIsSubmitting"
+          }
+        ]
+      },
+      {
+        "file": "components/auth/LoginForm.tsx",
+        "line": 61,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 57,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 58,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 65,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 66,
+            "action": "router.replace"
+          },
+          {
+            "line": 67,
+            "action": "catch"
+          },
+          {
+            "line": 68,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 70,
+            "action": "setIsSubmitting"
+          }
+        ]
+      },
+      {
+        "file": "components/home/LoginCard.tsx",
+        "line": 56,
+        "context": "handleLogin",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 52,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 53,
+            "action": "setErrorMessage"
+          },
+          {
+            "line": 60,
+            "action": "setForm"
+          },
+          {
+            "line": 61,
+            "action": "catch"
+          },
+          {
+            "line": 62,
+            "action": "setErrorMessage"
+          },
+          {
+            "line": 64,
+            "action": "setIsSubmitting"
+          }
+        ]
+      },
+      {
+        "file": "pwa/components/MobileLoginPage.tsx",
+        "line": 45,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 41,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 42,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 49,
+            "action": "router.replace"
+          },
+          {
+            "line": 50,
+            "action": "catch"
+          },
+          {
+            "line": 51,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 53,
+            "action": "setIsSubmitting"
+          }
+        ]
+      }
+    ],
+    "user.getCurrentUser": [
+      {
+        "file": "components/admin/AdminLoginPage.tsx",
+        "line": 65,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 56,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 57,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 71,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 75,
+            "action": "router.replace"
+          },
+          {
+            "line": 76,
+            "action": "catch"
+          },
+          {
+            "line": 78,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 80,
+            "action": "setIsSubmitting"
+          }
+        ]
+      },
+      {
+        "file": "hooks/useAuthSession.ts",
+        "line": 49,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 39,
+            "action": "setState"
+          },
+          {
+            "line": 43,
+            "action": "setState"
+          },
+          {
+            "line": 50,
+            "action": "setState"
+          },
+          {
+            "line": 51,
+            "action": "catch"
+          },
+          {
+            "line": 52,
+            "action": "setState"
+          }
+        ]
+      }
+    ],
+    "lessonExchange.approveLessonExchangeRequest": [
+      {
+        "file": "components/admin/lesson-exchange/useAdminLessonExchangeRequests.ts",
+        "line": 88,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lessonExchange.rejectLessonExchangeRequest": [
+      {
+        "file": "components/admin/lesson-exchange/useAdminLessonExchangeRequests.ts",
+        "line": 103,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lesson.getLessonDetail": [
+      {
+        "file": "components/admin/lesson-management/AdminLessonDetailPanel.tsx",
+        "line": 52,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "subject.getSubjects": [
+      {
+        "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
+        "line": 365,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/lesson-management/useLessonCreateOptions.ts",
+        "line": 53,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/admin/subjects/AdminSubjectsListDetailBlock.tsx",
+        "line": 40,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
+        "line": 331,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileWeeklySchedulePage.tsx",
+        "line": 340,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "subject.deleteSubject": [
+      {
+        "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
+        "line": 449,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 450,
+            "action": "catch"
+          },
+          {
+            "line": 451,
+            "action": "failedSubjectIds.push"
+          }
+        ]
+      },
+      {
+        "file": "components/admin/subjects/detail/useAdminSubjectDetail.ts",
+        "line": 167,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "subject.createSubject": [
+      {
+        "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
+        "line": 542,
+        "context": "callback",
+        "conditions": ["subjectId == null"],
+        "effects": [
+          {
+            "line": 559,
+            "action": "catch"
+          },
+          {
+            "line": 569,
+            "action": "savedPeriods.push"
+          }
+        ]
+      }
+    ],
+    "subject.updateSubject": [
+      {
+        "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
+        "line": 551,
+        "context": "callback",
+        "conditions": ["steps.includes(\"name\")", "subjectId == null"],
+        "effects": [
+          {
+            "line": 559,
+            "action": "catch"
+          },
+          {
+            "line": 569,
+            "action": "savedPeriods.push"
+          }
+        ]
+      },
+      {
+        "file": "components/admin/subjects/detail/useAdminSubjectDetail.ts",
+        "line": 133,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "subject.updateSubjectSchedule": [
+      {
+        "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
+        "line": 553,
+        "context": "callback",
+        "conditions": ["steps.includes(\"schedule\")", "subjectId == null"],
+        "effects": [
+          {
+            "line": 559,
+            "action": "catch"
+          },
+          {
+            "line": 569,
+            "action": "savedPeriods.push"
+          }
+        ]
+      },
+      {
+        "file": "components/admin/subjects/detail/useAdminSubjectDetail.ts",
+        "line": 150,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "subject.assignSubjectTeacher": [
+      {
+        "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
+        "line": 556,
+        "context": "callback",
+        "conditions": ["steps.includes(\"teacher\")", "subjectId == null"],
+        "effects": [
+          {
+            "line": 559,
+            "action": "catch"
+          },
+          {
+            "line": 569,
+            "action": "savedPeriods.push"
+          }
+        ]
+      },
+      {
+        "file": "components/admin/subject-teachers/useAdminSubjectTeacherAssign.ts",
+        "line": 72,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "subject.copySubjects": [
+      {
+        "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
+        "line": 652,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lesson.deleteLesson": [
+      {
+        "file": "components/admin/lesson-management/useLessonDelete.ts",
+        "line": 16,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "file.uploadPostImage": [
+      {
+        "file": "components/admin/posts/ToastEditorField.tsx",
+        "line": 88,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "teacherApplication.getTeacherApplication": [
+      {
+        "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
+        "line": 86,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "teacherApplication.approveTeacherApplication": [
+      {
+        "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
+        "line": 112,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "teacherApplication.rejectTeacherApplication": [
+      {
+        "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
+        "line": 140,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "teacherApplication.createTeacherApplication": [
+      {
+        "file": "components/apply/TeacherApplyFormPage.tsx",
+        "line": 127,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "teacherApplication.cancelTeacherApplication": [
+      {
+        "file": "components/apply/TeacherApplyStatusPage.tsx",
+        "line": 43,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "auth.confirmEmailVerification": [
+      {
+        "file": "components/auth/EmailVerificationForm.tsx",
+        "line": 100,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 103,
+            "action": "router.replace"
+          },
+          {
+            "line": 106,
+            "action": "router.replace"
+          },
+          {
+            "line": 109,
+            "action": "setIsSubmitting"
+          }
+        ]
+      }
+    ],
+    "auth.resendEmailVerification": [
+      {
+        "file": "components/auth/EmailVerificationForm.tsx",
+        "line": 123,
+        "context": "handleResend",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 124,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 125,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 127,
+            "action": "catch"
+          },
+          {
+            "line": 128,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 129,
+            "action": "setStatusMessage"
+          }
+        ]
+      }
+    ],
+    "auth.connectLocalAccount": [
+      {
+        "file": "components/auth/GoogleCallbackPage.tsx",
+        "line": 83,
+        "context": "handleCallback",
+        "conditions": ["intent === \"connect\" && hasStoredToken()"],
+        "effects": [
+          {
+            "line": 48,
+            "action": "setHasError"
+          },
+          {
+            "line": 49,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 55,
+            "action": "setHasError"
+          },
+          {
+            "line": 56,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 63,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 64,
+            "action": "setPendingConnect"
+          },
+          {
+            "line": 74,
+            "action": "router.replace"
+          },
+          {
+            "line": 84,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 86,
+            "action": "router.replace"
+          },
+          {
+            "line": 91,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 93,
+            "action": "router.replace"
+          },
+          {
+            "line": 94,
+            "action": "catch"
+          },
+          {
+            "line": 95,
+            "action": "setHasError"
+          },
+          {
+            "line": 96,
+            "action": "setStatusMessage"
+          }
+        ]
+      }
+    ],
+    "auth.googleLogin": [
+      {
+        "file": "components/auth/GoogleCallbackPage.tsx",
+        "line": 90,
+        "context": "handleCallback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 48,
+            "action": "setHasError"
+          },
+          {
+            "line": 49,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 55,
+            "action": "setHasError"
+          },
+          {
+            "line": 56,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 63,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 64,
+            "action": "setPendingConnect"
+          },
+          {
+            "line": 74,
+            "action": "router.replace"
+          },
+          {
+            "line": 84,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 86,
+            "action": "router.replace"
+          },
+          {
+            "line": 91,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 93,
+            "action": "router.replace"
+          },
+          {
+            "line": 94,
+            "action": "catch"
+          },
+          {
+            "line": 95,
+            "action": "setHasError"
+          },
+          {
+            "line": 96,
+            "action": "setStatusMessage"
+          }
+        ]
+      }
+    ],
+    "auth.connectGoogleToLocalAccount": [
+      {
+        "file": "components/auth/GoogleCallbackPage.tsx",
+        "line": 109,
+        "context": "handleConfirmConnect",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 107,
+            "action": "setIsConnecting"
+          },
+          {
+            "line": 111,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 112,
+            "action": "setPendingConnect"
+          },
+          {
+            "line": 113,
+            "action": "router.replace"
+          },
+          {
+            "line": 114,
+            "action": "catch"
+          },
+          {
+            "line": 115,
+            "action": "setHasError"
+          },
+          {
+            "line": 116,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 117,
+            "action": "setPendingConnect"
+          },
+          {
+            "line": 120,
+            "action": "setIsConnecting"
+          }
+        ]
+      }
+    ],
+    "auth.googleSignup": [
+      {
+        "file": "components/auth/GoogleSignupForm.tsx",
+        "line": 67,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 55,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 63,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 64,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 75,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 76,
+            "action": "router.replace"
+          },
+          {
+            "line": 77,
+            "action": "catch"
+          },
+          {
+            "line": 78,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 80,
+            "action": "setIsSubmitting"
+          }
+        ]
+      }
+    ],
+    "user.updateCurrentUser": [
+      {
+        "file": "components/auth/MyPage.tsx",
+        "line": 127,
+        "context": "saveProfile",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 124,
+            "action": "setIsSaving"
+          },
+          {
+            "line": 129,
+            "action": "setIsEditing"
+          },
+          {
+            "line": 131,
+            "action": "catch"
+          },
+          {
+            "line": 134,
+            "action": "setIsSaving"
+          }
+        ]
+      },
+      {
+        "file": "pwa/components/MobileMyPage.tsx",
+        "line": 120,
+        "context": "saveProfile",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 117,
+            "action": "setIsSaving"
+          },
+          {
+            "line": 122,
+            "action": "setIsEditing"
+          },
+          {
+            "line": 124,
+            "action": "catch"
+          },
+          {
+            "line": 127,
+            "action": "setIsSaving"
+          }
+        ]
+      }
+    ],
+    "auth.confirmPasswordReset": [
+      {
+        "file": "components/auth/PasswordResetForm.tsx",
+        "line": 80,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 69,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 70,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 75,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 76,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 77,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 85,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 86,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 87,
+            "action": "setTimeout"
+          },
+          {
+            "line": 87,
+            "action": "router.replace"
+          },
+          {
+            "line": 88,
+            "action": "catch"
+          },
+          {
+            "line": 89,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 90,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 92,
+            "action": "setIsSubmitting"
+          }
+        ]
+      }
+    ],
+    "auth.requestPasswordReset": [
+      {
+        "file": "components/auth/PasswordResetRequestForm.tsx",
+        "line": 45,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 40,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 41,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 42,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 46,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 47,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 48,
+            "action": "catch"
+          },
+          {
+            "line": 49,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 50,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 52,
+            "action": "setIsSubmitting"
+          }
+        ]
+      }
+    ],
+    "auth.signup": [
+      {
+        "file": "components/auth/RegisterForm.tsx",
+        "line": 77,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 67,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 72,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 73,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 84,
+            "action": "setPendingEmailVerificationEmail"
+          },
+          {
+            "line": 85,
+            "action": "router.replace"
+          },
+          {
+            "line": 86,
+            "action": "catch"
+          },
+          {
+            "line": 87,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 89,
+            "action": "setIsSubmitting"
+          }
+        ]
+      },
+      {
+        "file": "pwa/components/MobileRegisterPage.tsx",
+        "line": 95,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 85,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 90,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 91,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 102,
+            "action": "setPendingEmailVerificationEmail"
+          },
+          {
+            "line": 103,
+            "action": "router.replace"
+          },
+          {
+            "line": 104,
+            "action": "catch"
+          },
+          {
+            "line": 105,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 107,
+            "action": "setIsSubmitting"
+          }
+        ]
+      }
+    ],
+    "file.getAttachmentDownloadUrl": [
+      {
+        "file": "components/common/AttachmentField.tsx",
+        "line": 126,
+        "context": "handleDownload",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 124,
+            "action": "setDownloadingId"
+          },
+          {
+            "line": 140,
+            "action": "catch"
+          },
+          {
+            "line": 143,
+            "action": "setDownloadingId"
+          }
+        ]
+      }
+    ],
+    "meetingRecord.getMeetingRecords": [
+      {
+        "file": "components/home/MeetingRecordsCard.tsx",
+        "line": 22,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/meeting-records/MeetingRecordsPage.tsx",
+        "line": 54,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "post.getPublicPosts": [
+      {
+        "file": "components/home/NoticeCard.tsx",
+        "line": 28,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardListPageClient.tsx",
+        "line": 242,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "event.getAllEvents": [
+      {
+        "file": "components/home/WeeklySchedulePanel.tsx",
+        "line": 25,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/calendar/StaffCalendarPage.tsx",
+        "line": 512,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
+        "line": 95,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "siteContent.updateClassInfo": [
+      {
+        "file": "components/info/classes/ClassesPage.tsx",
+        "line": 140,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "siteContent.deleteClassInfo": [
+      {
+        "file": "components/info/classes/ClassesPage.tsx",
+        "line": 145,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "siteContent.updateDepartmentInfo": [
+      {
+        "file": "components/info/departments/DepartmentsPage.tsx",
+        "line": 117,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "siteContent.deleteDepartmentInfo": [
+      {
+        "file": "components/info/departments/DepartmentsPage.tsx",
+        "line": 122,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "post.attachPostAttachment": [
+      {
+        "file": "components/info/events/EventFormPageClient.tsx",
+        "line": 142,
+        "context": "callback",
+        "conditions": [
+          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+        ],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/archiveDocumentUpload.ts",
+        "line": 54,
+        "context": "publishArchivePostWithNewFiles",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 279,
+        "context": "callback",
+        "conditions": [
+          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+        ],
+        "effects": []
+      }
+    ],
+    "post.detachPostAttachment": [
+      {
+        "file": "components/info/events/EventFormPageClient.tsx",
+        "line": 151,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/archiveDocumentUpload.ts",
+        "line": 67,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 288,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "post.publishPost": [
+      {
+        "file": "components/info/events/EventFormPageClient.tsx",
+        "line": 154,
+        "context": "callback",
+        "conditions": [
+          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+        ],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/archiveDocumentUpload.ts",
+        "line": 70,
+        "context": "publishArchivePostWithNewFiles",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 291,
+        "context": "callback",
+        "conditions": [
+          "needsDraftForAttachmentChanges({\r\n        newFileCount: selectedFiles.length,\r\n        removedFileIds: removedAttachmentIds,\r\n      })"
+        ],
+        "effects": []
+      }
+    ],
+    "siteContent.updateHistory": [
+      {
+        "file": "components/info/history/HistoryPage.tsx",
+        "line": 176,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "siteContent.deleteHistory": [
+      {
+        "file": "components/info/history/HistoryPage.tsx",
+        "line": 181,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "file.uploadSiteContentImage": [
+      {
+        "file": "components/info/history/HistoryPage.tsx",
+        "line": 223,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "department.getDepartments": [
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "line": 242,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
+        "line": 117,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardCreatePageClient.tsx",
+        "line": 96,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/board/BoardListPageClient.tsx",
+        "line": 164,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
+        "line": 271,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 604,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "meetingRecord.createAbsenceReport": [
+      {
+        "file": "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
+        "line": 68,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "meetingRecord.updateAbsenceReport": [
+      {
+        "file": "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
+        "line": 87,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "meetingRecord.deleteAbsenceReport": [
+      {
+        "file": "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
+        "line": 107,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "meetingRecord.getMeetingRecord": [
+      {
+        "file": "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx",
+        "line": 51,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "meetingRecord.deleteMeetingRecord": [
+      {
+        "file": "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx",
+        "line": 56,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "meetingRecord.updateMeetingRecord": [
+      {
+        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
+        "line": 135,
+        "context": "callback",
+        "conditions": ["mode === \"edit\" && initialRecord?.id"],
+        "effects": []
+      },
+      {
+        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
+        "line": 152,
+        "context": "callback",
+        "conditions": [
+          "values.status === \"AFTER_MEETING\" && created.id",
+          "mode === \"edit\" && initialRecord?.id"
+        ],
+        "effects": []
+      }
+    ],
+    "meetingRecord.createMeetingRecord": [
+      {
+        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
+        "line": 146,
+        "context": "callback",
+        "conditions": ["mode === \"edit\" && initialRecord?.id"],
+        "effects": []
+      }
+    ],
+    "meetingRecord.attachMeetingRecordFile": [
+      {
+        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
+        "line": 170,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "meetingRecord.deleteMeetingRecordAttachment": [
+      {
+        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
+        "line": 241,
+        "context": "handleRemoveExistingAttachment",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 242,
+            "action": "setAttachments"
+          }
+        ]
+      }
+    ],
+    "post.getChannelPosts": [
+      {
+        "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
+        "line": 92,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "comment.getComments": [
+      {
+        "file": "components/staff/board/BoardCommentSection.tsx",
+        "line": 39,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "comment.createComment": [
+      {
+        "file": "components/staff/board/BoardCommentSection.tsx",
+        "line": 50,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "comment.updateComment": [
+      {
+        "file": "components/staff/board/BoardCommentSection.tsx",
+        "line": 67,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "comment.deleteComment": [
+      {
+        "file": "components/staff/board/BoardCommentSection.tsx",
+        "line": 79,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "post.getPublicPost": [
+      {
+        "file": "components/staff/board/BoardDetailPageClient.tsx",
+        "line": 76,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "event.createEvent": [
+      {
+        "file": "components/staff/calendar/StaffCalendarPage.tsx",
+        "line": 547,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "event.updateEvent": [
+      {
+        "file": "components/staff/calendar/StaffCalendarPage.tsx",
+        "line": 574,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "event.deleteEvent": [
+      {
+        "file": "components/staff/calendar/StaffCalendarPage.tsx",
+        "line": 595,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lesson.getMyLessons": [
+      {
+        "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
+        "line": 133,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassJournalWritePage.tsx",
+        "line": 168,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
+        "line": 81,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
+        "line": 88,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "dailySchedule.getDailyScheduleDetailIfExists": [
+      {
+        "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
+        "line": 189,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassJournalWritePage.tsx",
+        "line": 220,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
+        "line": 121,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "dailySchedule.createJournal": [
+      {
+        "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
+        "line": 205,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassJournalWritePage.tsx",
+        "line": 263,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "dailySchedule.updateStudentAttendances": [
+      {
+        "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
+        "line": 209,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/class-management/class-journal/ClassJournalDetailPageClient.tsx",
+        "line": 137,
+        "context": "callback",
+        "conditions": ["attendances.length > 0"],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassJournalWritePage.tsx",
+        "line": 266,
+        "context": "callback",
+        "conditions": ["typeof schedule.dailyScheduleId === \"number\" && attendances.length > 0"],
+        "effects": []
+      }
+    ],
+    "dailySchedule.getDailySchedule": [
+      {
+        "file": "components/staff/class-management/class-journal/ClassJournalDetailPageClient.tsx",
+        "line": 108,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassJournalListPage.tsx",
+        "line": 98,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "dailySchedule.deleteJournal": [
+      {
+        "file": "components/staff/class-management/class-journal/ClassJournalDetailPageClient.tsx",
+        "line": 114,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "dailySchedule.updateJournal": [
+      {
+        "file": "components/staff/class-management/class-journal/ClassJournalDetailPageClient.tsx",
+        "line": 130,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassJournalWritePage.tsx",
+        "line": 262,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "dailySchedule.getDailySchedules": [
+      {
+        "file": "components/staff/class-management/class-journal/ClassJournalListPageClient.tsx",
+        "line": 60,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileClassJournalListPage.tsx",
+        "line": 75,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "lesson.getLessons": [
+      {
+        "file": "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
+        "line": 337,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobileWeeklySchedulePage.tsx",
+        "line": 347,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.savePurchaseRequestProposal": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
+        "line": 339,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 409,
+            "action": "catch"
+          },
+          {
+            "line": 414,
+            "action": "catch"
+          }
+        ]
+      }
+    ],
+    "file.uploadPurchaseItemImage": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
+        "line": 399,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 409,
+            "action": "catch"
+          },
+          {
+            "line": 414,
+            "action": "catch"
+          }
+        ]
+      },
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 727,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 903,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 310,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.attachPurchaseRequestProposalReceipt": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
+        "line": 404,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 409,
+            "action": "catch"
+          },
+          {
+            "line": 414,
+            "action": "catch"
+          }
+        ]
+      }
+    ],
+    "request.deletePurchaseRequest": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
+        "line": 413,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 409,
+            "action": "catch"
+          },
+          {
+            "line": 414,
+            "action": "catch"
+          }
+        ]
+      },
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 609,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.getPurchaseRequestDetail": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 587,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 254,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.updateAdminPurchaseRequest": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 705,
+        "context": "callback",
+        "conditions": [
+          "isAdmin &&\r\n        request.status === \"PENDING\" &&\r\n        editAffiliationValue !== requestAffiliationValue &&\r\n        selectedAffiliation"
+        ],
+        "effects": []
+      }
+    ],
+    "request.generateAdminPurchaseRequestProposalDocument": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 773,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.generatePurchaseRequestProposalDocument": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 774,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.generateAdminPurchaseRequestResolutionDocument": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 776,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.generatePurchaseRequestResolutionDocument": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 777,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.updateAdminPurchaseItemReceipts": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 945,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.updatePurchaseItemReceipts": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 946,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 330,
+        "context": "callback",
+        "conditions": ["activeDetail.status === \"PURCHASED\""],
+        "effects": []
+      }
+    ],
+    "request.reportPurchase": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 947,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 333,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "request.getPurchaseRequests": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestListPage.tsx",
+        "line": 130,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 208,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 243,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "auth.logout": [
+      {
+        "file": "hooks/useAuthSession.ts",
+        "line": 66,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 61,
+            "action": "setState"
+          },
+          {
+            "line": 67,
+            "action": "catch"
+          },
+          {
+            "line": 70,
+            "action": "setState"
+          }
+        ]
+      }
+    ],
+    "dailySchedule.checkOutTeacherAttendance": [
+      {
+        "file": "pwa/components/MobileClassJournalWritePage.tsx",
+        "line": 273,
+        "context": "callback",
+        "conditions": [
+          "typeof schedule.dailyScheduleId === \"number\" && !hasExistingJournal && !hasCheckedOut"
+        ],
+        "effects": []
+      },
+      {
+        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
+        "line": 198,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "push.getAdminPushConfig": [
+      {
+        "file": "pwa/lib/pushNotifications.ts",
+        "line": 70,
+        "context": "syncPushSubscription",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "push.subscribePush": [
+      {
+        "file": "pwa/lib/pushNotifications.ts",
+        "line": 102,
+        "context": "syncPushSubscription",
+        "conditions": ["previousToken !== token"],
+        "effects": []
+      }
+    ],
+    "dailySchedule.updateTeacherAttendance": [
+      {
+        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
+        "line": 165,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ]
+  }
+}
