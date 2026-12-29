@@ -1019,6 +1019,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T20:08:15.245Z"
+        },
+        {
+          "id": "883fdad6282351796e3405a0982763245fac65be",
+          "commit": "883fdad6282351796e3405a0982763245fac65be",
+          "date": "2026-12-29T19:59:15Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/883fdad6282351796e3405a0982763245fac65be.json",
+          "pr": 284,
+          "title": "[P0-06-motion] 관리자 브라우저의 동작 줄이기 설정 확인",
+          "originalTitle": "[P0-06-motion] 관리자 브라우저의 동작 줄이기 설정 확인",
+          "runId": "52602017885",
+          "measuredAt": "2026-12-29T20:06:55.678Z",
+          "parent": "02ecde796463b1496ef9c9dbb64b5e668b5d364f",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T20:10:12.148Z"
         }
       ],
       "status": "active",
@@ -1066,14 +1093,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "883fdad6282351796e3405a0982763245fac65be",
-      "pr": 284,
-      "date": "2026-12-29T19:59:15Z",
-      "status": "pending",
-      "runId": "52602017885"
     },
     {
       "branch": "migration/fsd",
