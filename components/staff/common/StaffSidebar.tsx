@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styled from "styled-components";
 import { useAuthSession } from "@/hooks/useAuthSession";
+import { canAccessAdmin } from "@fsd/entities/organization/user";
 import { colors, layout, typography } from "@/styles/tokens";
 
 const staffSections = [
@@ -80,8 +81,7 @@ type StaffSidebarProps = {
 export default function StaffSidebar({ mode = "accordion" }: StaffSidebarProps) {
   const pathname = usePathname();
   const { status, user } = useAuthSession();
-  const hasAdminAccess =
-    status === "authenticated" && (user?.role === "ADMIN" || user?.role === "MANAGER");
+  const hasAdminAccess = canAccessAdmin(status, user?.role);
   const visibleSections = hasAdminAccess ? [...staffSections, adminSection] : staffSections;
   const [openSections, setOpenSections] = useState<Record<string, boolean>>(() =>
     getOpenSectionsForPath(pathname, staffSections),

@@ -10,12 +10,8 @@ import {
 } from "@/api/client/tokenStorage";
 import { getCurrentUser } from "@/api/user/user.api";
 import type { UserResponseDto } from "@/api/user/user.dto";
-
-export type AuthSessionStatus =
-  | "loading"
-  | "authenticated"
-  | "unauthenticated"
-  | "error";
+import type { AuthSessionStatus } from "@fsd/entities/organization/user";
+export type { AuthSessionStatus } from "@fsd/entities/organization/user";
 
 type AuthSessionState = {
   status: AuthSessionStatus;
@@ -93,4 +89,3 @@ export function useAuthSession() {
     signOut,
   };
 }
-

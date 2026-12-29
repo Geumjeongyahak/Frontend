@@ -6097,28 +6097,28 @@
     "user.getCurrentUser": [
       {
         "file": "hooks/useAuthSession.ts",
-        "line": 49,
+        "line": 45,
         "context": "callback",
         "conditions": [],
         "effects": [
+          {
+            "line": 35,
+            "action": "setState"
+          },
           {
             "line": 39,
             "action": "setState"
           },
           {
-            "line": 43,
+            "line": 46,
             "action": "setState"
           },
           {
-            "line": 50,
-            "action": "setState"
-          },
-          {
-            "line": 51,
+            "line": 47,
             "action": "catch"
           },
           {
-            "line": 52,
+            "line": 48,
             "action": "setState"
           }
         ]
@@ -6127,20 +6127,20 @@
     "auth.logout": [
       {
         "file": "hooks/useAuthSession.ts",
-        "line": 66,
+        "line": 62,
         "context": "callback",
         "conditions": [],
         "effects": [
           {
-            "line": 61,
+            "line": 57,
             "action": "setState"
           },
           {
-            "line": 67,
+            "line": 63,
             "action": "catch"
           },
           {
-            "line": 70,
+            "line": 66,
             "action": "setState"
           }
         ]
