@@ -316,6 +316,33 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-29T18:38:04.778Z"
+        },
+        {
+          "id": "d39fb9ba3b34267d09e2d67f37ed0977c760112a",
+          "commit": "d39fb9ba3b34267d09e2d67f37ed0977c760112a",
+          "date": "2026-12-29T18:28:16Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/d39fb9ba3b34267d09e2d67f37ed0977c760112a.json",
+          "pr": 253,
+          "title": "[P0-04-api] 35개 업무의 API와 상태 전이 근거 추적",
+          "originalTitle": "[P0-04-api] 35개 업무의 API와 상태 전이 근거 추적",
+          "runId": "52585886193",
+          "measuredAt": "2026-12-29T18:36:05.452Z",
+          "parent": "88fa481baa4874e2fdf6c8f1813039f209afdccb",
+          "changes": {
+            "added": 5,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 0,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-29T18:39:40.473Z"
         }
       ],
       "status": "active",
@@ -323,16 +350,7 @@
     }
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
-  "gaps": [
-    {
-      "branch": "migration/fsd",
-      "commit": "d39fb9ba3b34267d09e2d67f37ed0977c760112a",
-      "pr": 253,
-      "date": "2026-12-29T18:28:16Z",
-      "status": "pending",
-      "runId": "52585886193"
-    }
-  ],
+  "gaps": [],
   "repository": {
     "id": "1098216744",
     "name": "Geumjeongyahak/Frontend"
