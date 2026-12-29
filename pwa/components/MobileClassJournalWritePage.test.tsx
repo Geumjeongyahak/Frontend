@@ -53,6 +53,7 @@ let client: QueryClient;
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.clearAllMocks();
+  mocks.updateStudentAttendances.mockReset();
   const date = getKstTodayIsoDate();
   vi.mocked(getMyLessons).mockResolvedValue([
     { lessonId: 11, classroomId: 3, classroomName: "장미반", date, period: 1 },
@@ -85,7 +86,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function renderPage() {
+async function renderPage(existingNote = "") {
   await act(async () => {
     root.render(
       <QueryClientProvider client={client}>
@@ -93,11 +94,16 @@ async function renderPage() {
       </QueryClientProvider>,
     );
   });
-  await vi.waitFor(() => {
-    expect(container.querySelector<HTMLTextAreaElement>("#mobile-journal-lesson-1")?.disabled).toBe(
-      false,
-    );
-    expect(container.textContent).toContain("학생");
+  // A loaded textarea can precede the effects that initialize notes and attendance.
+  await vi.waitFor(async () => {
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    const field = container.querySelector<HTMLTextAreaElement>("#mobile-journal-lesson-1");
+    expect(field?.value).toBe(existingNote);
+    expect(field?.disabled).toBe(Boolean(existingNote));
+    expect(container.querySelector('select[aria-label="학생 출석 상태"]')).not.toBeNull();
+    expect(client.isFetching()).toBe(0);
   });
 }
 
@@ -115,7 +121,10 @@ async function clickAction(label: string) {
     .reverse()
     .find((item) => item.textContent?.trim() === label);
   expect(button).toBeDefined();
-  await act(async () => button!.click());
+  await act(async () => {
+    button!.click();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
 }
 
 describe("JOURNAL-PARTIAL-001 / ATTENDANCE-CHECKOUT-001", () => {
@@ -159,18 +168,7 @@ describe("JOURNAL-PARTIAL-001 / ATTENDANCE-CHECKOUT-001", () => {
       lessons: [{ lessonId: 11, period: 1, note: "기존 내용" }],
       studentAttendances: [],
     });
-    await act(async () => {
-      root.render(
-        <QueryClientProvider client={client}>
-          <MobileClassJournalWritePage />
-        </QueryClientProvider>,
-      );
-    });
-    await vi.waitFor(() =>
-      expect(container.querySelector<HTMLTextAreaElement>("#mobile-journal-lesson-1")?.value).toBe(
-        "기존 내용",
-      ),
-    );
+    await renderPage("기존 내용");
     await clickAction("수정");
     await enterNote("수정 내용");
     await clickAction("제출");
