@@ -1,6 +1,8 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Node CommonJS entry point. */
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { validate } = require("./check-map.cjs");
+/* eslint-enable @typescript-eslint/no-require-imports */
 const matrix = { baseline: "base", businesses: [{ id: "A01" }] };
 function check(fields) {
   const item = {

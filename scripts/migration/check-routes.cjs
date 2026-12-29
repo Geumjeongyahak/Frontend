@@ -1,5 +1,7 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Node CommonJS entry point. */
 const fs = require("node:fs");
 const path = require("node:path");
+/* eslint-enable @typescript-eslint/no-require-imports */
 
 const expectedBusinesses = [
   ...Object.entries({ A: 9, B: 8, C: 5, D: 7, E: 4, F: 2 }).flatMap(([letter, count]) =>

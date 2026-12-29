@@ -1,8 +1,10 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Node CommonJS entry point. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { generate, validateMaps, expectedIds } = require("./check-apis.cjs");
+/* eslint-enable @typescript-eslint/no-require-imports */
 
 const root = process.cwd();
 const expected = generate(root);
