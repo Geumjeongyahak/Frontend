@@ -1613,6 +1613,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-29T22:13:07.664Z"
+        },
+        {
+          "id": "f4f14e318e70f544efca74ee6c7d78c936de9b64",
+          "commit": "f4f14e318e70f544efca74ee6c7d78c936de9b64",
+          "date": "2026-12-29T22:03:06Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/f4f14e318e70f544efca74ee6c7d78c936de9b64.json",
+          "pr": 307,
+          "title": "[P2-01] App 공통 제공자와 신규 경로 연결",
+          "originalTitle": "[P2-01] App 공통 제공자와 신규 경로 연결",
+          "runId": "52623412703",
+          "measuredAt": "2026-12-29T22:11:07.873Z",
+          "parent": "1692d3e33fdc94d56300acc99306162a1c3aadd0",
+          "changes": {
+            "added": 3,
+            "modified": 4,
+            "deleted": 0,
+            "renamed": 2,
+            "total": 9,
+            "measured": 4,
+            "prTotal": 9
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 9,
+          "metadataCheckedAt": "2026-12-29T22:14:58.502Z"
         }
       ],
       "status": "active",
@@ -1660,14 +1687,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "f4f14e318e70f544efca74ee6c7d78c936de9b64",
-      "pr": 307,
-      "date": "2026-12-29T22:03:06Z",
-      "status": "pending",
-      "runId": "52623412703"
     },
     {
       "branch": "migration/fsd",
