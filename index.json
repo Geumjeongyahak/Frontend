@@ -802,6 +802,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T19:28:44.815Z"
+        },
+        {
+          "id": "e43d283313baaf69212df105af95db2e15898de4",
+          "commit": "e43d283313baaf69212df105af95db2e15898de4",
+          "date": "2026-12-29T19:18:36Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/e43d283313baaf69212df105af95db2e15898de4.json",
+          "pr": 271,
+          "title": "[P0-05-copy-limit] 브라우저에서 시간표 복사 200개와 201개 요청 경계 검증",
+          "originalTitle": "[P0-05-copy-limit] 브라우저에서 시간표 복사 200개와 201개 요청 경계 검증",
+          "runId": "52594889147",
+          "measuredAt": "2026-12-29T19:26:48.061Z",
+          "parent": "3636102fb93f3a5a3853bea09b9f7aeef53c14fe",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T19:30:23.513Z"
         }
       ],
       "status": "active",
@@ -810,14 +837,6 @@
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
   "gaps": [
-    {
-      "branch": "migration/fsd",
-      "commit": "e43d283313baaf69212df105af95db2e15898de4",
-      "pr": 271,
-      "date": "2026-12-29T19:18:36Z",
-      "status": "pending",
-      "runId": "52594889147"
-    },
     {
       "branch": "migration/fsd",
       "commit": "58f62e34234ef00ea61399a23d4488c5bcc8b903",
