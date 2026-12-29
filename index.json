@@ -1262,6 +1262,33 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-29T20:29:39.238Z"
+        },
+        {
+          "id": "85d6c8480e69de8ab1975ad0c0ae61f0d6e4b92d",
+          "commit": "85d6c8480e69de8ab1975ad0c0ae61f0d6e4b92d",
+          "date": "2026-12-29T20:30:27Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/85d6c8480e69de8ab1975ad0c0ae61f0d6e4b92d.json",
+          "pr": 293,
+          "title": "[P0-07-final] 이관 전 기준과 Phase 1 진입 조건 기록",
+          "originalTitle": "[P0-07-final] 이관 전 기준과 Phase 1 진입 조건 기록",
+          "runId": "52607573547",
+          "measuredAt": "2026-12-29T20:37:19.368Z",
+          "parent": "6bee9d9f53c3454088f784ad70fde2ef65a5f880",
+          "changes": {
+            "added": 3,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 0,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-29T20:40:36.744Z"
         }
       ],
       "status": "active",
