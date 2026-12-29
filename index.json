@@ -1559,6 +1559,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-29T22:08:43.706Z"
+        },
+        {
+          "id": "0ad75731e31db1e5a07ef9780710ed9aef58c9ff",
+          "commit": "0ad75731e31db1e5a07ef9780710ed9aef58c9ff",
+          "date": "2026-12-29T21:59:26Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/0ad75731e31db1e5a07ef9780710ed9aef58c9ff.json",
+          "pr": 304,
+          "title": "[P2-04] FSD 공개 경로의 API 호출 지도 추적",
+          "originalTitle": "[P2-04] FSD 공개 경로의 API 호출 지도 추적",
+          "runId": "52622781293",
+          "measuredAt": "2026-12-29T22:06:54.465Z",
+          "parent": "a2b3cf9daf6f536c5b1c2e2dace39837a0bf14ce",
+          "changes": {
+            "added": 1,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-29T22:09:48.035Z"
         }
       ],
       "status": "active",
@@ -1609,14 +1636,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "0ad75731e31db1e5a07ef9780710ed9aef58c9ff",
-      "pr": 304,
-      "date": "2026-12-29T21:59:26Z",
-      "status": "pending",
-      "runId": "52622781293"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "1692d3e33fdc94d56300acc99306162a1c3aadd0",
       "pr": 306,
       "date": "2026-12-29T22:01:51Z",
@@ -1630,6 +1649,22 @@
       "date": "2026-12-29T22:03:06Z",
       "status": "pending",
       "runId": "52623412703"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "36b31afa9f55e007323ce0b26a387dd83783f743",
+      "pr": 305,
+      "date": "2026-12-29T22:08:57Z",
+      "status": "pending",
+      "runId": "52624407661"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "8d6662cab20d5df242e73078aa713cf052dc45e8",
+      "pr": 308,
+      "date": "2026-12-29T22:09:33Z",
+      "status": "pending",
+      "runId": "52624516471"
     }
   ],
   "repository": {
