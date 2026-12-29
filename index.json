@@ -1642,6 +1642,33 @@
           "metadataCheckedAt": "2026-12-29T22:14:58.502Z"
         },
         {
+          "id": "36b31afa9f55e007323ce0b26a387dd83783f743",
+          "commit": "36b31afa9f55e007323ce0b26a387dd83783f743",
+          "date": "2026-12-29T22:08:57Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/36b31afa9f55e007323ce0b26a387dd83783f743.json",
+          "pr": 305,
+          "title": "[P2-02] 격리된 Steiger 검사와 허용·금지 예제 추가",
+          "originalTitle": "[P2-02] 격리된 Steiger 검사와 허용·금지 예제 추가",
+          "runId": "52624407661",
+          "measuredAt": "2026-12-29T22:16:49.041Z",
+          "parent": "f4f14e318e70f544efca74ee6c7d78c936de9b64",
+          "changes": {
+            "added": 4,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 0,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-29T22:20:29.288Z"
+        },
+        {
           "id": "8d6662cab20d5df242e73078aa713cf052dc45e8",
           "commit": "8d6662cab20d5df242e73078aa713cf052dc45e8",
           "date": "2026-12-29T22:09:33Z",
@@ -1651,7 +1678,6 @@
           "originalTitle": "[P2-07] 관리자 메뉴와 접근 권한 회귀 검사 추가",
           "runId": "52624516471",
           "measuredAt": "2026-12-29T22:16:59.895Z",
-          "gapBefore": true,
           "parent": "36b31afa9f55e007323ce0b26a387dd83783f743",
           "changes": {
             "added": 2,
@@ -1715,14 +1741,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "36b31afa9f55e007323ce0b26a387dd83783f743",
-      "pr": 305,
-      "date": "2026-12-29T22:08:57Z",
-      "status": "pending",
-      "runId": "52624407661"
     },
     {
       "branch": "migration/fsd",
