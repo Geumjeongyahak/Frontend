@@ -208,6 +208,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-29T18:15:08.507Z"
+        },
+        {
+          "id": "dfca925aaadefbc73f4810b82cf8b8c64ae7cadc",
+          "commit": "dfca925aaadefbc73f4810b82cf8b8c64ae7cadc",
+          "date": "2026-12-29T18:15:14Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/dfca925aaadefbc73f4810b82cf8b8c64ae7cadc.json",
+          "pr": 249,
+          "title": "[P0-02-roles] 격리 서버의 운영진과 교원 권한 검증",
+          "originalTitle": "[P0-02-roles] 격리 서버의 운영진과 교원 권한 검증",
+          "runId": "52583522073",
+          "measuredAt": "2026-12-29T18:22:13.744Z",
+          "parent": "40972fb66d6da15026752b52b65143414388c33f",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-29T18:25:38.927Z"
         }
       ],
       "status": "active",
@@ -215,7 +242,24 @@
     }
   ],
   "baseline": "edd4595e32b454a8990449cdbcd4d2d5499dbb36",
-  "gaps": [],
+  "gaps": [
+    {
+      "branch": "migration/fsd",
+      "commit": "66b82299bc4d093c9cf0b9d65c0d484d97364fb3",
+      "pr": 250,
+      "date": "2026-12-29T18:17:43Z",
+      "status": "pending",
+      "runId": "52583969323"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "ac7dc8e4df68b994284eb3b0f245e93a3d0592d3",
+      "pr": 251,
+      "date": "2026-12-29T18:20:14Z",
+      "status": "pending",
+      "runId": "52584422618"
+    }
+  ],
   "repository": {
     "id": "1098216744",
     "name": "Geumjeongyahak/Frontend"
