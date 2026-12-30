@@ -1,8 +1,8 @@
 import "./setup";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import Header from "@/components/layout/Header";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { AppSiteHeader as Header } from "@fsd/_app/navigation";
+import type { AuthSessionStatus } from "@fsd/entities/organization/user";
 
 const mocks = vi.hoisted(() => ({
   pathname: "/info/history",
@@ -15,9 +15,12 @@ vi.mock("next/navigation", () => ({
   usePathname: () => mocks.pathname,
   useRouter: () => ({ replace: mocks.replace }),
 }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: mocks.session }));
+vi.mock("@fsd/entities/organization/user", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/user")>()),
+  useAuthSession: mocks.session,
+}));
 
-function session(status: ReturnType<typeof useAuthSession>["status"]) {
+function session(status: AuthSessionStatus) {
   mocks.session.mockReturnValue({ status, signOut: mocks.signOut });
 }
 
