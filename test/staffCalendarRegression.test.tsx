@@ -197,3 +197,17 @@ it("admin retries failed create, update and delete without losing the selected d
   ]);
   await waitFor(() => expect(reads).toBeGreaterThan(1));
 }, 20000);
+
+it.each(["loading", "unauthenticated", "error"])(
+  "does not expose admin actions while session status is %s",
+  async (status) => {
+    mocks.session.status = status;
+    mocks.session.user.role = "ADMIN";
+    server.use(http.get(base + "/events", () => HttpResponse.json({ content: [], totalPages: 1 })));
+    renderCalendar("2026-05-13");
+    await screen.findByLabelText("2026년 5월 학사 일정");
+    const dialog = within(screen.getByRole("dialog"));
+    expect(screen.queryByRole("button", { name: "새 일정 추가" })).toBeNull();
+    expect(dialog.queryByRole("button", { name: "편집" })).toBeNull();
+  },
+);
