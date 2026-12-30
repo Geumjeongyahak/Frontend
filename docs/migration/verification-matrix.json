@@ -656,7 +656,7 @@
       "sourceRefs": [
         "app/(public)/login/page.tsx",
         "components/auth/LoginForm.tsx",
-        "pwa/components/MobileLoginPage.tsx",
+        "src/_pages/auth/login/ui/MobileLoginPage.tsx",
         "src/shared/config/index.ts"
       ],
       "params": [],
@@ -753,7 +753,7 @@
       "sourceRefs": [
         "app/(public)/register/page.tsx",
         "components/auth/RegisterForm.tsx",
-        "pwa/components/MobileRegisterPage.tsx",
+        "src/_pages/auth/register/ui/MobileRegisterPage.tsx",
         "src/shared/config/index.ts"
       ],
       "params": [],

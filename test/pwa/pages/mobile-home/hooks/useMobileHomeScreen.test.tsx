@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { useMobileHomeScreen } from "@/pwa/pages/mobile-home/hooks/useMobileHomeScreen";
+import { useMobileHomePageScreen as useMobileHomeScreen } from "@fsd/_pages/public/home";
 
 const mocks = vi.hoisted(() => {
   vi.stubEnv("NEXT_PUBLIC_ATTENDANCE_TARGET_LATITUDE", "35");
@@ -43,7 +43,8 @@ vi.mock("@fsd/_pages/public/home/model/useProtectedHomeNavigation", () => ({
     navigateWhenAuthenticated: mocks.navigate,
   }),
 }));
-vi.mock("@/pwa/hooks/useNotificationInbox", () => ({
+vi.mock("@fsd/entities/notification", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/notification")>()),
   useNotificationInbox: () => ({ unreadCount: 0 }),
 }));
 vi.mock("@fsd/widgets/learning/teacher-attendance-panel", async (importOriginal) => ({

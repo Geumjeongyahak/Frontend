@@ -5,7 +5,10 @@ import { getToken, isSupported, onMessage } from "firebase/messaging";
 
 import { getAdminPushConfig, subscribePush } from "@/api/push/push.api";
 
-import { PUSH_TOKEN_STORAGE_KEY, syncPushSubscription } from "@/pwa/lib/pushNotifications";
+import {
+  PUSH_TOKEN_STORAGE_KEY,
+  syncPushSubscription,
+} from "@fsd/features/notifications/subscribe-push";
 
 vi.mock("@fsd/features/notifications/subscribe-push/api/push.api", () => ({
   getAdminPushConfig: vi.fn(async () => ({
