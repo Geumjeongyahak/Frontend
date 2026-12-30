@@ -3,11 +3,11 @@
 import { useEffect, useRef } from "react";
 import styled from "styled-components";
 import { DesktopRequestStatusBadge, type RequestStatusTone } from "@fsd/shared/ui/request-status";
-import type { LessonExchangeRequestStatus } from "@/api/lessonExchange/lessonExchange.dto";
-import { layout, spacing, typography } from "@/styles/tokens";
-import { formatRequestStatus } from "@/utils/formatRequestStatus";
-import { formatUtcToKstShortDate } from "@/utils/formatUtcToKstShortDate";
-import { useExchangePostPage } from "@/app/staff/class-management/exchange-request/[postId]/useExchangePostPage";
+import type { LessonExchangeRequestStatus } from "@fsd/entities/requests/lesson-exchange";
+import { layout, spacing, typography } from "@fsd/shared/config";
+import { formatRequestStatus } from "@fsd/shared/ui/request-status";
+import { formatUtcToKstShortDate } from "@fsd/shared/lib";
+import type { useExchangePostPage } from "../model/useExchangePostPage";
 
 function autoResizeTextarea(element: HTMLTextAreaElement | null) {
   if (!element) return;

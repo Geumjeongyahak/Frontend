@@ -3,14 +3,14 @@
 import { useRef } from "react";
 import { IconCalendarMonth } from "@tabler/icons-react";
 import styled from "styled-components";
-import { FieldInput, FieldTextarea } from "@/components/common/FormField";
-import { Button } from "@/components/common/VariantButton";
-import { colors, layout, spacing, typography } from "@/styles/tokens";
+import { FieldInput, FieldTextarea } from "@fsd/shared/ui";
+import { Button } from "@fsd/shared/ui";
+import { colors, layout, spacing, typography } from "@fsd/shared/config";
 import { ExchangeRequestActionBar } from "./ExchangeRequestActionBar";
 import { ExchangePostDetail } from "./ExchangeRequestDetail";
 import { ExchangeProposalList } from "./ExchangeProposalList";
-import { useExchangePostPage } from "@/app/staff/class-management/exchange-request/[postId]/useExchangePostPage";
-import { openDatePicker } from "@/utils/datePicker";
+import type { useExchangePostPage } from "../model/useExchangePostPage";
+import { openDatePicker } from "@fsd/shared/lib";
 
 interface ExchangeRequestPageProps {
   page: ReturnType<typeof useExchangePostPage>;
@@ -19,7 +19,6 @@ interface ExchangeRequestPageProps {
 export function ExchangeRequestPage({ page }: ExchangeRequestPageProps) {
   const lessonDateInputRef = useRef<HTMLInputElement>(null);
   const lessonDateValue = page.proposalForm.watch("lessonDate");
-
 
   const handleProposalLessonDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
@@ -146,7 +145,9 @@ export function ExchangeRequestPage({ page }: ExchangeRequestPageProps) {
 
                 <ExchangeProposalList
                   acceptedHref={`/staff/class-management/exchange-request/${page.postId}`}
-                  acceptLabel={page.canChangeExchangeTarget ? "교환 대상 변경하기" : "제안 수락하기"}
+                  acceptLabel={
+                    page.canChangeExchangeTarget ? "교환 대상 변경하기" : "제안 수락하기"
+                  }
                   showAcceptLink={page.canAcceptProposal || page.canChangeExchangeTarget}
                   showCardTopBorder={!page.canChangeExchangeTarget}
                   isAccepting={page.isAcceptingProposal}

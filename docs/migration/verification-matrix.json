@@ -1394,7 +1394,7 @@
         "api/request/request.api.ts",
         "api/request/request.dto.ts",
         "components/common/VariantButton.tsx",
-        "components/staff/class-management/exchange-request/ExchangeRequestDetail.tsx",
+        "src/shared/ui/request-status/DesktopRequestStatusBadge.tsx",
         "styles/tokens.ts",
         "hooks/useAuthSession.ts",
         "lib/extractApiErrorMessage.ts",
@@ -1548,9 +1548,9 @@
         "app/staff/class-management/exchange-request/[postId]/accepted/page.tsx",
         "styles/tokens.ts",
         "components/common/VariantButton.tsx",
-        "components/staff/class-management/exchange-request/ExchangeProposalList.tsx",
-        "components/staff/class-management/exchange-request/ExchangeRequestDetail.tsx",
-        "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts"
+        "src/_pages/staff/exchange-request/ui/ExchangeProposalList.tsx",
+        "src/_pages/staff/exchange-request/ui/ExchangeRequestDetail.tsx",
+        "src/_pages/staff/exchange-request/model/useExchangePostPage.ts"
       ],
       "params": ["postId"],
       "query": ["proposalId"],
@@ -1574,8 +1574,8 @@
       "businessIds": ["B07", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/exchange-request/[postId]/page.tsx",
-        "components/staff/class-management/exchange-request/ExchangeRequestPage.tsx",
-        "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts"
+        "src/_pages/staff/exchange-request/ui/ExchangeRequestPage.tsx",
+        "src/_pages/staff/exchange-request/model/useExchangePostPage.ts"
       ],
       "params": ["postId"],
       "query": [],

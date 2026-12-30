@@ -18,8 +18,8 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/hooks/useAuthSession", () => ({
   useAuthSession: () => ({ status: "authenticated", user: { id: 7, name: "신청자" } }),
 }));
-vi.mock("@/api/lessonExchange/lessonExchange.api", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/api/lessonExchange/lessonExchange.api")>()),
+vi.mock("@fsd/entities/requests/lesson-exchange", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/lesson-exchange")>()),
   getLessonExchangeRequestDetail: mocks.detail,
   getLessonExchangeProposals: mocks.proposals,
 }));
