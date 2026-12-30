@@ -3588,6 +3588,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T03:54:36.984Z"
+        },
+        {
+          "id": "1647f9d63e960a45eba08bb0e0c8cd16b1107fd1",
+          "commit": "1647f9d63e960a45eba08bb0e0c8cd16b1107fd1",
+          "date": "2026-12-30T03:50:35Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1647f9d63e960a45eba08bb0e0c8cd16b1107fd1.json",
+          "pr": 384,
+          "title": "[P4-30] 모바일 출퇴근 화면과 성공 안내를 패널로 이관",
+          "originalTitle": "[P4-30] 모바일 출퇴근 화면과 성공 안내를 패널로 이관",
+          "runId": "52674190205",
+          "measuredAt": "2026-12-30T03:58:02.218Z",
+          "parent": "05e733e65bbe93123d5e8835914c0bc39afa2546",
+          "changes": {
+            "added": 5,
+            "modified": 9,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 14,
+            "measured": 9,
+            "prTotal": 14
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 14,
+          "metadataCheckedAt": "2026-12-30T04:01:05.499Z"
         }
       ],
       "status": "active",
@@ -3675,14 +3702,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "1647f9d63e960a45eba08bb0e0c8cd16b1107fd1",
-      "pr": 384,
-      "date": "2026-12-30T03:50:35Z",
-      "status": "pending",
-      "runId": "52674190205"
     },
     {
       "branch": "migration/fsd",
