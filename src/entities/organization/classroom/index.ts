@@ -13,3 +13,7 @@ export {
   sortClassrooms,
   formatClassroomTypeLabel,
 } from "./lib/classroomScheduleDisplay";
+
+export { getClassIconSrc, getClassTone } from "./lib/classroomAppearance";
+export { ClassBadgeIcon } from "./ui/ClassBadgeIcon";
+export type { ClassBadgeIconProps } from "./ui/ClassBadgeIcon";
