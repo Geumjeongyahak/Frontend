@@ -1,3 +1,5 @@
+import { createStore } from "zustand/vanilla";
+
 export type NotificationRecord = {
   id: string;
   title: string;
@@ -11,6 +13,14 @@ export type NotificationRecord = {
 const STORAGE_KEY = "geumjeongyahak:pwa-notifications";
 const CHANGE_EVENT = "geumjeongyahak:pwa-notifications-change";
 const MAX_RECORD_COUNT = 50;
+
+type NotificationStore = {
+  notifications: NotificationRecord[];
+};
+
+export const notificationStore = createStore<NotificationStore>(() => ({
+  notifications: [],
+}));
 
 function canUseStorage() {
   return typeof window !== "undefined" && "localStorage" in window;
@@ -53,11 +63,19 @@ function saveNotificationRecords(records: NotificationRecord[]) {
     return;
   }
 
-  window.localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(sortRecords(records).slice(0, MAX_RECORD_COUNT)),
-  );
+  const notifications = sortRecords(records).slice(0, MAX_RECORD_COUNT);
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(notifications));
+  notificationStore.setState({ notifications });
   emitChange();
+}
+
+export function restoreNotificationStore() {
+  const notifications = getNotificationRecords();
+  if (
+    JSON.stringify(notificationStore.getState().notifications) !== JSON.stringify(notifications)
+  ) {
+    notificationStore.setState({ notifications });
+  }
 }
 
 export function addNotificationRecord(record: NotificationRecord) {
