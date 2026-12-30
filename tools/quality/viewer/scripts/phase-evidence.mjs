@@ -36,6 +36,9 @@ export function sanitizePhaseEvidence(progress, reports, fsd) {
       task: task(entry.task),
       pr: number(entry.pr),
       commit: sha(entry.mergeCommit),
+      assignment: ["luna-high", "astra-medium"].includes(entry.assignment)
+        ? entry.assignment
+        : null,
       checks: label(entry.checks),
       review: label(entry.review),
     }));
