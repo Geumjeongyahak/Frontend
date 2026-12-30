@@ -3723,6 +3723,33 @@
           "metadataPartial": false,
           "prTotal": 11,
           "metadataCheckedAt": "2026-12-30T04:24:03.362Z"
+        },
+        {
+          "id": "220671596f39529af5f86e7e17e310b654cd4869",
+          "commit": "220671596f39529af5f86e7e17e310b654cd4869",
+          "date": "2026-12-30T04:23:16Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/220671596f39529af5f86e7e17e310b654cd4869.json",
+          "pr": 389,
+          "title": "[P4-37] 교원 퇴근 요청을 홈과 일지 작성에서 사용할 수 있게 분리",
+          "originalTitle": "[P4-37] 교원 퇴근 요청을 홈과 일지 작성에서 사용할 수 있게 분리",
+          "runId": "52678491583",
+          "measuredAt": "2026-12-30T04:31:43.908Z",
+          "parent": "f93e11d59b80f27397d80500fa06e3d084853869",
+          "changes": {
+            "added": 2,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 1,
+            "total": 6,
+            "measured": 2,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T04:34:53.005Z"
         }
       ],
       "status": "active",
@@ -3810,14 +3837,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "220671596f39529af5f86e7e17e310b654cd4869",
-      "pr": 389,
-      "date": "2026-12-30T04:23:16Z",
-      "status": "pending",
-      "runId": "52678491583"
     },
     {
       "branch": "migration/fsd",
