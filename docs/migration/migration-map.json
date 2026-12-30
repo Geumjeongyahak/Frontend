@@ -37,7 +37,9 @@
         "src/entities/learning/event/api/event.dto.ts",
         "src/entities/learning/event/api/event.queryKeys.ts",
         "src/entities/learning/event/index.ts",
-        "src/entities/learning/event/lib/eventDisplay.ts"
+        "src/entities/learning/event/lib/eventDisplay.ts",
+        "src/features/auth/require-login/index.ts",
+        "src/features/auth/require-login/model/useRequireLogin.ts"
       ],
       "decisions": [
         {
@@ -51,6 +53,10 @@
         {
           "task": "P8-19",
           "reason": "학사일정의 월·주 조회 키, 요청과 DTO, 홈의 일정 표시 규칙을 행사 Entity에서 제공한다."
+        },
+        {
+          "task": "P9-09",
+          "reason": "로그인 확인과 보호된 홈 이동 동작을 인증 Feature에서 재사용한다."
         }
       ],
       "legacy": [
