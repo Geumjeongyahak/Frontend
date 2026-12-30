@@ -6887,6 +6887,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T13:37:26.844Z"
+        },
+        {
+          "id": "f529a3e783af027af1e66928db56f2c75b186e62",
+          "commit": "f529a3e783af027af1e66928db56f2c75b186e62",
+          "date": "2026-12-30T13:21:44Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/f529a3e783af027af1e66928db56f2c75b186e62.json",
+          "pr": 509,
+          "title": "[P9-02] 모바일 알림 목록과 읽음 상태 회귀 추가",
+          "originalTitle": "[P9-02] 모바일 알림 목록과 읽음 상태 회귀 추가",
+          "runId": "52758754967",
+          "measuredAt": "2026-12-30T13:35:36.598Z",
+          "parent": "1a010e5b702e382a7a2e0e9ab0f5b593c6e4950c",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T13:40:31.572Z"
         }
       ],
       "status": "active",
@@ -7006,14 +7033,6 @@
       "date": "2026-12-30T13:21:06Z",
       "status": "pending",
       "runId": "52758652527"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "f529a3e783af027af1e66928db56f2c75b186e62",
-      "pr": 509,
-      "date": "2026-12-30T13:21:44Z",
-      "status": "pending",
-      "runId": "52758754967"
     },
     {
       "branch": "migration/fsd",
