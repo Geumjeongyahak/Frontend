@@ -8668,6 +8668,33 @@
           "metadataPartial": false,
           "prTotal": 33,
           "metadataCheckedAt": "2026-12-30T18:41:35.739Z"
+        },
+        {
+          "id": "5e7785de14cc36a0455f597f79a7978ce0fb0cae",
+          "commit": "5e7785de14cc36a0455f597f79a7978ce0fb0cae",
+          "date": "2026-12-30T18:30:50Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/5e7785de14cc36a0455f597f79a7978ce0fb0cae.json",
+          "pr": 575,
+          "title": "[P10-24] 자료실과 게시판의 편집기·세션 주입을 App으로 이동",
+          "originalTitle": "[P10-24] 자료실과 게시판의 편집기·세션 주입을 App으로 이동",
+          "runId": "52813605642",
+          "measuredAt": "2026-12-30T18:42:15.638Z",
+          "parent": "0107893cded7eb186d57a37998d9ac36217d38c0",
+          "changes": {
+            "added": 1,
+            "modified": 29,
+            "deleted": 5,
+            "renamed": 11,
+            "total": 46,
+            "measured": 32,
+            "prTotal": 46
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 46,
+          "metadataCheckedAt": "2026-12-30T18:46:53.953Z"
         }
       ],
       "status": "active",
@@ -8779,14 +8806,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "5e7785de14cc36a0455f597f79a7978ce0fb0cae",
-      "pr": 575,
-      "date": "2026-12-30T18:30:50Z",
-      "status": "pending",
-      "runId": "52813605642"
     },
     {
       "branch": "migration/fsd",
