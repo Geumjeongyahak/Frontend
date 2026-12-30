@@ -28,7 +28,7 @@
     "A02": [
       {
         "module": "src/entities/organization/user/api/session.api.ts",
-        "functions": ["refreshSession"]
+        "functions": ["refreshSession", "refreshToken"]
       },
       {
         "module": "src/features/auth/auth-by-email/api/auth.api.ts",
@@ -2099,6 +2099,16 @@
               "endpoint": "\"/api/v1/auth/refresh\""
             }
           ]
+        },
+        "refreshToken": {
+          "line": 12,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/refresh\"",
+              "via": "refreshSession"
+            }
+          ]
         }
       }
     },
@@ -3352,7 +3362,7 @@
       },
       {
         "file": "api/request/request.api.ts",
-        "line": 67,
+        "line": 70,
         "context": "getLessonExchangeRequests",
         "conditions": [],
         "effects": []
@@ -4588,7 +4598,7 @@
       },
       {
         "file": "api/request/request.api.ts",
-        "line": 81,
+        "line": 84,
         "context": "getLessonExchangeRequestDetail",
         "conditions": [],
         "effects": []
@@ -5477,7 +5487,7 @@
       },
       {
         "file": "api/request/request.api.ts",
-        "line": 74,
+        "line": 77,
         "context": "createLessonExchangeRequest",
         "conditions": [],
         "effects": []
@@ -5794,7 +5804,7 @@
       },
       {
         "file": "api/request/request.api.ts",
-        "line": 91,
+        "line": 94,
         "context": "approveLessonExchangeRequest",
         "conditions": [],
         "effects": []
@@ -5810,7 +5820,7 @@
       },
       {
         "file": "api/request/request.api.ts",
-        "line": 102,
+        "line": 105,
         "context": "rejectLessonExchangeRequest",
         "conditions": [],
         "effects": []
@@ -6187,20 +6197,6 @@
         "context": "callback",
         "conditions": [],
         "effects": []
-      }
-    ],
-    "src/entities/organization/user/api/session.api.ts.refreshSession": [
-      {
-        "file": "api/auth/auth.api.ts",
-        "line": 26,
-        "context": "refreshToken",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 27,
-            "action": "setTokens"
-          }
-        ]
       }
     ]
   }
