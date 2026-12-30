@@ -7102,6 +7102,33 @@
           "metadataPartial": false,
           "prTotal": 13,
           "metadataCheckedAt": "2026-12-30T14:06:51.424Z"
+        },
+        {
+          "id": "d88ed67d505e5d6c09076d7d13a37aa1240b2417",
+          "commit": "d88ed67d505e5d6c09076d7d13a37aa1240b2417",
+          "date": "2026-12-30T13:58:15Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/d88ed67d505e5d6c09076d7d13a37aa1240b2417.json",
+          "pr": 515,
+          "title": "[P9-07] 기기 알림 저장과 구독 훅을 Notification Entity로 이관",
+          "originalTitle": "[P9-07] 기기 알림 저장과 구독 훅을 Notification Entity로 이관",
+          "runId": "52764857350",
+          "measuredAt": "2026-12-30T14:08:55.245Z",
+          "parent": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+          "changes": {
+            "added": 5,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 6,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T14:13:09.288Z"
         }
       ],
       "status": "active",
@@ -7213,14 +7240,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "d88ed67d505e5d6c09076d7d13a37aa1240b2417",
-      "pr": 515,
-      "date": "2026-12-30T13:58:15Z",
-      "status": "pending",
-      "runId": "52764857350"
     },
     {
       "branch": "migration/fsd",
