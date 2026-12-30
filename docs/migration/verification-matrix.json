@@ -2246,11 +2246,15 @@
       "role": "교원·관리자",
       "level": "integration",
       "expected": "교환 신청과 제안 및 수락 상태를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "교환 신청과 반려, 승인 뒤 교환·대체 제안 두 건, 교환 수락과 시간표 변경, 관리자 완료 상태 및 교원 화면을 대조했다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "B07-boundary",
@@ -2270,11 +2274,15 @@
       "role": "교원·관리자",
       "level": "integration",
       "expected": "결강 신청과 심사 결과를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 결강 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "교원이 신청한 결강의 반려와 별도 신청의 승인, 시간표와 관리자·교원 상세 결과를 대조했다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "B08-boundary",
@@ -2285,8 +2293,8 @@
       "status": "NOT RUN",
       "initialState": "격리 환경의 합성 계정과 수업 결강 데이터",
       "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "reason": "신청자 외 교원에게 수정·삭제 버튼이 나타나지 않았다. 서버 측 권한 거부는 별도로 검증하지 않았다.",
+      "resumeWhen": "격리 서버 권한 검사 결과를 확인한다."
     },
     {
       "id": "C01-normal",
@@ -2990,11 +2998,15 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "교환 신청 ID에 해당하는 제안 목록을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "실제 신청 ID로 모바일 제안을 열어 신청 본문과 해당 제안 본문을 확인했다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "R23-route",
@@ -3002,11 +3014,15 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "모바일 교환·결강 신청을 구분해 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "모바일 신청 목록에서 교환 완료와 거절 상태를 확인한 뒤 결강 탭으로 전환해 승인 표시를 확인했다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "R24-route",
@@ -3302,11 +3318,15 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "결강 신청 상세의 조회·수정·삭제 상태를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 결강 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "대기 중 결강 상세의 수정·삭제 버튼은 신청자에게 활성화되고 다른 교원에게 나타나지 않았다. 승인된 결강 사유와 상태도 확인했다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "R49-route",
@@ -3314,11 +3334,15 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "결강 신청 사유를 검증하고 제출한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 결강 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "날짜와 제목을 입력한 뒤 사유가 없을 때 필수 안내와 생성 요청 0건을 확인하고 사유 입력 후 정상 제출했다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "R50-route",
@@ -3326,11 +3350,15 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "결강 신청 목록에서 상세로 이동한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 결강 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "PC 결강 작성 후 목록에서 제출한 제목을 클릭해 생성된 ID와 상세 본문을 확인했다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "R51-route",
@@ -3374,11 +3402,15 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "proposalId에 해당하는 수락 제안을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "승인 단계에서 제안 ID를 바꿔 표시 내용을 비교했다. 완료 후에는 수락된 제안만 표시됐다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "R55-route",
@@ -3386,11 +3418,15 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "교환 신청과 제안의 상태를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "PC 교환 완료 신청에서 신청 내용과 수락된 제안 내용을 확인했다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "R56-route",
@@ -3401,8 +3437,8 @@
       "status": "NOT RUN",
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "reason": "기존 교환 폼은 교시 입력을 제공하지 않는다. 날짜와 사유 제출 및 생성 결과를 확인했다.",
+      "resumeWhen": "교시 입력 시나리오의 적용 여부를 확인한 후 다시 판정한다."
     },
     {
       "id": "R57-route",
@@ -3410,11 +3446,15 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "교환 신청 목록과 제안 이동을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "PC 교환 작성 후 목록에서 방금 제출한 제목을 클릭해 해당 상세로 이동하고 완료된 신청에서는 제안을 확인했다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "R58-route",
@@ -3602,11 +3642,15 @@
       "role": "관리자",
       "level": "browser",
       "expected": "결강 신청과 심사 결과를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 결강 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "관리자 결강 요청 메뉴에서 신청 제목, 승인 상태와 상세 사유를 확인했다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "MENU-lessonExchange",
@@ -3617,8 +3661,8 @@
       "status": "NOT RUN",
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "reason": "관리자 메뉴에서 완료와 상세 내용을 확인했다. 해당 화면에 제안별 표시가 없어 교원 화면에서 제안 선택을 검사했다.",
+      "resumeWhen": "관리자 메뉴의 제안 표시 요구가 적용되는지 확인한 후 다시 판정한다."
     },
     {
       "id": "R10-invalid-id",
@@ -3746,11 +3790,15 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "postId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 결강 데이터",
-      "input": "잘못된 경로 또는 검색 조건",
-      "reason": "#275에서 문자 ID의 기본 표시와 변경 요청 0건을 확인했다. 실제 상세 데이터가 있는 상태에서 잘못된 데이터가 노출되는지 추가 대조가 필요하다.",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "PC 결강 상세에서 문자와 0을 사용해 기존 본문 미표시, 기본 날짜와 변경 요청 0건을 확인했다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "R51-invalid-id",
@@ -3782,11 +3830,15 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "postId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
-      "input": "잘못된 경로 또는 검색 조건",
-      "reason": "#275에서 문자 ID의 기본 표시와 변경 요청 0건을 확인했다. 실제 상세 데이터가 있는 상태에서 잘못된 데이터가 노출되는지 추가 대조가 필요하다.",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "PC 교환 상세에서 문자와 0을 사용해 기존 본문 미표시, 기본 날짜와 변경 요청 0건을 확인했다.",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "R60-invalid-id",
@@ -3895,11 +3947,15 @@
       "role": "교원",
       "level": "browser",
       "initialState": "서로 다른 두 제안이 있는 교환 신청",
-      "input": "accepted 경로에서 proposalId를 변경",
+      "input": "수락 전 교환형·대체형 제안 두 건에서 proposalId에 맞는 한 건만 확인했다. 수락 후 다른 제안과 문자·0·음수·소수·없는 번호는 빈 목록이었다.",
       "expected": "해당 제안만 표시하고 잘못된 ID는 제안을 표시하지 않는다.",
-      "status": "NOT RUN",
-      "reason": "#266 합성 ID에 따른 제안 표시와 숨김을 컴포넌트에서 확인했다. 브라우저 검증은 미실행이다.",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 검사를 실행한다."
+      "status": "PASS",
+      "commit": "962ac27368f705779bf500073e8acddc5365d739",
+      "evidence": [
+        "docs/migration/tasks/P5-16.md",
+        "docs/migration/tasks/P5-22.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "SESSION-RETRY-001",
