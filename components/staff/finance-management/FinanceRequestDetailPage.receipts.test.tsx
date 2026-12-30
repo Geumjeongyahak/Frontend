@@ -7,6 +7,7 @@ import FinanceRequestDetailPage from "./FinanceRequestDetailPage";
 const mocks = vi.hoisted(() => ({
   detail: vi.fn(),
   save: vi.fn(),
+  report: vi.fn(),
   upload: vi.fn(),
   attach: vi.fn(),
   remove: vi.fn(),
@@ -24,6 +25,7 @@ vi.mock("@/api/request/request.api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/api/request/request.api")>()),
   getPurchaseRequestDetail: mocks.detail,
   savePurchaseRequestProposal: mocks.save,
+  reportPurchase: mocks.report,
   attachPurchaseRequestProposalReceipt: mocks.attach,
   deletePurchaseRequestProposalReceipt: mocks.remove,
 }));
@@ -58,6 +60,7 @@ beforeEach(() => {
     },
   });
   mocks.save.mockResolvedValue({});
+  mocks.report.mockResolvedValue({});
   mocks.upload.mockImplementation(async (file: File) => ({ fileId: file.name }));
   mocks.attach.mockResolvedValue({});
   mocks.remove.mockResolvedValue({});
@@ -132,4 +135,104 @@ describe("FINANCE-RECEIPT-001", () => {
     expect(calls).toEqual(["new-1.png", "new-2.png", "remove"]);
     expect(mocks.remove).toHaveBeenCalledWith({ requestId: 12, receiptId: 1 });
   });
+});
+
+it("retains selected receipt files after an upload failure without replacing existing receipts", async () => {
+  mocks.upload
+    .mockResolvedValueOnce({ fileId: "new-1.png" })
+    .mockRejectedValueOnce(new Error("업로드 실패"));
+  await editWithNewReceipts();
+  await vi.waitFor(() => expect(mocks.error).toHaveBeenCalled());
+  expect(mocks.save).toHaveBeenCalledTimes(1);
+  expect(mocks.upload).toHaveBeenCalledTimes(2);
+  expect(mocks.attach).not.toHaveBeenCalled();
+  expect(mocks.remove).not.toHaveBeenCalled();
+  expect(mocks.detail).toHaveBeenCalledTimes(2);
+  expect(container.textContent).toContain("new-1.png");
+  expect(container.textContent).toContain("new-2.png");
+  expect(button("수정 완료")).toBeDefined();
+});
+
+it("does not attach a receipt when upload returns no file ID", async () => {
+  mocks.upload.mockResolvedValueOnce({}).mockResolvedValueOnce({ fileId: "new-2.png" });
+  await editWithNewReceipts();
+  await vi.waitFor(() => expect(mocks.error).toHaveBeenCalled());
+  expect(mocks.attach).not.toHaveBeenCalled();
+  expect(mocks.remove).not.toHaveBeenCalled();
+  expect(button("수정 완료")).toBeDefined();
+});
+
+it("retains item report inputs when an upload fails and refreshes after a partial report save", async () => {
+  mocks.detail.mockResolvedValue({
+    id: 12,
+    requestedById: 7,
+    status: "APPROVED",
+    paymentType: "ACTUAL",
+    title: "구매",
+    items: [
+      { id: 1, name: "품목 하나" },
+      { id: 2, name: "품목 둘" },
+    ],
+    vendorBalances: [{ vendorId: 8, vendorName: "거래처" }],
+    proposal: { receipts: [{ id: 5, fileId: "old", originalName: "기존.png" }] },
+  });
+  const createUrl = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:receipt");
+  try {
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={client}>
+          <FinanceRequestDetailPage requestId={12} />
+        </QueryClientProvider>,
+      );
+    });
+    await vi.waitFor(() => expect(container.querySelector("#vendor-1")).not.toBeNull());
+    const change = async (selector: string, value: string | File) => {
+      const input = container.querySelector<HTMLInputElement | HTMLSelectElement>(selector)!;
+      await act(async () => {
+        if (value instanceof File)
+          Object.defineProperty(input, "files", { configurable: true, value: [value] });
+        else
+          Object.getOwnPropertyDescriptor(
+            input instanceof HTMLSelectElement
+              ? HTMLSelectElement.prototype
+              : HTMLInputElement.prototype,
+            "value",
+          )!.set!.call(input, value);
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    };
+    for (const id of [1, 2]) {
+      await change("#vendor-" + id, "8");
+      await change("#price-" + id, "100");
+      await change(
+        "#receipt-" + id,
+        new File(["image"], "item-" + id + ".png", { type: "image/png" }),
+      );
+    }
+    mocks.upload
+      .mockResolvedValueOnce({ fileId: "item-1.png" })
+      .mockRejectedValueOnce(new Error("업로드 실패"));
+    await act(async () => button("구매 완료 보고하기").click());
+    await vi.waitFor(() => expect(mocks.error).toHaveBeenCalled());
+    expect(mocks.report).not.toHaveBeenCalled();
+    expect(container.textContent).toContain("item-1.png");
+    expect(container.textContent).toContain("item-2.png");
+    expect(container.querySelector<HTMLInputElement>("#price-1")?.value).toBe("100");
+    mocks.attach.mockRejectedValueOnce(new Error("연결 실패"));
+    await act(async () => button("구매 완료 보고하기").click());
+    await vi.waitFor(() => expect(mocks.error).toHaveBeenCalledTimes(2));
+    expect(mocks.report).toHaveBeenCalledTimes(1);
+    expect(
+      mocks.report.mock.calls[0][1].transactions.map(
+        (item: { receiptFileId?: string }) => item.receiptFileId,
+      ),
+    ).toEqual(["item-1.png", "item-2.png"]);
+    expect(mocks.attach).toHaveBeenCalledTimes(1);
+    expect(mocks.remove).not.toHaveBeenCalled();
+    expect(mocks.detail.mock.calls.length).toBeGreaterThanOrEqual(3);
+    expect(container.textContent).toContain("item-1.png");
+    expect(button("구매 완료 보고하기")).toBeDefined();
+  } finally {
+    createUrl.mockRestore();
+  }
 });
