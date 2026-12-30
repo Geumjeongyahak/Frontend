@@ -3426,6 +3426,34 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T03:28:59.593Z"
+        },
+        {
+          "id": "54aea7764392fe83a617f1606b82068416b64039",
+          "commit": "54aea7764392fe83a617f1606b82068416b64039",
+          "date": "2026-12-30T03:24:04Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/54aea7764392fe83a617f1606b82068416b64039.json",
+          "pr": 379,
+          "title": "[P4-23] 모바일 홈 출퇴근 조건과 위치 검증 이관",
+          "originalTitle": "[P4-23] 모바일 홈 출퇴근 조건과 위치 검증 이관",
+          "runId": "52670619312",
+          "measuredAt": "2026-12-30T03:31:58.833Z",
+          "gapBefore": true,
+          "parent": "3684bc41a9a07f3c61b535c59c8fb1667291f1b0",
+          "changes": {
+            "added": 3,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 2,
+            "total": 11,
+            "measured": 6,
+            "prTotal": 11
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 11,
+          "metadataCheckedAt": "2026-12-30T03:35:04.956Z"
         }
       ],
       "status": "active",
@@ -3524,19 +3552,19 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "54aea7764392fe83a617f1606b82068416b64039",
-      "pr": 379,
-      "date": "2026-12-30T03:24:04Z",
-      "status": "pending",
-      "runId": "52670619312"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "8b916dfc345bc9d852a1dd93cf72ca0bb698555e",
       "pr": 380,
       "date": "2026-12-30T03:28:22Z",
       "status": "pending",
       "runId": "52671192264"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "11c667a05550775e33630f92766151fcb5538bdb",
+      "pr": 381,
+      "date": "2026-12-30T03:34:41Z",
+      "status": "pending",
+      "runId": "52672074111"
     }
   ],
   "repository": {
