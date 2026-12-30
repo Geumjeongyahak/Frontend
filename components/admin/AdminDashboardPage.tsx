@@ -7,6 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ToastContainer, toast } from "react-toastify";
 import styled from "styled-components";
 import { canAccessAdmin } from "@fsd/entities/organization/user";
+import { confirmWithVendorBalance } from "@fsd/widgets/admin/purchase-management";
 import { AdminMainDashboardSection } from "@/components/admin/AdminMainDashboardSection";
 import { StatePanel } from "@/components/admin/AdminDashboardSectionParts";
 import { AdminChannelsSection } from "@/components/admin/channels/AdminChannelsSection";
@@ -78,18 +79,13 @@ import {
 import type { PostStatus } from "@/api/post/post.dto";
 import {
   approveAdminPurchaseRequest,
-  confirmPurchase,
   deleteAdminPurchaseRequest,
   getAbsenceRequests,
   getAdminPurchaseRequestDetail,
   getAllPurchaseRequests,
   rejectAdminPurchaseRequest,
 } from "@/api/request/request.api";
-import type {
-  PurchaseRequestResponseDto,
-  PurchaseRequestStatus,
-  PurchaseTransactionResponseDto,
-} from "@/api/request/request.dto";
+import type { PurchaseRequestStatus } from "@/api/request/request.dto";
 import {
   addUserPermission,
   createUser,
@@ -106,8 +102,8 @@ import type { PermissionDefinitionDto } from "@/api/user/user.dto";
 import type { UserResponseDto } from "@/api/user/user.dto";
 import { getLessonExchangeRequests } from "@/api/lessonExchange/lessonExchange.api";
 import { getTeacherApplications } from "@/api/teacherApplication/teacherApplication.api";
-import { chargeVendor, createVendor, getVendors } from "@/api/vendor/vendor.api";
-import type { CreateVendorRequestDto, VendorResponseDto } from "@/api/vendor/vendor.dto";
+import { createVendor, getVendors } from "@/api/vendor/vendor.api";
+import type { CreateVendorRequestDto } from "@/api/vendor/vendor.dto";
 import type { UserListItemDto } from "@/api/user/user.dto";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
 import { useAuthSession } from "@/hooks/useAuthSession";
@@ -410,45 +406,6 @@ function mapPostToEditState(post?: {
     thumbnailUrl: post.thumbnailUrl ?? "",
     contentHtml: post.contentHtml ?? "",
   };
-}
-
-function findPurchaseItemForTransaction(
-  transaction: PurchaseTransactionResponseDto,
-  purchase?: PurchaseRequestResponseDto,
-) {
-  return purchase?.items?.find((item) => {
-    if (!item.name) {
-      return false;
-    }
-
-    return transaction.itemNames?.some((name) => name.trim() === item.name);
-  });
-}
-
-function getPrepaidTransactions(purchase?: PurchaseRequestResponseDto) {
-  return (purchase?.transactions ?? []).filter((transaction) => {
-    const item = findPurchaseItemForTransaction(transaction, purchase);
-    return item?.paymentType === "PREPAID";
-  });
-}
-
-function applyVendorChargeToCache(
-  vendors: VendorResponseDto[] | undefined,
-  vendorId: number,
-  amount: number,
-) {
-  return vendors?.map((vendor) =>
-    vendor.id === vendorId
-      ? {
-          ...vendor,
-          balance: (vendor.balance ?? 0) + amount,
-        }
-      : vendor,
-  );
-}
-
-function getVendorBalance(vendors: VendorResponseDto[] | undefined, vendorId: number) {
-  return vendors?.find((vendor) => vendor.id === vendorId)?.balance ?? 0;
 }
 
 export default function AdminDashboardPage() {
@@ -1510,74 +1467,12 @@ export default function AdminDashboardPage() {
     onError: (error) => notifyError(getErrorMessage(error, "구매 요청 반려에 실패했습니다.")),
   });
   const confirmPurchaseMutation = useMutation({
-    mutationFn: async () => {
-      const purchase = purchaseDetailQuery.data;
-      const prepaidTransactions = getPrepaidTransactions(purchase).filter(
-        (transaction) =>
-          typeof transaction.vendorId === "number" &&
-          typeof transaction.amount === "number" &&
-          transaction.amount > 0,
-      );
-      const prepaidTargetBalances = new Map<number, number>();
-
-      if (prepaidTransactions.length > 0) {
-        await Promise.all(
-          prepaidTransactions.map(async (transaction) => {
-            const vendorId = transaction.vendorId as number;
-            const amount = transaction.amount as number;
-            const chargedVendor = await chargeVendor(
-              { vendorId: transaction.vendorId as number },
-              {
-                amount: transaction.amount as number,
-                memo: `${purchase?.title ?? "구매 요청"} 선금 결제 충전`,
-                ...(transaction.receiptFileId ? { receiptFileId: transaction.receiptFileId } : {}),
-              },
-            );
-            prepaidTargetBalances.set(vendorId, chargedVendor.balance ?? 0);
-
-            queryClient.setQueryData<VendorResponseDto[] | undefined>(
-              queryKeys.vendors.list(),
-              (current) =>
-                current?.some((vendor) => vendor.id === chargedVendor.id)
-                  ? current.map((vendor) =>
-                      vendor.id === chargedVendor.id ? { ...vendor, ...chargedVendor } : vendor,
-                    )
-                  : applyVendorChargeToCache(current, vendorId, amount),
-            );
-          }),
-        );
-      }
-
-      const confirmedPurchase = await confirmPurchase({ requestId: selectedPurchaseId ?? 0 });
-
-      if (prepaidTargetBalances.size > 0) {
-        const vendorsAfterConfirm = await getVendors();
-
-        await Promise.all(
-          Array.from(prepaidTargetBalances.entries()).map(async ([vendorId, targetBalance]) => {
-            const currentBalance = getVendorBalance(vendorsAfterConfirm, vendorId);
-            const compensationAmount = targetBalance - currentBalance;
-
-            if (compensationAmount <= 0) {
-              return null;
-            }
-
-            return chargeVendor(
-              { vendorId },
-              {
-                amount: compensationAmount,
-                memo: `${purchase?.title ?? "구매 요청"} 선금 결제 잔액 보정`,
-              },
-            );
-          }),
-        );
-
-        const refreshedVendors = await getVendors();
-        queryClient.setQueryData(queryKeys.vendors.list(), refreshedVendors);
-      }
-
-      return confirmedPurchase;
-    },
+    mutationFn: () =>
+      confirmWithVendorBalance({
+        purchase: purchaseDetailQuery.data,
+        requestId: selectedPurchaseId ?? 0,
+        queryClient,
+      }),
     onSuccess: () => {
       notifySuccess("구매 요청을 결제 확인했습니다.");
       invalidateDashboard();
