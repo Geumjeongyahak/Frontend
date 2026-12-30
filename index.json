@@ -6156,6 +6156,33 @@
           "metadataPartial": false,
           "prTotal": 17,
           "metadataCheckedAt": "2026-12-30T12:01:30.659Z"
+        },
+        {
+          "id": "917b8934058e74154fd245715cb0da4df8e7eaac",
+          "commit": "917b8934058e74154fd245715cb0da4df8e7eaac",
+          "date": "2026-12-30T11:49:58Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/917b8934058e74154fd245715cb0da4df8e7eaac.json",
+          "pr": 481,
+          "title": "[P7-21] 채널 관리 화면과 저장·선택 상태 이관",
+          "originalTitle": "[P7-21] 채널 관리 화면과 저장·선택 상태 이관",
+          "runId": "52743895216",
+          "measuredAt": "2026-12-30T12:01:51.698Z",
+          "parent": "f18a4f7f491adf2e28d113af057220c3dc638080",
+          "changes": {
+            "added": 4,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 1,
+            "total": 10,
+            "measured": 5,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-30T12:06:41.107Z"
         }
       ],
       "status": "active",
@@ -6259,14 +6286,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "917b8934058e74154fd245715cb0da4df8e7eaac",
-      "pr": 481,
-      "date": "2026-12-30T11:49:58Z",
-      "status": "pending",
-      "runId": "52743895216"
     },
     {
       "branch": "migration/fsd",
