@@ -7966,6 +7966,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T16:21:42.571Z"
+        },
+        {
+          "id": "a55382243e5d3af8f7566b8d7958b86c48b2795d",
+          "commit": "a55382243e5d3af8f7566b8d7958b86c48b2795d",
+          "date": "2026-12-30T16:19:24Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/a55382243e5d3af8f7566b8d7958b86c48b2795d.json",
+          "pr": 550,
+          "title": "[P9-39] 모바일 회원가입과 반응형 조합 이관",
+          "originalTitle": "[P9-39] 모바일 회원가입과 반응형 조합 이관",
+          "runId": "52790184750",
+          "measuredAt": "2026-12-30T16:30:50.651Z",
+          "parent": "103aae7e648baffa1c02da21336468a458c15d9c",
+          "changes": {
+            "added": 4,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 9,
+            "measured": 5,
+            "prTotal": 9
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 9,
+          "metadataCheckedAt": "2026-12-30T16:34:55.879Z"
         }
       ],
       "status": "active",
@@ -8080,11 +8107,27 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "a55382243e5d3af8f7566b8d7958b86c48b2795d",
-      "pr": 550,
-      "date": "2026-12-30T16:19:24Z",
+      "commit": "107958cb71956da368f4c4e963b8ecae0d0729ea",
+      "pr": 551,
+      "date": "2026-12-30T16:22:11Z",
       "status": "pending",
-      "runId": "52790184750"
+      "runId": "52790698687"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "dce8dae0d27fcda0d65518ba452be4256090e59c",
+      "pr": 552,
+      "date": "2026-12-30T16:22:22Z",
+      "status": "pending",
+      "runId": "52790731944"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "41abfa8147298be7db58495ef576c0ab85afa355",
+      "pr": 553,
+      "date": "2026-12-30T16:34:30Z",
+      "status": "pending",
+      "runId": "52792914674"
     }
   ],
   "repository": {
