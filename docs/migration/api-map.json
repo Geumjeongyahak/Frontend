@@ -3368,13 +3368,6 @@
         "context": "callback",
         "conditions": [],
         "effects": []
-      },
-      {
-        "file": "api/request/request.api.ts",
-        "line": 67,
-        "context": "getLessonExchangeRequests",
-        "conditions": [],
-        "effects": []
       }
     ],
     "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getTeacherApplications": [
@@ -4604,13 +4597,6 @@
         "context": "callback",
         "conditions": [],
         "effects": []
-      },
-      {
-        "file": "api/request/request.api.ts",
-        "line": 81,
-        "context": "getLessonExchangeRequestDetail",
-        "conditions": [],
-        "effects": []
       }
     ],
     "src/entities/requests/absence-request/api/request.api.ts.getAbsenceRequestDetail": [
@@ -5493,13 +5479,6 @@
             "query": "{ queryKey: lessonExchangeQueryKeys.list() }"
           }
         ]
-      },
-      {
-        "file": "api/request/request.api.ts",
-        "line": 74,
-        "context": "createLessonExchangeRequest",
-        "conditions": [],
-        "effects": []
       }
     ],
     "src/features/notifications/subscribe-push/api/push.api.ts.getAdminPushConfig": [
@@ -5810,13 +5789,6 @@
         "context": "callback",
         "conditions": [],
         "effects": []
-      },
-      {
-        "file": "api/request/request.api.ts",
-        "line": 91,
-        "context": "approveLessonExchangeRequest",
-        "conditions": [],
-        "effects": []
       }
     ],
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.rejectLessonExchangeRequest": [
@@ -5824,13 +5796,6 @@
         "file": "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts",
         "line": 103,
         "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "api/request/request.api.ts",
-        "line": 102,
-        "context": "rejectLessonExchangeRequest",
         "conditions": [],
         "effects": []
       }
