@@ -7696,6 +7696,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T15:36:54.272Z"
+        },
+        {
+          "id": "df8a8e15b4d6027285a9ecd7920dbd200768ae4b",
+          "commit": "df8a8e15b4d6027285a9ecd7920dbd200768ae4b",
+          "date": "2026-12-30T15:19:59Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/df8a8e15b4d6027285a9ecd7920dbd200768ae4b.json",
+          "pr": 539,
+          "title": "[P9-34] 모바일 홈과 알림 구독 실패를 격리 브라우저에서 검증",
+          "originalTitle": "[P9-34] 모바일 홈과 알림 구독 실패를 격리 브라우저에서 검증",
+          "runId": "52779376801",
+          "measuredAt": "2026-12-30T15:32:57.702Z",
+          "parent": "dc2eadef166e63dfc0d61869ad51d93ffc4dc773",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T15:38:56.857Z"
         }
       ],
       "status": "active",
@@ -7807,14 +7834,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "df8a8e15b4d6027285a9ecd7920dbd200768ae4b",
-      "pr": 539,
-      "date": "2026-12-30T15:19:59Z",
-      "status": "pending",
-      "runId": "52779376801"
     },
     {
       "branch": "migration/fsd",
