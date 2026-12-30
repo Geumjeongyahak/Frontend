@@ -274,7 +274,7 @@
       "success": "교칙 게시글 저장 후 조회 갱신",
       "failure": "저장 오류 표시 확인 필요",
       "reset": "편집 종료 시 입력 상태 정리",
-      "refs": ["components/staff/archive/school-rules/SchoolRulesEditor.tsx"],
+      "refs": ["src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx"],
       "verification": "source-review"
     },
     "D07": {
