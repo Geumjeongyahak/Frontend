@@ -14,9 +14,9 @@ import {
   getDailyStudentAttendanceStatusOrDefault,
   type DailyStudentAttendanceStatus,
   type DailyStudentAttendanceResponseDto,
-  type UpdateDailyStudentAttendanceItemRequestDto,
 } from "@fsd/entities/learning/daily-schedule";
 import type { AuthSessionStatus, UserResponseDto } from "@fsd/entities/organization/user";
+import { buildAttendances } from "@fsd/features/attendance/record-student-attendance";
 import { buildUpdateJournalBody } from "@fsd/features/learning/write-class-journal";
 import { colors, layout, spacing, typography, radii } from "@fsd/shared/config";
 import {
@@ -48,22 +48,6 @@ const ATTENDANCE_SLOT_COUNT = 10;
 function mapStudentAttendancesToStatuses(students?: DailyStudentAttendanceResponseDto[]) {
   return Array.from({ length: ATTENDANCE_SLOT_COUNT }, (_, index) => {
     return getDailyStudentAttendanceStatusOrDefault(students?.[index]?.status);
-  });
-}
-
-function buildEditableStudentAttendances(
-  students: DailyStudentAttendanceResponseDto[] | undefined,
-  statuses: DailyStudentAttendanceStatus[],
-): UpdateDailyStudentAttendanceItemRequestDto[] {
-  return (students ?? []).flatMap((student, index) => {
-    if (typeof student.studentId !== "number") return [];
-
-    const status =
-      index < statuses.length
-        ? statuses[index]
-        : getDailyStudentAttendanceStatusOrDefault(student.status);
-
-    return [{ studentId: student.studentId, status }];
   });
 }
 
@@ -128,10 +112,7 @@ export function ClassJournalDetailPage({
 
       await updateJournal({ dailyScheduleId }, buildUpdateJournalBody(schedule, editableNotes));
 
-      const attendances = buildEditableStudentAttendances(
-        schedule.studentAttendances,
-        editableAttendance,
-      );
+      const attendances = buildAttendances(schedule.studentAttendances, editableAttendance);
       if (attendances.length > 0) {
         await updateStudentAttendances({ dailyScheduleId }, { attendances });
       }

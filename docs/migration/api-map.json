@@ -5817,7 +5817,7 @@
       },
       {
         "file": "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
-        "line": 136,
+        "line": 117,
         "context": "callback",
         "conditions": ["attendances.length > 0"],
         "effects": []
@@ -6153,7 +6153,7 @@
       },
       {
         "file": "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
-        "line": 107,
+        "line": 91,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6169,7 +6169,7 @@
       },
       {
         "file": "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
-        "line": 129,
+        "line": 113,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6230,7 +6230,7 @@
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.deleteJournal": [
       {
         "file": "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
-        "line": 113,
+        "line": 97,
         "context": "callback",
         "conditions": [],
         "effects": []
