@@ -110,7 +110,9 @@
         "src/_pages/auth/password-reset/ui/PasswordResetPage.tsx",
         "src/_pages/auth/password-reset/ui/PasswordResetRequestPage.tsx",
         "src/features/auth/auth-by-email/model/authErrorMessages.ts",
-        "src/features/auth/auth-by-email/model/emailVerificationSession.ts"
+        "src/features/auth/auth-by-email/model/emailVerificationSession.ts",
+        "src/entities/organization/user/api/useCurrentUserQuery.ts",
+        "src/entities/organization/user/model/useAuthSession.ts"
       ],
       "decisions": [
         {
@@ -140,6 +142,10 @@
         {
           "task": "P8-30",
           "reason": "이메일 확인·재발송과 비밀번호 재설정 화면을 이관하고 가입 오류와 임시 이메일 상태를 인증 Feature에서 공유한다."
+        },
+        {
+          "task": "P8-32",
+          "reason": "현재 사용자를 TanStack Query로 조회하고 세션별·호출별 요청과 상위 로그아웃 처리를 유지한다."
         }
       ],
       "legacy": [
