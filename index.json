@@ -6564,6 +6564,33 @@
           "metadataCheckedAt": "2026-12-30T12:58:28.909Z"
         },
         {
+          "id": "9486681971bb8a964e34d39e01cd44a5c5268fe2",
+          "commit": "9486681971bb8a964e34d39e01cd44a5c5268fe2",
+          "date": "2026-12-30T12:42:26Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/9486681971bb8a964e34d39e01cd44a5c5268fe2.json",
+          "pr": 497,
+          "title": "[P8-28] 로그인 API 누락 검사 경로 수정",
+          "originalTitle": "[P8-28] 로그인 API 누락 검사 경로 수정",
+          "runId": "52752283382",
+          "measuredAt": "2026-12-30T12:55:40.589Z",
+          "parent": "7e3c7ec83e9e8c7eea41b7bff5ec789cf9859a36",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T13:01:09.496Z"
+        },
+        {
           "id": "48c95f313272558de544bceda2e6ed9c3c2d421e",
           "commit": "48c95f313272558de544bceda2e6ed9c3c2d421e",
           "date": "2026-12-30T12:46:25Z",
@@ -6701,14 +6728,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "9486681971bb8a964e34d39e01cd44a5c5268fe2",
-      "pr": 497,
-      "date": "2026-12-30T12:42:26Z",
-      "status": "pending",
-      "runId": "52752283382"
     },
     {
       "branch": "migration/fsd",
