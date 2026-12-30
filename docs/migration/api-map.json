@@ -4077,58 +4077,6 @@
         ]
       }
     ],
-    "src/features/auth/auth-by-email/api/auth.api.ts.confirmEmailVerification": [
-      {
-        "file": "components/auth/EmailVerificationForm.tsx",
-        "line": 103,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 106,
-            "action": "router.replace"
-          },
-          {
-            "line": 109,
-            "action": "router.replace"
-          },
-          {
-            "line": 112,
-            "action": "setIsSubmitting"
-          }
-        ]
-      }
-    ],
-    "src/features/auth/auth-by-email/api/auth.api.ts.resendEmailVerification": [
-      {
-        "file": "components/auth/EmailVerificationForm.tsx",
-        "line": 126,
-        "context": "handleResend",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 127,
-            "action": "setStatusTone"
-          },
-          {
-            "line": 128,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 130,
-            "action": "catch"
-          },
-          {
-            "line": 131,
-            "action": "setStatusTone"
-          },
-          {
-            "line": 132,
-            "action": "setStatusMessage"
-          }
-        ]
-      }
-    ],
     "src/features/auth/auth-by-email/api/auth.api.ts.login": [
       {
         "file": "components/auth/LoginForm.tsx",
@@ -4226,114 +4174,6 @@
           },
           {
             "line": 53,
-            "action": "setIsSubmitting"
-          }
-        ]
-      }
-    ],
-    "src/features/auth/auth-by-email/api/auth.api.ts.confirmPasswordReset": [
-      {
-        "file": "components/auth/PasswordResetForm.tsx",
-        "line": 75,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 64,
-            "action": "setStatusTone"
-          },
-          {
-            "line": 65,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 70,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 71,
-            "action": "setStatusTone"
-          },
-          {
-            "line": 72,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 80,
-            "action": "setStatusTone"
-          },
-          {
-            "line": 81,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 82,
-            "action": "setTimeout"
-          },
-          {
-            "line": 82,
-            "action": "router.replace"
-          },
-          {
-            "line": 83,
-            "action": "catch"
-          },
-          {
-            "line": 84,
-            "action": "setStatusTone"
-          },
-          {
-            "line": 85,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 87,
-            "action": "setIsSubmitting"
-          }
-        ]
-      }
-    ],
-    "src/features/auth/auth-by-email/api/auth.api.ts.requestPasswordReset": [
-      {
-        "file": "components/auth/PasswordResetRequestForm.tsx",
-        "line": 39,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 34,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 35,
-            "action": "setStatusTone"
-          },
-          {
-            "line": 36,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 40,
-            "action": "setStatusTone"
-          },
-          {
-            "line": 41,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 42,
-            "action": "catch"
-          },
-          {
-            "line": 43,
-            "action": "setStatusTone"
-          },
-          {
-            "line": 44,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 46,
             "action": "setIsSubmitting"
           }
         ]
@@ -4948,6 +4788,58 @@
         "effects": []
       }
     ],
+    "src/features/auth/auth-by-email/api/auth.api.ts.confirmEmailVerification": [
+      {
+        "file": "src/_pages/auth/email-verification/ui/EmailVerificationPage.tsx",
+        "line": 107,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 110,
+            "action": "router.replace"
+          },
+          {
+            "line": 113,
+            "action": "router.replace"
+          },
+          {
+            "line": 116,
+            "action": "setIsSubmitting"
+          }
+        ]
+      }
+    ],
+    "src/features/auth/auth-by-email/api/auth.api.ts.resendEmailVerification": [
+      {
+        "file": "src/_pages/auth/email-verification/ui/EmailVerificationPage.tsx",
+        "line": 130,
+        "context": "handleResend",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 131,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 132,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 134,
+            "action": "catch"
+          },
+          {
+            "line": 135,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 136,
+            "action": "setStatusMessage"
+          }
+        ]
+      }
+    ],
     "src/features/auth/auth-by-google/api/auth.api.ts.connectLocalAccount": [
       {
         "file": "src/_pages/auth/google-callback/ui/GoogleCallbackPage.tsx",
@@ -5163,6 +5055,114 @@
           },
           {
             "line": 80,
+            "action": "setIsSubmitting"
+          }
+        ]
+      }
+    ],
+    "src/features/auth/auth-by-email/api/auth.api.ts.confirmPasswordReset": [
+      {
+        "file": "src/_pages/auth/password-reset/ui/PasswordResetPage.tsx",
+        "line": 75,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 64,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 65,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 70,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 71,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 72,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 80,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 81,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 82,
+            "action": "setTimeout"
+          },
+          {
+            "line": 82,
+            "action": "router.replace"
+          },
+          {
+            "line": 83,
+            "action": "catch"
+          },
+          {
+            "line": 84,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 85,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 87,
+            "action": "setIsSubmitting"
+          }
+        ]
+      }
+    ],
+    "src/features/auth/auth-by-email/api/auth.api.ts.requestPasswordReset": [
+      {
+        "file": "src/_pages/auth/password-reset/ui/PasswordResetRequestPage.tsx",
+        "line": 39,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 34,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 35,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 36,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 40,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 41,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 42,
+            "action": "catch"
+          },
+          {
+            "line": 43,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 44,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 46,
             "action": "setIsSubmitting"
           }
         ]
