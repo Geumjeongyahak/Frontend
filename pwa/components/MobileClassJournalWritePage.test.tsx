@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   getDailyScheduleDetailIfExists: vi.fn(),
   success: vi.fn(),
   error: vi.fn(),
+  info: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -26,7 +27,7 @@ vi.mock("@/hooks/useAuthSession", () => ({
   }),
 }));
 vi.mock("react-toastify", () => ({
-  toast: { success: mocks.success, error: mocks.error, info: vi.fn() },
+  toast: { success: mocks.success, error: mocks.error, info: mocks.info },
 }));
 vi.mock("@/api/dailySchedule/dailySchedule.api", () => ({
   createJournal: mocks.createJournal,
@@ -53,6 +54,7 @@ let client: QueryClient;
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.clearAllMocks();
+  window.sessionStorage.clear();
   mocks.updateStudentAttendances.mockReset();
   const date = getKstTodayIsoDate();
   vi.mocked(getMyLessons).mockResolvedValue([
@@ -86,7 +88,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function renderPage(existingNote = "") {
+async function renderPage(existingNote = "", expectStudents = true) {
   await act(async () => {
     root.render(
       <QueryClientProvider client={client}>
@@ -102,7 +104,8 @@ async function renderPage(existingNote = "") {
     const field = container.querySelector<HTMLTextAreaElement>("#mobile-journal-lesson-1");
     expect(field?.value).toBe(existingNote);
     expect(field?.disabled).toBe(Boolean(existingNote));
-    expect(container.querySelector('select[aria-label="학생 출석 상태"]')).not.toBeNull();
+    if (expectStudents)
+      expect(container.querySelector('select[aria-label="학생 출석 상태"]')).not.toBeNull();
     expect(client.isFetching()).toBe(0);
   });
 }
@@ -196,5 +199,182 @@ describe("JOURNAL-PARTIAL-001 / ATTENDANCE-CHECKOUT-001", () => {
     await vi.waitFor(() => expect(mocks.push).toHaveBeenCalledWith("/"));
     expect(mocks.createJournal).toHaveBeenCalledTimes(1);
     expect(mocks.checkOutTeacherAttendance).not.toHaveBeenCalled();
+  });
+});
+
+describe("mobile journal submission boundaries", () => {
+  it("stops after checkout failure and retains the form without success effects", async () => {
+    const invalidate = vi.spyOn(client, "invalidateQueries");
+    mocks.checkOutTeacherAttendance.mockRejectedValueOnce(new Error("퇴근 실패"));
+    await renderPage();
+    await enterNote("수업 내용");
+    await clickAction("제출");
+    await vi.waitFor(() => expect(mocks.error).toHaveBeenCalled());
+    expect(mocks.createJournal).toHaveBeenCalledTimes(1);
+    expect(mocks.updateStudentAttendances).toHaveBeenCalledTimes(1);
+    expect(mocks.checkOutTeacherAttendance).toHaveBeenCalledWith({ dailyScheduleId: 31 });
+    expect(mocks.createJournal.mock.invocationCallOrder[0]).toBeLessThan(
+      mocks.updateStudentAttendances.mock.invocationCallOrder[0],
+    );
+    expect(mocks.updateStudentAttendances.mock.invocationCallOrder[0]).toBeLessThan(
+      mocks.checkOutTeacherAttendance.mock.invocationCallOrder[0],
+    );
+    expect(invalidate).not.toHaveBeenCalled();
+    expect(mocks.success).not.toHaveBeenCalled();
+    expect(mocks.push).not.toHaveBeenCalled();
+    expect(window.sessionStorage.getItem("mobile-home-attendance-success")).toBeNull();
+    expect(container.querySelector<HTMLTextAreaElement>("#mobile-journal-lesson-1")?.value).toBe(
+      "수업 내용",
+    );
+  });
+
+  it("rejects blank notes before sending any request", async () => {
+    await renderPage();
+    await enterNote("   ");
+    await clickAction("제출");
+    expect(mocks.error).toHaveBeenCalledWith("수업 내용을 한 교시 이상 입력해 주세요.");
+    expect(mocks.createJournal).not.toHaveBeenCalled();
+    expect(mocks.updateStudentAttendances).not.toHaveBeenCalled();
+    expect(mocks.checkOutTeacherAttendance).not.toHaveBeenCalled();
+  });
+
+  it("skips student attendance when there are no students and invalidates caches on success", async () => {
+    vi.mocked(getStudents).mockResolvedValue([]);
+    const invalidate = vi.spyOn(client, "invalidateQueries");
+    await renderPage("", false);
+    await enterNote("수업 내용");
+    await clickAction("제출");
+    await vi.waitFor(() => expect(mocks.push).toHaveBeenCalledWith("/"));
+    expect(mocks.updateStudentAttendances).not.toHaveBeenCalled();
+    expect(mocks.checkOutTeacherAttendance).toHaveBeenCalledWith({ dailyScheduleId: 31 });
+    expect(invalidate.mock.calls.map(([options]) => options?.queryKey)).toEqual([
+      ["daily-schedules", "list"],
+      ["daily-schedules", "detail"],
+      ["mobile-home", "daily-schedule"],
+    ]);
+    expect(window.sessionStorage.getItem("mobile-home-attendance-success")).toBe("checkout");
+    expect(mocks.checkOutTeacherAttendance.mock.invocationCallOrder[0]).toBeLessThan(
+      invalidate.mock.invocationCallOrder[0],
+    );
+    expect(invalidate.mock.invocationCallOrder[2]).toBeLessThan(
+      mocks.success.mock.invocationCallOrder[0],
+    );
+    expect(mocks.success.mock.invocationCallOrder[0]).toBeLessThan(
+      mocks.push.mock.invocationCallOrder[0],
+    );
+  });
+
+  it("skips subsequent requests if the create response has no numeric ID", async () => {
+    mocks.createJournal.mockResolvedValueOnce({});
+    await renderPage();
+    await enterNote("수업 내용");
+    await clickAction("제출");
+    await vi.waitFor(() => expect(mocks.push).toHaveBeenCalledWith("/"));
+    expect(mocks.updateStudentAttendances).not.toHaveBeenCalled();
+    expect(mocks.checkOutTeacherAttendance).not.toHaveBeenCalled();
+  });
+
+  it("skips checkout if the attendance response has no numeric ID", async () => {
+    mocks.updateStudentAttendances.mockResolvedValueOnce({});
+    await renderPage();
+    await enterNote("수업 내용");
+    await clickAction("제출");
+    await vi.waitFor(() => expect(mocks.push).toHaveBeenCalledWith("/"));
+    expect(mocks.updateStudentAttendances).toHaveBeenCalledWith(
+      { dailyScheduleId: 31 },
+      { attendances: [{ studentId: 21, status: "ABSENT" }] },
+    );
+    expect(mocks.checkOutTeacherAttendance).not.toHaveBeenCalled();
+  });
+});
+
+describe("mobile journal checkout conditions", () => {
+  it("passes each previous response ID to the next request", async () => {
+    mocks.createJournal.mockResolvedValueOnce({ dailyScheduleId: 41 });
+    mocks.updateStudentAttendances.mockResolvedValueOnce({ dailyScheduleId: 42 });
+    await renderPage();
+    await enterNote("수업 내용");
+    await clickAction("제출");
+    await vi.waitFor(() => expect(mocks.push).toHaveBeenCalledWith("/"));
+    expect(mocks.updateStudentAttendances).toHaveBeenCalledWith(
+      { dailyScheduleId: 41 },
+      { attendances: [{ studentId: 21, status: "ABSENT" }] },
+    );
+    expect(mocks.checkOutTeacherAttendance).toHaveBeenCalledWith({ dailyScheduleId: 42 });
+  });
+
+  it("does not check out a new journal when the nested attendance flag is already set", async () => {
+    mocks.getDailyScheduleDetailIfExists.mockResolvedValue({
+      dailyScheduleId: 31,
+      lessonDate: getKstTodayIsoDate(),
+      teacherAttendance: { status: "PRESENT", isCheckedOut: true },
+      lessons: [{ lessonId: 11, period: 1, note: "" }],
+      studentAttendances: [],
+    });
+    await renderPage();
+    await enterNote("수업 내용");
+    await clickAction("제출");
+    await vi.waitFor(() => expect(mocks.push).toHaveBeenCalledWith("/"));
+    expect(mocks.createJournal).toHaveBeenCalledTimes(1);
+    expect(mocks.updateStudentAttendances).toHaveBeenCalledTimes(1);
+    expect(mocks.checkOutTeacherAttendance).not.toHaveBeenCalled();
+  });
+});
+
+describe("mobile journal submission eligibility", () => {
+  it("blocks submission when there are no lessons today", async () => {
+    vi.mocked(getMyLessons).mockResolvedValue([]);
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={client}>
+          <MobileClassJournalWritePage />
+        </QueryClientProvider>,
+      );
+    });
+    await vi.waitFor(() =>
+      expect(container.textContent).toContain("오늘은 작성할 수업이 없습니다."),
+    );
+    const submit = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent === "제출",
+    );
+    expect(submit?.disabled).toBe(true);
+    await act(async () => {
+      container
+        .querySelector("form")!
+        .dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    });
+    expect(mocks.info).toHaveBeenCalledWith("오늘은 수업이 없습니다.");
+    expect(mocks.createJournal).not.toHaveBeenCalled();
+  });
+
+  it("blocks submission before teacher attendance is present", async () => {
+    mocks.getDailyScheduleDetailIfExists.mockResolvedValue({
+      dailyScheduleId: 31,
+      lessonDate: getKstTodayIsoDate(),
+      teacherAttendance: { status: "ABSENT" },
+      lessons: [{ lessonId: 11, period: 1, note: "" }],
+      studentAttendances: [],
+    });
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={client}>
+          <MobileClassJournalWritePage />
+        </QueryClientProvider>,
+      );
+    });
+    await vi.waitFor(() => expect(container.textContent).toContain("아직 출근 전입니다."));
+    const submit = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent === "제출",
+    );
+    expect(submit?.disabled).toBe(true);
+    await act(async () => {
+      container
+        .querySelector("form")!
+        .dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    });
+    expect(mocks.info).toHaveBeenCalledWith(
+      "아직 출근 전입니다. 출근을 완료한 뒤 작성할 수 있습니다.",
+    );
+    expect(mocks.createJournal).not.toHaveBeenCalled();
   });
 });
