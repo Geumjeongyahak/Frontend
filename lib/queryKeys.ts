@@ -1,3 +1,4 @@
+import { eventQueryKeys } from "@fsd/entities/learning/event";
 import { teacherApplicationQueryKeys } from "@fsd/entities/organization/teacher-application";
 import { siteContentQueryKeys } from "@fsd/entities/content/site-content";
 import { channelQueryKeys } from "@fsd/entities/content/channel";
@@ -24,10 +25,7 @@ export const queryKeys = {
   },
   comments: commentQueryKeys,
   lessons: lessonQueryKeys,
-  events: {
-    monthly: (from: string, to: string) => ["events", "monthly", { from, to }] as const,
-    weekly: (from: string, to: string) => ["events", "weekly", { from, to }] as const,
-  },
+  events: eventQueryKeys,
   user: userQueryKeys.user,
   classrooms: classroomQueryKeys,
   vendors: vendorQueryKeys,
