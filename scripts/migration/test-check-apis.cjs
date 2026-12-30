@@ -51,7 +51,8 @@ test("legacy and FSD API calls retain their module identity through explicit exp
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "fsd-api-map-"));
   t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
   const files = {
-    "api/lesson/lesson.api.ts": "export function getLesson() { return authClient.get('/legacy'); }",
+    "api/lesson/lesson.api.ts":
+      "export function getLesson() { return authClient.get('/legacy'); } export function saveLesson() { return authClient.post('/legacy'); }",
     "src/entities/learning/lesson/api/lesson.api.ts":
       "export function getLesson() { return authClient.get('/entity'); }",
     "src/features/lesson/api/lesson.api.ts":
@@ -77,10 +78,10 @@ test("legacy and FSD API calls retain their module identity through explicit exp
   assert.equal(calls[entity + ".getLesson"][0].file, "src/_pages/home/ui/Page.ts");
   assert.equal(calls[feature + ".getLesson"][0].file, "src/_pages/home/ui/Page.ts");
   assert.equal(Object.values(calls).flat().length, 3);
+  assert.ok(modules.lesson.functions.saveLesson);
   const selection = select({
-    ...expected.modules,
-    [entity]: modules[entity],
-    [feature]: modules[feature],
+    ...modules,
+    ...Object.fromEntries(Object.entries(expected.modules).filter(([key]) => !(key in modules))),
   });
   assert.deepEqual(
     selection.B01.filter(
@@ -89,9 +90,7 @@ test("legacy and FSD API calls retain their module identity through explicit exp
     [
       {
         module: "lesson",
-        functions: Object.keys(expected.modules.lesson.functions).filter((name) =>
-          /get/i.test(name),
-        ),
+        functions: ["getLesson"],
       },
       { module: entity, functions: ["getLesson"] },
       { module: feature, functions: ["getLesson"] },
