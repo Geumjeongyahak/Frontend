@@ -5306,28 +5306,6 @@
         ]
       }
     ],
-    "src/shared/api/file/file.api.ts.getAttachmentDownloadUrl": [
-      {
-        "file": "components/common/AttachmentField.tsx",
-        "line": 126,
-        "context": "handleDownload",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 124,
-            "action": "setDownloadingId"
-          },
-          {
-            "line": 140,
-            "action": "catch"
-          },
-          {
-            "line": 143,
-            "action": "setDownloadingId"
-          }
-        ]
-      }
-    ],
     "meetingRecord.getMeetingRecords": [
       {
         "file": "components/home/MeetingRecordsCard.tsx",
@@ -6571,6 +6549,28 @@
         "context": "createLessonExchangeRequest",
         "conditions": [],
         "effects": []
+      }
+    ],
+    "src/shared/api/file/file.api.ts.getAttachmentDownloadUrl": [
+      {
+        "file": "src/shared/ui/attachment-field/AttachmentField.tsx",
+        "line": 126,
+        "context": "handleDownload",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 124,
+            "action": "setDownloadingId"
+          },
+          {
+            "line": 140,
+            "action": "catch"
+          },
+          {
+            "line": 143,
+            "action": "setDownloadingId"
+          }
+        ]
       }
     ],
     "src/entities/requests/absence-request/api/request.api.ts.approveAbsenceRequest": [
