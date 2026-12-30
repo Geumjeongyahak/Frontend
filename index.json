@@ -5752,6 +5752,33 @@
           "metadataCheckedAt": "2026-12-30T11:13:35.752Z"
         },
         {
+          "id": "8eb7ae40ac81c26cda0ff2bfe3ee72865a769a17",
+          "commit": "8eb7ae40ac81c26cda0ff2bfe3ee72865a769a17",
+          "date": "2026-12-30T11:05:11Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/8eb7ae40ac81c26cda0ff2bfe3ee72865a769a17.json",
+          "pr": 468,
+          "title": "[P7-16] 게시판·자료실·행사의 글 저장과 첨부 변경 로직 통합",
+          "originalTitle": "[P7-16] 게시판·자료실·행사의 글 저장과 첨부 변경 로직 통합",
+          "runId": "52736805470",
+          "measuredAt": "2026-12-30T11:16:27.838Z",
+          "parent": "acbdf56e62d048feebc2d8fa7bce772d7f260621",
+          "changes": {
+            "added": 5,
+            "modified": 10,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 15,
+            "measured": 9,
+            "prTotal": 15
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 15,
+          "metadataCheckedAt": "2026-12-30T11:20:59.179Z"
+        },
+        {
           "id": "80dcaead7a33db3b94702860707c98039d982fcf",
           "commit": "80dcaead7a33db3b94702860707c98039d982fcf",
           "date": "2026-12-30T11:06:11Z",
@@ -5761,7 +5788,6 @@
           "originalTitle": "[P7-11] 연락망 화면과 반별 교원·학생 표시 이관",
           "runId": "52736978152",
           "measuredAt": "2026-12-30T11:15:11.123Z",
-          "gapBefore": true,
           "parent": "8eb7ae40ac81c26cda0ff2bfe3ee72865a769a17",
           "changes": {
             "added": 4,
@@ -5881,14 +5907,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "8eb7ae40ac81c26cda0ff2bfe3ee72865a769a17",
-      "pr": 468,
-      "date": "2026-12-30T11:05:11Z",
-      "status": "pending",
-      "runId": "52736805470"
     },
     {
       "branch": "migration/fsd",
