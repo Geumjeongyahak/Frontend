@@ -19,7 +19,8 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: mocks.push }) }));
 vi.mock("@/hooks/useAuthSession", () => ({
   useAuthSession: () => ({ status: mocks.status, user: { id: mocks.userId, role: mocks.role } }),
 }));
-vi.mock("@/api/dailySchedule/dailySchedule.api", () => ({
+vi.mock("@fsd/entities/learning/daily-schedule", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/learning/daily-schedule")>()),
   getDailySchedule: mocks.get,
   updateJournal: mocks.update,
   updateStudentAttendances: mocks.attendance,
