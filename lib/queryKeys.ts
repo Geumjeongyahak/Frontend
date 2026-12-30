@@ -90,9 +90,8 @@ export const queryKeys = {
     departments: () => ["admin", "departments"] as const,
     departmentDetail: (departmentId: number) =>
       ["admin", "departments", "detail", departmentId] as const,
-    classrooms: () => ["admin", "classrooms"] as const,
-    classroomDetail: (classroomId: number) =>
-      ["admin", "classrooms", "detail", classroomId] as const,
+    classrooms: classroomQueryKeys.admin.classrooms,
+    classroomDetail: classroomQueryKeys.admin.classroomDetail,
     subjects: subjectQueryKeys.admin.subjects,
     activeAssignableTeachers: userQueryKeys.admin.activeAssignableTeachers,
     purchaseRequests: (
