@@ -9427,6 +9427,14 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "e640a742da1161ec3b954d4fcf87b249bd0ed292",
+      "pr": 599,
+      "date": "2026-12-30T20:22:41Z",
+      "status": "pending",
+      "runId": "52832791127"
     }
   ],
   "repository": {
