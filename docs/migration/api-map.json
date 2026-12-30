@@ -3596,13 +3596,6 @@
         "effects": []
       },
       {
-        "file": "components/admin/classes/AdminClassroomsSection.tsx",
-        "line": 189,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
         "line": 18,
         "context": "callback",
@@ -3619,6 +3612,13 @@
       {
         "file": "src/_pages/staff/class-journal/ui/ClassJournalCreatePage.tsx",
         "line": 114,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/classroom-management/ui/AdminClassroomsSection.tsx",
+        "line": 185,
         "context": "callback",
         "conditions": [],
         "effects": []

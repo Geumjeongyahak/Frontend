@@ -410,7 +410,10 @@
         "src/entities/organization/classroom/lib/classroomScheduleDisplay.ts",
         "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx",
         "src/entities/organization/student/api/student.queryKeys.ts",
-        "src/entities/organization/student/model/resolveClassroomName.ts"
+        "src/entities/organization/student/model/resolveClassroomName.ts",
+        "src/widgets/admin/classroom-management/index.ts",
+        "src/widgets/admin/classroom-management/model/formTypes.ts",
+        "src/widgets/admin/classroom-management/ui/AdminClassroomsSection.tsx"
       ],
       "decisions": [
         {
@@ -424,6 +427,10 @@
         {
           "task": "P8-20",
           "reason": "분반과 학생의 남은 관리 요청 및 DTO를 기존 Entity로 통합하고 기존 인증 초기화와 조회 키를 유지한다."
+        },
+        {
+          "task": "P8-34",
+          "reason": "분반과 학생 관리 화면을 하나의 Widget으로 옮기고 대시보드의 권한 검사와 변경 요청은 유지한다."
         }
       ],
       "legacy": [
@@ -458,7 +465,10 @@
         "src/entities/organization/classroom/lib/classroomScheduleDisplay.ts",
         "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx",
         "src/widgets/admin/department-management/index.ts",
-        "src/widgets/admin/department-management/ui/AdminDepartmentsSection.tsx"
+        "src/widgets/admin/department-management/ui/AdminDepartmentsSection.tsx",
+        "src/widgets/admin/classroom-management/index.ts",
+        "src/widgets/admin/classroom-management/model/formTypes.ts",
+        "src/widgets/admin/classroom-management/ui/AdminClassroomsSection.tsx"
       ],
       "decisions": [
         {
@@ -476,6 +486,10 @@
         {
           "task": "P8-33",
           "reason": "부서 관리 UI를 분리하고 기존 조회·저장과 권한 표시는 상위에서 연결한다."
+        },
+        {
+          "task": "P8-34",
+          "reason": "분반과 학생 관리 화면을 하나의 Widget으로 옮기고 대시보드의 권한 검사와 변경 요청은 유지한다."
         }
       ],
       "legacy": [
