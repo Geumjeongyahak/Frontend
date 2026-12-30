@@ -94,7 +94,12 @@
         "src/features/auth/auth-by-google/api/auth.api.ts",
         "src/features/auth/auth-by-google/api/auth.dto.ts",
         "src/features/auth/auth-by-google/index.ts",
-        "src/features/auth/auth-by-google/model/googleOAuthState.ts"
+        "src/features/auth/auth-by-google/model/googleOAuthState.ts",
+        "src/_pages/account/my-page/index.ts",
+        "src/_pages/account/my-page/model/profile.ts",
+        "src/_pages/account/my-page/model/session.ts",
+        "src/_pages/account/my-page/ui/DesktopMyPage.tsx",
+        "src/_pages/account/my-page/ui/MobileMyPage.tsx"
       ],
       "decisions": [
         {
@@ -112,6 +117,10 @@
         {
           "task": "P8-16",
           "reason": "이메일 로그인과 가입·인증, Google 인증·연결 및 로그아웃 요청을 해당 인증 Feature에서 제공한다."
+        },
+        {
+          "task": "P8-27",
+          "reason": "PC·모바일 내 정보 화면과 프로필 처리 함수를 이관하고 세션과 Google 연결은 어댑터로 유지한다."
         }
       ],
       "legacy": [
@@ -147,7 +156,12 @@
         "src/features/auth/auth-by-google/api/auth.api.ts",
         "src/features/auth/auth-by-google/api/auth.dto.ts",
         "src/features/auth/auth-by-google/index.ts",
-        "src/features/auth/auth-by-google/model/googleOAuthState.ts"
+        "src/features/auth/auth-by-google/model/googleOAuthState.ts",
+        "src/_pages/account/my-page/index.ts",
+        "src/_pages/account/my-page/model/profile.ts",
+        "src/_pages/account/my-page/model/session.ts",
+        "src/_pages/account/my-page/ui/DesktopMyPage.tsx",
+        "src/_pages/account/my-page/ui/MobileMyPage.tsx"
       ],
       "decisions": [
         {
@@ -157,6 +171,10 @@
         {
           "task": "P8-16",
           "reason": "이메일 로그인과 가입·인증, Google 인증·연결 및 로그아웃 요청을 해당 인증 Feature에서 제공한다."
+        },
+        {
+          "task": "P8-27",
+          "reason": "PC·모바일 내 정보 화면과 프로필 처리 함수를 이관하고 세션과 Google 연결은 어댑터로 유지한다."
         }
       ],
       "legacy": [
