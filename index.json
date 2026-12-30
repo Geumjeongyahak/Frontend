@@ -4722,6 +4722,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T08:29:02.517Z"
+        },
+        {
+          "id": "22310ba5ec2e9343cab4635de200138c2a3a0c1e",
+          "commit": "22310ba5ec2e9343cab4635de200138c2a3a0c1e",
+          "date": "2026-12-30T08:19:19Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/22310ba5ec2e9343cab4635de200138c2a3a0c1e.json",
+          "pr": 426,
+          "title": "[P6-14] 교원 실결제 신청과 필터·페이지 전환을 격리 검증",
+          "originalTitle": "[P6-14] 교원 실결제 신청과 필터·페이지 전환을 격리 검증",
+          "runId": "52710574075",
+          "measuredAt": "2026-12-30T08:30:49.504Z",
+          "parent": "521e8f1b934bac88d3bd791f7e4ce7298dca66ef",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T08:35:17.080Z"
         }
       ],
       "status": "active",
@@ -4812,14 +4839,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "22310ba5ec2e9343cab4635de200138c2a3a0c1e",
-      "pr": 426,
-      "date": "2026-12-30T08:19:19Z",
-      "status": "pending",
-      "runId": "52710574075"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "2eb7a91d80f44aa3c3286dbcae235ce63b7bc849",
       "pr": 427,
       "date": "2026-12-30T08:22:13Z",
@@ -4841,6 +4860,14 @@
       "date": "2026-12-30T08:27:44Z",
       "status": "pending",
       "runId": "52711848731"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "5b45e90ad0696d4c251f9dfbb006792bc9225f9f",
+      "pr": 430,
+      "date": "2026-12-30T08:34:40Z",
+      "status": "pending",
+      "runId": "52712927827"
     }
   ],
   "repository": {
