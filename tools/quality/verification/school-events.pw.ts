@@ -99,14 +99,34 @@ test("school event publishing, images, attachments and public permissions", asyn
       buffer: png,
     });
     await page.locator("#toastuiAltTextInput").fill("합성 행사 사진");
+    let imageRequests = 0;
+    page.on("request", (request) => {
+      if (request.method() === "POST" && request.url() === api + "/api/v1/files/images/posts") {
+        imageRequests++;
+      }
+    });
     const imageUpload = page.waitForResponse(
       (response) =>
         response.request().method() === "POST" &&
         response.url() === api + "/api/v1/files/images/posts",
     );
     await page.locator(".toastui-editor-ok-button").click();
-    expect((await imageUpload).ok()).toBe(true);
-    await expect(editor.locator("img")).toHaveCount(1);
+    const uploaded = await imageUpload;
+    expect(uploaded.ok()).toBe(true);
+    const image = (await uploaded.json()) as { url?: string };
+    requireIsolation(typeof image.url === "string" && image.url.length > 0);
+    const imageUrl = image.url;
+    await expect
+      .poll(() =>
+        editor
+          .locator("img")
+          .evaluateAll(
+            (images, url) => images.filter((element) => element.getAttribute("src") === url).length,
+            imageUrl,
+          ),
+      )
+      .toBe(1);
+    expect(imageRequests).toBe(1);
     await page.locator('input[type="file"][name="files"]').setInputFiles({
       name: "synthetic.txt",
       mimeType: "text/plain",
@@ -136,7 +156,7 @@ test("school event publishing, images, attachments and public permissions", asyn
     expect(saved.title).toBe(title);
     expect(saved.contentHtml).toContain("합성 행사 본문");
     expect(saved.contentHtml).toContain("<img");
-    expect(saved.thumbnailUrl).toBeTruthy();
+    expect(saved.thumbnailUrl).toBe(imageUrl);
     expect(saved.attachments.map((file) => file.originalName)).toContain("synthetic.txt");
     await expect(page.getByLabel("synthetic.txt 다운로드")).toBeVisible();
 
