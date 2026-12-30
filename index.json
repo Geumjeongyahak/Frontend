@@ -2967,6 +2967,34 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T02:41:12.919Z"
+        },
+        {
+          "id": "6bf431f47c3ba35524fed16d2572c0d827b5c3da",
+          "commit": "6bf431f47c3ba35524fed16d2572c0d827b5c3da",
+          "date": "2026-12-30T02:33:39Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/6bf431f47c3ba35524fed16d2572c0d827b5c3da.json",
+          "pr": 363,
+          "title": "[P4-05] PC 일지 작성과 학생 출석 저장의 회귀 검사",
+          "originalTitle": "[P4-05] PC 일지 작성과 학생 출석 저장의 회귀 검사",
+          "runId": "52663803747",
+          "measuredAt": "2026-12-30T02:41:38.061Z",
+          "gapBefore": true,
+          "parent": "61b5d0a46e12c4990e3e740d3ab4bc2dd5fdf27e",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T02:44:41.695Z"
         }
       ],
       "status": "active",
@@ -3062,14 +3090,6 @@
       "date": "2026-12-30T02:33:08Z",
       "status": "pending",
       "runId": "52663735013"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "6bf431f47c3ba35524fed16d2572c0d827b5c3da",
-      "pr": 363,
-      "date": "2026-12-30T02:33:39Z",
-      "status": "pending",
-      "runId": "52663803747"
     },
     {
       "branch": "migration/fsd",
