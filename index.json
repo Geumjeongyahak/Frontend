@@ -4236,6 +4236,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T07:03:27.832Z"
+        },
+        {
+          "id": "a1b6907daf50e484fbb7cf93452964b2cee9f6ec",
+          "commit": "a1b6907daf50e484fbb7cf93452964b2cee9f6ec",
+          "date": "2026-12-30T06:49:31Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/a1b6907daf50e484fbb7cf93452964b2cee9f6ec.json",
+          "pr": 408,
+          "title": "[P5-19] 교환 API 중복 제거와 React Query 함수 참조 수집",
+          "originalTitle": "[P5-19] 교환 API 중복 제거와 React Query 함수 참조 수집",
+          "runId": "52697785815",
+          "measuredAt": "2026-12-30T07:00:41.751Z",
+          "parent": "f6f4651ed4260f17c4d7abda044cc8435b1195db",
+          "changes": {
+            "added": 3,
+            "modified": 4,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 7,
+            "measured": 1,
+            "prTotal": 7
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 7,
+          "metadataCheckedAt": "2026-12-30T07:05:03.888Z"
         }
       ],
       "status": "active",
@@ -4326,19 +4353,18 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "a1b6907daf50e484fbb7cf93452964b2cee9f6ec",
-      "pr": 408,
-      "date": "2026-12-30T06:49:31Z",
-      "status": "pending",
-      "runId": "52697785815"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "0a860bc40bcb3777f117bc5473e0ec5c93677856",
       "pr": 409,
       "date": "2026-12-30T06:50:55Z",
       "status": "pending",
       "runId": "52697981639"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "3db7933d5839b0beb7d2d3b94455514c1a3da1d0",
+      "pr": 410,
+      "date": "2026-12-30T07:05:02Z",
+      "status": "missing"
     }
   ],
   "repository": {
