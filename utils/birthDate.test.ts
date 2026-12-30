@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import * as userEntity from "@fsd/entities/organization/user";
 import {
   formatBirthDate,
   toBirthDateInputValue,
@@ -23,4 +24,30 @@ describe("birthDate utils", () => {
     expect(toResidentRegistrationNumberPrefix("2025-03-15")).toBe("250315");
     expect(toResidentRegistrationNumberPrefix("900101")).toBe("900101");
   });
+});
+
+describe("birthDate synthetic boundaries", () => {
+  it("keeps the existing two-digit year cutoff", () => {
+    expect(toBirthDateInputValue("301231")).toBe("2030-12-31");
+    expect(toBirthDateInputValue("310101")).toBe("1931-01-01");
+    expect(formatBirthDate("310101")).toBe("1931.01.01");
+  });
+
+  it("preserves missing and malformed input results", () => {
+    expect(formatBirthDate()).toBe("등록된 생년월일이 없습니다.");
+    expect(toBirthDateInputValue("invalid")).toBe("");
+    expect(toResidentRegistrationNumberPrefix("2025-03")).toBe("");
+  });
+
+  it("preserves format-only handling without calendar validation", () => {
+    expect(toBirthDateInputValue("2030-99-99")).toBe("2030-99-99");
+    expect(toResidentRegistrationNumberPrefix("2030-99-99")).toBe("309999");
+    expect(toResidentRegistrationNumberPrefix("abc-def-ghi")).toBe("bcdefghi");
+  });
+});
+
+it("re-exports the user entity birth date functions from the legacy path", () => {
+  expect(formatBirthDate).toBe(userEntity.formatBirthDate);
+  expect(toBirthDateInputValue).toBe(userEntity.toBirthDateInputValue);
+  expect(toResidentRegistrationNumberPrefix).toBe(userEntity.toResidentRegistrationNumberPrefix);
 });
