@@ -8695,6 +8695,33 @@
           "metadataPartial": false,
           "prTotal": 46,
           "metadataCheckedAt": "2026-12-30T18:46:53.953Z"
+        },
+        {
+          "id": "17d18c710808edf34c96042ab2958ea564706b20",
+          "commit": "17d18c710808edf34c96042ab2958ea564706b20",
+          "date": "2026-12-30T18:33:10Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/17d18c710808edf34c96042ab2958ea564706b20.json",
+          "pr": 577,
+          "title": "[P10-18] 프로필과 거래처 이미지 업로드 API 통합",
+          "originalTitle": "[P10-18] 프로필과 거래처 이미지 업로드 API 통합",
+          "runId": "52814021121",
+          "measuredAt": "2026-12-30T18:45:05.937Z",
+          "parent": "5e7785de14cc36a0455f597f79a7978ce0fb0cae",
+          "changes": {
+            "added": 4,
+            "modified": 7,
+            "deleted": 2,
+            "renamed": 0,
+            "total": 13,
+            "measured": 7,
+            "prTotal": 13
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 13,
+          "metadataCheckedAt": "2026-12-30T18:49:36.450Z"
         }
       ],
       "status": "active",
@@ -8806,14 +8833,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "17d18c710808edf34c96042ab2958ea564706b20",
-      "pr": 577,
-      "date": "2026-12-30T18:33:10Z",
-      "status": "pending",
-      "runId": "52814021121"
     },
     {
       "branch": "migration/fsd",
