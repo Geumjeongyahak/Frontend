@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { http, HttpResponse } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
 import ExchangeListPageClient from "@/app/staff/class-management/exchange-request/ExchangeListPageClient";
-import AbsenceListPageClient from "@/components/staff/class-management/absence-request/AbsenceListPageClient";
+import AbsenceListPageClient from "@fsd/_app/routes/absence-list";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 

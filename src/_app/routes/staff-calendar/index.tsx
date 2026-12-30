@@ -1,8 +1,8 @@
 "use client";
 
 import { StaffCalendarPage as CalendarPage } from "@fsd/_pages/staff/calendar";
-import StaffSidebar from "@fsd/_app/navigation/staff-sidebar";
-import { useAuthSession } from "@fsd/_app/session";
+import StaffSidebar from "../../navigation/staff-sidebar";
+import { useAuthSession } from "../../session";
 
 type StaffCalendarPageProps = {
   initialYear: number;

@@ -1,1 +1,1 @@
-export { default } from "@/components/staff/class-management/exchange-request/ExchangeListPageClient";
+export { default } from "@fsd/_app/routes/exchange-list";
