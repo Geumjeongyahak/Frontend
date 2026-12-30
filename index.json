@@ -4968,6 +4968,33 @@
           "metadataCheckedAt": "2026-12-30T09:04:39.594Z"
         },
         {
+          "id": "3bb250c6d47d120ab4d44249d7c6662878b63d80",
+          "commit": "3bb250c6d47d120ab4d44249d7c6662878b63d80",
+          "date": "2026-12-30T08:59:28Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/3bb250c6d47d120ab4d44249d7c6662878b63d80.json",
+          "pr": 436,
+          "title": "[P6-26] 품목 영수증 업로드와 수정 요청을 Feature로 분리",
+          "originalTitle": "[P6-26] 품목 영수증 업로드와 수정 요청을 Feature로 분리",
+          "runId": "52716668996",
+          "measuredAt": "2026-12-30T09:11:59.688Z",
+          "parent": "912b0a2900df8eb008c4bf129bd830d6b45ce5b5",
+          "changes": {
+            "added": 4,
+            "modified": 7,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 11,
+            "measured": 4,
+            "prTotal": 11
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 11,
+          "metadataCheckedAt": "2026-12-30T09:16:55.039Z"
+        },
+        {
           "id": "30dad696f6a907960595160a13198d78de17dfae",
           "commit": "30dad696f6a907960595160a13198d78de17dfae",
           "date": "2026-12-30T08:59:51Z",
@@ -4977,7 +5004,6 @@
           "originalTitle": "[P6-28] 충전 거절 후 거래처 잔액 재표시 검증",
           "runId": "52716721966",
           "measuredAt": "2026-12-30T09:11:33.395Z",
-          "gapBefore": true,
           "parent": "3bb250c6d47d120ab4d44249d7c6662878b63d80",
           "changes": {
             "added": 1,
@@ -5089,14 +5115,6 @@
       "date": "2026-12-30T08:22:13Z",
       "status": "failed",
       "runId": "52711018215"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "3bb250c6d47d120ab4d44249d7c6662878b63d80",
-      "pr": 436,
-      "date": "2026-12-30T08:59:28Z",
-      "status": "pending",
-      "runId": "52716668996"
     },
     {
       "branch": "migration/fsd",
