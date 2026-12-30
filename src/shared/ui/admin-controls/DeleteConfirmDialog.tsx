@@ -1,26 +1,28 @@
 "use client";
 
 import styled from "styled-components";
-import { ButtonRow, DangerButton, SmallButton } from "@fsd/shared/ui/admin-controls";
-import { colors, radii, spacing, typography } from "@fsd/shared/config";
+import { ButtonRow, DangerButton, SmallButton } from "./parts";
+import { colors, radii, spacing, typography } from "../../config";
 
-type AdminLessonDeleteConfirmModalProps = {
+type DeleteConfirmDialogProps = {
   open: boolean;
-  title?: string;
+  title: string;
+  titleId: string;
   message: string;
   isPending: boolean;
   onCancel: () => void;
   onConfirm: () => void;
 };
 
-export function AdminLessonDeleteConfirmModal({
+export function DeleteConfirmDialog({
   open,
-  title = "수업 삭제",
+  title,
+  titleId,
   message,
   isPending,
   onCancel,
   onConfirm,
-}: AdminLessonDeleteConfirmModalProps) {
+}: DeleteConfirmDialogProps) {
   if (!open) return null;
 
   return (
@@ -28,10 +30,10 @@ export function AdminLessonDeleteConfirmModal({
       <Dialog
         role="dialog"
         aria-modal="true"
-        aria-labelledby="lesson-delete-title"
+        aria-labelledby={titleId}
         onClick={(event) => event.stopPropagation()}
       >
-        <Title id="lesson-delete-title">{title}</Title>
+        <Title id={titleId}>{title}</Title>
         <Message>{message}</Message>
         <ButtonRow>
           {/* 열리면 덜 파괴적인 취소 버튼에 포커스를 둔다 */}
