@@ -1,17 +1,20 @@
 import { cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import MobileBootstrap from "@/pwa/bootstrap/MobileBootstrap";
+import { MobileBootstrap } from "@fsd/_app/bootstrap/mobile";
 
 const mocks = vi.hoisted(() => ({
   status: "unauthenticated",
   addNotificationRecord: vi.fn(),
   syncPushSubscription: vi.fn(),
 }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: () => ({ status: mocks.status }) }));
-vi.mock("@/pwa/lib/notificationStore", () => ({
+vi.mock("@fsd/entities/organization/user", () => ({
+  useAuthSession: () => ({ status: mocks.status }),
+  refreshSession: vi.fn(),
+}));
+vi.mock("@fsd/entities/notification", () => ({
   addNotificationRecord: mocks.addNotificationRecord,
 }));
-vi.mock("@/pwa/lib/pushNotifications", () => ({
+vi.mock("@fsd/features/notifications/subscribe-push", () => ({
   syncPushSubscription: mocks.syncPushSubscription,
 }));
 

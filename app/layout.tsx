@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 import { AppToastContainer, QueryProvider, StyledComponentsRegistry } from "@fsd/_app/providers";
 import { AppBackNavigationGuard, AppSiteHeader } from "@fsd/_app/navigation";
-import MobileBootstrap from "@/pwa/bootstrap/MobileBootstrap";
+import { MobileBootstrap } from "@fsd/_app/bootstrap/mobile";
 import "react-toastify/dist/ReactToastify.css";
 import "@toast-ui/editor/dist/toastui-editor.css";
 import "@toast-ui/editor/dist/toastui-editor-viewer.css";
