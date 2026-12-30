@@ -15,7 +15,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
   useSearchParams: () => mocks.search,
 }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({ status: "authenticated", user: { id: 7, name: "신청자" } }),
 }));
 vi.mock("@fsd/entities/requests/lesson-exchange", async (importOriginal) => ({

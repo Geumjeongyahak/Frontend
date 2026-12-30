@@ -4,7 +4,7 @@ import {
   ArchiveDocumentFormPage as ArchiveDocumentFormPageView,
   type ArchiveDocumentFormPageProps,
 } from "@fsd/_pages/archive/documents";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { useAuthSession } from "@fsd/_app/session";
 
 export default function ArchiveDocumentFormPage(
   props: Omit<ArchiveDocumentFormPageProps, "session">,

@@ -297,7 +297,7 @@
       "role": "교원·관리자·관리 권한 회원",
       "scope": "권한별 메뉴, 현재 경로 강조, 펼침과 화면 전환",
       "sourceRefs": [
-        "components/staff/common/StaffSidebar.tsx",
+        "src/_app/navigation/staff-sidebar/index.tsx",
         "app/staff/archive/layout.tsx",
         "app/staff/class-management/layout.tsx"
       ],
@@ -1401,7 +1401,7 @@
         "components/common/VariantButton.tsx",
         "src/shared/ui/request-status/DesktopRequestStatusBadge.tsx",
         "styles/tokens.ts",
-        "hooks/useAuthSession.ts",
+        "src/_app/session/index.ts",
         "lib/extractApiErrorMessage.ts",
         "lib/queryKeys.ts",
         "utils/formatRequestStatus.ts",

@@ -11,8 +11,8 @@ import {
 } from "@/api/client/tokenStorage";
 import Header from "@/components/layout/Header";
 import LoginCard from "@/components/home/LoginCard";
-import StaffSidebar from "@/components/staff/common/StaffSidebar";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import StaffSidebar from "@fsd/_app/navigation/staff-sidebar";
+import { useAuthSession } from "@fsd/_app/session";
 import {
   API_BASE_URL,
   VALID_ACCESS_TOKEN,

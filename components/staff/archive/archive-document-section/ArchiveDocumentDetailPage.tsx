@@ -4,7 +4,7 @@ import {
   ArchiveDocumentDetailPage as ArchiveDocumentDetailPageView,
   type ArchiveDocumentDetailPageProps,
 } from "@fsd/_pages/archive/documents";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { useAuthSession } from "@fsd/_app/session";
 
 export default function ArchiveDocumentDetailPage(
   props: Omit<ArchiveDocumentDetailPageProps, "session">,

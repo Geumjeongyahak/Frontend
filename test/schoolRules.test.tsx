@@ -14,7 +14,7 @@ const api = vi.hoisted(() => ({
   success: vi.fn(),
   error: vi.fn(),
 }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: () => api.session }));
+vi.mock("@fsd/_app/session", () => ({ useAuthSession: () => api.session }));
 vi.mock("@fsd/entities/content/channel", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@fsd/entities/content/channel")>()),
   getChannels: api.channels,

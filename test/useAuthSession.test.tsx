@@ -1,4 +1,4 @@
-import "../test/setup";
+import "./setup";
 
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
@@ -17,7 +17,7 @@ import {
   VALID_REFRESH_TOKEN,
 } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
-import { useAuthSession } from "./useAuthSession";
+import { useAuthSession } from "@fsd/_app/session";
 
 const user = { id: 7, name: "합성 사용자", role: "VOLUNTEER" };
 const meUrl = API_BASE_URL + "/api/v1/users/me";

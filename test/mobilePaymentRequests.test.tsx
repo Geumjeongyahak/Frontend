@@ -16,7 +16,7 @@ const api = vi.hoisted(() => ({
   success: vi.fn(),
   error: vi.fn(),
 }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({
     status: "authenticated",
     user: { id: 7, name: "교원" },

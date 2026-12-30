@@ -16,7 +16,7 @@ const session = vi.hoisted(() => ({
     user: { id: number; role: string; name: string } | null;
   },
 }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: () => session.current }));
+vi.mock("@fsd/_app/session", () => ({ useAuthSession: () => session.current }));
 vi.mock("@/components/admin/posts/ToastViewerField", () => ({
   default: ({ value }: { value: string }) => <div>{value}</div>,
 }));

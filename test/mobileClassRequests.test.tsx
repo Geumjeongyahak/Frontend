@@ -50,7 +50,7 @@ vi.mock("@fsd/entities/organization/user", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@fsd/entities/organization/user")>()),
   getCurrentUser: api.user,
 }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: () => session }));
+vi.mock("@fsd/_app/session", () => ({ useAuthSession: () => session }));
 vi.mock("react-toastify", () => ({ toast: { success: api.success, error: api.error } }));
 vi.mock("next/navigation", () => ({ notFound: api.notFound }));
 vi.mock("@fsd/shared/ui", async (importOriginal) => ({

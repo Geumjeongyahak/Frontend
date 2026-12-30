@@ -18,7 +18,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: nav.replace, push: nav.push }),
   useSearchParams: () => new URLSearchParams(nav.query),
 }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: () => ({ status: nav.status }) }));
+vi.mock("@fsd/_app/session", () => ({ useAuthSession: () => ({ status: nav.status }) }));
 
 const clients: QueryClient[] = [];
 afterEach(() => {

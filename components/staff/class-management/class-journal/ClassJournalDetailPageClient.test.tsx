@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: mocks.push }) }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({ status: mocks.status, user: { id: mocks.userId, role: mocks.role } }),
 }));
 vi.mock("@fsd/entities/learning/daily-schedule", async (importOriginal) => ({

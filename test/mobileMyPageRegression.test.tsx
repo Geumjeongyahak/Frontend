@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import MobileMyPage from "@/pwa/components/MobileMyPage";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { useAuthSession } from "@fsd/_app/session";
 import { setAccessToken } from "@/api/client/tokenStorage";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
@@ -16,8 +16,9 @@ const actions = vi.hoisted(() => ({
   error: vi.fn(),
 }));
 vi.mock("next/navigation", () => ({ useRouter: () => navigation }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: vi.fn() }));
-vi.mock("@/hooks/useAppBackNavigation", () => ({
+vi.mock("@fsd/_app/session", () => ({ useAuthSession: vi.fn() }));
+vi.mock("@fsd/shared/lib", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/shared/lib")>()),
   useAppBackNavigation: () => ({ handleBack: navigation.back }),
 }));
 vi.mock("react-toastify", () => ({ toast: { success: actions.success, error: actions.error } }));

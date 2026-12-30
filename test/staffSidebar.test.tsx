@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import ArchiveLayout from "@/app/staff/archive/layout";
 import ClassLayout from "@/app/staff/class-management/layout";
-import StaffSidebar from "@/components/staff/common/StaffSidebar";
+import StaffSidebar from "@fsd/_app/navigation/staff-sidebar";
 
 const session = vi.hoisted(() => ({
   pathname: "/staff/class-management/weekly-schedule",
@@ -11,7 +11,7 @@ const session = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({ usePathname: () => session.pathname }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({ status: session.status, user: { role: session.role } }),
 }));
 

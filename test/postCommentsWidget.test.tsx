@@ -10,7 +10,7 @@ const api = vi.hoisted(() => ({
   remove: vi.fn(),
   user: { id: 7, name: "교원", role: "VOLUNTEER" },
 }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({ status: "authenticated", user: api.user }),
 }));
 vi.mock("@fsd/entities/content/post", async (importOriginal) => ({

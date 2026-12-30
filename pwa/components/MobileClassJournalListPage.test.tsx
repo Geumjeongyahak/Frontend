@@ -13,7 +13,7 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/journal",
 }));
 
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({ status: "authenticated", refreshSession: vi.fn() }),
 }));
 

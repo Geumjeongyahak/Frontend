@@ -20,14 +20,14 @@ const mocks = vi.hoisted(() => ({
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mocks.push, replace: mocks.replace }),
 }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({ status: mocks.status, user: { id: 7, name: "교원" } }),
 }));
 vi.mock("@/api/client/tokenStorage", () => ({
   getAccessToken: () => "test-token",
   getRefreshToken: () => null,
 }));
-vi.mock("@/components/staff/common/StaffSidebar", () => ({ default: () => null }));
+vi.mock("@fsd/_app/navigation/staff-sidebar", () => ({ default: () => null }));
 vi.mock("@fsd/widgets/navigation/staff-sidebar", () => ({ StaffSidebar: () => null }));
 vi.mock("@fsd/entities/organization/classroom", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@fsd/entities/organization/classroom")>()),

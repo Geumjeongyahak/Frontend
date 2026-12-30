@@ -13,8 +13,8 @@ const mocks = vi.hoisted(() => ({
   session: { status: "authenticated", user: { role: "VOLUNTEER" } },
   error: vi.fn(),
 }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: () => mocks.session }));
-vi.mock("@/components/staff/common/StaffSidebar", () => ({ default: () => null }));
+vi.mock("@fsd/_app/session", () => ({ useAuthSession: () => mocks.session }));
+vi.mock("@fsd/_app/navigation/staff-sidebar", () => ({ default: () => null }));
 vi.mock("react-toastify", () => ({ toast: { error: mocks.error } }));
 
 const base = API_BASE_URL + "/api/v1";

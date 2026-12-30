@@ -14,7 +14,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: navigation.push }),
   useSearchParams: () => new URLSearchParams("keyword=국어&mine=1&page=2"),
 }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({ status: "authenticated", user: { role: "ADMIN" } }),
 }));
 
