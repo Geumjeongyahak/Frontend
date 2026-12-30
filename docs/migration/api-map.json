@@ -3949,7 +3949,7 @@
       },
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 203,
+        "line": 202,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5741,7 +5741,7 @@
       },
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 168,
+        "line": 167,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5771,7 +5771,7 @@
       },
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 220,
+        "line": 219,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5794,7 +5794,7 @@
       },
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 263,
+        "line": 262,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5817,7 +5817,7 @@
       },
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 266,
+        "line": 265,
         "context": "callback",
         "conditions": ["typeof schedule.dailyScheduleId === \"number\" && attendances.length > 0"],
         "effects": []
@@ -5858,7 +5858,7 @@
       },
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 262,
+        "line": 261,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6187,7 +6187,7 @@
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.checkOutTeacherAttendance": [
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 273,
+        "line": 272,
         "context": "callback",
         "conditions": [
           "typeof schedule.dailyScheduleId === \"number\" && !hasExistingJournal && !hasCheckedOut"
@@ -6196,7 +6196,7 @@
       },
       {
         "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 198,
+        "line": 200,
         "context": "callback",
         "conditions": [],
         "effects": []
