@@ -70,3 +70,41 @@ export function buildBoardCommentThread(comments: CommentResponseDto[]): BoardCo
 
   return rootComments;
 }
+
+export function getCommentBody(comment: CommentResponseDto) {
+  if (comment.status === "DELETED") {
+    return "삭제된 댓글입니다.";
+  }
+
+  return comment.content?.trim() || "내용이 없습니다.";
+}
+
+export function canManageComment(
+  comment: CommentResponseDto,
+  user: {
+    id?: number;
+    role?: string;
+    name?: string;
+    nickname?: string;
+    email?: string;
+  } | null,
+) {
+  if (!user || comment.status === "DELETED") {
+    return false;
+  }
+
+  if (user.role === "ADMIN") {
+    return true;
+  }
+
+  if (typeof user.id === "number" && comment.authorId === user.id) {
+    return true;
+  }
+
+  const authorName = comment.authorName;
+
+  return Boolean(
+    authorName &&
+    (authorName === user.name || authorName === user.nickname || authorName === user.email),
+  );
+}
