@@ -15,13 +15,13 @@ const mocks = vi.hoisted(() => ({
   error: vi.fn(),
 }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
-vi.mock("@/components/staff/common/StaffSidebar", () => ({ default: () => null }));
+vi.mock("@fsd/widgets/navigation/staff-sidebar", () => ({ StaffSidebar: () => null }));
 vi.mock("@/hooks/useAuthSession", () => ({
   useAuthSession: () => ({ status: "authenticated", user: mocks.user }),
 }));
 vi.mock("react-toastify", () => ({ toast: { error: mocks.error, success: vi.fn() } }));
-vi.mock("@/api/request/request.api", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/api/request/request.api")>()),
+vi.mock("@fsd/entities/requests/purchase-request", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/purchase-request")>()),
   getPurchaseRequestDetail: mocks.detail,
   generatePurchaseRequestProposalDocument: mocks.proposal,
   generatePurchaseRequestResolutionDocument: mocks.resolution,
@@ -30,16 +30,18 @@ vi.mock("@/api/request/request.api", async (importOriginal) => ({
   updatePurchaseItemReceipts: mocks.update,
   updateAdminPurchaseItemReceipts: mocks.adminUpdate,
 }));
-vi.mock("@fsd/entities/requests/purchase-request", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@fsd/entities/requests/purchase-request")>()),
-  updatePurchaseItemReceipts: mocks.update,
-  updateAdminPurchaseItemReceipts: mocks.adminUpdate,
+vi.mock("@fsd/entities/organization/classroom", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/classroom")>()),
+  getClassrooms: async () => ({ content: [] }),
 }));
-vi.mock("@/api/classroom/classroom.api", () => ({ getClassrooms: async () => ({ content: [] }) }));
-vi.mock("@/api/department/department.api", () => ({
+vi.mock("@fsd/entities/organization/department", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/department")>()),
   getDepartments: async () => ({ departments: [] }),
 }));
-vi.mock("@/api/vendor/vendor.api", () => ({ getVendors: async () => [] }));
+vi.mock("@fsd/entities/vendor", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/vendor")>()),
+  getVendors: async () => [],
+}));
 
 let client: QueryClient;
 const createUrl = vi.fn(() => "blob:document");

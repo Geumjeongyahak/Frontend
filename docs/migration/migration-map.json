@@ -991,7 +991,11 @@
         "src/_pages/mobile/payment-requests/index.ts",
         "src/_pages/mobile/payment-requests/model/buildPurchaseRequestContent.ts",
         "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
-        "src/_pages/mobile/payment-requests/ui/MobilePaymentRequestsPage.tsx"
+        "src/_pages/mobile/payment-requests/ui/MobilePaymentRequestsPage.tsx",
+        "src/_pages/staff/purchase-request/model/purchaseRequestDetail.ts",
+        "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx",
+        "src/_pages/staff/purchase-request/model/proposalReceiptFiles.ts",
+        "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx"
       ],
       "decisions": [
         {
@@ -1021,6 +1025,14 @@
         {
           "task": "P6-32",
           "reason": "모바일 결제 목록·실 결제 신청·보고와 거래처 조회를 화면 모델에 둔다. 세션과 토큰은 기존 진입점에서 제공한다."
+        },
+        {
+          "task": "P6-33",
+          "reason": "기존 상세 진입점에서 세션을 주입하고 권한과 화면 구성은 교원 구매 Page가 담당한다."
+        },
+        {
+          "task": "P6-37",
+          "reason": "신청 작성 화면과 품의 첨부 규칙을 같은 Page 안에서 공유한다."
         }
       ],
       "legacy": [
@@ -1112,7 +1124,13 @@
         "src/_pages/mobile/payment-requests/index.ts",
         "src/_pages/mobile/payment-requests/model/buildPurchaseRequestContent.ts",
         "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
-        "src/_pages/mobile/payment-requests/ui/MobilePaymentRequestsPage.tsx"
+        "src/_pages/mobile/payment-requests/ui/MobilePaymentRequestsPage.tsx",
+        "src/_pages/staff/purchase-request/index.ts",
+        "src/_pages/staff/purchase-request/model/proposalReceiptFiles.ts",
+        "src/_pages/staff/purchase-request/model/purchaseRequestDetail.ts",
+        "src/_pages/staff/purchase-request/model/replaceProposalReceipts.ts",
+        "src/_pages/staff/purchase-request/model/usePurchaseReport.ts",
+        "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx"
       ],
       "decisions": [
         {
@@ -1142,6 +1160,10 @@
         {
           "task": "P6-32",
           "reason": "모바일 결제 목록·실 결제 신청·보고와 거래처 조회를 화면 모델에 둔다. 세션과 토큰은 기존 진입점에서 제공한다."
+        },
+        {
+          "task": "P6-33",
+          "reason": "구매 보고와 편집 권한에 맞는 요청 및 증빙 교체 후 상세·목록·거래처 캐시를 갱신한다."
         }
       ],
       "legacy": [
@@ -1162,7 +1184,14 @@
         "src/entities/requests/purchase-request/api/request.dto.ts",
         "src/entities/requests/purchase-request/index.ts",
         "src/entities/requests/purchase-request/api/purchaseRequest.queryKeys.ts",
-        "src/entities/requests/purchase-request/model/getPurchaseRequestPermissions.ts"
+        "src/entities/requests/purchase-request/model/getPurchaseRequestPermissions.ts",
+        "src/_pages/staff/purchase-request/index.ts",
+        "src/_pages/staff/purchase-request/model/proposalReceiptFiles.ts",
+        "src/_pages/staff/purchase-request/model/purchaseRequestDetail.ts",
+        "src/_pages/staff/purchase-request/model/replaceProposalReceipts.ts",
+        "src/_pages/staff/purchase-request/model/useProposal.ts",
+        "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
+        "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx"
       ],
       "decisions": [
         {
@@ -1176,6 +1205,10 @@
         {
           "task": "P6-15",
           "reason": "구매 조회 키를 일반과 관리자로 나누고 PC 상세의 수정·출력 권한 판정을 분리한다."
+        },
+        {
+          "task": "P6-33",
+          "reason": "품의 저장과 문서 출력의 권한별 분기를 분리하고 P6-20에 기록한 기존 품목 유실 동작은 유지한다."
         }
       ],
       "legacy": [
@@ -1207,7 +1240,12 @@
         "src/_pages/mobile/payment-requests/index.ts",
         "src/_pages/mobile/payment-requests/model/buildPurchaseRequestContent.ts",
         "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
-        "src/_pages/mobile/payment-requests/ui/MobilePaymentRequestsPage.tsx"
+        "src/_pages/mobile/payment-requests/ui/MobilePaymentRequestsPage.tsx",
+        "src/_pages/staff/purchase-request/index.ts",
+        "src/_pages/staff/purchase-request/model/purchaseRequestDetail.ts",
+        "src/_pages/staff/purchase-request/model/usePurchaseReport.ts",
+        "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
+        "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx"
       ],
       "decisions": [
         {
@@ -1225,6 +1263,10 @@
         {
           "task": "P6-32",
           "reason": "모바일 결제 목록·실 결제 신청·보고와 거래처 조회를 화면 모델에 둔다. 세션과 토큰은 기존 진입점에서 제공한다."
+        },
+        {
+          "task": "P6-33",
+          "reason": "교원 신청 작성과 상세에서 거래처 잔액과 구매 보고 이후 캐시 갱신을 유지한다."
         }
       ],
       "legacy": [
