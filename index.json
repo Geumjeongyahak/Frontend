@@ -2832,6 +2832,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T02:08:42.217Z"
+        },
+        {
+          "id": "ab50249b3bd5e7992c9ceeb5ee2f77e8ba991873",
+          "commit": "ab50249b3bd5e7992c9ceeb5ee2f77e8ba991873",
+          "date": "2026-12-30T02:04:06Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/ab50249b3bd5e7992c9ceeb5ee2f77e8ba991873.json",
+          "pr": 356,
+          "title": "[P3-37] 시간표 Inspector에 검토한 합성 화면과 소스 근거 등록",
+          "originalTitle": "[P3-37] 시간표 Inspector에 검토한 합성 화면과 소스 근거 등록",
+          "runId": "52659697642",
+          "measuredAt": "2026-12-30T02:11:19.631Z",
+          "parent": "6855ac1c83eef6079c178ea4cc596e3e6420239c",
+          "changes": {
+            "added": 5,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 0,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-30T02:14:32.503Z"
         }
       ],
       "status": "active",
@@ -2919,14 +2946,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "ab50249b3bd5e7992c9ceeb5ee2f77e8ba991873",
-      "pr": 356,
-      "date": "2026-12-30T02:04:06Z",
-      "status": "pending",
-      "runId": "52659697642"
     }
   ],
   "repository": {
