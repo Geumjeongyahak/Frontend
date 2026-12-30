@@ -6399,6 +6399,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T12:36:50.180Z"
+        },
+        {
+          "id": "a0e4ef352e1b4145475e35139aff2a6e5a13d3e1",
+          "commit": "a0e4ef352e1b4145475e35139aff2a6e5a13d3e1",
+          "date": "2026-12-30T12:24:00Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/a0e4ef352e1b4145475e35139aff2a6e5a13d3e1.json",
+          "pr": 490,
+          "title": "[P8-22] 세션 갱신과 화면별 현재 사용자 조회 횟수 검증",
+          "originalTitle": "[P8-22] 세션 갱신과 화면별 현재 사용자 조회 횟수 검증",
+          "runId": "52749297431",
+          "measuredAt": "2026-12-30T12:35:24.082Z",
+          "parent": "5c44cd95c549c613c2269fcbd7bcd593a651541d",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T12:39:53.816Z"
         }
       ],
       "status": "active",
@@ -6502,14 +6529,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "a0e4ef352e1b4145475e35139aff2a6e5a13d3e1",
-      "pr": 490,
-      "date": "2026-12-30T12:24:00Z",
-      "status": "pending",
-      "runId": "52749297431"
     },
     {
       "branch": "migration/fsd",
