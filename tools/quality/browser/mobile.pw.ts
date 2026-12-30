@@ -133,12 +133,21 @@ test("PC journal creation, edit and list are reflected in mobile journal", async
   const api = "http://127.0.0.1:18080";
   const writes: string[] = [];
   const invalidIdWrites: string[] = [];
+  const invalidIdDetailReads: string[] = [];
   let checkingInvalidId = false;
 
   await context.route("**/*", async (route) => {
     const req = route.request();
     const url = new URL(req.url());
     if (![site, api].includes(url.origin)) return route.abort();
+    if (
+      checkingInvalidId &&
+      url.origin === api &&
+      req.method() === "GET" &&
+      /^\/api\/v1\/daily-schedules\/[^/]+$/.test(url.pathname)
+    ) {
+      invalidIdDetailReads.push(url.pathname);
+    }
     if (
       checkingInvalidId &&
       url.origin === api &&
@@ -238,9 +247,19 @@ test("PC journal creation, edit and list are reflected in mobile journal", async
     await expect(page.getByText("테스트학생", { exact: true })).toBeVisible();
     checkingInvalidId = true;
     for (const id of ["invalid-id", "0"]) {
+      const authenticated = page.waitForResponse(
+        (response) =>
+          response.request().method() === "GET" &&
+          response.url() === api + "/api/v1/users/me" &&
+          response.status() === 200,
+      );
       await page.goto(list + "/" + id);
+      expect(await (await authenticated).json()).toMatchObject({ email });
+      await expect(page.getByRole("button", { name: "로그아웃", exact: true })).toBeVisible();
       await expect(page.getByText("수업 내용", { exact: true })).toBeVisible();
-      await page.waitForLoadState("networkidle");
+      await expect(page.getByRole("link", { name: "목록", exact: true })).toBeVisible();
+      expect(invalidIdDetailReads).toEqual([]);
+      expect(invalidIdWrites).toEqual([]);
       await expect(page.getByText("수정한 수업", { exact: true })).toHaveCount(0);
       await expect(page.getByText("테스트학생", { exact: true })).toHaveCount(0);
       await expect(page.getByText("NaN", { exact: true })).toHaveCount(0);
