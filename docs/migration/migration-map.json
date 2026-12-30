@@ -967,7 +967,9 @@
         "src/entities/requests/purchase-request/api/request.api.ts",
         "src/entities/requests/purchase-request/api/request.dto.ts",
         "src/entities/requests/purchase-request/index.ts",
-        "src/entities/requests/purchase-request/api/purchaseRequest.queryKeys.ts"
+        "src/entities/requests/purchase-request/api/purchaseRequest.queryKeys.ts",
+        "src/widgets/admin/purchase-management/index.ts",
+        "src/widgets/admin/purchase-management/model/confirmWithVendorBalance.ts"
       ],
       "decisions": [
         {
@@ -981,6 +983,10 @@
         {
           "task": "P6-15",
           "reason": "구매 조회 키를 일반과 관리자로 나누고 PC 상세의 수정·출력 권한 판정을 분리한다."
+        },
+        {
+          "task": "P6-19",
+          "reason": "구매 확인과 거래처별 선금 충전 및 보정 순서를 관리자 구매 관리 모델로 옮겼다."
         }
       ],
       "legacy": [
@@ -1086,12 +1092,18 @@
         "src/entities/vendor/api/vendor.api.ts",
         "src/entities/vendor/api/vendor.dto.ts",
         "src/entities/vendor/api/vendor.queryKeys.ts",
-        "src/entities/vendor/index.ts"
+        "src/entities/vendor/index.ts",
+        "src/widgets/admin/purchase-management/index.ts",
+        "src/widgets/admin/purchase-management/model/confirmWithVendorBalance.ts"
       ],
       "decisions": [
         {
           "task": "P6-08",
           "reason": "거래처 조회와 충전 API·응답 타입 및 목록 키를 하나의 공개 진입점에서 제공한다."
+        },
+        {
+          "task": "P6-19",
+          "reason": "구매 확인과 거래처별 선금 충전 및 보정 순서를 관리자 구매 관리 모델로 옮겼다."
         }
       ],
       "legacy": [
