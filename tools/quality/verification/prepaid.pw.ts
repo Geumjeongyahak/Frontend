@@ -243,6 +243,27 @@ test("prepaid confirmation preserves the expected vendor balance", async ({ brow
     await page.getByRole("button", { name: "결제 확인", exact: true }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
+    const confirmUrl = api + "/api/v1/" + adminPath + "/confirm";
+    await page.route(
+      confirmUrl,
+      (route) => route.fulfill({ status: 503, json: { message: "합성 확인 실패" } }),
+      { times: 1 },
+    );
+    const failed = page.waitForResponse(
+      (r) => r.request().method() === "PATCH" && r.url() === confirmUrl,
+    );
+    await dialog.getByRole("button", { name: "확인", exact: true }).click();
+    expect((await failed).status()).toBe(503);
+    await expect(dialog).toBeHidden();
+    const retryButton = page.getByRole("button", { name: "결제 확인", exact: true });
+    await expect(retryButton).toBeEnabled();
+    expect((await read<Detail>(adminPath, admin)).status).toBe("PURCHASED");
+    expect((await read<{ balance: number }>(vendorPath, admin)).balance).toBe(100);
+    expect(await read<History[]>(vendorPath + "/histories", admin)).toEqual(initial);
+    expect(writes).toEqual(["confirm"]);
+    writes.length = 0;
+    await retryButton.click();
+    await expect(dialog).toBeVisible();
     const confirmed = page.waitForResponse(
       (r) => r.request().method() === "PATCH" && r.url().endsWith("/" + purchase.id + "/confirm"),
     );
@@ -273,6 +294,10 @@ test("prepaid confirmation preserves the expected vendor balance", async ({ brow
       purchaseRequestId: purchase.id,
     });
     expect(writes).toEqual(["confirm"]);
+    const repeat = await apiRequest("PATCH", adminPath + "/confirm", undefined, admin);
+    expect(repeat.status).toBe(409);
+    expect((await read<{ balance: number }>(vendorPath, admin)).balance).toBe(130);
+    expect(await read<History[]>(vendorPath + "/histories", admin)).toEqual(histories);
     // Switch to the requester session after the administrator has finished.
     await page.close();
     const staff = await context.newPage();
