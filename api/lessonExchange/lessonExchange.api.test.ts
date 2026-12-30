@@ -12,6 +12,8 @@ import {
   approveLessonExchangeRequest,
   createLessonExchangeProposal,
   createLessonExchangeRequest,
+  cancelLessonExchangeRequest,
+  getLessonExchangeRequestDetail,
   getLessonExchangeProposals,
   getLessonExchangeRequests,
   rejectLessonExchangeRequest,
@@ -100,10 +102,13 @@ describe("lessonExchange.api", () => {
       content: "교환이 필요합니다.",
       expiresDate: "2026-05-31",
     });
-    await updateLessonExchangeRequest({ requestId: 2 }, {
-      title: "수정 요청",
-      expiresDate: "2026-05-30",
-    });
+    await updateLessonExchangeRequest(
+      { requestId: 2 },
+      {
+        title: "수정 요청",
+        expiresDate: "2026-05-30",
+      },
+    );
 
     expect(observedCreateBody).toEqual({
       lessonDate: "2026-06-01",
@@ -132,14 +137,20 @@ describe("lessonExchange.api", () => {
     let observedRejectBody: unknown;
 
     server.use(
-      http.patch(`${API_BASE_URL}/api/v1/lesson-exchange-requests/1/approve`, async ({ request }) => {
-        observedApproveBody = await request.json();
-        return HttpResponse.json({ ...LESSON_EXCHANGE_DETAIL, status: "APPROVED" });
-      }),
-      http.patch(`${API_BASE_URL}/api/v1/lesson-exchange-requests/1/reject`, async ({ request }) => {
-        observedRejectBody = await request.json();
-        return HttpResponse.json({ ...LESSON_EXCHANGE_DETAIL, status: "REJECTED" });
-      }),
+      http.patch(
+        `${API_BASE_URL}/api/v1/lesson-exchange-requests/1/approve`,
+        async ({ request }) => {
+          observedApproveBody = await request.json();
+          return HttpResponse.json({ ...LESSON_EXCHANGE_DETAIL, status: "APPROVED" });
+        },
+      ),
+      http.patch(
+        `${API_BASE_URL}/api/v1/lesson-exchange-requests/1/reject`,
+        async ({ request }) => {
+          observedRejectBody = await request.json();
+          return HttpResponse.json({ ...LESSON_EXCHANGE_DETAIL, status: "REJECTED" });
+        },
+      ),
     );
 
     await approveLessonExchangeRequest({ requestId: 1 }, { proposalId: 7 });
@@ -205,4 +216,57 @@ describe("lessonExchange.api", () => {
     expect(observedPaths).toContain("/api/v1/lesson-exchange-requests/1/proposals/8/withdraw");
     expect(observedPaths).toContain("/api/v1/lesson-exchange-requests/1/proposals/8/accept");
   });
+});
+
+it("loads and cancels a request and preserves the optional approval body", async () => {
+  setAccessToken(VALID_ACCESS_TOKEN);
+  const observed: { method: string; path: string; body: string; auth: string | null }[] = [];
+  const record = async (request: Request) => {
+    observed.push({
+      method: request.method,
+      path: new URL(request.url).pathname,
+      body: await request.text(),
+      auth: request.headers.get("authorization"),
+    });
+    return HttpResponse.json(LESSON_EXCHANGE_DETAIL);
+  };
+  server.use(
+    http.get(`${API_BASE_URL}/api/v1/lesson-exchange-requests/1`, ({ request }) => record(request)),
+    http.patch(`${API_BASE_URL}/api/v1/lesson-exchange-requests/1/cancel`, ({ request }) =>
+      record(request),
+    ),
+    http.patch(`${API_BASE_URL}/api/v1/lesson-exchange-requests/1/approve`, ({ request }) =>
+      record(request),
+    ),
+  );
+
+  await expect(getLessonExchangeRequestDetail({ requestId: 1 })).resolves.toEqual(
+    LESSON_EXCHANGE_DETAIL,
+  );
+  await expect(cancelLessonExchangeRequest({ requestId: 1 })).resolves.toEqual(
+    LESSON_EXCHANGE_DETAIL,
+  );
+  await expect(approveLessonExchangeRequest({ requestId: 1 })).resolves.toEqual(
+    LESSON_EXCHANGE_DETAIL,
+  );
+  expect(observed).toEqual([
+    {
+      method: "GET",
+      path: "/api/v1/lesson-exchange-requests/1",
+      body: "",
+      auth: `Bearer ${VALID_ACCESS_TOKEN}`,
+    },
+    {
+      method: "PATCH",
+      path: "/api/v1/lesson-exchange-requests/1/cancel",
+      body: "",
+      auth: `Bearer ${VALID_ACCESS_TOKEN}`,
+    },
+    {
+      method: "PATCH",
+      path: "/api/v1/lesson-exchange-requests/1/approve",
+      body: "",
+      auth: `Bearer ${VALID_ACCESS_TOKEN}`,
+    },
+  ]);
 });
