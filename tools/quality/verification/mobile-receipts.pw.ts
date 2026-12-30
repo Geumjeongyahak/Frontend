@@ -153,7 +153,7 @@ test("mobile receipt upload failure retains input and manual retry saves each tr
     for (let i = 0; i < 2; i++) {
       await expect(vendors.nth(i)).toHaveValue(String(vendor.id));
       await expect(prices.nth(i)).toHaveValue(String((i + 1) * 30));
-      await expect(files.nth(i)).toHaveJSProperty("files", expect.anything());
+      expect(await files.nth(i).evaluate((input: HTMLInputElement) => input.files?.length)).toBe(1);
       expect(await files.nth(i).evaluate((input: HTMLInputElement) => input.files?.[0]?.name)).toBe(
         "synthetic-" + (i + 1) + ".png",
       );
