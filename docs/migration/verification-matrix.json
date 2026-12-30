@@ -240,7 +240,10 @@
       "name": "인수인계서",
       "role": "교원",
       "scope": "반·부서별 목록·상세·작성, 첨부·댓글 관리",
-      "sourceRefs": ["src/entities/content/post/index.ts", "config/archiveDocuments.ts"],
+      "sourceRefs": [
+        "src/entities/content/post/index.ts",
+        "src/entities/content/channel/config/archiveDocuments.ts"
+      ],
       "scenarioIds": ["D03-normal", "D03-boundary"]
     },
     {
@@ -248,7 +251,10 @@
       "name": "시험 문제 자료",
       "role": "교원",
       "scope": "목록·상세·작성, 첨부·댓글 관리",
-      "sourceRefs": ["src/entities/content/post/index.ts", "config/archiveDocuments.ts"],
+      "sourceRefs": [
+        "src/entities/content/post/index.ts",
+        "src/entities/content/channel/config/archiveDocuments.ts"
+      ],
       "scenarioIds": ["D04-normal", "D04-boundary"]
     },
     {
@@ -256,7 +262,10 @@
       "name": "서류 양식",
       "role": "교원",
       "scope": "목록·상세·작성, 첨부·댓글 관리",
-      "sourceRefs": ["src/entities/content/post/index.ts", "config/archiveDocuments.ts"],
+      "sourceRefs": [
+        "src/entities/content/post/index.ts",
+        "src/entities/content/channel/config/archiveDocuments.ts"
+      ],
       "scenarioIds": ["D05-normal", "D05-boundary"]
     },
     {
@@ -977,7 +986,7 @@
       "sourceRefs": [
         "app/staff/archive/document-forms/[postId]/page.tsx",
         "src/_app/routes/staff-archive-document-detail-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": ["postId"],
       "query": ["channelId"],
@@ -1001,7 +1010,7 @@
       "sourceRefs": [
         "app/staff/archive/document-forms/new/page.tsx",
         "src/_app/routes/staff-archive-document-form-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": [],
       "query": ["postId", "channelId"],
@@ -1024,7 +1033,7 @@
       "sourceRefs": [
         "app/staff/archive/document-forms/page.tsx",
         "src/_app/routes/staff-archive-document-list-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": [],
       "query": ["page"],
@@ -1052,7 +1061,7 @@
       "sourceRefs": [
         "app/staff/archive/exam-materials/[postId]/page.tsx",
         "src/_app/routes/staff-archive-document-detail-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": ["postId"],
       "query": ["channelId"],
@@ -1076,7 +1085,7 @@
       "sourceRefs": [
         "app/staff/archive/exam-materials/new/page.tsx",
         "src/_app/routes/staff-archive-document-form-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": [],
       "query": ["postId", "channelId"],
@@ -1099,7 +1108,7 @@
       "sourceRefs": [
         "app/staff/archive/exam-materials/page.tsx",
         "src/_app/routes/staff-archive-document-list-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": [],
       "query": ["page"],
@@ -1127,7 +1136,7 @@
       "sourceRefs": [
         "app/staff/archive/handover-documents/[postId]/page.tsx",
         "src/_app/routes/staff-archive-document-detail-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": ["postId"],
       "query": ["channelId"],
@@ -1151,7 +1160,7 @@
       "sourceRefs": [
         "app/staff/archive/handover-documents/new/page.tsx",
         "src/_app/routes/staff-archive-document-form-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": [],
       "query": ["postId", "channelId"],
@@ -1174,7 +1183,7 @@
       "sourceRefs": [
         "app/staff/archive/handover-documents/page.tsx",
         "src/_app/routes/staff-archive-document-list-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": [],
       "query": ["page"],

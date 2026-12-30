@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import http from "node:http";
 import { expect, test } from "@playwright/test";
-import { archiveDocumentConfigs } from "../../../config/archiveDocuments";
+import { archiveDocumentConfigs } from "@fsd/entities/content/channel";
 import { apiRequest, login, requireIsolation, verifyStack } from "../browser/isolated-api";
 
 const site = "http://127.0.0.1:3000";
