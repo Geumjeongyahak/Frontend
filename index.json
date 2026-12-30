@@ -2456,6 +2456,33 @@
           "metadataCheckedAt": "2026-12-30T00:58:02.382Z"
         },
         {
+          "id": "6a3268c14a85d9c589b7b941a9d2caaacf7983c4",
+          "commit": "6a3268c14a85d9c589b7b941a9d2caaacf7983c4",
+          "date": "2026-12-30T00:50:02Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/6a3268c14a85d9c589b7b941a9d2caaacf7983c4.json",
+          "pr": 343,
+          "title": "[P3-26] 월중 과목 변경 전후의 주간 표시와 월간 복사 대상 대조",
+          "originalTitle": "[P3-26] 월중 과목 변경 전후의 주간 표시와 월간 복사 대상 대조",
+          "runId": "52649228426",
+          "measuredAt": "2026-12-30T00:57:52.653Z",
+          "parent": "91550e36398e07a454937cf67f607cf4b5c94974",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T01:01:58.172Z"
+        },
+        {
           "id": "873b3b6fdf48c4bcc45c2d6dc5c352a43d073f17",
           "commit": "873b3b6fdf48c4bcc45c2d6dc5c352a43d073f17",
           "date": "2026-12-30T00:50:48Z",
@@ -2465,7 +2492,6 @@
           "originalTitle": "[P3-25] 교시별 시간표 수정과 교원 배정 재시도 검증",
           "runId": "52649350703",
           "measuredAt": "2026-12-30T00:58:22.632Z",
-          "gapBefore": true,
           "parent": "6a3268c14a85d9c589b7b941a9d2caaacf7983c4",
           "changes": {
             "added": 1,
@@ -2569,14 +2595,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "6a3268c14a85d9c589b7b941a9d2caaacf7983c4",
-      "pr": 343,
-      "date": "2026-12-30T00:50:02Z",
-      "status": "pending",
-      "runId": "52649228426"
     },
     {
       "branch": "migration/fsd",
