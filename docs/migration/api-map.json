@@ -3156,14 +3156,14 @@
       },
       {
         "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
-        "line": 76,
+        "line": 78,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 154,
+        "line": 158,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3205,28 +3205,28 @@
       },
       {
         "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 88,
+        "line": 91,
         "context": "getAllBoardPosts",
         "conditions": [],
         "effects": []
       },
       {
         "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 103,
+        "line": 106,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 217,
+        "line": 221,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 250,
+        "line": 254,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3302,14 +3302,14 @@
       },
       {
         "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
-        "line": 86,
+        "line": 88,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 166,
+        "line": 170,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3381,14 +3381,14 @@
       },
       {
         "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
-        "line": 81,
+        "line": 83,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 160,
+        "line": 164,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4667,7 +4667,7 @@
       },
       {
         "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 244,
+        "line": 248,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4906,7 +4906,7 @@
       },
       {
         "file": "src/_pages/staff/board/ui/BoardDetailPageClient.tsx",
-        "line": 63,
+        "line": 65,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4957,14 +4957,14 @@
       },
       {
         "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
-        "line": 91,
+        "line": 93,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "src/_pages/staff/board/ui/BoardDetailPageClient.tsx",
-        "line": 90,
+        "line": 92,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5731,7 +5731,7 @@
     "src/entities/content/post/api/post.api.ts.getPublicPost": [
       {
         "file": "src/_pages/staff/board/ui/BoardDetailPageClient.tsx",
-        "line": 89,
+        "line": 91,
         "context": "callback",
         "conditions": [],
         "effects": []
