@@ -3561,6 +3561,33 @@
           "metadataPartial": false,
           "prTotal": 10,
           "metadataCheckedAt": "2026-12-30T03:50:32.759Z"
+        },
+        {
+          "id": "05e733e65bbe93123d5e8835914c0bc39afa2546",
+          "commit": "05e733e65bbe93123d5e8835914c0bc39afa2546",
+          "date": "2026-12-30T03:38:00Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/05e733e65bbe93123d5e8835914c0bc39afa2546.json",
+          "pr": 383,
+          "title": "[P4-29] 일지와 출퇴근 테스트의 원본 경로 연결",
+          "originalTitle": "[P4-29] 일지와 출퇴근 테스트의 원본 경로 연결",
+          "runId": "52672522181",
+          "measuredAt": "2026-12-30T03:51:10.153Z",
+          "parent": "d7f9b8208f50bcce3c133d589f3f2409d3df446c",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T03:54:36.984Z"
         }
       ],
       "status": "active",
@@ -3651,11 +3678,27 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "05e733e65bbe93123d5e8835914c0bc39afa2546",
-      "pr": 383,
-      "date": "2026-12-30T03:38:00Z",
+      "commit": "1647f9d63e960a45eba08bb0e0c8cd16b1107fd1",
+      "pr": 384,
+      "date": "2026-12-30T03:50:35Z",
       "status": "pending",
-      "runId": "52672522181"
+      "runId": "52674190205"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "51d0cb22b191a7da1343751b5616c9ff0c882e5c",
+      "pr": 385,
+      "date": "2026-12-30T03:51:00Z",
+      "status": "pending",
+      "runId": "52674244287"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "6b65a3e7a76476144a8d9b83152cd252ce9d9259",
+      "pr": 386,
+      "date": "2026-12-30T03:51:49Z",
+      "status": "pending",
+      "runId": "52674347960"
     }
   ],
   "repository": {
