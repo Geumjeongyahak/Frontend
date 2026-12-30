@@ -3,7 +3,7 @@
 import dayjs from "dayjs";
 import { useState } from "react";
 import styled from "styled-components";
-import HomeCard from "./HomeCard";
+import { HomeCard } from "@fsd/shared/ui/home-card";
 import { colors, layout, radii, spacing, typography } from "@fsd/shared/config";
 import type { WeeklyScheduleDay, WeeklyScheduleItem } from "../model/types";
 

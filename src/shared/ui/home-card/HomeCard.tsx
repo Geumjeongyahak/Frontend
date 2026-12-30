@@ -1,8 +1,8 @@
 import styled, { css } from "styled-components";
 import type { MouseEventHandler } from "react";
-import { colors, radii, spacing, typography } from "@fsd/shared/config";
+import { colors, radii, spacing, typography } from "../../config";
 
-type HomeCardProps = {
+export type HomeCardProps = {
   title: string;
   actionLabel?: string;
   actionHref?: string;
