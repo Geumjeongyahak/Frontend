@@ -4668,6 +4668,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T08:16:06.059Z"
+        },
+        {
+          "id": "4cc4ad2fa6ffaf33609563db89a168eb576fcc86",
+          "commit": "4cc4ad2fa6ffaf33609563db89a168eb576fcc86",
+          "date": "2026-12-30T08:07:31Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/4cc4ad2fa6ffaf33609563db89a168eb576fcc86.json",
+          "pr": 424,
+          "title": "[P6-12] 잔액 부족 거절과 충전 후 결제 확인을 격리 서버에서 검증",
+          "originalTitle": "[P6-12] 잔액 부족 거절과 충전 후 결제 확인을 격리 서버에서 검증",
+          "runId": "52708821192",
+          "measuredAt": "2026-12-30T08:19:43.027Z",
+          "parent": "dca2adf010e7a44f08ecbd6de18e3ce0aecd4584",
+          "changes": {
+            "added": 1,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T08:24:05.239Z"
         }
       ],
       "status": "active",
@@ -4758,19 +4785,35 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "4cc4ad2fa6ffaf33609563db89a168eb576fcc86",
-      "pr": 424,
-      "date": "2026-12-30T08:07:31Z",
-      "status": "pending",
-      "runId": "52708821192"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "521e8f1b934bac88d3bd791f7e4ce7298dca66ef",
       "pr": 425,
       "date": "2026-12-30T08:14:31Z",
       "status": "pending",
       "runId": "52709857143"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "22310ba5ec2e9343cab4635de200138c2a3a0c1e",
+      "pr": 426,
+      "date": "2026-12-30T08:19:19Z",
+      "status": "pending",
+      "runId": "52710574075"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "2eb7a91d80f44aa3c3286dbcae235ce63b7bc849",
+      "pr": 427,
+      "date": "2026-12-30T08:22:13Z",
+      "status": "pending",
+      "runId": "52711018215"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "3325b191ba1ac4784a6ad374ec6ee83a2340cb9a",
+      "pr": 428,
+      "date": "2026-12-30T08:22:40Z",
+      "status": "pending",
+      "runId": "52711089225"
     }
   ],
   "repository": {
