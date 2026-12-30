@@ -456,7 +456,7 @@
         "src/widgets/learning/teacher-attendance-panel/ui/AttendanceCheckoutModal.tsx",
         "src/widgets/learning/teacher-attendance-panel/lib/attendanceLocation.ts",
         "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
-        "src/features/attendance/check-out-teacher/model/useCheckOutTeacher.ts",
+        "src/features/attendance/check-out-teacher/model/useCheckOut.ts",
         "src/widgets/learning/teacher-attendance-panel/model/useAttendanceSuccessPopup.ts",
         "src/widgets/learning/teacher-attendance-panel/ui/AttendanceSection.tsx",
         "src/widgets/learning/teacher-attendance-panel/ui/AttendanceSuccessOverlay.tsx",
@@ -490,6 +490,10 @@
         {
           "task": "P4-32",
           "reason": "홈 퇴근과 모바일 일지 작성에서 공백을 제외한 교시별 내용으로 기존 일지 여부를 확인한다."
+        },
+        {
+          "task": "P4-37",
+          "reason": "홈과 모바일 작성이 같은 일정 ID 형식으로 퇴근을 요청하도록 공개한다."
         }
       ],
       "legacy": [
