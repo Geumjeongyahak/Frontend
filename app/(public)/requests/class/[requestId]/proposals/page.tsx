@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import MobileExchangeProposalsPage from "@/pwa/components/MobileExchangeProposalsPage";
+import MobileExchangeProposalsPage from "@fsd/_app/routes/mobile-exchange-proposals";
 
 type PageProps = {
   params: Promise<{

@@ -1,4 +1,4 @@
-import MobileClassJournalWritePage from "@/pwa/components/MobileClassJournalWritePage";
+import MobileClassJournalWritePage from "@fsd/_app/routes/mobile-class-journal-write";
 
 export default function JournalWritePage() {
   return <MobileClassJournalWritePage />;

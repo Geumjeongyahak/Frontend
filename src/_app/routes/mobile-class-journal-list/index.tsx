@@ -1,7 +1,7 @@
 "use client";
 
-import { getAccessToken, getRefreshToken } from "@/api/client/tokenStorage";
-import { useAuthSession } from "@fsd/_app/session";
+import { getAccessToken, getRefreshToken } from "@fsd/shared/api";
+import { useAuthSession } from "../../session";
 import { MobileClassJournalListPage } from "@fsd/_pages/mobile/class-journal";
 
 function hasStoredToken() {

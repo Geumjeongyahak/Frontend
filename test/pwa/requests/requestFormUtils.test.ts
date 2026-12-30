@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
-import {
-  buildPurchaseRequestContent,
-  formatCompactDateTime,
-  getAssignmentClassNames,
-} from "@/pwa/requests/requestFormUtils";
+import { buildPurchaseRequestContent } from "@fsd/_pages/mobile/payment-requests";
+import { getAssignmentClassNames } from "@fsd/entities/organization/user";
+import { formatCompactDateTime } from "@fsd/shared/lib";
 
 describe("requestFormUtils", () => {
   it("builds purchase request content with item lines", () => {
