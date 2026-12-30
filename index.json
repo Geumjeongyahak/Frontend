@@ -7453,6 +7453,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T15:01:44.570Z"
+        },
+        {
+          "id": "d3d724f9efcb98f256954a587b8ed45451b93ce9",
+          "commit": "d3d724f9efcb98f256954a587b8ed45451b93ce9",
+          "date": "2026-12-30T14:47:08Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/d3d724f9efcb98f256954a587b8ed45451b93ce9.json",
+          "pr": 531,
+          "title": "[P9-27] 앱 뒤로 가기와 토스트를 App으로 이관하고 헤더 참조 갱신",
+          "originalTitle": "[P9-27] 앱 뒤로 가기와 토스트를 App으로 이관하고 헤더 참조 갱신",
+          "runId": "52773450979",
+          "measuredAt": "2026-12-30T14:57:40.411Z",
+          "parent": "16886a20778b02ebd36add1aff79871b9928b99a",
+          "changes": {
+            "added": 3,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 2,
+            "total": 8,
+            "measured": 5,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T15:04:57.723Z"
         }
       ],
       "status": "active",
@@ -7564,14 +7591,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "d3d724f9efcb98f256954a587b8ed45451b93ce9",
-      "pr": 531,
-      "date": "2026-12-30T14:47:08Z",
-      "status": "pending",
-      "runId": "52773450979"
     },
     {
       "branch": "migration/fsd",
