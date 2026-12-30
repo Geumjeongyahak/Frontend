@@ -7,3 +7,4 @@ export type {
   StudentListItemDto,
   StudentListResponseDto,
 } from "./api/student.dto";
+export { studentQueryKeys } from "./api/student.queryKeys";

@@ -495,7 +495,8 @@
         "src/entities/organization/student/api/student.dto.ts",
         "src/entities/organization/student/api/student.api.ts",
         "src/entities/organization/student/index.ts",
-        "src/entities/learning/daily-schedule/model/dailyStudentAttendance.ts"
+        "src/entities/learning/daily-schedule/model/dailyStudentAttendance.ts",
+        "src/entities/organization/student/api/student.queryKeys.ts"
       ],
       "decisions": [
         {
@@ -509,6 +510,10 @@
         {
           "task": "P4-14",
           "reason": "학생 출석 선택지와 표시 및 미지정 상태 처리 규칙을 일일 일정 Entity에 모았다."
+        },
+        {
+          "task": "P4-21",
+          "reason": "출석 대상 조회와 기존 연락망에서 사용하던 학생 캐시 키를 이관했다."
         }
       ],
       "legacy": [
