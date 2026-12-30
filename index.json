@@ -2616,6 +2616,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T01:09:01.484Z"
+        },
+        {
+          "id": "981216e05328f30dd001184c20af50952f3010b0",
+          "commit": "981216e05328f30dd001184c20af50952f3010b0",
+          "date": "2026-12-30T01:00:05Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/981216e05328f30dd001184c20af50952f3010b0.json",
+          "pr": 348,
+          "title": "[P3-30] 수업 관리와 자료실의 교원 사이드바를 공통 Widget으로 이동",
+          "originalTitle": "[P3-30] 수업 관리와 자료실의 교원 사이드바를 공통 Widget으로 이동",
+          "runId": "52650680158",
+          "measuredAt": "2026-12-30T01:09:32.782Z",
+          "parent": "2c90290de5f9f3e707bfdeccdb8e80b41c354f5d",
+          "changes": {
+            "added": 4,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 3,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T01:13:30.065Z"
         }
       ],
       "status": "active",
@@ -2703,14 +2730,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "981216e05328f30dd001184c20af50952f3010b0",
-      "pr": 348,
-      "date": "2026-12-30T01:00:05Z",
-      "status": "pending",
-      "runId": "52650680158"
     },
     {
       "branch": "migration/fsd",
