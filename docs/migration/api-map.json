@@ -3239,436 +3239,6 @@
         "effects": []
       }
     ],
-    "lesson.getLessonDetail": [
-      {
-        "file": "components/admin/lesson-management/AdminLessonDetailPanel.tsx",
-        "line": 52,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/user/api/user.api.ts.getUsers": [
-      {
-        "file": "components/admin/lesson-management/useLessonCreateOptions.ts",
-        "line": 26,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/admin/subject-teachers/useAdminSubjectTeacherAssign.ts",
-        "line": 52,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/admin/subjects/create/AdminSubjectCreateForm.tsx",
-        "line": 161,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
-        "line": 341,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/user-management/model/useAdminUserManagement.ts",
-        "line": 154,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/user/api/user.api.ts.getUserDetail": [
-      {
-        "file": "components/admin/lesson-management/useLessonCreateOptions.ts",
-        "line": 40,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/user-management/model/useAdminUserManagement.ts",
-        "line": 166,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/user-management/model/useAdminUserManagement.ts",
-        "line": 251,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/learning/subject/api/subject.api.ts.getSubjects": [
-      {
-        "file": "components/admin/lesson-management/useLessonCreateOptions.ts",
-        "line": 53,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/admin/subjects/AdminSubjectsListDetailBlock.tsx",
-        "line": 40,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
-        "line": 279,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
-        "line": 261,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
-        "line": 336,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "lesson.createLesson": [
-      {
-        "file": "components/admin/lesson-management/useLessonCreateSubmit.ts",
-        "line": 26,
-        "context": "useLessonCreateSubmit",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "mutationFn",
-        "effects": [
-          {
-            "line": 28,
-            "action": "setSubmitError"
-          },
-          {
-            "line": 29,
-            "action": "setDate"
-          },
-          {
-            "line": 30,
-            "action": "setPeriod"
-          },
-          {
-            "line": 31,
-            "action": "setStartTime"
-          },
-          {
-            "line": 32,
-            "action": "setEndTime"
-          },
-          {
-            "line": 33,
-            "action": "queryClient.invalidateQueries",
-            "query": "{ queryKey: [\"admin\", \"lessons\"] }"
-          },
-          {
-            "line": 36,
-            "action": "setSubmitError"
-          }
-        ]
-      }
-    ],
-    "lesson.deleteLesson": [
-      {
-        "file": "components/admin/lesson-management/useLessonDelete.ts",
-        "line": 16,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/learning/subject/api/subject.api.ts.assignSubjectTeacher": [
-      {
-        "file": "components/admin/subject-teachers/useAdminSubjectTeacherAssign.ts",
-        "line": 72,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
-        "line": 527,
-        "context": "callback",
-        "conditions": ["steps.includes(\"teacher\")", "subjectId == null"],
-        "effects": [
-          {
-            "line": 530,
-            "action": "catch"
-          },
-          {
-            "line": 540,
-            "action": "savedPeriods.push"
-          }
-        ]
-      }
-    ],
-    "src/entities/organization/classroom/api/classroom.api.ts.getClassrooms": [
-      {
-        "file": "components/admin/subjects/create/AdminSubjectCreateForm.tsx",
-        "line": 156,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
-        "line": 227,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
-        "line": 110,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
-        "line": 10,
-        "context": "getStudentContactClasses",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
-        "line": 247,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
-        "line": 272,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
-        "line": 83,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 164,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
-        "line": 269,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx",
-        "line": 142,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
-        "line": 255,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
-        "line": 81,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
-        "line": 331,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/learning/subject/api/subject.api.ts.createSubject": [
-      {
-        "file": "components/admin/subjects/create/AdminSubjectCreateForm.tsx",
-        "line": 168,
-        "context": "AdminSubjectCreateForm",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "mutationFn",
-        "effects": [
-          {
-            "line": 171,
-            "action": "queryClient.invalidateQueries",
-            "query": "{ queryKey: queryKeys.admin.subjects() }"
-          },
-          {
-            "line": 172,
-            "action": "setSubmitError"
-          },
-          {
-            "line": 173,
-            "action": "setClassroomId"
-          },
-          {
-            "line": 174,
-            "action": "setTeacherSelection"
-          },
-          {
-            "line": 175,
-            "action": "setName"
-          },
-          {
-            "line": 176,
-            "action": "setDescription"
-          },
-          {
-            "line": 177,
-            "action": "setStartAt"
-          },
-          {
-            "line": 178,
-            "action": "setEndAt"
-          },
-          {
-            "line": 179,
-            "action": "setDayOfWeek"
-          },
-          {
-            "line": 180,
-            "action": "setStartTime"
-          },
-          {
-            "line": 181,
-            "action": "setEndTime"
-          },
-          {
-            "line": 182,
-            "action": "setPeriod"
-          },
-          {
-            "line": 185,
-            "action": "setSubmitError"
-          }
-        ]
-      },
-      {
-        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
-        "line": 513,
-        "context": "callback",
-        "conditions": ["subjectId == null"],
-        "effects": [
-          {
-            "line": 530,
-            "action": "catch"
-          },
-          {
-            "line": 540,
-            "action": "savedPeriods.push"
-          }
-        ]
-      }
-    ],
-    "src/entities/learning/subject/api/subject.api.ts.updateSubject": [
-      {
-        "file": "components/admin/subjects/detail/useAdminSubjectDetail.ts",
-        "line": 133,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
-        "line": 522,
-        "context": "callback",
-        "conditions": ["steps.includes(\"name\")", "subjectId == null"],
-        "effects": [
-          {
-            "line": 530,
-            "action": "catch"
-          },
-          {
-            "line": 540,
-            "action": "savedPeriods.push"
-          }
-        ]
-      }
-    ],
-    "src/entities/learning/subject/api/subject.api.ts.updateSubjectSchedule": [
-      {
-        "file": "components/admin/subjects/detail/useAdminSubjectDetail.ts",
-        "line": 150,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
-        "line": 524,
-        "context": "callback",
-        "conditions": ["steps.includes(\"schedule\")", "subjectId == null"],
-        "effects": [
-          {
-            "line": 530,
-            "action": "catch"
-          },
-          {
-            "line": 540,
-            "action": "savedPeriods.push"
-          }
-        ]
-      }
-    ],
-    "src/entities/learning/subject/api/subject.api.ts.deleteSubject": [
-      {
-        "file": "components/admin/subjects/detail/useAdminSubjectDetail.ts",
-        "line": 167,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
-        "line": 420,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 421,
-            "action": "catch"
-          },
-          {
-            "line": 422,
-            "action": "failedSubjectIds.push"
-          }
-        ]
-      }
-    ],
     "src/entities/organization/user/api/user.api.ts.updateCurrentUser": [
       {
         "file": "src/_pages/account/my-page/ui/DesktopMyPage.tsx",
@@ -3913,6 +3483,92 @@
       {
         "file": "src/widgets/admin/post-management/model/useAdminPosts.ts",
         "line": 203,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/classroom/api/classroom.api.ts.getClassrooms": [
+      {
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
+        "line": 227,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
+        "line": 110,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
+        "line": 10,
+        "context": "getStudentContactClasses",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
+        "line": 247,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
+        "line": 272,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "line": 83,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 164,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
+        "line": 269,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx",
+        "line": 142,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
+        "line": 255,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
+        "line": 81,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+        "line": 331,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5195,6 +4851,29 @@
         "effects": []
       }
     ],
+    "src/entities/learning/subject/api/subject.api.ts.getSubjects": [
+      {
+        "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
+        "line": 279,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
+        "line": 261,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+        "line": 336,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
     "src/entities/learning/lesson/api/lesson.api.ts.getLessons": [
       {
         "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
@@ -6303,6 +5982,128 @@
       {
         "file": "src/widgets/admin/timetable-management/model/useCopyTimetable.ts",
         "line": 62,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/user/api/user.api.ts.getUsers": [
+      {
+        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+        "line": 341,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/user-management/model/useAdminUserManagement.ts",
+        "line": 154,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/subject/api/subject.api.ts.deleteSubject": [
+      {
+        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+        "line": 420,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 421,
+            "action": "catch"
+          },
+          {
+            "line": 422,
+            "action": "failedSubjectIds.push"
+          }
+        ]
+      }
+    ],
+    "src/entities/learning/subject/api/subject.api.ts.createSubject": [
+      {
+        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+        "line": 513,
+        "context": "callback",
+        "conditions": ["subjectId == null"],
+        "effects": [
+          {
+            "line": 530,
+            "action": "catch"
+          },
+          {
+            "line": 540,
+            "action": "savedPeriods.push"
+          }
+        ]
+      }
+    ],
+    "src/entities/learning/subject/api/subject.api.ts.updateSubject": [
+      {
+        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+        "line": 522,
+        "context": "callback",
+        "conditions": ["steps.includes(\"name\")", "subjectId == null"],
+        "effects": [
+          {
+            "line": 530,
+            "action": "catch"
+          },
+          {
+            "line": 540,
+            "action": "savedPeriods.push"
+          }
+        ]
+      }
+    ],
+    "src/entities/learning/subject/api/subject.api.ts.updateSubjectSchedule": [
+      {
+        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+        "line": 524,
+        "context": "callback",
+        "conditions": ["steps.includes(\"schedule\")", "subjectId == null"],
+        "effects": [
+          {
+            "line": 530,
+            "action": "catch"
+          },
+          {
+            "line": 540,
+            "action": "savedPeriods.push"
+          }
+        ]
+      }
+    ],
+    "src/entities/learning/subject/api/subject.api.ts.assignSubjectTeacher": [
+      {
+        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+        "line": 527,
+        "context": "callback",
+        "conditions": ["steps.includes(\"teacher\")", "subjectId == null"],
+        "effects": [
+          {
+            "line": 530,
+            "action": "catch"
+          },
+          {
+            "line": 540,
+            "action": "savedPeriods.push"
+          }
+        ]
+      }
+    ],
+    "src/entities/organization/user/api/user.api.ts.getUserDetail": [
+      {
+        "file": "src/widgets/admin/user-management/model/useAdminUserManagement.ts",
+        "line": 166,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/user-management/model/useAdminUserManagement.ts",
+        "line": 251,
         "context": "callback",
         "conditions": [],
         "effects": []
