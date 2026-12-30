@@ -16,7 +16,7 @@
         "src/entities/learning/event",
         "src/entities/organization/classroom"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/organization/classroom/index.ts",
         "src/entities/organization/classroom/lib/classroomAppearance.ts",
@@ -68,7 +68,10 @@
         "src/_pages/public/home/model/mobile/useMobileHomePageScreen.ts",
         "src/_pages/public/home/ui/DeployTargetLogger.tsx",
         "src/_pages/public/home/ui/HomePage.tsx",
-        "src/_pages/public/home/ui/mobile/MobileHomeScreen.tsx"
+        "src/_pages/public/home/ui/mobile/MobileHomeScreen.tsx",
+        "src/entities/meeting-record/index.ts",
+        "src/entities/organization/user/index.ts",
+        "src/entities/learning/lesson/index.ts"
       ],
       "decisions": [
         {
@@ -118,6 +121,10 @@
         {
           "task": "P9-31",
           "reason": "홈에서 PC와 모바일 화면을 함께 마운트하고 각 보호 이동과 알림을 연결한다."
+        },
+        {
+          "task": "P9-38",
+          "reason": "공지·행사·회의록과 주간 일정, 모바일 수업과 바로가기를 홈에서 조합한다."
         }
       ],
       "legacy": [
@@ -145,7 +152,7 @@
         "src/features/auth/sign-out",
         "src/entities/organization/user"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/organization/user/index.ts",
         "src/entities/organization/user/model/authSessionStatus.ts",
@@ -247,6 +254,10 @@
         {
           "task": "P9-39",
           "reason": "모바일 회원가입과 PC 등록 화면의 반응형 조합을 같은 Page에서 제공하고 입력 검증과 요청 조건을 유지한다."
+        },
+        {
+          "task": "P9-38",
+          "reason": "이메일·Google 로그인과 헤더, 독립 세션 조회를 연결했다."
         }
       ],
       "legacy": [
@@ -274,7 +285,7 @@
         "src/features/auth/sign-out",
         "src/entities/organization/user"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/features/auth/sign-out/index.ts",
         "src/features/auth/sign-out/api/auth.api.ts",
@@ -289,7 +300,8 @@
         "src/_pages/account/my-page/ui/DesktopMyPage.tsx",
         "src/_pages/account/my-page/ui/MobileMyPage.tsx",
         "src/_pages/mobile/settings/index.ts",
-        "src/_pages/mobile/settings/ui/MobileSettingsPage.tsx"
+        "src/_pages/mobile/settings/ui/MobileSettingsPage.tsx",
+        "src/entities/organization/user/index.ts"
       ],
       "decisions": [
         {
@@ -307,6 +319,10 @@
         {
           "task": "P9-20",
           "reason": "기존 권한 요청과 구독 시점을 유지하고 모바일 설정을 별도 Page로 옮긴다."
+        },
+        {
+          "task": "P9-38",
+          "reason": "내 정보에서 설정으로 이동하고 알림과 위치 권한을 확인한다."
         }
       ],
       "legacy": [
@@ -605,7 +621,7 @@
         "src/entities/organization/classroom",
         "src/entities/organization/user"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/organization/classroom/index.ts",
         "src/entities/organization/classroom/api/classroom.api.ts",
@@ -625,7 +641,10 @@
         "src/widgets/admin/classroom-management/model/formTypes.ts",
         "src/widgets/admin/classroom-management/ui/AdminClassroomsSection.tsx",
         "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
-        "src/widgets/admin/department-management/model/useAdminDepartmentManagement.ts"
+        "src/widgets/admin/department-management/model/useAdminDepartmentManagement.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx",
+        "src/_pages/admin/dashboard/index.ts",
+        "src/entities/organization/user/index.ts"
       ],
       "decisions": [
         {
@@ -655,6 +674,10 @@
         {
           "task": "P9-14",
           "reason": "부서 관리 상태와 권한 코드를 위젯에서 관리하고 교원 관리에 캐시 갱신을 연결한다."
+        },
+        {
+          "task": "P9-38",
+          "reason": "분반과 부서 관리 요청 및 권한 입력을 대시보드에서 연결한다."
         }
       ],
       "legacy": [
@@ -673,7 +696,7 @@
         "src/entities/organization/classroom",
         "src/entities/organization/user"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/learning/subject/index.ts",
         "src/entities/learning/subject/model/selectSubjects.ts",
@@ -685,7 +708,12 @@
         "src/entities/organization/user/api/user.api.ts",
         "src/entities/organization/user/api/user.dto.ts",
         "src/entities/organization/user/api/user.queryKeys.ts",
-        "src/entities/organization/user/model/teacherAssignmentRoles.ts"
+        "src/entities/organization/user/model/teacherAssignmentRoles.ts",
+        "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx",
+        "src/_pages/admin/dashboard/index.ts",
+        "src/widgets/admin/timetable-management/index.ts",
+        "src/entities/organization/classroom/index.ts"
       ],
       "decisions": [
         {
@@ -703,6 +731,10 @@
         {
           "task": "P3-23",
           "reason": "담당 교원 조회와 역할 판정을 사용자 Entity가 소유한다. 분반 종류와 과목 요일은 사용자 응답 타입에서만 전용 @x 경로로 참조한다."
+        },
+        {
+          "task": "P9-38",
+          "reason": "관리자 시간표에서 과목 저장과 담당 교원 지정을 처리한다."
         }
       ],
       "legacy": [
@@ -726,7 +758,7 @@
         "src/entities/organization/user",
         "src/entities/learning/daily-schedule"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/learning/subject/index.ts",
         "src/entities/learning/subject/model/selectSubjects.ts",
@@ -761,7 +793,10 @@
         "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
         "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts",
         "src/entities/organization/classroom/lib/classroomAppearance.ts",
-        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx"
+        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx",
+        "src/_pages/admin/dashboard/index.ts",
+        "src/features/auth/require-login/index.ts",
+        "src/entities/organization/user/index.ts"
       ],
       "decisions": [
         {
@@ -811,6 +846,10 @@
         {
           "task": "P4-18",
           "reason": "모바일 홈 출퇴근과 시간표의 분반 아이콘 및 색상 규칙을 기존 분반 Entity로 이관했다."
+        },
+        {
+          "task": "P9-38",
+          "reason": "교원과 관리자 시간표, 주간 일정과 복사를 연결한다."
         }
       ],
       "legacy": [
@@ -865,7 +904,7 @@
         "src/entities/learning/daily-schedule",
         "src/entities/learning/lesson"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/learning/daily-schedule/index.ts",
         "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
@@ -885,7 +924,9 @@
         "src/widgets/learning/teacher-attendance-panel/ui/AttendanceSuccessOverlay.tsx",
         "src/entities/learning/daily-schedule/model/hasWrittenClassJournal.ts",
         "src/_pages/mobile/class-journal/model/useJournalSubmission.ts",
-        "src/_pages/mobile/class-journal/ui/MobileClassJournalWritePage.tsx"
+        "src/_pages/mobile/class-journal/ui/MobileClassJournalWritePage.tsx",
+        "src/_pages/public/home/ui/HomePage.tsx",
+        "src/_pages/public/home/index.ts"
       ],
       "decisions": [
         {
@@ -927,6 +968,10 @@
         {
           "task": "P4-42",
           "reason": "교원 출퇴근 패널과 일지 자동 퇴근을 확인했다. 홈 전체 연결은 Phase 9에 남긴다."
+        },
+        {
+          "task": "P9-38",
+          "reason": "모바일 홈에서 출석 Widget과 퇴근 동작을 연결한다."
         }
       ],
       "legacy": [
@@ -2214,7 +2259,7 @@
         "src/features/notifications/subscribe-push",
         "src/entities/notification"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/notification/index.ts",
         "src/entities/notification/model/notification.selectors.ts",
@@ -2227,7 +2272,9 @@
         "src/_pages/mobile/notifications/index.ts",
         "src/_pages/mobile/notifications/ui/MobileNotificationPage.tsx",
         "src/_pages/mobile/settings/index.ts",
-        "src/_pages/mobile/settings/ui/MobileSettingsPage.tsx"
+        "src/_pages/mobile/settings/ui/MobileSettingsPage.tsx",
+        "src/_pages/public/home/ui/HomePage.tsx",
+        "src/_pages/public/home/index.ts"
       ],
       "decisions": [
         {
@@ -2249,6 +2296,10 @@
         {
           "task": "P9-20",
           "reason": "기존 권한 요청과 구독 시점을 유지하고 모바일 설정을 별도 Page로 옮긴다."
+        },
+        {
+          "task": "P9-38",
+          "reason": "모바일 홈의 미확인 건수, 알림함의 읽음과 대상 이동, 설정의 구독 요청을 연결한다."
         }
       ],
       "legacy": [
@@ -2267,7 +2318,7 @@
         "src/features/auth/sign-out",
         "src/entities/organization/user"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/organization/user/index.ts",
         "src/entities/organization/user/model/authSessionStatus.ts",
@@ -2283,7 +2334,8 @@
         "src/_pages/admin/dashboard/index.ts",
         "src/_pages/admin/dashboard/model/adminMenu.ts",
         "src/_pages/admin/dashboard/ui/AdminMainDashboardSection.tsx",
-        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx",
+        "src/_pages/auth/login/index.ts"
       ],
       "decisions": [
         {
@@ -2309,6 +2361,10 @@
         {
           "task": "P9-18",
           "reason": "관리자 접근과 메뉴·세션·화면 조합을 관리자 대시보드 Page에서 처리한다."
+        },
+        {
+          "task": "P9-38",
+          "reason": "관리자 접근, 메뉴 조합과 요약을 Page에 연결한다."
         }
       ],
       "legacy": [
@@ -2319,7 +2375,7 @@
     },
     "F01": {
       "targets": ["src/widgets/navigation/staff-sidebar"],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/widgets/navigation/staff-sidebar/index.ts",
         "src/widgets/navigation/staff-sidebar/ui/StaffSidebar.tsx"
@@ -2328,6 +2384,10 @@
         {
           "task": "P3-30",
           "reason": "교원 메뉴와 경로 상태, 스타일을 Widget으로 옮기고 기존 인증 훅에서 관리자 접근 여부와 표시 모드를 전달한다."
+        },
+        {
+          "task": "P9-38",
+          "reason": "교원과 관리자의 역할별 메뉴를 공통 사이드바에서 표시한다."
         }
       ],
       "legacy": [
@@ -2338,7 +2398,7 @@
     },
     "F02": {
       "targets": ["src/widgets/navigation/site-header"],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/widgets/navigation/site-header/config/headerMenus.ts",
         "src/widgets/navigation/site-header/index.ts",
@@ -2348,6 +2408,10 @@
         {
           "task": "P9-16",
           "reason": "전역 헤더의 화면별 메뉴와 표시 조건을 위젯으로 옮기고 세션과 로그아웃을 주입한다."
+        },
+        {
+          "task": "P9-38",
+          "reason": "PC와 모바일의 공통 헤더와 뒤로 가기를 역할에 맞게 연결한다."
         }
       ],
       "legacy": ["app/layout.tsx", "components/layout/Header.tsx", "config/headerMenus.ts"]

@@ -2785,11 +2785,16 @@
       "role": "방문자·회원",
       "level": "integration",
       "expected": "화면 크기와 로그인 상태에 맞는 헤더와 이동을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 공통 헤더와 이동 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "방문자와 교원 홈 헤더 및 기관 메뉴, 모바일 알림 이동과 인증 화면 390·769px 헤더를 확인하고 로그인 상태별 링크 회귀 4건을 대조했다.",
+      "commit": "260d3d5500730061f618332837ad23e02536371f",
+      "evidence": [
+        "docs/migration/tasks/P9-38.md",
+        "tools/quality/verification/home-access.pw.ts",
+        "tools/quality/verification/navigation-boundaries.pw.ts",
+        "test/siteHeader.test.tsx"
+      ]
     },
     {
       "id": "F02-boundary",
