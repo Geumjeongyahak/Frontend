@@ -318,7 +318,10 @@
       "success": "채널 목록·상세 갱신",
       "failure": "저장 오류 표시 확인 필요",
       "reset": "선택 변경 시 폼 교체",
-      "refs": ["components/admin/channels/AdminChannelsSection.tsx"],
+      "refs": [
+        "src/widgets/admin/channel-management/ui/AdminChannelsSection.tsx",
+        "src/widgets/admin/channel-management/model/useAdminChannels.ts"
+      ],
       "verification": "source-review"
     },
     "E03": {

@@ -1761,12 +1761,19 @@
         "src/entities/content/channel/api/channel.api.ts",
         "src/entities/content/channel/api/channel.dto.ts",
         "src/entities/content/channel/api/channel.queryKeys.ts",
-        "src/entities/content/channel/index.ts"
+        "src/entities/content/channel/index.ts",
+        "src/widgets/admin/channel-management/index.ts",
+        "src/widgets/admin/channel-management/model/useAdminChannels.ts",
+        "src/widgets/admin/channel-management/ui/AdminChannelsSection.tsx"
       ],
       "decisions": [
         {
           "task": "P7-08",
           "reason": "채널 요청과 조회 키를 모은다. 게시글 DTO만 채널 유형을 참조하고 응답에서 채널 유형이 사라지면 전용 타입 경로를 제거한다."
+        },
+        {
+          "task": "P7-21",
+          "reason": "채널 관리의 목록·상세·입력과 변경 요청을 Widget에서 처리하며 대시보드의 공유 채널 조회를 유지한다."
         }
       ],
       "legacy": [
