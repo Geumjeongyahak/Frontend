@@ -3399,6 +3399,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T03:22:04.841Z"
+        },
+        {
+          "id": "c7fab5a59b27115e30f4800ebcb8fcd571a6f750",
+          "commit": "c7fab5a59b27115e30f4800ebcb8fcd571a6f750",
+          "date": "2026-12-30T03:17:09Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/c7fab5a59b27115e30f4800ebcb8fcd571a6f750.json",
+          "pr": 377,
+          "title": "[P4-21] 수업일지와 연락망의 학생 조회 캐시 키 이관",
+          "originalTitle": "[P4-21] 수업일지와 연락망의 학생 조회 캐시 키 이관",
+          "runId": "52669677364",
+          "measuredAt": "2026-12-30T03:25:44.392Z",
+          "parent": "7d158b6be1a1bd675399c560342a3b6109a2a1b9",
+          "changes": {
+            "added": 3,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 3,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T03:28:59.593Z"
         }
       ],
       "status": "active",
@@ -3489,11 +3516,27 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "c7fab5a59b27115e30f4800ebcb8fcd571a6f750",
-      "pr": 377,
-      "date": "2026-12-30T03:17:09Z",
+      "commit": "3684bc41a9a07f3c61b535c59c8fb1667291f1b0",
+      "pr": 378,
+      "date": "2026-12-30T03:23:58Z",
       "status": "pending",
-      "runId": "52669677364"
+      "runId": "52670603959"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "54aea7764392fe83a617f1606b82068416b64039",
+      "pr": 379,
+      "date": "2026-12-30T03:24:04Z",
+      "status": "pending",
+      "runId": "52670619312"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "8b916dfc345bc9d852a1dd93cf72ca0bb698555e",
+      "pr": 380,
+      "date": "2026-12-30T03:28:22Z",
+      "status": "pending",
+      "runId": "52671192264"
     }
   ],
   "repository": {
