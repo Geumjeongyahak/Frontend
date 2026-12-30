@@ -3669,88 +3669,6 @@
         ]
       }
     ],
-    "src/features/auth/auth-by-email/api/auth.api.ts.signup": [
-      {
-        "file": "pwa/components/MobileRegisterPage.tsx",
-        "line": 95,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 85,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 90,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 91,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 102,
-            "action": "setPendingEmailVerificationEmail"
-          },
-          {
-            "line": 103,
-            "action": "router.replace"
-          },
-          {
-            "line": 104,
-            "action": "catch"
-          },
-          {
-            "line": 105,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 107,
-            "action": "setIsSubmitting"
-          }
-        ]
-      },
-      {
-        "file": "src/_pages/auth/register/ui/RegisterPage.tsx",
-        "line": 78,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 68,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 73,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 74,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 85,
-            "action": "setPendingEmailVerificationEmail"
-          },
-          {
-            "line": 86,
-            "action": "router.replace"
-          },
-          {
-            "line": 87,
-            "action": "catch"
-          },
-          {
-            "line": 88,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 90,
-            "action": "setIsSubmitting"
-          }
-        ]
-      }
-    ],
     "src/entities/organization/user/api/user.api.ts.updateCurrentUser": [
       {
         "file": "src/_pages/account/my-page/ui/DesktopMyPage.tsx",
@@ -4765,6 +4683,88 @@
           },
           {
             "line": 46,
+            "action": "setIsSubmitting"
+          }
+        ]
+      }
+    ],
+    "src/features/auth/auth-by-email/api/auth.api.ts.signup": [
+      {
+        "file": "src/_pages/auth/register/ui/MobileRegisterPage.tsx",
+        "line": 96,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 86,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 91,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 92,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 103,
+            "action": "setPendingEmailVerificationEmail"
+          },
+          {
+            "line": 104,
+            "action": "router.replace"
+          },
+          {
+            "line": 105,
+            "action": "catch"
+          },
+          {
+            "line": 106,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 108,
+            "action": "setIsSubmitting"
+          }
+        ]
+      },
+      {
+        "file": "src/_pages/auth/register/ui/RegisterPage.tsx",
+        "line": 78,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 68,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 73,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 74,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 85,
+            "action": "setPendingEmailVerificationEmail"
+          },
+          {
+            "line": 86,
+            "action": "router.replace"
+          },
+          {
+            "line": 87,
+            "action": "catch"
+          },
+          {
+            "line": 88,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 90,
             "action": "setIsSubmitting"
           }
         ]
