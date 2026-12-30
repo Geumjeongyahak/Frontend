@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { server } from "@/mocks/server";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { clearTokens, setAccessToken } from "@fsd/shared/api/http";
-import { AttachmentDownloadList, AttachmentEditorPanel } from "@/components/common/AttachmentField";
+import { AttachmentDownloadList, AttachmentEditorPanel } from "@fsd/shared/ui/attachment-field";
 
 const toastError = vi.hoisted(() => vi.fn());
 vi.mock("react-toastify", () => ({ toast: { error: toastError } }));

@@ -9,7 +9,7 @@ import { setAccessToken } from "@fsd/shared/api/http";
 import { useAuthSession } from "@fsd/_app/session";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
-import AdminDashboardPage from "@/components/admin/AdminDashboardPage";
+import AdminDashboardPage from "@fsd/_app/routes/admin-dashboard";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 vi.mock("@fsd/_app/session", () => ({ useAuthSession: vi.fn() }));

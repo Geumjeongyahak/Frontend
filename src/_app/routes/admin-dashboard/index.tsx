@@ -1,7 +1,7 @@
 "use client";
 
 import { AdminDashboardContent } from "@fsd/_pages/admin/dashboard";
-import { useAuthSession } from "@fsd/_app/session";
+import { useAuthSession } from "../../session";
 
 export default function AdminDashboardPage() {
   const session = useAuthSession();

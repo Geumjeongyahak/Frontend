@@ -4,20 +4,14 @@ import {
   formatSubjectDateRange,
   formatSubjectTeacherName,
   SUBJECT_NO_TEACHER_LABEL,
-} from "@/components/admin/subjects/shared/subjectDisplay";
-import {
-  filterActiveSubjects as publicFilterActiveSubjects,
-  formatSubjectDateRange as publicFormatSubjectDateRange,
-  formatSubjectTeacherName as publicFormatSubjectTeacherName,
-  SUBJECT_NO_TEACHER_LABEL as publicNoTeacherLabel,
 } from "@fsd/entities/learning/subject";
 
 describe("subject display", () => {
-  it("re-exports the same public rules through the legacy path", () => {
-    expect(filterActiveSubjects).toBe(publicFilterActiveSubjects);
-    expect(formatSubjectDateRange).toBe(publicFormatSubjectDateRange);
-    expect(formatSubjectTeacherName).toBe(publicFormatSubjectTeacherName);
-    expect(SUBJECT_NO_TEACHER_LABEL).toBe(publicNoTeacherLabel);
+  it("returns an empty list for empty or entirely inactive subjects", () => {
+    expect(filterActiveSubjects([])).toEqual([]);
+    const subjects = [{ id: 1, isActive: false }];
+    expect(filterActiveSubjects(subjects)).toEqual([]);
+    expect(subjects).toEqual([{ id: 1, isActive: false }]);
   });
 
   it("excludes only explicitly inactive subjects", () => {
