@@ -237,6 +237,7 @@ export default function FinanceRequestCreatePage() {
   const [cooperationEntries, setCooperationEntries] =
     useState<ApprovalEntry[]>(initialCooperationEntries);
   const previousApplicantNameRef = useRef("");
+  const [previousDepartmentName, setPreviousDepartmentName] = useState<string | undefined>();
 
   function addReceiptFiles(files: File[]) {
     const invalidFiles = getInvalidProposalReceiptImages(files);
@@ -300,6 +301,15 @@ export default function FinanceRequestCreatePage() {
   const selectedDepartment = departments.find(
     (department) => String(department.id) === requestDepartmentId,
   );
+
+  const departmentName = selectedDepartment?.name;
+  if (previousDepartmentName !== departmentName) {
+    setPreviousDepartmentName(departmentName);
+    const position = departmentName && departmentName !== "총무부" ? `${departmentName}장` : "";
+    setCooperationEntries((current) =>
+      current.map((entry, index) => (index === 0 ? { ...entry, position } : entry)),
+    );
+  }
   const vendorBalances = useMemo(
     () =>
       vendorData?.length
@@ -310,16 +320,6 @@ export default function FinanceRequestCreatePage() {
         : fallbackVendorNames.map((name) => ({ name, balance: undefined })),
     [vendorData],
   );
-  useEffect(() => {
-    if (paymentType !== "PREPAID") {
-      return;
-    }
-
-    setItems((current) => {
-      const firstItem = current[0] ?? initialItem;
-      return [{ ...firstItem, quantity: "1" }];
-    });
-  }, [paymentType]);
 
   const mutation = useMutation({
     mutationFn: (body: CreatePurchaseRequestDto) =>
@@ -504,17 +504,6 @@ export default function FinanceRequestCreatePage() {
 
     previousApplicantNameRef.current = applicantNameForApproval;
   }, [applicantNameForApproval]);
-
-  useEffect(() => {
-    const nextPosition =
-      selectedDepartment?.name && selectedDepartment.name !== "총무부"
-        ? `${selectedDepartment.name}장`
-        : "";
-
-    setCooperationEntries((current) =>
-      current.map((entry, index) => (index === 0 ? { ...entry, position: nextPosition } : entry)),
-    );
-  }, [selectedDepartment?.name]);
 
   function updateItem(itemId: number, patch: Partial<FinanceItemForm>) {
     setItems((current) =>
@@ -807,6 +796,10 @@ export default function FinanceRequestCreatePage() {
                     onChange={(event) => {
                       if (event.target.checked) {
                         setPaymentType("PREPAID");
+                        setItems((current) => {
+                          const firstItem = current[0] ?? initialItem;
+                          return [{ ...firstItem, quantity: "1" }];
+                        });
                       }
                     }}
                   />

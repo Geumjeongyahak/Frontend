@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createPurchaseRequestWithProposal } from "@fsd/features/purchasing/create-purchase-request";
@@ -32,7 +32,13 @@ vi.mock("@/api/classroom/classroom.api", () => ({
   getClassrooms: async () => ({ content: [{ id: 1, name: "1반" }] }),
 }));
 vi.mock("@/api/department/department.api", () => ({
-  getDepartments: async () => ({ departments: [{ id: 2, name: "운영부" }] }),
+  getDepartments: async () => ({
+    departments: [
+      { id: 2, name: "운영부" },
+      { id: 3, name: "교육부" },
+      { id: 4, name: "총무부" },
+    ],
+  }),
 }));
 vi.mock("@/api/vendor/vendor.api", () => ({ getVendors: async () => [] }));
 vi.mock("@fsd/entities/requests/purchase-request", async (importOriginal) => ({
@@ -321,4 +327,61 @@ it("생성된 ID가 있을 때만 품의를 조립하고 조립 실패도 정리
   expect(mocks.create.mock.invocationCallOrder[1]).toBeLessThan(
     buildProposal.mock.invocationCallOrder[0],
   );
+});
+
+it("선금으로 전환할 때 첫 품목만 남기고 수량을 1로 바꾼다", async () => {
+  mount(<FinanceRequestCreatePage />);
+  change(screen.getByPlaceholderText("품목"), "첫 품목");
+  change(screen.getByPlaceholderText("1"), "4");
+  fireEvent.click(screen.getByRole("button", { name: "품목 추가하기" }));
+  change(screen.getAllByPlaceholderText("품목")[1], "둘째 품목");
+  fireEvent.click(screen.getByRole("checkbox", { name: "선금 결제" }));
+  fireEvent.click(screen.getByRole("checkbox", { name: "실 결제" }));
+  expect(screen.getAllByPlaceholderText("품목")).toHaveLength(1);
+  expect(screen.getByPlaceholderText("품목")).toHaveProperty("value", "첫 품목");
+  expect(screen.getByPlaceholderText("1")).toHaveProperty("value", "1");
+  change(screen.getByPlaceholderText("1"), "3");
+  fireEvent.click(screen.getByRole("checkbox", { name: "실 결제" }));
+  expect(screen.getByPlaceholderText("1")).toHaveProperty("value", "3");
+});
+
+it("협조 첫 직위는 부서 이름 변경과 재조회에만 기본값을 적용한다", async () => {
+  const departments = [
+    { id: 2, name: "운영부" },
+    { id: 3, name: "교육부" },
+    { id: 4, name: "총무부" },
+  ];
+  mount(<FinanceRequestCreatePage />);
+  fireEvent.click(screen.getByRole("checkbox", { name: "선금 결제" }));
+  const select = () => screen.getByText("요구 부서").nextElementSibling!.querySelector("select")!;
+  const position = () =>
+    screen
+      .getByText("협조")
+      .closest("tr")!
+      .nextElementSibling!.querySelector<HTMLInputElement>('input[placeholder="직위"]')!;
+  await screen.findByText("교육부", { selector: 'option[value="3"]' });
+  change(select(), "2");
+  expect(position()).toHaveProperty("value", "운영부장");
+  change(position(), "수동 직위");
+  act(() => {
+    client.setQueryData(["departments", "finance-request-create"], {
+      departments: departments.map((d) => (d.id === 3 ? { ...d, name: "교육지원부" } : d)),
+    });
+  });
+  await screen.findByText("교육지원부", { selector: 'option[value="3"]' });
+  expect(position()).toHaveProperty("value", "수동 직위");
+  change(select(), "3");
+  expect(position()).toHaveProperty("value", "교육지원부장");
+  change(select(), "2");
+  expect(position()).toHaveProperty("value", "운영부장");
+  act(() => {
+    client.setQueryData(["departments", "finance-request-create"], {
+      departments: departments.map((d) => (d.id === 2 ? { ...d, name: "지원부" } : d)),
+    });
+  });
+  await waitFor(() => expect(position()).toHaveProperty("value", "지원부장"));
+  change(select(), "4");
+  expect(position()).toHaveProperty("value", "");
+  change(select(), "");
+  expect(position()).toHaveProperty("value", "");
 });
