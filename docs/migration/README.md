@@ -68,3 +68,5 @@ PR을 생성한 뒤 정한 시간 범위 안에서 리뷰 응답을 확인한다
 [Phase 1 사전 정리 결과와 구조 비교](reports/P1.md)
 
 [Phase 2 공통 기반과 자동 검사 결과](reports/P2.md)
+
+[Phase 3 시간표 파일럿과 후속 이관 판정](reports/P3.md)
