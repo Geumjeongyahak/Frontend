@@ -55,7 +55,7 @@
       "scope": "지원 안내·신청·현황·취소와 관리자 심사",
       "sourceRefs": [
         "api/teacherApplication/teacherApplication.api.ts",
-        "components/admin/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ],
       "scenarioIds": ["A06-normal", "A06-boundary"]
     },
@@ -64,7 +64,7 @@
       "name": "교원 관리",
       "role": "관리자",
       "scope": "계정 등록·수정·삭제, 분반·부서 소속, 권한 부여·해제",
-      "sourceRefs": ["api/user/user.api.ts", "components/admin/AdminDashboardPage.tsx"],
+      "sourceRefs": ["api/user/user.api.ts", "src/_pages/admin/dashboard/AdminDashboardPage.tsx"],
       "scenarioIds": ["A07-normal", "A07-boundary", "ADMIN-MENU-001"]
     },
     {
@@ -88,7 +88,10 @@
       "name": "과목·교원 배정",
       "role": "관리자",
       "scope": "과목 생성·변경·삭제, 담당 교원 배정 관리",
-      "sourceRefs": ["api/subject/subject.api.ts", "components/admin/AdminDashboardPage.tsx"],
+      "sourceRefs": [
+        "api/subject/subject.api.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
+      ],
       "scenarioIds": ["B01-normal", "B01-boundary"]
     },
     {
@@ -300,7 +303,7 @@
       "name": "관리자 운영",
       "role": "관리자·일반 회원",
       "scope": "로그인 리다이렉트, 접근 거부, 운영 현황과 메뉴 전환",
-      "sourceRefs": ["components/admin/AdminDashboardPage.tsx"],
+      "sourceRefs": ["src/_pages/admin/dashboard/AdminDashboardPage.tsx"],
       "scenarioIds": ["E04-normal", "E04-boundary"]
     },
     {
@@ -924,7 +927,7 @@
         "E04",
         "F02"
       ],
-      "sourceRefs": ["app/admin/page.tsx", "components/admin/AdminDashboardPage.tsx"],
+      "sourceRefs": ["app/admin/page.tsx", "src/_pages/admin/dashboard/AdminDashboardPage.tsx"],
       "params": [],
       "query": [],
       "redirect": null,
@@ -1795,8 +1798,8 @@
       "businessIds": ["E04"],
       "scenarioId": "MENU-dashboard",
       "sourceRefs": [
-        "components/admin/AdminDashboardTypes.ts",
-        "components/admin/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/model/adminMenu.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ]
     },
     {
@@ -1804,8 +1807,8 @@
       "businessIds": ["A07"],
       "scenarioId": "MENU-users",
       "sourceRefs": [
-        "components/admin/AdminDashboardTypes.ts",
-        "components/admin/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/model/adminMenu.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ]
     },
     {
@@ -1813,8 +1816,8 @@
       "businessIds": ["E02"],
       "scenarioId": "MENU-channels",
       "sourceRefs": [
-        "components/admin/AdminDashboardTypes.ts",
-        "components/admin/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/model/adminMenu.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ]
     },
     {
@@ -1822,8 +1825,8 @@
       "businessIds": ["E01"],
       "scenarioId": "MENU-posts",
       "sourceRefs": [
-        "components/admin/AdminDashboardTypes.ts",
-        "components/admin/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/model/adminMenu.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ]
     },
     {
@@ -1831,8 +1834,8 @@
       "businessIds": ["A09"],
       "scenarioId": "MENU-departments",
       "sourceRefs": [
-        "components/admin/AdminDashboardTypes.ts",
-        "components/admin/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/model/adminMenu.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ]
     },
     {
@@ -1840,8 +1843,8 @@
       "businessIds": ["A08", "A09"],
       "scenarioId": "MENU-classrooms",
       "sourceRefs": [
-        "components/admin/AdminDashboardTypes.ts",
-        "components/admin/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/model/adminMenu.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ]
     },
     {
@@ -1849,8 +1852,8 @@
       "businessIds": ["B01", "B02"],
       "scenarioId": "MENU-lessons",
       "sourceRefs": [
-        "components/admin/AdminDashboardTypes.ts",
-        "components/admin/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/model/adminMenu.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ]
     },
     {
@@ -1858,8 +1861,8 @@
       "businessIds": ["C02", "C05"],
       "scenarioId": "MENU-purchases",
       "sourceRefs": [
-        "components/admin/AdminDashboardTypes.ts",
-        "components/admin/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/model/adminMenu.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ]
     },
     {
@@ -1867,8 +1870,8 @@
       "businessIds": ["A06"],
       "scenarioId": "MENU-teacherApplications",
       "sourceRefs": [
-        "components/admin/AdminDashboardTypes.ts",
-        "components/admin/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/model/adminMenu.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ]
     },
     {
@@ -1876,8 +1879,8 @@
       "businessIds": ["B08"],
       "scenarioId": "MENU-absenceRequests",
       "sourceRefs": [
-        "components/admin/AdminDashboardTypes.ts",
-        "components/admin/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/model/adminMenu.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ]
     },
     {
@@ -1885,8 +1888,8 @@
       "businessIds": ["B07"],
       "scenarioId": "MENU-lessonExchange",
       "sourceRefs": [
-        "components/admin/AdminDashboardTypes.ts",
-        "components/admin/AdminDashboardPage.tsx"
+        "src/_pages/admin/dashboard/model/adminMenu.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ]
     }
   ],
