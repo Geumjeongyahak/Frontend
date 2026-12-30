@@ -6697,6 +6697,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T13:10:14.619Z"
+        },
+        {
+          "id": "c5ba99ece15ae40414707e7a412724c8d6a3bb60",
+          "commit": "c5ba99ece15ae40414707e7a412724c8d6a3bb60",
+          "date": "2026-12-30T13:03:55Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/c5ba99ece15ae40414707e7a412724c8d6a3bb60.json",
+          "pr": 500,
+          "title": "[P7-24] 교원 게시판 목록·상세·작성과 편집 화면 이관",
+          "originalTitle": "[P7-24] 교원 게시판 목록·상세·작성과 편집 화면 이관",
+          "runId": "52755752949",
+          "measuredAt": "2026-12-30T13:14:38.446Z",
+          "parent": "f491a4ff33446f34839fdcb9d497c2d449317540",
+          "changes": {
+            "added": 8,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 1,
+            "total": 14,
+            "measured": 9,
+            "prTotal": 14
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 14,
+          "metadataCheckedAt": "2026-12-30T13:18:41.549Z"
         }
       ],
       "status": "active",
@@ -6808,14 +6835,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "c5ba99ece15ae40414707e7a412724c8d6a3bb60",
-      "pr": 500,
-      "date": "2026-12-30T13:03:55Z",
-      "status": "pending",
-      "runId": "52755752949"
     },
     {
       "branch": "migration/fsd",
