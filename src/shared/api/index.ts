@@ -8,3 +8,4 @@ export {
 } from "./http";
 
 export { extractApiErrorMessage } from "./error";
+export { uploadImage } from "./file";

@@ -1002,6 +1002,7 @@
       ],
       "status": "in_progress",
       "actual": [
+        "src/entities/requests/purchase-request/api/file.api.ts",
         "src/entities/vendor/api/vendor.api.ts",
         "src/entities/vendor/api/vendor.dto.ts",
         "src/entities/vendor/api/vendor.queryKeys.ts",
@@ -1013,6 +1014,10 @@
         "src/entities/requests/purchase-request/model/getPurchaseRequestPermissions.ts"
       ],
       "decisions": [
+        {
+          "task": "P6-16",
+          "reason": "기존 이미지 주소와 multipart 전송 계약을 유지하고 구매 증빙 업로드를 구매 신청 Entity에서 제공한다."
+        },
         {
           "task": "P6-08",
           "reason": "거래처 조회와 충전 API·응답 타입 및 목록 키를 하나의 공개 진입점에서 제공한다."
@@ -1039,6 +1044,7 @@
       "targets": ["src/_pages/staff/purchase-request", "src/entities/requests/purchase-request"],
       "status": "in_progress",
       "actual": [
+        "src/entities/requests/purchase-request/api/file.api.ts",
         "src/entities/requests/purchase-request/api/request.api.ts",
         "src/entities/requests/purchase-request/api/request.dto.ts",
         "src/entities/requests/purchase-request/index.ts",
@@ -1046,6 +1052,10 @@
         "src/entities/requests/purchase-request/model/getPurchaseRequestPermissions.ts"
       ],
       "decisions": [
+        {
+          "task": "P6-16",
+          "reason": "기존 이미지 주소와 multipart 전송 계약을 유지하고 구매 증빙 업로드를 구매 신청 Entity에서 제공한다."
+        },
         {
           "task": "P6-10",
           "reason": "구매·품의·증빙과 문서 요청의 공통 타입 및 전송 코드를 구매 신청 Entity의 공개 경로로 이동한다."
