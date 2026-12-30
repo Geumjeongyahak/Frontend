@@ -3237,6 +3237,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T03:14:26.275Z"
+        },
+        {
+          "id": "cfbc2d464ad394203317e8370457dda467a5ab47",
+          "commit": "cfbc2d464ad394203317e8370457dda467a5ab47",
+          "date": "2026-12-30T03:03:57Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/cfbc2d464ad394203317e8370457dda467a5ab47.json",
+          "pr": 371,
+          "title": "[P4-15] PC 일지 수정 본문과 교시 정렬 규칙 분리",
+          "originalTitle": "[P4-15] PC 일지 수정 본문과 교시 정렬 규칙 분리",
+          "runId": "52667857787",
+          "measuredAt": "2026-12-30T03:12:28.832Z",
+          "parent": "b7cadbdb313e40334a9fcefde7fc8318afe3a411",
+          "changes": {
+            "added": 4,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 3,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T03:16:04.033Z"
         }
       ],
       "status": "active",
@@ -3324,14 +3351,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "cfbc2d464ad394203317e8370457dda467a5ab47",
-      "pr": 371,
-      "date": "2026-12-30T03:03:57Z",
-      "status": "pending",
-      "runId": "52667857787"
     },
     {
       "branch": "migration/fsd",
