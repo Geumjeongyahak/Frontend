@@ -4,7 +4,7 @@ import {
   formatCellSaveError,
   getPeriodSaveSteps,
   resolveCommonFields,
-} from "./lessonScheduleCellSave";
+} from "@fsd/widgets/admin/timetable-management";
 
 const ORIGINAL: SubjectDetailResponseDto = {
   id: 59,

@@ -1,4 +1,4 @@
-import type { SubjectDetailResponseDto } from "@/api/subject/subject.dto";
+import type { SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 
 export type PeriodSaveStep = "create" | "name" | "schedule" | "teacher";
 

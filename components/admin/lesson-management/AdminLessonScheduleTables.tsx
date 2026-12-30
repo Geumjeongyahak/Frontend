@@ -43,7 +43,7 @@ import {
   formatCellSaveError,
   getPeriodSaveSteps,
   resolveCommonFields,
-} from "@/components/admin/lesson-management/lessonScheduleCellSave";
+} from "@fsd/widgets/admin/timetable-management";
 import { getLessonMonthRange } from "@/components/admin/lesson-management/lessonMonthFilter";
 import {
   COPY_SUBJECT_LIMIT,
