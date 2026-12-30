@@ -3288,141 +3288,6 @@
         "effects": []
       }
     ],
-    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeRequestDetail": [
-      {
-        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 97,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
-        "line": 326,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 169,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts",
-        "line": 74,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "api/request/request.api.ts",
-        "line": 419,
-        "context": "getLessonExchangeRequestDetail",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeProposals": [
-      {
-        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 104,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 194,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.createLessonExchangeProposal": [
-      {
-        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 121,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 206,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.updateLessonExchangeRequest": [
-      {
-        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 136,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.acceptLessonExchangeProposal": [
-      {
-        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 155,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 221,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.updateLessonExchangeProposal": [
-      {
-        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 173,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 246,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.withdrawLessonExchangeProposal": [
-      {
-        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 191,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 262,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.cancelLessonExchangeRequest": [
-      {
-        "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 208,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/entities/organization/user/api/user.api.ts.getUsers": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
@@ -6385,6 +6250,43 @@
         "effects": []
       }
     ],
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeRequestDetail": [
+      {
+        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "line": 326,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
+        "line": 169,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/exchange-request/model/useExchangePostPage.ts",
+        "line": 102,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts",
+        "line": 74,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "api/request/request.api.ts",
+        "line": 419,
+        "context": "getLessonExchangeRequestDetail",
+        "conditions": [],
+        "effects": []
+      }
+    ],
     "src/entities/requests/absence-request/api/request.api.ts.getAbsenceRequestDetail": [
       {
         "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
@@ -6396,6 +6298,86 @@
       {
         "file": "src/_pages/staff/absence-request/ui/AbsenceRequestDetailPage.tsx",
         "line": 83,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeProposals": [
+      {
+        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
+        "line": 194,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/exchange-request/model/useExchangePostPage.ts",
+        "line": 109,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.createLessonExchangeProposal": [
+      {
+        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
+        "line": 206,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/exchange-request/model/useExchangePostPage.ts",
+        "line": 126,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.acceptLessonExchangeProposal": [
+      {
+        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
+        "line": 221,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/exchange-request/model/useExchangePostPage.ts",
+        "line": 160,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.updateLessonExchangeProposal": [
+      {
+        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
+        "line": 246,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/exchange-request/model/useExchangePostPage.ts",
+        "line": 178,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.withdrawLessonExchangeProposal": [
+      {
+        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
+        "line": 262,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/exchange-request/model/useExchangePostPage.ts",
+        "line": 196,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6457,6 +6439,24 @@
       {
         "file": "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
         "line": 98,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.updateLessonExchangeRequest": [
+      {
+        "file": "src/_pages/staff/exchange-request/model/useExchangePostPage.ts",
+        "line": 141,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.cancelLessonExchangeRequest": [
+      {
+        "file": "src/_pages/staff/exchange-request/model/useExchangePostPage.ts",
+        "line": 213,
         "context": "callback",
         "conditions": [],
         "effects": []

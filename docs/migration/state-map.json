@@ -166,7 +166,10 @@
       "success": "목록·상세와 제안 상태 재조회",
       "failure": "실패 시 오류 표시 확인 필요",
       "reset": "취소·이동 시 선택 상태 종료",
-      "refs": ["components/staff/class-management/exchange-request/ExchangeRequestPage.tsx"],
+      "refs": [
+        "src/_pages/staff/exchange-request/ui/ExchangeRequestPage.tsx",
+        "src/_pages/staff/exchange-request/model/useExchangePostPage.ts"
+      ],
       "verification": "source-review"
     },
     "B08": {

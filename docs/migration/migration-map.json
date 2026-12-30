@@ -724,6 +724,15 @@
       ],
       "status": "in_progress",
       "actual": [
+        "src/_pages/staff/exchange-request/index.ts",
+        "src/_pages/staff/exchange-request/model/useExchangePostPage.ts",
+        "src/_pages/staff/exchange-request/ui/ExchangeAcceptedPage.tsx",
+        "src/_pages/staff/exchange-request/ui/ExchangeProposalList.tsx",
+        "src/_pages/staff/exchange-request/ui/ExchangeRequestActionBar.tsx",
+        "src/_pages/staff/exchange-request/ui/ExchangeRequestDetail.tsx",
+        "src/_pages/staff/exchange-request/ui/ExchangeRequestDetailPage.tsx",
+        "src/_pages/staff/exchange-request/ui/ExchangeRequestListPage.tsx",
+        "src/_pages/staff/exchange-request/ui/ExchangeRequestPage.tsx",
         "src/features/lesson-requests/request-lesson-exchange/index.ts",
         "src/features/lesson-requests/request-lesson-exchange/model/useRequestLessonExchange.ts",
         "src/widgets/admin/exchange-management/index.ts",
@@ -731,8 +740,6 @@
         "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts",
         "src/widgets/admin/exchange-management/ui/AdminLessonExchangeRequestsDetailPanel.tsx",
         "src/widgets/admin/exchange-management/ui/AdminLessonExchangeRequestsListPanel.tsx",
-        "src/_pages/staff/exchange-request/index.ts",
-        "src/_pages/staff/exchange-request/ui/ExchangeRequestListPage.tsx",
         "src/widgets/admin/exchange-management/ui/AdminLessonExchangeSection.tsx",
         "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts",
         "src/entities/requests/lesson-exchange/api/lessonExchange.dto.ts",
@@ -749,6 +756,10 @@
         "src/_pages/staff/exchange-request/ui/ExchangeRequestCreatePage.tsx"
       ],
       "decisions": [
+        {
+          "task": "P5-25",
+          "reason": "교환 상세와 수락 화면에서 공통 조회와 별도 수정·제안 폼의 동작을 유지한다."
+        },
         {
           "task": "P5-17",
           "reason": "신청 생성과 목록 갱신은 공유하고 후속 처리와 오류 표시는 각 화면에 남긴다."
