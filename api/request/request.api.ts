@@ -1,10 +1,7 @@
 import authClient from "../client/authClient";
 import type {
-  AbsenceRequestListResponseDto,
-  AbsenceRequestResponseDto,
   ApproveLessonExchangeRequestDto,
   CreateAdminPurchaseRequestDto,
-  CreateAbsenceRequestDto,
   CreateLessonExchangeRequestDto,
   CreatePurchaseRequestDto,
   GenerateExpenseDocumentRequestDto,
@@ -20,79 +17,22 @@ import type {
   RequestReconfirmationResponseDto,
   ProposalReceiptPathParamsDto,
   ReviewPurchaseRequestDto,
-  RequestStatusQueryParamsDto,
   SavePurchaseRequestProposalRequestDto,
   AttachPurchaseRequestProposalReceiptRequestDto,
   PurchaseRequestProposalResponseDto,
-  UpdateAbsenceRequestDto,
   UpdateAdminPurchaseRequestDto,
   UpdatePurchaseRequestDto,
 } from "./request.dto";
 
-// 결석 요청 목록을 조회하는 요청
-export async function getAbsenceRequests(query?: RequestStatusQueryParamsDto) {
-  const response = await authClient.get<AbsenceRequestListResponseDto>(
-    "/api/v1/absence-requests",
-    {
-      params: query,
-    },
-  );
-  return response.data;
-}
-
-// 결석 요청을 생성하는 요청
-export async function createAbsenceRequest(body: CreateAbsenceRequestDto) {
-  const response = await authClient.post<AbsenceRequestResponseDto>(
-    "/api/v1/absence-requests",
-    body,
-  );
-  return response.data;
-}
-
-// 특정 결석 요청 상세를 조회하는 요청
-export async function getAbsenceRequestDetail(pathParams: RequestPathParamsDto) {
-  const response = await authClient.get<AbsenceRequestResponseDto>(
-    `/api/v1/absence-requests/${pathParams.requestId}`,
-  );
-  return response.data;
-}
-
-// 특정 결석 요청을 수정하는 요청
-export async function updateAbsenceRequest(
-  pathParams: RequestPathParamsDto,
-  body: UpdateAbsenceRequestDto,
-) {
-  const response = await authClient.patch<AbsenceRequestResponseDto>(
-    `/api/v1/absence-requests/${pathParams.requestId}`,
-    body,
-  );
-  return response.data;
-}
-
-// 특정 결석 요청을 승인하는 요청
-export async function approveAbsenceRequest(pathParams: RequestPathParamsDto) {
-  const response = await authClient.patch<AbsenceRequestResponseDto>(
-    `/api/v1/absence-requests/${pathParams.requestId}/approve`,
-  );
-  return response.data;
-}
-
-// 특정 결석 요청을 반려하는 요청
-export async function rejectAbsenceRequest(
-  pathParams: RequestPathParamsDto,
-  body: RejectRequestDto,
-) {
-  const response = await authClient.patch<AbsenceRequestResponseDto>(
-    `/api/v1/absence-requests/${pathParams.requestId}/reject`,
-    body,
-  );
-  return response.data;
-}
-
-// 특정 결석 요청을 삭제하는 요청
-export async function deleteAbsenceRequest(pathParams: RequestPathParamsDto) {
-  await authClient.delete(`/api/v1/absence-requests/${pathParams.requestId}`);
-}
+export {
+  getAbsenceRequests,
+  createAbsenceRequest,
+  getAbsenceRequestDetail,
+  updateAbsenceRequest,
+  approveAbsenceRequest,
+  rejectAbsenceRequest,
+  deleteAbsenceRequest,
+} from "@fsd/entities/requests/absence-request";
 
 // 구매 요청 목록을 조회하는 요청
 export async function getPurchaseRequests(query?: PurchaseRequestStatusQueryParamsDto) {
