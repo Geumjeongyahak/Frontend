@@ -5128,6 +5128,34 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T09:38:57.757Z"
+        },
+        {
+          "id": "cc907031c38fb19fb7bb347bb93c06ba50eb72ff",
+          "commit": "cc907031c38fb19fb7bb347bb93c06ba50eb72ff",
+          "date": "2026-12-30T09:28:23Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/cc907031c38fb19fb7bb347bb93c06ba50eb72ff.json",
+          "pr": 444,
+          "title": "[P7-03] 자료실 채널 선택과 첨부·댓글 회귀 검증",
+          "originalTitle": "[P7-03] 자료실 채널 선택과 첨부·댓글 회귀 검증",
+          "runId": "52721305043",
+          "measuredAt": "2026-12-30T09:38:42.235Z",
+          "gapBefore": true,
+          "parent": "b9ea73cd4927c76ad986444fdb8ed37a6d406f5a",
+          "changes": {
+            "added": 3,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T09:42:46.736Z"
         }
       ],
       "status": "active",
@@ -5231,14 +5259,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "cc907031c38fb19fb7bb347bb93c06ba50eb72ff",
-      "pr": 444,
-      "date": "2026-12-30T09:28:23Z",
-      "status": "pending",
-      "runId": "52721305043"
     },
     {
       "branch": "migration/fsd",
