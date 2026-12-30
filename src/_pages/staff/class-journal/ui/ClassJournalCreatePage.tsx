@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import styled from "styled-components";
 import {
   getDailyScheduleDetailIfExists,
+  hasWrittenClassJournal,
   dailyStudentAttendanceOptions,
   type DailyStudentAttendanceStatus,
 } from "@fsd/entities/learning/daily-schedule";
@@ -142,9 +143,7 @@ export function ClassJournalCreatePage({
   const writerName = currentUser?.name ?? "";
   const birthPrefix = currentUser?.residentRegistrationNumberPrefix ?? "";
   const phoneNumber = currentUser?.phoneNumber ?? "";
-  const hasExistingJournal = Boolean(
-    scheduleDetail?.lessons?.some((lesson) => lesson.note?.trim()),
-  );
+  const hasExistingJournal = hasWrittenClassJournal(scheduleDetail);
   const hasCompletedAttendance =
     scheduleDetail?.teacherAttendance?.status === "PRESENT" ||
     scheduleDetail?.teacherAttendanceStatus === "PRESENT";
