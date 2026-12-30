@@ -35,7 +35,7 @@ vi.mock("@fsd/entities/learning/event", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@fsd/entities/learning/event")>()),
   getAllEvents: mocks.events,
 }));
-vi.mock("@/components/home/useProtectedHomeNavigation", () => ({
+vi.mock("@fsd/_pages/public/home/model/useProtectedHomeNavigation", () => ({
   useProtectedHomeNavigation: () => ({
     isAuthenticated: true,
     isAuthLoading: false,

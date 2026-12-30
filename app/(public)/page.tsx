@@ -1,4 +1,4 @@
-import HomePage from "@/components/home/HomePage";
+import { HomePage } from "@fsd/_pages/public/home";
 
 export default function Home() {
   return <HomePage />;
