@@ -1,11 +1,11 @@
 import "./setup";
 
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { setAccessToken } from "@/api/client/tokenStorage";
-import AdminDashboardPage from "@/components/admin/AdminDashboardPage";
+import { getAccessToken, setAccessToken } from "@/api/client/tokenStorage";
+import { AdminDashboardPage } from "@fsd/_pages/admin/dashboard";
 import StaffSidebar from "@/components/staff/common/StaffSidebar";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
@@ -128,4 +128,14 @@ it("loading keeps admin access hidden until the session resolves", async () => {
   }
   await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith("/admin/access-denied"));
   expect(screen.queryByRole("link", { name: "대시보드" })).toBeNull();
+});
+
+it("logs out from the dashboard and returns home", async () => {
+  setAccessToken(VALID_ACCESS_TOKEN);
+  userResponse("ADMIN");
+  renderAccess();
+  const logoutButton = await screen.findByRole("button", { name: "로그아웃" });
+  fireEvent.click(logoutButton);
+  await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith("/"));
+  expect(getAccessToken()).toBeNull();
 });

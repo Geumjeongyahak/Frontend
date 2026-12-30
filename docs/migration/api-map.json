@@ -3099,15 +3099,15 @@
         ]
       },
       {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 227,
+        "file": "components/home/EventPhotoCard.tsx",
+        "line": 37,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
-        "file": "components/home/EventPhotoCard.tsx",
-        "line": 37,
+        "file": "src/_pages/admin/dashboard/AdminDashboardPage.tsx",
+        "line": 249,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3234,110 +3234,6 @@
       {
         "file": "src/widgets/admin/post-management/model/useAdminPosts.ts",
         "line": 187,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/absence-request/api/request.api.ts.getAbsenceRequests": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 212,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
-        "line": 100,
-        "context": "getAllFilteredAbsenceRequests",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
-        "line": 114,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
-        "line": 285,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/absence-request/ui/AbsenceRequestListPage.tsx",
-        "line": 56,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/absence-management/model/useAdminAbsenceRequests.ts",
-        "line": 46,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeRequests": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 217,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
-        "line": 239,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
-        "line": 265,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/exchange-request/ui/ExchangeRequestListPage.tsx",
-        "line": 56,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts",
-        "line": 52,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "api/request/request.api.ts",
-        "line": 67,
-        "context": "getLessonExchangeRequests",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getTeacherApplications": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 222,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/teacher-application-management/ui/AdminTeacherApplicationsSection.tsx",
-        "line": 56,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4090,6 +3986,110 @@
             "action": "setIsSaving"
           }
         ]
+      }
+    ],
+    "src/entities/requests/absence-request/api/request.api.ts.getAbsenceRequests": [
+      {
+        "file": "src/_pages/admin/dashboard/AdminDashboardPage.tsx",
+        "line": 234,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "line": 100,
+        "context": "getAllFilteredAbsenceRequests",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "line": 114,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "line": 285,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/absence-request/ui/AbsenceRequestListPage.tsx",
+        "line": 56,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/absence-management/model/useAdminAbsenceRequests.ts",
+        "line": 46,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeRequests": [
+      {
+        "file": "src/_pages/admin/dashboard/AdminDashboardPage.tsx",
+        "line": 239,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "line": 239,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "line": 265,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/exchange-request/ui/ExchangeRequestListPage.tsx",
+        "line": 56,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts",
+        "line": 52,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "api/request/request.api.ts",
+        "line": 67,
+        "context": "getLessonExchangeRequests",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getTeacherApplications": [
+      {
+        "file": "src/_pages/admin/dashboard/AdminDashboardPage.tsx",
+        "line": 244,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/teacher-application-management/ui/AdminTeacherApplicationsSection.tsx",
+        "line": 56,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
       }
     ],
     "src/entities/content/post/api/post.api.ts.deletePost": [

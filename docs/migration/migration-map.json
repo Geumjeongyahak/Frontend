@@ -2206,7 +2206,8 @@
         "src/_pages/admin/access-denied/ui/AdminAccessDeniedPage.tsx",
         "src/_pages/admin/dashboard/index.ts",
         "src/_pages/admin/dashboard/model/adminMenu.ts",
-        "src/_pages/admin/dashboard/ui/AdminMainDashboardSection.tsx"
+        "src/_pages/admin/dashboard/ui/AdminMainDashboardSection.tsx",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
       ],
       "decisions": [
         {
@@ -2228,6 +2229,10 @@
         {
           "task": "P9-05",
           "reason": "운영 현황 요약과 메뉴 이름·설명·유효성 판정을 관리자 Page로 이관하고 복원 조건과 변경 요청은 기존 조합에서 유지한다."
+        },
+        {
+          "task": "P9-18",
+          "reason": "관리자 접근과 메뉴·세션·화면 조합을 관리자 대시보드 Page에서 처리한다."
         }
       ],
       "legacy": [
