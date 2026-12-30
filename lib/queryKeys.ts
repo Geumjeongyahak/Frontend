@@ -1,3 +1,4 @@
+import { studentQueryKeys } from "@fsd/entities/organization/student";
 import { userQueryKeys } from "@fsd/entities/organization/user";
 import { lessonQueryKeys } from "@fsd/entities/learning/lesson";
 import { subjectQueryKeys } from "@fsd/entities/learning/subject";
@@ -34,11 +35,7 @@ export const queryKeys = {
   vendors: {
     list: () => ["vendors", "list"] as const,
   },
-  students: {
-    list: (params?: { name?: string; status?: string; classroomId?: number }) =>
-      ["students", "list", params ?? {}] as const,
-    contactClasses: () => ["students", "contact-classes"] as const,
-  },
+  students: studentQueryKeys,
   teachers: {
     contactList: () => ["teachers", "contact-list"] as const,
   },
