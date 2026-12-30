@@ -1,7 +1,7 @@
 "use client";
 
 import { FinanceRequestDetailPage } from "@fsd/_pages/staff/purchase-request";
-import { useAuthSession } from "@fsd/_app/session";
+import { useAuthSession } from "../../session";
 
 export default function FinanceRequestDetailPageAdapter({ requestId }: { requestId: number }) {
   const { user, status } = useAuthSession();

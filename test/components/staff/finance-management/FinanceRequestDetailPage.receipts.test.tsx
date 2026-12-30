@@ -2,7 +2,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import FinanceRequestDetailPage from "@/components/staff/finance-management/FinanceRequestDetailPage";
+import FinanceRequestDetailPage from "@fsd/_app/routes/staff-finance-request-detail";
 
 const mocks = vi.hoisted(() => ({
   detail: vi.fn(),

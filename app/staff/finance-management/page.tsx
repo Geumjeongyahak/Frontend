@@ -1,4 +1,4 @@
-import FinanceRequestListPage from "@/components/staff/finance-management/FinanceRequestListPage";
+import FinanceRequestListPage from "@fsd/_app/routes/staff-finance-request-list";
 import type { PaymentType } from "@fsd/entities/requests/purchase-request";
 
 type PageProps = {

@@ -2,8 +2,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createPurchaseRequestWithProposal } from "@fsd/features/purchasing/create-purchase-request";
-import FinanceRequestCreatePage from "@/components/staff/finance-management/FinanceRequestCreatePage";
-import FinanceRequestListPage from "@/components/staff/finance-management/FinanceRequestListPage";
+import FinanceRequestCreatePage from "@fsd/_app/routes/staff-finance-request-create";
+import FinanceRequestListPage from "@fsd/_app/routes/staff-finance-request-list";
 
 const mocks = vi.hoisted(() => ({
   create: vi.fn(),

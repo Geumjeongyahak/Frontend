@@ -2,7 +2,7 @@
 
 import { setGoogleOAuthIntent } from "@fsd/features/auth/auth-by-google";
 import { baseURL } from "@fsd/shared/api";
-import { useAuthSession } from "@fsd/_app/session";
+import { useAuthSession } from "../../session";
 import { DesktopMyPage, MobileMyPage } from "@fsd/_pages/account/my-page";
 
 function connectGoogleAccount() {
@@ -10,7 +10,7 @@ function connectGoogleAccount() {
   window.location.assign(`${baseURL}/api/v1/auth/google`);
 }
 
-export function MyPageSessionAdapter({ onBack }: { onBack?: () => void }) {
+export default function AccountMyPage({ onBack }: { onBack?: () => void }) {
   const session = useAuthSession();
   return onBack ? (
     <MobileMyPage session={session} onGoogleConnect={connectGoogleAccount} onBack={onBack} />

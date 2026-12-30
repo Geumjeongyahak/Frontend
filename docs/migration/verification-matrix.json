@@ -686,8 +686,8 @@
       "businessIds": ["A03", "A02", "F02"],
       "sourceRefs": [
         "app/(public)/mypage/page.tsx",
-        "components/auth/MyPage.tsx",
-        "pwa/components/MobileMyPage.tsx",
+        "src/_app/routes/account-my-page/index.tsx",
+        "src/_app/routes/mobile-account-my-page/index.tsx",
         "src/shared/config/index.ts"
       ],
       "params": [],
@@ -1705,7 +1705,7 @@
       "businessIds": ["C01", "C03", "C04", "C05", "F02", "F01"],
       "sourceRefs": [
         "app/staff/finance-management/[requestId]/page.tsx",
-        "components/staff/finance-management/FinanceRequestDetailPage.tsx"
+        "src/_app/routes/staff-finance-request-detail/index.tsx"
       ],
       "params": ["requestId"],
       "query": [],
@@ -1735,7 +1735,7 @@
       "businessIds": ["C01", "C04", "C05", "F02", "F01"],
       "sourceRefs": [
         "app/staff/finance-management/new/page.tsx",
-        "components/staff/finance-management/FinanceRequestCreatePage.tsx"
+        "src/_app/routes/staff-finance-request-create/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -1762,7 +1762,7 @@
       "businessIds": ["C01", "C03", "C04", "C05", "F02", "F01"],
       "sourceRefs": [
         "app/staff/finance-management/page.tsx",
-        "components/staff/finance-management/FinanceRequestListPage.tsx",
+        "src/_app/routes/staff-finance-request-list/index.tsx",
         "src/entities/requests/purchase-request/api/request.dto.ts"
       ],
       "params": [],
