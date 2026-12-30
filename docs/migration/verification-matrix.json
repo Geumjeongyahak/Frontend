@@ -2631,11 +2631,11 @@
       "role": "방문자·교원·관리자",
       "level": "integration",
       "expected": "게시판 유형과 글·댓글·첨부를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "관리자 고정 공지와 교원 첨부 게시글을 작성하고 상세·댓글·편집·삭제 결과를 화면과 서버에서 대조했다.",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P7-12.md", "tools/quality/verification/board.pw.ts"]
     },
     {
       "id": "E01-boundary",
@@ -3344,11 +3344,11 @@
       "role": "방문자·교원·관리자",
       "level": "browser",
       "expected": "게시글 상세의 channelId와 public=1을 반영한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "비로그인 공지의 channelId와 public=1 링크를 열어 본문 제목과 편집·댓글 입력 제한을 확인했다.",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P7-12.md", "tools/quality/verification/board.pw.ts"]
     },
     {
       "id": "R45-route",
@@ -3356,11 +3356,11 @@
       "role": "방문자·교원·관리자",
       "level": "browser",
       "expected": "게시글 작성과 postId 수정 조건을 구분한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "새 글과 postId 수정 화면을 구분하고 제목 변경과 첨부 해제를 저장한 뒤 서버에서 확인했다.",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P7-12.md", "tools/quality/verification/board.pw.ts"]
     },
     {
       "id": "R46-route",
@@ -3368,11 +3368,11 @@
       "role": "방문자·교원·관리자",
       "level": "browser",
       "expected": "게시판 type과 page를 반영한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "비로그인 공지 목록의 type=NOTICE 및 page=2에 대응하는 서버 1페이지·크기 9와 첫 번째 제목을 확인했다.",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P7-12.md", "tools/quality/verification/board.pw.ts"]
     },
     {
       "id": "R47-route",
@@ -4079,11 +4079,11 @@
       "role": "작성 권한 회원",
       "level": "browser",
       "initialState": "기존 첨부가 있는 게시글",
-      "input": "첨부 제거 후 취소하거나 저장",
+      "input": "기존 첨부를 화면에서 제거한 뒤 취소해 재조회 시 그대로 남았다. 타인 게시글 편집 화면에서 수정 버튼이 비활성이고 두 동작에서 글 변경 요청이 없었다.",
       "expected": "취소 시 기존 첨부가 남고 타인 글의 변경 요청이 없는지 확인한다.",
-      "status": "NOT RUN",
-      "reason": "#265 모의 API에서 취소와 타인 글 쓰기 차단을 확인했다. 브라우저 검증은 미실행이다.",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 검사를 실행한다."
+      "status": "PASS",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P7-12.md", "tools/quality/verification/board.pw.ts"]
     }
   ],
   "usageToConfirm": [
