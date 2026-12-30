@@ -5939,6 +5939,33 @@
           "metadataPartial": false,
           "prTotal": 13,
           "metadataCheckedAt": "2026-12-30T11:35:37.906Z"
+        },
+        {
+          "id": "4c0866710ba0a4ba44a51401e165241013c15592",
+          "commit": "4c0866710ba0a4ba44a51401e165241013c15592",
+          "date": "2026-12-30T11:24:31Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/4c0866710ba0a4ba44a51401e165241013c15592.json",
+          "pr": 465,
+          "title": "[P7-13] 관리자 채널 변경·실패 재시도와 게시글 관리 검증",
+          "originalTitle": "[P7-13] 관리자 채널 변경·실패 재시도와 게시글 관리 검증",
+          "runId": "52739927936",
+          "measuredAt": "2026-12-30T11:33:54.723Z",
+          "parent": "cc52cf92ff874acf5090fd8034529cd7279a83ae",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T11:37:34.520Z"
         }
       ],
       "status": "active",
@@ -6042,14 +6069,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "4c0866710ba0a4ba44a51401e165241013c15592",
-      "pr": 465,
-      "date": "2026-12-30T11:24:31Z",
-      "status": "pending",
-      "runId": "52739927936"
     },
     {
       "branch": "migration/fsd",
