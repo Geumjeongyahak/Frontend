@@ -5831,6 +5831,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T11:24:39.453Z"
+        },
+        {
+          "id": "93a4976bdb8ff000a4a9dd3b6672574d16338a61",
+          "commit": "93a4976bdb8ff000a4a9dd3b6672574d16338a61",
+          "date": "2026-12-30T11:13:00Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/93a4976bdb8ff000a4a9dd3b6672574d16338a61.json",
+          "pr": 471,
+          "title": "[P7-20] 대시보드에서 승인된 채널 타입 경로 보존",
+          "originalTitle": "[P7-20] 대시보드에서 승인된 채널 타입 경로 보존",
+          "runId": "52738090230",
+          "measuredAt": "2026-12-30T11:22:41.930Z",
+          "parent": "09c4ae74fe7a2e3a367869812f630f00dc8df75b",
+          "changes": {
+            "added": 1,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T11:26:35.820Z"
         }
       ],
       "status": "active",
@@ -5937,14 +5964,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "93a4976bdb8ff000a4a9dd3b6672574d16338a61",
-      "pr": 471,
-      "date": "2026-12-30T11:13:00Z",
-      "status": "pending",
-      "runId": "52738090230"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "e32b24539540191bca2964cca090e5e587a9a259",
       "pr": 473,
       "date": "2026-12-30T11:17:14Z",
@@ -5974,6 +5993,13 @@
       "date": "2026-12-30T11:24:31Z",
       "status": "pending",
       "runId": "52739927936"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "87f73fc191a070bcfa7611a539eb96bba2ba1cdc",
+      "pr": 466,
+      "date": "2026-12-30T11:26:33Z",
+      "status": "missing"
     }
   ],
   "repository": {
