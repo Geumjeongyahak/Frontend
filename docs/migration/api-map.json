@@ -3394,13 +3394,6 @@
         "effects": []
       },
       {
-        "file": "components/admin/lesson-exchange/useAdminLessonExchangeRequests.ts",
-        "line": 52,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "pwa/components/MobileClassRequestsPage.tsx",
         "line": 219,
         "context": "callback",
@@ -3410,6 +3403,13 @@
       {
         "file": "pwa/components/MobileClassRequestsPage.tsx",
         "line": 244,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts",
+        "line": 52,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3424,13 +3424,6 @@
         "effects": []
       },
       {
-        "file": "components/admin/lesson-exchange/useAdminLessonExchangeRequests.ts",
-        "line": 74,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "pwa/components/MobileClassRequestsPage.tsx",
         "line": 304,
         "context": "callback",
@@ -3440,6 +3433,13 @@
       {
         "file": "pwa/components/MobileExchangeProposalsPage.tsx",
         "line": 151,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts",
+        "line": 74,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3698,13 +3698,6 @@
         "effects": []
       },
       {
-        "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
-        "line": 40,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "components/staff/class-management/absence-request/AbsenceListPageClient.tsx",
         "line": 52,
         "context": "callback",
@@ -3728,6 +3721,13 @@
       {
         "file": "pwa/components/MobileClassRequestsPage.tsx",
         "line": 264,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/absence-management/model/useAdminAbsenceRequests.ts",
+        "line": 46,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4439,42 +4439,6 @@
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1603,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/absence-request/api/request.api.ts.approveAbsenceRequest": [
-      {
-        "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
-        "line": 64,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/absence-request/api/request.api.ts.rejectAbsenceRequest": [
-      {
-        "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
-        "line": 79,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.approveLessonExchangeRequest": [
-      {
-        "file": "components/admin/lesson-exchange/useAdminLessonExchangeRequests.ts",
-        "line": 88,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.rejectLessonExchangeRequest": [
-      {
-        "file": "components/admin/lesson-exchange/useAdminLessonExchangeRequests.ts",
-        "line": 103,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6205,6 +6169,42 @@
         "file": "src/features/learning/write-class-journal/model/useSaveJournal.ts",
         "line": 15,
         "context": "saveJournal",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/absence-request/api/request.api.ts.approveAbsenceRequest": [
+      {
+        "file": "src/widgets/admin/absence-management/model/useAdminAbsenceRequests.ts",
+        "line": 70,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/absence-request/api/request.api.ts.rejectAbsenceRequest": [
+      {
+        "file": "src/widgets/admin/absence-management/model/useAdminAbsenceRequests.ts",
+        "line": 85,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.approveLessonExchangeRequest": [
+      {
+        "file": "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts",
+        "line": 88,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.rejectLessonExchangeRequest": [
+      {
+        "file": "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts",
+        "line": 103,
+        "context": "callback",
         "conditions": [],
         "effects": []
       }
