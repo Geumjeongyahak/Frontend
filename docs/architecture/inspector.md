@@ -2,7 +2,7 @@
 
 ## 범위
 
-Phase 2에서는 수집 규칙을 정한다. Phase 3에서 관리자 시간표 복사 모달과 교원·모바일 주간 시간표를 가상 데이터로 촬영하고 연결을 검증한다. 현재 화면 영역 매핑과 공개 캡처는 아직 검증되지 않았다. 설계 근거는 [계획서 5.4·8.5절과 부록 B](https://chatgpt.com/space/page_8ecb700acba4819180dd75c7dd2c4af3)다.
+Phase 2에서는 수집 규칙을 정한다. Phase 3에서 관리자 시간표 복사 모달과 교원·모바일 주간 시간표를 가상 데이터로 촬영하고 연결을 검증한다. 정적 영역 매핑은 이관 경로를 반영했다. 공개 캡처는 아직 검증되지 않았다. 설계 근거는 [계획서 5.4·8.5절과 부록 B](https://chatgpt.com/space/page_8ecb700acba4819180dd75c7dd2c4af3)다.
 
 ## 수집과 검증
 
@@ -14,13 +14,24 @@ Phase 2에서는 수집 규칙을 정한다. Phase 3에서 관리자 시간표 �
 
 ## 파일럿 대상
 
-| 화면                       | 확인할 경로                                                                                                                                                                                                          |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 관리자 수업 관리·복사 모달 | `app/admin/page.tsx` → `components/admin/AdminDashboardPage.tsx` → `components/admin/lesson-management/AdminLessonManagementSection.tsx` → `AdminLessonScheduleTables.tsx`, 복사 대상 선택은 `lessonScheduleCopy.ts` |
-| 교원 주간 시간표           | `app/staff/class-management/weekly-schedule/page.tsx` → `components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx` → `weeklyScheduleState.ts`                                                  |
-| 모바일 시간표              | `app/(public)/schedule/page.tsx` → `pwa/components/MobileWeeklySchedulePage.tsx`                                                                                                                                     |
+| 화면                       | 현재 경로와 영역 선언                                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| 관리자 수업 관리·복사 모달 | [관리자 진입][admin-entry] → [대시보드][dashboard] → [수업 관리 연결][admin-section] → [시간표 Widget][copy-dialog] |
+| 교원 주간 시간표           | [교원 라우트][teacher-entry] → [인증 래퍼][teacher-wrapper] → [주간 이동][teacher-nav]                              |
+| 모바일 시간표              | [모바일 라우트][mobile-entry] → [인증 래퍼][mobile-wrapper] → [다음 주 버튼][mobile-next]                           |
 
-이 경로는 조사 시작점이다. 영역별 매핑과 이관 후 실제 위치는 측정 커밋에서 다시 확인한다. [기존 시간표 측정](../migration/tasks/P0-06-schedule.md)은 화면 준비, PNG 해시와 Git SHA를 기록하지만 DOM 영역의 선언 위치까지 증명하지 않는다.
+위 링크는 [1a73a11](https://github.com/Geumjeongyahak/Frontend/commit/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d)의 선언과 연결을 가리킨다. [영역 메타데이터](../../tools/quality/verification/inspector-metadata.cjs)의 소스 경로와 JSX 선언을 대조했다. 실제 화면과 영역의 연결은 같은 SHA의 최종 캡처에서 재확인한다. [기존 시간표 측정](../migration/tasks/P0-06-schedule.md)은 화면 준비, PNG 해시와 Git SHA를 기록하지만 DOM 영역의 선언 위치까지 증명하지 않는다. 이미지 공개 검토는 별도로 남아 있다.
+
+[admin-entry]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/app/admin/page.tsx#L4
+[dashboard]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/components/admin/AdminDashboardPage.tsx#L1886
+[admin-section]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/components/admin/lesson-management/AdminLessonManagementSection.tsx#L5
+[copy-dialog]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx#L948
+[teacher-entry]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/app/staff/class-management/weekly-schedule/page.tsx#L4
+[teacher-wrapper]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx#L6
+[teacher-nav]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx#L298
+[mobile-entry]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/app/(public)/schedule/page.tsx
+[mobile-wrapper]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/pwa/components/MobileWeeklySchedulePage.tsx#L6
+[mobile-next]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx#L374
 
 ## 공개와 이력
 
