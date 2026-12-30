@@ -924,7 +924,9 @@
         "src/entities/vendor/index.ts",
         "src/entities/requests/purchase-request/api/request.api.ts",
         "src/entities/requests/purchase-request/api/request.dto.ts",
-        "src/entities/requests/purchase-request/index.ts"
+        "src/entities/requests/purchase-request/index.ts",
+        "src/entities/requests/purchase-request/api/purchaseRequest.queryKeys.ts",
+        "src/entities/requests/purchase-request/model/getPurchaseRequestPermissions.ts"
       ],
       "decisions": [
         {
@@ -934,6 +936,10 @@
         {
           "task": "P6-10",
           "reason": "구매·품의·증빙과 문서 요청의 공통 타입 및 전송 코드를 구매 신청 Entity의 공개 경로로 이동한다."
+        },
+        {
+          "task": "P6-15",
+          "reason": "구매 조회 키를 일반과 관리자로 나누고 PC 상세의 수정·출력 권한 판정을 분리한다."
         }
       ],
       "legacy": [
@@ -960,7 +966,8 @@
         "src/entities/vendor/index.ts",
         "src/entities/requests/purchase-request/api/request.api.ts",
         "src/entities/requests/purchase-request/api/request.dto.ts",
-        "src/entities/requests/purchase-request/index.ts"
+        "src/entities/requests/purchase-request/index.ts",
+        "src/entities/requests/purchase-request/api/purchaseRequest.queryKeys.ts"
       ],
       "decisions": [
         {
@@ -970,6 +977,10 @@
         {
           "task": "P6-10",
           "reason": "구매·품의·증빙과 문서 요청의 공통 타입 및 전송 코드를 구매 신청 Entity의 공개 경로로 이동한다."
+        },
+        {
+          "task": "P6-15",
+          "reason": "구매 조회 키를 일반과 관리자로 나누고 PC 상세의 수정·출력 권한 판정을 분리한다."
         }
       ],
       "legacy": [
@@ -997,7 +1008,9 @@
         "src/entities/vendor/index.ts",
         "src/entities/requests/purchase-request/api/request.api.ts",
         "src/entities/requests/purchase-request/api/request.dto.ts",
-        "src/entities/requests/purchase-request/index.ts"
+        "src/entities/requests/purchase-request/index.ts",
+        "src/entities/requests/purchase-request/api/purchaseRequest.queryKeys.ts",
+        "src/entities/requests/purchase-request/model/getPurchaseRequestPermissions.ts"
       ],
       "decisions": [
         {
@@ -1007,6 +1020,10 @@
         {
           "task": "P6-10",
           "reason": "구매·품의·증빙과 문서 요청의 공통 타입 및 전송 코드를 구매 신청 Entity의 공개 경로로 이동한다."
+        },
+        {
+          "task": "P6-15",
+          "reason": "구매 조회 키를 일반과 관리자로 나누고 PC 상세의 수정·출력 권한 판정을 분리한다."
         }
       ],
       "legacy": [
@@ -1024,12 +1041,18 @@
       "actual": [
         "src/entities/requests/purchase-request/api/request.api.ts",
         "src/entities/requests/purchase-request/api/request.dto.ts",
-        "src/entities/requests/purchase-request/index.ts"
+        "src/entities/requests/purchase-request/index.ts",
+        "src/entities/requests/purchase-request/api/purchaseRequest.queryKeys.ts",
+        "src/entities/requests/purchase-request/model/getPurchaseRequestPermissions.ts"
       ],
       "decisions": [
         {
           "task": "P6-10",
           "reason": "구매·품의·증빙과 문서 요청의 공통 타입 및 전송 코드를 구매 신청 Entity의 공개 경로로 이동한다."
+        },
+        {
+          "task": "P6-15",
+          "reason": "구매 조회 키를 일반과 관리자로 나누고 PC 상세의 수정·출력 권한 판정을 분리한다."
         }
       ],
       "legacy": [

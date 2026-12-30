@@ -1,5 +1,7 @@
 "use client";
 
+import { getPurchaseRequestPermissions } from "@fsd/entities/requests/purchase-request";
+
 import Link from "next/link";
 import { ChangeEvent, FormEvent, Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { IconDownload, IconFilePlus, IconX } from "@tabler/icons-react";
@@ -683,7 +685,7 @@ export default function FinanceRequestDetailPage({ requestId }: FinanceRequestDe
                   customCalculationDetail: firstBudgetItem.name,
                 }
               : null
-            : request.proposal?.budget ?? null,
+            : (request.proposal?.budget ?? null),
           items: editPrepaidContent.products.map((item) => ({
             content: item.description,
             specification: item.specification,
@@ -825,11 +827,7 @@ export default function FinanceRequestDetailPage({ requestId }: FinanceRequestDe
         ? persistedPrepaidReportItems
         : initialReportItems;
   const displayedReportItems = useMemo(() => {
-    if (
-      !isEditing ||
-      requestPaymentType !== "PREPAID" ||
-      editReceiptFiles.length === 0
-    ) {
+    if (!isEditing || requestPaymentType !== "PREPAID" || editReceiptFiles.length === 0) {
       return activeReportItems;
     }
 
@@ -913,8 +911,7 @@ export default function FinanceRequestDetailPage({ requestId }: FinanceRequestDe
         requestPaymentType === "PREPAID" && !isReportEditing
           ? activeReportItems.slice(0, 1)
           : activeReportItems;
-      const prepaidItemNames = (request?.items ?? [])
-        .map((item) => item.name ?? "");
+      const prepaidItemNames = (request?.items ?? []).map((item) => item.name ?? "");
       const body = {
         transactions: reportItems.map((item, index) => ({
           vendorId: Number(item.vendorId),
@@ -985,7 +982,9 @@ export default function FinanceRequestDetailPage({ requestId }: FinanceRequestDe
     },
     onError: (error) => {
       // 일부만 반영됐을 수 있으므로 화면을 서버 상태와 맞춘다.
-      void queryClient.invalidateQueries({ queryKey: queryKeys.requests.purchaseDetail(requestId) });
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.requests.purchaseDetail(requestId),
+      });
       toast.error(
         extractApiErrorMessage(
           error,
@@ -1044,41 +1043,25 @@ export default function FinanceRequestDetailPage({ requestId }: FinanceRequestDe
             receipt: undefined,
           },
         ];
-  const isRequester =
-    authStatus === "authenticated" &&
-    typeof user?.id === "number" &&
-    typeof request?.requestedById === "number" &&
-    user.id === request.requestedById;
-  const isAdmin = authStatus === "authenticated" && user?.role === "ADMIN";
-  const isManager = authStatus === "authenticated" && user?.role === "MANAGER";
-  const canPrintDocuments = isRequester || isAdmin || isManager;
-  const canManageRequest = isAdmin || isRequester;
-  const canManagePurchaseReport = authStatus === "authenticated" && canManageRequest;
-  const canEditProposal =
-    requestPaymentType === "PREPAID" &&
-    canManageRequest &&
-    (request?.status === "PENDING" ||
-      request?.status === "APPROVED" ||
-      request?.status === "PURCHASED");
-  const areRequiredFieldsLocked =
-    request?.status === "APPROVED" ||
-    request?.status === "PURCHASED" ||
-    request?.status === "CONFIRMED";
-  const canDeleteRequest = request?.status === "PENDING" && canManageRequest;
-  const canShowReportForm = request?.status === "APPROVED" && isRequester;
-  const canEditPurchaseReport =
-    (request?.status === "PURCHASED" || request?.status === "CONFIRMED") && canManagePurchaseReport;
-  const canShowReportSection =
-    requestPaymentType === "PREPAID"
-      ? canShowReportForm || canEditPurchaseReport || isReportEditing
-      : canShowReportForm || isReportEditing;
-  const isPrepaidReportReadOnly =
-    requestPaymentType === "PREPAID" && canEditPurchaseReport && !isReportEditing;
-  const canPrintApprovalForm =
-    request?.status === "APPROVED" ||
-    request?.status === "PURCHASED" ||
-    request?.status === "CONFIRMED";
-  const canPrintResolutionForm = request?.status === "CONFIRMED";
+  const {
+    isAdmin,
+    canPrintDocuments,
+    canManageRequest,
+    canEditProposal,
+    areRequiredFieldsLocked,
+    canDeleteRequest,
+    canEditPurchaseReport,
+    canShowReportSection,
+    isPrepaidReportReadOnly,
+    canPrintApprovalForm,
+    canPrintResolutionForm,
+  } = getPurchaseRequestPermissions({
+    authStatus,
+    user,
+    request,
+    paymentType: requestPaymentType,
+    isReportEditing,
+  });
   const vendorBalances: VendorBalance[] = vendorData?.length
     ? vendorData.map((vendor) => ({
         vendorId: vendor.id,
@@ -1106,7 +1089,8 @@ export default function FinanceRequestDetailPage({ requestId }: FinanceRequestDe
         Number.isFinite(Number(item.price)) &&
         Number(item.price) >= 1 &&
         (requestPaymentType !== "PREPAID" ||
-          paymentMethodValueMap[item.paymentMethod as (typeof paymentMethodOptions)[number]] != null),
+          paymentMethodValueMap[item.paymentMethod as (typeof paymentMethodOptions)[number]] !=
+            null),
     ) &&
     !reportMutation.isPending;
   const prepaidQuantityTotal =
@@ -2714,7 +2698,9 @@ export default function FinanceRequestDetailPage({ requestId }: FinanceRequestDe
                       <SectionTitle>
                         {isReportEditing ? "구매 완료 보고 수정" : "구매 완료 보고"}
                       </SectionTitle>
-                      {canEditPurchaseReport && request?.status !== "CONFIRMED" && !isReportEditing ? (
+                      {canEditPurchaseReport &&
+                      request?.status !== "CONFIRMED" &&
+                      !isReportEditing ? (
                         <ReportEditTextButton type="button" onClick={startReportEditing}>
                           수정
                         </ReportEditTextButton>
@@ -2855,9 +2841,7 @@ export default function FinanceRequestDetailPage({ requestId }: FinanceRequestDe
                                     </ReceiptIcon>
                                   </InlineReceiptLink>
                                 ) : (
-                                  <ReportInlineText>
-                                    {item.receiptFileName || "-"}
-                                  </ReportInlineText>
+                                  <ReportInlineText>{item.receiptFileName || "-"}</ReportInlineText>
                                 )
                               ) : (
                                 <UploadControl>

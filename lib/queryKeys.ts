@@ -1,3 +1,4 @@
+import { purchaseRequestQueryKeys } from "@fsd/entities/requests/purchase-request";
 import { vendorQueryKeys } from "@fsd/entities/vendor";
 import { lessonExchangeQueryKeys } from "@fsd/entities/requests/lesson-exchange";
 import { absenceRequestQueryKeys } from "@fsd/entities/requests/absence-request";
@@ -59,15 +60,8 @@ export const queryKeys = {
     lessonExchangeProposals: lessonExchangeQueryKeys.proposals,
     absenceList: absenceRequestQueryKeys.list,
     absenceDetail: absenceRequestQueryKeys.detail,
-    purchaseList: (params?: {
-      status?: string;
-      paymentType?: "PREPAID" | "ACTUAL";
-      mine?: boolean;
-      keyword?: string;
-      page?: number;
-      size?: number;
-    }) => (params ? (["purchase-requests", params] as const) : (["purchase-requests"] as const)),
-    purchaseDetail: (requestId: number) => ["purchase-request", requestId] as const,
+    purchaseList: purchaseRequestQueryKeys.list,
+    purchaseDetail: purchaseRequestQueryKeys.detail,
   },
   siteContent: {
     history: () => ["site-content", "history"] as const,
@@ -91,25 +85,7 @@ export const queryKeys = {
     classroomDetail: classroomQueryKeys.admin.classroomDetail,
     subjects: subjectQueryKeys.admin.subjects,
     activeAssignableTeachers: userQueryKeys.admin.activeAssignableTeachers,
-    purchaseRequests: (
-      params?:
-        | string
-        | {
-            status?: string;
-            paymentType?: "PREPAID" | "ACTUAL";
-            keyword?: string;
-            mine?: boolean;
-            page?: number;
-            size?: number;
-          },
-    ) => {
-      const normalizedParams = typeof params === "string" ? { status: params } : (params ?? {});
-
-      return Object.keys(normalizedParams).length
-        ? (["admin", "purchase-requests", normalizedParams] as const)
-        : (["admin", "purchase-requests"] as const);
-    },
-    purchaseRequestDetail: (requestId: number) =>
-      ["admin", "purchase-requests", "detail", requestId] as const,
+    purchaseRequests: purchaseRequestQueryKeys.admin.list,
+    purchaseRequestDetail: purchaseRequestQueryKeys.admin.detail,
   },
 };
