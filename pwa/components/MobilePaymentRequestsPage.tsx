@@ -13,6 +13,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import styled from "styled-components";
 import { uploadPurchaseItemImage } from "@/api/file/file.api";
+import { buildPurchaseReport } from "@fsd/features/purchasing/report-purchase";
 import { getClassrooms } from "@/api/classroom/classroom.api";
 import {
   createPurchaseRequest,
@@ -312,19 +313,11 @@ export default function MobilePaymentRequestsPage() {
         }),
       );
 
-      const body = {
-        transactions: activeReportItems.map((item, index) => ({
-          vendorId: Number(item.vendorId),
-          itemNames: item.name
-            .split(",")
-            .map((name) => name.trim())
-            .filter(Boolean),
-          amount: Number(item.price),
-          ...(uploadedReceiptIds[index] || item.receiptFileId
-            ? { receiptFileId: uploadedReceiptIds[index] ?? item.receiptFileId }
-            : {}),
-        })),
-      };
+      const body = buildPurchaseReport({
+        source: "mobile",
+        items: activeReportItems,
+        uploadedReceiptIds,
+      });
 
       if (activeDetail.status === "PURCHASED") {
         return updatePurchaseItemReceipts({ requestId: selectedRequestId }, body);
@@ -704,7 +697,6 @@ export default function MobilePaymentRequestsPage() {
                             />
                           </FieldGroup>
                         </TwoColumn>
-
                       </ItemCard>
                     ))}
                   </ItemStack>
