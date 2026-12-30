@@ -74,8 +74,8 @@ test("admin manages a synthetic channel and post, with denied access and failed 
     const create = page.getByRole("dialog", { name: "채널 생성" });
     await create.getByLabel("이름", { exact: true }).fill(name);
     await create.getByLabel("설명", { exact: true }).fill("합성 채널");
-    await create.getByLabel("유형", { exact: true }).selectOption("CUSTOM");
-    await create.getByLabel("접근 수준").selectOption("READ_WRITE");
+    await create.getByRole("combobox", { name: "유형" }).selectOption("CUSTOM");
+    await create.getByRole("combobox", { name: "접근 수준" }).selectOption("READ_WRITE");
     await create.getByLabel("게스트 읽기").uncheck();
     await create.getByLabel("기본 채널").uncheck();
     await create.getByLabel("활성", { exact: true }).check();
@@ -161,7 +161,7 @@ test("admin manages a synthetic channel and post, with denied access and failed 
     const row = page.getByRole("row").filter({ hasText: name });
     await row.click();
     await channelPanel.getByRole("button", { name: "수정" }).click();
-    await channelPanel.getByLabel("접근 수준").selectOption("READ_ONLY");
+    await channelPanel.getByRole("combobox", { name: "접근 수준" }).selectOption("READ_ONLY");
     await channelPanel.getByLabel("활성", { exact: true }).uncheck();
     await channelPanel.getByRole("button", { name: "저장" }).click();
     await expect(channelPanel.getByRole("button", { name: "수정" })).toBeVisible();
