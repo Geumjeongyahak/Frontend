@@ -1,6 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
+  getKstTodayIsoDate,
+  getKstTodayShortDate,
   getLessonExchangeExpiresDateForApi,
   isValidIsoDate,
   parseKoreanShortDateToIsoDate,
@@ -26,4 +28,18 @@ describe("kstShortDate", () => {
     expect(getLessonExchangeExpiresDateForApi("2026-06-09", "2026-06-10")).toBe("2026-06-09");
     expect(getLessonExchangeExpiresDateForApi("2026-02-29", "2026-06-10")).toBeUndefined();
   });
+});
+
+it("uses the Korean calendar across UTC midnight boundaries", () => {
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date("2026-12-31T14:59:59Z"));
+    expect(getKstTodayIsoDate()).toBe("2026-12-31");
+    expect(getKstTodayShortDate()).toBe("26.12.31");
+    vi.setSystemTime(new Date("2026-12-31T15:00:00Z"));
+    expect(getKstTodayIsoDate()).toBe("2027-01-01");
+    expect(getKstTodayShortDate()).toBe("27.01.01");
+  } finally {
+    vi.useRealTimers();
+  }
 });
