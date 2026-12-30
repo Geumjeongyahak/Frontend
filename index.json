@@ -5177,6 +5177,30 @@
       "date": "2026-12-30T09:19:47Z",
       "status": "pending",
       "runId": "52719927911"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "6f83a58049f73fa49fd7c18e9095704dd97679cf",
+      "pr": 443,
+      "date": "2026-12-30T09:25:39Z",
+      "status": "pending",
+      "runId": "52720881149"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "b9ea73cd4927c76ad986444fdb8ed37a6d406f5a",
+      "pr": 440,
+      "date": "2026-12-30T09:26:16Z",
+      "status": "failed",
+      "runId": "52720976318"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "cc907031c38fb19fb7bb347bb93c06ba50eb72ff",
+      "pr": 444,
+      "date": "2026-12-30T09:28:23Z",
+      "status": "pending",
+      "runId": "52721305043"
     }
   ],
   "repository": {
