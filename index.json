@@ -6239,6 +6239,33 @@
           "metadataCheckedAt": "2026-12-30T12:19:56.096Z"
         },
         {
+          "id": "4f485c618a879548c726452a2317b201c36855a3",
+          "commit": "4f485c618a879548c726452a2317b201c36855a3",
+          "date": "2026-12-30T12:09:23Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/4f485c618a879548c726452a2317b201c36855a3.json",
+          "pr": 484,
+          "title": "[P8-15] 학사일정 관리와 교원 접근 권한 격리 검증",
+          "originalTitle": "[P8-15] 학사일정 관리와 교원 접근 권한 격리 검증",
+          "runId": "52746954407",
+          "measuredAt": "2026-12-30T12:22:32.170Z",
+          "parent": "a7fd9dcc27d38b5bc4bc28f024a6abea4e45db5a",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T12:28:05.176Z"
+        },
+        {
           "id": "5e9530f1ec0b252348da6a246720a5120c3a1224",
           "commit": "5e9530f1ec0b252348da6a246720a5120c3a1224",
           "date": "2026-12-30T12:10:59Z",
@@ -6248,7 +6275,6 @@
           "originalTitle": "[P8-18] 교원 관리 선택·편집 상태와 메뉴 이동 회귀 고정",
           "runId": "52747211564",
           "measuredAt": "2026-12-30T12:21:40.416Z",
-          "gapBefore": true,
           "parent": "4f485c618a879548c726452a2317b201c36855a3",
           "changes": {
             "added": 2,
@@ -6399,14 +6425,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "4f485c618a879548c726452a2317b201c36855a3",
-      "pr": 484,
-      "date": "2026-12-30T12:09:23Z",
-      "status": "pending",
-      "runId": "52746954407"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "85ce52a648877ac9640df977d71ef72fc2e23535",
       "pr": 485,
       "date": "2026-12-30T12:12:42Z",
@@ -6458,7 +6476,8 @@
       "commit": "b420b072a47c7ad35ddec66db0be54e3d4224ab7",
       "pr": 493,
       "date": "2026-12-30T12:27:09Z",
-      "status": "missing"
+      "status": "pending",
+      "runId": "52749800096"
     }
   ],
   "repository": {
