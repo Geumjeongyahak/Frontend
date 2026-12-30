@@ -4020,6 +4020,33 @@
           "metadataPartial": false,
           "prTotal": 5,
           "metadataCheckedAt": "2026-12-30T06:13:53.987Z"
+        },
+        {
+          "id": "1d7eccff4085101ff14cd4e748f869df149e5696",
+          "commit": "1d7eccff4085101ff14cd4e748f869df149e5696",
+          "date": "2026-12-30T06:05:32Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1d7eccff4085101ff14cd4e748f869df149e5696.json",
+          "pr": 401,
+          "title": "[P5-13] 관리자 교환과 결강 심사 패널 이관",
+          "originalTitle": "[P5-13] 관리자 교환과 결강 심사 패널 이관",
+          "runId": "52691795620",
+          "measuredAt": "2026-12-30T06:14:32.833Z",
+          "parent": "75a293cab597302c158d62bff8e772fd18a25033",
+          "changes": {
+            "added": 13,
+            "modified": 13,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 26,
+            "measured": 22,
+            "prTotal": 26
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 26,
+          "metadataCheckedAt": "2026-12-30T06:18:01.728Z"
         }
       ],
       "status": "active",
@@ -4107,14 +4134,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "1d7eccff4085101ff14cd4e748f869df149e5696",
-      "pr": 401,
-      "date": "2026-12-30T06:05:32Z",
-      "status": "pending",
-      "runId": "52691795620"
     },
     {
       "branch": "migration/fsd",
