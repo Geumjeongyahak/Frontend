@@ -3,10 +3,10 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { IconCalendarMonth } from "@tabler/icons-react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import styled from "styled-components";
-import { createLessonExchangeRequest } from "@/api/lessonExchange/lessonExchange.api";
+import { useRequestLessonExchange } from "@fsd/features/lesson-requests/request-lesson-exchange";
 import { getCurrentUser } from "@/api/user/user.api";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import { queryKeys } from "@/lib/queryKeys";
@@ -54,12 +54,8 @@ export default function Page() {
   const className = assignmentClassNames.length === 1 ? assignmentClassNames[0] : "";
   const writerName = currentUser?.name ?? "";
 
-  const createLessonExchangeMutation = useMutation({
-    mutationFn: createLessonExchangeRequest,
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeList(),
-      });
+  const createLessonExchangeMutation = useRequestLessonExchange({
+    onSuccess: () => {
       queryClient.removeQueries({
         queryKey: queryKeys.requests.lessonExchangeList(),
       });

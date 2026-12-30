@@ -11,17 +11,15 @@ import {
   IconPlus,
   IconSearch,
 } from "@tabler/icons-react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
+import { useRequestAbsence } from "@fsd/features/lesson-requests/request-absence";
+import { useRequestLessonExchange } from "@fsd/features/lesson-requests/request-lesson-exchange";
 import { toast } from "react-toastify";
 import styled from "styled-components";
 import { getAccessToken, getRefreshToken } from "@/api/client/tokenStorage";
 import { getCurrentUser } from "@/api/user/user.api";
-import { createAbsenceRequest, getAbsenceRequestDetail } from "@/api/request/request.api";
-import {
-  createLessonExchangeRequest,
-  getLessonExchangeRequestDetail,
-  getLessonExchangeRequests,
-} from "@/api/lessonExchange/lessonExchange.api";
+import { getAbsenceRequestDetail } from "@/api/request/request.api";
+import { getLessonExchangeRequestDetail, getLessonExchangeRequests } from "@/api/lessonExchange/lessonExchange.api";
 import { getAbsenceRequests } from "@/api/request/request.api";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import { useAuthSession } from "@/hooks/useAuthSession";
@@ -162,7 +160,6 @@ export default function MobileClassRequestsPage() {
   const exchangeLessonDateInputRef = useRef<HTMLInputElement>(null);
   const exchangeExpireDateInputRef = useRef<HTMLInputElement>(null);
   const absenceLessonDateInputRef = useRef<HTMLInputElement>(null);
-  const queryClient = useQueryClient();
   const { status, user, refreshSession } = useAuthSession();
   const isAuthenticated = status === "authenticated";
   const hasStoredToken = Boolean(getAccessToken() || getRefreshToken());
@@ -320,12 +317,8 @@ export default function MobileClassRequestsPage() {
     retry: false,
   });
 
-  const exchangeCreateMutation = useMutation({
-    mutationFn: createLessonExchangeRequest,
-    onSuccess: async (created) => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeList(),
-      });
+  const exchangeCreateMutation = useRequestLessonExchange({
+    onSuccess: (created) => {
       toast.success("수업 교환 신청서를 제출했습니다.");
       setShowComposer(false);
       setExchangeForm({
@@ -346,12 +339,8 @@ export default function MobileClassRequestsPage() {
     },
   });
 
-  const absenceCreateMutation = useMutation({
-    mutationFn: createAbsenceRequest,
-    onSuccess: async (created) => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.absenceList(),
-      });
+  const absenceCreateMutation = useRequestAbsence({
+    onSuccess: (created) => {
       toast.success("결강 신청서를 제출했습니다.");
       setShowComposer(false);
       setAbsenceForm({

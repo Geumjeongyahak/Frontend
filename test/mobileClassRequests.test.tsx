@@ -29,6 +29,14 @@ const session = vi.hoisted(() => ({
   user: { id: 10, name: "교원", teacherAssignments: [] },
   refreshSession: vi.fn(),
 }));
+vi.mock("@fsd/entities/requests/absence-request", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/absence-request")>()),
+  createAbsenceRequest: api.absenceCreate,
+}));
+vi.mock("@fsd/entities/requests/lesson-exchange", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/lesson-exchange")>()),
+  createLessonExchangeRequest: api.exchangeCreate,
+}));
 vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: () => session }));
 vi.mock("@/api/user/user.api", () => ({ getCurrentUser: api.user }));
 vi.mock("@/api/request/request.api", () => ({

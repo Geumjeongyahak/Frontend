@@ -13,6 +13,14 @@ const mocks = vi.hoisted(() => ({
   toastError: vi.fn(),
 }));
 
+vi.mock("@fsd/entities/requests/absence-request", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/absence-request")>()),
+  createAbsenceRequest: mocks.absence,
+}));
+vi.mock("@fsd/entities/requests/lesson-exchange", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/lesson-exchange")>()),
+  createLessonExchangeRequest: mocks.exchange,
+}));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mocks.push, refresh: mocks.refresh }),
 }));
