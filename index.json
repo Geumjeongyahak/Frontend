@@ -6562,6 +6562,34 @@
           "metadataPartial": false,
           "prTotal": 14,
           "metadataCheckedAt": "2026-12-30T12:58:28.909Z"
+        },
+        {
+          "id": "48c95f313272558de544bceda2e6ed9c3c2d421e",
+          "commit": "48c95f313272558de544bceda2e6ed9c3c2d421e",
+          "date": "2026-12-30T12:46:25Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/48c95f313272558de544bceda2e6ed9c3c2d421e.json",
+          "pr": 498,
+          "title": "[P8-23] 교원 관리 선택 상태를 대시보드별 Zustand로 격리",
+          "originalTitle": "[P8-23] 교원 관리 선택 상태를 대시보드별 Zustand로 격리",
+          "runId": "52752932242",
+          "measuredAt": "2026-12-30T12:56:22.531Z",
+          "gapBefore": true,
+          "parent": "82263df1b1710bf03dec760126654270c49a02ff",
+          "changes": {
+            "added": 4,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 10,
+            "measured": 4,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-30T13:00:18.446Z"
         }
       ],
       "status": "active",
@@ -6689,14 +6717,6 @@
       "date": "2026-12-30T12:45:08Z",
       "status": "pending",
       "runId": "52752725343"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "48c95f313272558de544bceda2e6ed9c3c2d421e",
-      "pr": 498,
-      "date": "2026-12-30T12:46:25Z",
-      "status": "pending",
-      "runId": "52752932242"
     },
     {
       "branch": "migration/fsd",
