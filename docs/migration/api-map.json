@@ -3100,7 +3100,7 @@
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 323,
+        "line": 298,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3242,7 +3242,7 @@
     "src/entities/organization/department/api/department.api.ts.getDepartments": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 297,
+        "line": 278,
         "context": "AdminDashboardPage",
         "conditions": [],
         "kind": "reference",
@@ -3292,103 +3292,10 @@
         "effects": []
       }
     ],
-    "src/entities/organization/classroom/api/classroom.api.ts.getClassrooms": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 302,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/admin/subjects/create/AdminSubjectCreateForm.tsx",
-        "line": 156,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
-        "line": 227,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
-        "line": 110,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
-        "line": 10,
-        "context": "getStudentContactClasses",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
-        "line": 247,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
-        "line": 272,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
-        "line": 83,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 164,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
-        "line": 269,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx",
-        "line": 142,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
-        "line": 255,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
-        "line": 331,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/entities/requests/absence-request/api/request.api.ts.getAbsenceRequests": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 308,
+        "line": 283,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3432,7 +3339,7 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeRequests": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 313,
+        "line": 288,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3476,7 +3383,7 @@
     "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getTeacherApplications": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 318,
+        "line": 293,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3492,7 +3399,7 @@
     "src/entities/organization/user/api/user.api.ts.getAssignablePermissions": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 336,
+        "line": 311,
         "context": "AdminDashboardPage",
         "conditions": [],
         "kind": "reference",
@@ -3503,53 +3410,7 @@
     "src/entities/organization/department/api/department.api.ts.getDepartmentDetail": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 343,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/classroom/api/classroom.api.ts.getClassroomDetail": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 350,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/student/api/student.api.ts.getStudents": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 358,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
-        "line": 18,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/class-journal/ui/MobileClassJournalWritePage.tsx",
-        "line": 135,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/class-journal/ui/ClassJournalCreatePage.tsx",
-        "line": 114,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/classroom-management/ui/AdminClassroomsSection.tsx",
-        "line": 185,
+        "line": 318,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3558,7 +3419,7 @@
     "src/entities/organization/department/api/department.api.ts.createDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 564,
+        "line": 486,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3567,7 +3428,7 @@
     "src/entities/organization/department/api/department.api.ts.updateDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 574,
+        "line": 496,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3576,95 +3437,7 @@
     "src/entities/organization/department/api/department.api.ts.deleteDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 588,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/classroom/api/classroom.api.ts.createClassroom": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 636,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/classroom/api/classroom.api.ts.updateClassroom": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 646,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/classroom/api/classroom.api.ts.deleteClassroom": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 660,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/student/api/student.api.ts.createStudent": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 674,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/student/api/student.api.ts.addStudentToClassroom": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 697,
-        "context": "AdminDashboardPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "mutationFn",
-        "effects": [
-          {
-            "line": 700,
-            "action": "setStudentSearch"
-          },
-          {
-            "line": 701,
-            "action": "queryClient.invalidateQueries",
-            "query": "{ queryKey: queryKeys.students.list() }"
-          }
-        ]
-      }
-    ],
-    "src/entities/organization/student/api/student.api.ts.removeStudentFromClassroom": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 706,
-        "context": "AdminDashboardPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "mutationFn",
-        "effects": [
-          {
-            "line": 709,
-            "action": "queryClient.invalidateQueries",
-            "query": "{ queryKey: queryKeys.students.list() }"
-          },
-          {
-            "line": 714,
-            "action": "queryClient.invalidateQueries",
-            "query": "{ queryKey: queryKeys.students.list() }"
-          }
-        ]
-      }
-    ],
-    "src/entities/organization/student/api/student.api.ts.updateStudent": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 722,
+        "line": 510,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3849,6 +3622,99 @@
             "action": "savedPeriods.push"
           }
         ]
+      }
+    ],
+    "src/entities/organization/classroom/api/classroom.api.ts.getClassrooms": [
+      {
+        "file": "components/admin/subjects/create/AdminSubjectCreateForm.tsx",
+        "line": 156,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
+        "line": 227,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
+        "line": 110,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
+        "line": 10,
+        "context": "getStudentContactClasses",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
+        "line": 247,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
+        "line": 272,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "line": 83,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 164,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
+        "line": 269,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx",
+        "line": 142,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
+        "line": 255,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
+        "line": 81,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+        "line": 331,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
       }
     ],
     "src/entities/learning/subject/api/subject.api.ts.createSubject": [
@@ -4533,6 +4399,43 @@
             "action": "setAttachments"
           }
         ]
+      }
+    ],
+    "src/entities/organization/student/api/student.api.ts.getStudents": [
+      {
+        "file": "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
+        "line": 18,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/class-journal/ui/MobileClassJournalWritePage.tsx",
+        "line": 135,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/class-journal/ui/ClassJournalCreatePage.tsx",
+        "line": 114,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
+        "line": 97,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/classroom-management/ui/AdminClassroomsSection.tsx",
+        "line": 185,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
       }
     ],
     "src/entities/organization/user/api/user.api.ts.getTeacherContacts": [
@@ -6119,6 +6022,103 @@
       {
         "file": "src/widgets/admin/channel-management/model/useAdminChannels.ts",
         "line": 138,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/classroom/api/classroom.api.ts.getClassroomDetail": [
+      {
+        "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
+        "line": 89,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/classroom/api/classroom.api.ts.createClassroom": [
+      {
+        "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
+        "line": 139,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/classroom/api/classroom.api.ts.updateClassroom": [
+      {
+        "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
+        "line": 149,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/classroom/api/classroom.api.ts.deleteClassroom": [
+      {
+        "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
+        "line": 163,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/student/api/student.api.ts.createStudent": [
+      {
+        "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
+        "line": 177,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/student/api/student.api.ts.addStudentToClassroom": [
+      {
+        "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
+        "line": 200,
+        "context": "useAdminClassroomManagement",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "mutationFn",
+        "effects": [
+          {
+            "line": 203,
+            "action": "setStudentSearch"
+          },
+          {
+            "line": 204,
+            "action": "queryClient.invalidateQueries",
+            "query": "{ queryKey: studentQueryKeys.list() }"
+          }
+        ]
+      }
+    ],
+    "src/entities/organization/student/api/student.api.ts.removeStudentFromClassroom": [
+      {
+        "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
+        "line": 210,
+        "context": "useAdminClassroomManagement",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "mutationFn",
+        "effects": [
+          {
+            "line": 213,
+            "action": "queryClient.invalidateQueries",
+            "query": "{ queryKey: studentQueryKeys.list() }"
+          },
+          {
+            "line": 218,
+            "action": "queryClient.invalidateQueries",
+            "query": "{ queryKey: studentQueryKeys.list() }"
+          }
+        ]
+      }
+    ],
+    "src/entities/organization/student/api/student.api.ts.updateStudent": [
+      {
+        "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
+        "line": 226,
         "context": "callback",
         "conditions": [],
         "effects": []
