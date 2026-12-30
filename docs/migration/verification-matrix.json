@@ -1903,11 +1903,11 @@
       "role": "방문자·회원",
       "level": "integration",
       "expected": "데이터가 없으면 빈 상태를 표시하고 다른 영역은 유지한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 홈 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "합성 빈 응답에서 공지·사진·회의록·7일 일정 빈 표시와 각 카드 이동 확인",
+      "commit": "e1a065679285054dd90052f453013cb0b32c9782",
+      "evidence": ["docs/migration/tasks/P9-37.md", "test/homeEmptyCards.test.tsx"]
     },
     {
       "id": "A02-normal",
