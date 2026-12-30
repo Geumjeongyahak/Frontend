@@ -4047,6 +4047,33 @@
           "metadataPartial": false,
           "prTotal": 26,
           "metadataCheckedAt": "2026-12-30T06:18:01.728Z"
+        },
+        {
+          "id": "0a533fcdf15c27137ffbfbc1071eef837274fb74",
+          "commit": "0a533fcdf15c27137ffbfbc1071eef837274fb74",
+          "date": "2026-12-30T06:06:05Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/0a533fcdf15c27137ffbfbc1071eef837274fb74.json",
+          "pr": 399,
+          "title": "[P5-09] 교환·결강 목록 패널과 상태 표시, 담당 분반명 이관",
+          "originalTitle": "[P5-09] 교환·결강 목록 패널과 상태 표시, 담당 분반명 이관",
+          "runId": "52691869855",
+          "measuredAt": "2026-12-30T06:16:13.350Z",
+          "parent": "1d7eccff4085101ff14cd4e748f869df149e5696",
+          "changes": {
+            "added": 10,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 18,
+            "measured": 11,
+            "prTotal": 18
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 18,
+          "metadataCheckedAt": "2026-12-30T06:20:15.564Z"
         }
       ],
       "status": "active",
@@ -4137,11 +4164,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "0a533fcdf15c27137ffbfbc1071eef837274fb74",
-      "pr": 399,
-      "date": "2026-12-30T06:06:05Z",
+      "commit": "f6db4a370d87ad4a168b7e4466727c0e4b3e728a",
+      "pr": 402,
+      "date": "2026-12-30T06:18:36Z",
       "status": "pending",
-      "runId": "52691869855"
+      "runId": "52693562221"
     }
   ],
   "repository": {
