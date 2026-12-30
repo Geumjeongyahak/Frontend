@@ -1,4 +1,10 @@
-export { getClassrooms } from "./api/classroom.api";
+export {
+  getClassrooms,
+  createClassroom,
+  getClassroomDetail,
+  updateClassroom,
+  deleteClassroom,
+} from "./api/classroom.api";
 export { classroomQueryKeys } from "./api/classroom.queryKeys";
 export type {
   ClassroomType,
@@ -6,6 +12,9 @@ export type {
   ClassroomDetailResponseDto,
   ClassroomListItemDto,
   ClassroomListResponseDto,
+  CreateClassroomRequestDto,
+  UpdateClassroomRequestDto,
+  ClassroomPathParamsDto,
 } from "./api/classroom.dto";
 export {
   getClassroomId,

@@ -23,3 +23,26 @@ export interface StudentResponseDto {
 export type StudentListItemDto = StudentResponseDto;
 
 export type StudentListResponseDto = StudentListItemDto[];
+
+export interface StudentPathParamsDto {
+  studentId: number;
+}
+
+export interface StudentClassroomPathParamsDto extends StudentPathParamsDto {
+  classroomId: number;
+}
+
+export interface CreateStudentRequestDto {
+  name: string;
+  phoneNumber?: string;
+  description?: string;
+  classroomIds: number[];
+}
+
+export interface UpdateStudentRequestDto {
+  name?: string;
+  phoneNumber?: string;
+  description?: string;
+  status?: StudentStatus;
+  classroomIds?: number[];
+}

@@ -174,18 +174,15 @@
         "functions": ["getDepartments", "getDepartmentDetail"]
       },
       {
-        "module": "classroom",
-        "functions": ["getClassroomDetail"]
-      },
-      {
         "module": "src/entities/organization/classroom/api/classroom.api.ts",
-        "functions": ["getClassrooms"]
+        "functions": ["getClassrooms", "getClassroomDetail"]
       }
     ],
     "A08": [
       {
-        "module": "student",
+        "module": "src/entities/organization/student/api/student.api.ts",
         "functions": [
+          "getStudents",
           "createStudent",
           "getStudentDetail",
           "updateStudent",
@@ -195,16 +192,8 @@
         ]
       },
       {
-        "module": "src/entities/organization/student/api/student.api.ts",
-        "functions": ["getStudents"]
-      },
-      {
-        "module": "classroom",
-        "functions": ["getClassroomDetail"]
-      },
-      {
         "module": "src/entities/organization/classroom/api/classroom.api.ts",
-        "functions": ["getClassrooms"]
+        "functions": ["getClassrooms", "getClassroomDetail"]
       }
     ],
     "A09": [
@@ -220,12 +209,14 @@
         ]
       },
       {
-        "module": "classroom",
-        "functions": ["createClassroom", "getClassroomDetail", "updateClassroom", "deleteClassroom"]
-      },
-      {
         "module": "src/entities/organization/classroom/api/classroom.api.ts",
-        "functions": ["getClassrooms"]
+        "functions": [
+          "getClassrooms",
+          "createClassroom",
+          "getClassroomDetail",
+          "updateClassroom",
+          "deleteClassroom"
+        ]
       },
       {
         "module": "src/entities/organization/user/api/user.api.ts",
@@ -309,12 +300,8 @@
         ]
       },
       {
-        "module": "classroom",
-        "functions": ["getClassroomDetail"]
-      },
-      {
         "module": "src/entities/organization/classroom/api/classroom.api.ts",
-        "functions": ["getClassrooms"]
+        "functions": ["getClassrooms", "getClassroomDetail"]
       },
       {
         "module": "src/entities/requests/absence-request/api/request.api.ts",
@@ -377,12 +364,8 @@
         ]
       },
       {
-        "module": "student",
-        "functions": ["getStudentDetail"]
-      },
-      {
         "module": "src/entities/organization/student/api/student.api.ts",
-        "functions": ["getStudents"]
+        "functions": ["getStudents", "getStudentDetail"]
       }
     ],
     "B06": [
@@ -511,12 +494,8 @@
         "functions": ["getVendors", "getVendor", "getVendorHistories"]
       },
       {
-        "module": "classroom",
-        "functions": ["getClassroomDetail"]
-      },
-      {
         "module": "src/entities/organization/classroom/api/classroom.api.ts",
-        "functions": ["getClassrooms"]
+        "functions": ["getClassrooms", "getClassroomDetail"]
       },
       {
         "module": "src/entities/organization/department/api/department.api.ts",
@@ -828,20 +807,12 @@
         "functions": ["getTeacherContacts"]
       },
       {
-        "module": "student",
-        "functions": ["getStudentDetail"]
-      },
-      {
         "module": "src/entities/organization/student/api/student.api.ts",
-        "functions": ["getStudents"]
-      },
-      {
-        "module": "classroom",
-        "functions": ["getClassroomDetail"]
+        "functions": ["getStudents", "getStudentDetail"]
       },
       {
         "module": "src/entities/organization/classroom/api/classroom.api.ts",
-        "functions": ["getClassrooms"]
+        "functions": ["getClassrooms", "getClassroomDetail"]
       }
     ],
     "E01": [
@@ -943,47 +914,6 @@
     ]
   },
   "modules": {
-    "classroom": {
-      "file": "api/classroom/classroom.api.ts",
-      "functions": {
-        "createClassroom": {
-          "line": 12,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/classrooms\""
-            }
-          ]
-        },
-        "getClassroomDetail": {
-          "line": 18,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/classrooms/${pathParams.id}`"
-            }
-          ]
-        },
-        "updateClassroom": {
-          "line": 26,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/classrooms/${pathParams.id}`"
-            }
-          ]
-        },
-        "deleteClassroom": {
-          "line": 38,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/classrooms/${pathParams.id}`"
-            }
-          ]
-        }
-      }
-    },
     "file": {
       "file": "api/file/file.api.ts",
       "functions": {
@@ -1113,65 +1043,6 @@
             {
               "method": "DELETE",
               "endpoint": "`/admin/push/subscriptions/${pathParams.subscriptionId}`"
-            }
-          ]
-        }
-      }
-    },
-    "student": {
-      "file": "api/student/student.api.ts",
-      "functions": {
-        "createStudent": {
-          "line": 13,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/students\""
-            }
-          ]
-        },
-        "getStudentDetail": {
-          "line": 19,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/students/${pathParams.studentId}`"
-            }
-          ]
-        },
-        "updateStudent": {
-          "line": 27,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/students/${pathParams.studentId}`"
-            }
-          ]
-        },
-        "deleteStudent": {
-          "line": 39,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/students/${pathParams.studentId}`"
-            }
-          ]
-        },
-        "addStudentToClassroom": {
-          "line": 43,
-          "requests": [
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/students/${studentId}/classrooms/${classroomId}`"
-            }
-          ]
-        },
-        "removeStudentFromClassroom": {
-          "line": 53,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/students/${studentId}/classrooms/${classroomId}`"
             }
           ]
         }
@@ -2030,11 +1901,47 @@
       "file": "src/entities/organization/classroom/api/classroom.api.ts",
       "functions": {
         "getClassrooms": {
-          "line": 4,
+          "line": 11,
           "requests": [
             {
               "method": "GET",
               "endpoint": "\"/api/v1/classrooms\""
+            }
+          ]
+        },
+        "createClassroom": {
+          "line": 19,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/classrooms\""
+            }
+          ]
+        },
+        "getClassroomDetail": {
+          "line": 25,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/classrooms/${pathParams.id}`"
+            }
+          ]
+        },
+        "updateClassroom": {
+          "line": 33,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/classrooms/${pathParams.id}`"
+            }
+          ]
+        },
+        "deleteClassroom": {
+          "line": 45,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/classrooms/${pathParams.id}`"
             }
           ]
         }
@@ -2109,11 +2016,65 @@
       "file": "src/entities/organization/student/api/student.api.ts",
       "functions": {
         "getStudents": {
-          "line": 5,
+          "line": 13,
           "requests": [
             {
               "method": "GET",
               "endpoint": "\"/api/v1/students\""
+            }
+          ]
+        },
+        "createStudent": {
+          "line": 21,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/students\""
+            }
+          ]
+        },
+        "getStudentDetail": {
+          "line": 27,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/students/${pathParams.studentId}`"
+            }
+          ]
+        },
+        "updateStudent": {
+          "line": 35,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/students/${pathParams.studentId}`"
+            }
+          ]
+        },
+        "deleteStudent": {
+          "line": 47,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/students/${pathParams.studentId}`"
+            }
+          ]
+        },
+        "addStudentToClassroom": {
+          "line": 51,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/students/${studentId}/classrooms/${classroomId}`"
+            }
+          ]
+        },
+        "removeStudentFromClassroom": {
+          "line": 61,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/students/${studentId}/classrooms/${classroomId}`"
             }
           ]
         }
@@ -3617,7 +3578,7 @@
         "effects": []
       }
     ],
-    "classroom.getClassroomDetail": [
+    "src/entities/organization/classroom/api/classroom.api.ts.getClassroomDetail": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 512,
@@ -3751,7 +3712,7 @@
         "effects": []
       }
     ],
-    "classroom.createClassroom": [
+    "src/entities/organization/classroom/api/classroom.api.ts.createClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 917,
@@ -3760,7 +3721,7 @@
         "effects": []
       }
     ],
-    "classroom.updateClassroom": [
+    "src/entities/organization/classroom/api/classroom.api.ts.updateClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 927,
@@ -3769,7 +3730,7 @@
         "effects": []
       }
     ],
-    "classroom.deleteClassroom": [
+    "src/entities/organization/classroom/api/classroom.api.ts.deleteClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 941,
@@ -3778,7 +3739,7 @@
         "effects": []
       }
     ],
-    "student.createStudent": [
+    "src/entities/organization/student/api/student.api.ts.createStudent": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 955,
@@ -3787,7 +3748,7 @@
         "effects": []
       }
     ],
-    "student.addStudentToClassroom": [
+    "src/entities/organization/student/api/student.api.ts.addStudentToClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 978,
@@ -3808,7 +3769,7 @@
         ]
       }
     ],
-    "student.removeStudentFromClassroom": [
+    "src/entities/organization/student/api/student.api.ts.removeStudentFromClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 987,
@@ -3830,7 +3791,7 @@
         ]
       }
     ],
-    "student.updateStudent": [
+    "src/entities/organization/student/api/student.api.ts.updateStudent": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1003,

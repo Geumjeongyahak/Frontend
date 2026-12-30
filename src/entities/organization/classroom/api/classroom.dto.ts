@@ -27,3 +27,19 @@ export interface ClassroomListResponseDto {
   totalPages?: number;
   [key: string]: unknown;
 }
+
+export interface CreateClassroomRequestDto {
+  name: string;
+  type: ClassroomType;
+  description?: string;
+}
+
+export interface UpdateClassroomRequestDto {
+  name?: string;
+  type?: ClassroomType;
+  description?: string;
+}
+
+export interface ClassroomPathParamsDto {
+  id: number;
+}
