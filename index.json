@@ -6803,6 +6803,33 @@
           "metadataCheckedAt": "2026-12-30T12:43:54.813Z"
         },
         {
+          "id": "7d1b3e37a8f2d642eece069a8fe74176d0c6d0bb",
+          "commit": "7d1b3e37a8f2d642eece069a8fe74176d0c6d0bb",
+          "date": "2026-12-30T12:31:40Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/7d1b3e37a8f2d642eece069a8fe74176d0c6d0bb.json",
+          "pr": 494,
+          "title": "[P8-25] 교원 지원 심사와 승인·반려 처리 이관",
+          "originalTitle": "[P8-25] 교원 지원 심사와 승인·반려 처리 이관",
+          "runId": "52750538580",
+          "measuredAt": "2026-12-30T20:41:35.190Z",
+          "parent": "b420b072a47c7ad35ddec66db0be54e3d4224ab7",
+          "changes": {
+            "added": 4,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 7,
+            "measured": 4,
+            "prTotal": 7
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 7,
+          "metadataCheckedAt": "2026-12-30T21:07:53.609Z"
+        },
+        {
           "id": "1f49a107c3ae983b929dc9b7a8deed2241c7c7f0",
           "commit": "1f49a107c3ae983b929dc9b7a8deed2241c7c7f0",
           "date": "2026-12-30T12:34:09Z",
@@ -6812,7 +6839,6 @@
           "originalTitle": "[P8-26] 학사일정 화면을 Staff Page로 이관",
           "runId": "52750943196",
           "measuredAt": "2026-12-30T12:46:55.131Z",
-          "gapBefore": true,
           "parent": "7d1b3e37a8f2d642eece069a8fe74176d0c6d0bb",
           "changes": {
             "added": 3,
@@ -9679,14 +9705,6 @@
       "date": "2026-12-29T19:30:54Z",
       "status": "failed",
       "runId": "52597078224"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "7d1b3e37a8f2d642eece069a8fe74176d0c6d0bb",
-      "pr": 494,
-      "date": "2026-12-30T12:31:40Z",
-      "status": "failed",
-      "runId": "52750538580"
     }
   ],
   "repository": {
