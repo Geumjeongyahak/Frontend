@@ -2293,6 +2293,33 @@
           "metadataCheckedAt": "2026-12-29T23:59:32.971Z"
         },
         {
+          "id": "9e8f672611b3e99ea0cc5ec6b50ef845dec7a070",
+          "commit": "9e8f672611b3e99ea0cc5ec6b50ef845dec7a070",
+          "date": "2026-12-29T23:55:36Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/9e8f672611b3e99ea0cc5ec6b50ef845dec7a070.json",
+          "pr": 328,
+          "title": "[P3-06] 분반과 수업 조회 및 캐시 키를 각 Entity로 이관",
+          "originalTitle": "[P3-06] 분반과 수업 조회 및 캐시 키를 각 Entity로 이관",
+          "runId": "52641050266",
+          "measuredAt": "2026-12-30T20:35:28.651Z",
+          "parent": "09fa48ca92a32e72787ca61585b97fc8b89de208",
+          "changes": {
+            "added": 10,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 18,
+            "measured": 13,
+            "prTotal": 18
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 18,
+          "metadataCheckedAt": "2026-12-30T20:54:37.727Z"
+        },
+        {
           "id": "b24cd89dbe250166fc853b9b9f7c2ecc47e07e9c",
           "commit": "b24cd89dbe250166fc853b9b9f7c2ecc47e07e9c",
           "date": "2026-12-29T23:56:02Z",
@@ -2302,7 +2329,6 @@
           "originalTitle": "[P3-10] 시간표 복사 충돌과 교원 배정 부분 실패의 재시도 검증",
           "runId": "52641112629",
           "measuredAt": "2026-12-30T20:36:26.697Z",
-          "gapBefore": true,
           "parent": "9e8f672611b3e99ea0cc5ec6b50ef845dec7a070",
           "changes": {
             "added": 1,
@@ -9573,14 +9599,6 @@
       "date": "2026-12-29T19:30:54Z",
       "status": "failed",
       "runId": "52597078224"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "9e8f672611b3e99ea0cc5ec6b50ef845dec7a070",
-      "pr": 328,
-      "date": "2026-12-29T23:55:36Z",
-      "status": "failed",
-      "runId": "52641050266"
     },
     {
       "branch": "migration/fsd",
