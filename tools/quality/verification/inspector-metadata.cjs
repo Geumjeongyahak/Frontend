@@ -73,9 +73,9 @@ const screens = [
         label: "주간 시간표 이동",
         locator: 'label="주간 시간표 이동"',
         source: {
-          path: "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
-          layer: "legacy",
-          slice: "weekly-schedule",
+          path: "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
+          layer: "pages",
+          slice: "staff/weekly-schedule",
           segment: "ui",
         },
         anchor: 'aria-label="주간 시간표 이동"',
