@@ -5642,6 +5642,33 @@
           "metadataPartial": false,
           "prTotal": 11,
           "metadataCheckedAt": "2026-12-30T11:01:33.709Z"
+        },
+        {
+          "id": "485d4920123814208c848c3f73fdc297293024f7",
+          "commit": "485d4920123814208c848c3f73fdc297293024f7",
+          "date": "2026-12-30T10:49:51Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/485d4920123814208c848c3f73fdc297293024f7.json",
+          "pr": 462,
+          "title": "[P6-39] 결제·재무 이관 결과와 기존 오류 및 검증 근거 기록",
+          "originalTitle": "[P6-39] 결제·재무 이관 결과와 기존 오류 및 검증 근거 기록",
+          "runId": "52734363912",
+          "measuredAt": "2026-12-30T11:00:50.288Z",
+          "parent": "ec485613171d0c4268050c9cc1a3fa920ab2ba55",
+          "changes": {
+            "added": 3,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 0,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T11:05:28.211Z"
         }
       ],
       "status": "active",
@@ -5748,14 +5775,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "485d4920123814208c848c3f73fdc297293024f7",
-      "pr": 462,
-      "date": "2026-12-30T10:49:51Z",
-      "status": "pending",
-      "runId": "52734363912"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "e05ed9300e56c4ad47322050a0e8502d675a488d",
       "pr": 463,
       "date": "2026-12-30T10:51:10Z",
@@ -5777,6 +5796,14 @@
       "date": "2026-12-30T11:00:43Z",
       "status": "pending",
       "runId": "52736072308"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "8eb7ae40ac81c26cda0ff2bfe3ee72865a769a17",
+      "pr": 468,
+      "date": "2026-12-30T11:05:11Z",
+      "status": "pending",
+      "runId": "52736805470"
     }
   ],
   "repository": {
