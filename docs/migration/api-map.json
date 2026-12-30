@@ -3539,15 +3539,15 @@
         "effects": []
       },
       {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
-        "line": 269,
+        "file": "src/_pages/staff/purchase-request/model/useFinanceRequestCreateState.ts",
+        "line": 89,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx",
-        "line": 142,
+        "file": "src/_pages/staff/purchase-request/model/useFinanceRequestDetailState.ts",
+        "line": 106,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3604,15 +3604,15 @@
         "effects": []
       },
       {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
-        "line": 274,
+        "file": "src/_pages/staff/purchase-request/model/useFinanceRequestCreateState.ts",
+        "line": 94,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx",
-        "line": 147,
+        "file": "src/_pages/staff/purchase-request/model/useFinanceRequestDetailState.ts",
+        "line": 111,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4741,8 +4741,8 @@
         "effects": []
       },
       {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx",
-        "line": 130,
+        "file": "src/_pages/staff/purchase-request/model/useFinanceRequestDetailState.ts",
+        "line": 94,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4757,15 +4757,15 @@
         "effects": []
       },
       {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
-        "line": 279,
+        "file": "src/_pages/staff/purchase-request/model/useFinanceRequestCreateState.ts",
+        "line": 99,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx",
-        "line": 135,
+        "file": "src/_pages/staff/purchase-request/model/useFinanceRequestDetailState.ts",
+        "line": 99,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5206,6 +5206,31 @@
         "effects": []
       }
     ],
+    "src/entities/requests/purchase-request/api/request.api.ts.deletePurchaseRequest": [
+      {
+        "file": "src/_pages/staff/purchase-request/model/useFinanceRequestDetailState.ts",
+        "line": 116,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/features/purchasing/create-purchase-request/model/createPurchaseRequestWithProposal.ts",
+        "line": 38,
+        "context": "createPurchaseRequestWithProposal",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 35,
+            "action": "catch"
+          },
+          {
+            "line": 39,
+            "action": "catch"
+          }
+        ]
+      }
+    ],
     "src/entities/requests/purchase-request/api/request.api.ts.updateAdminPurchaseRequest": [
       {
         "file": "src/_pages/staff/purchase-request/model/useProposal.ts",
@@ -5283,31 +5308,6 @@
         "context": "callback",
         "conditions": [],
         "effects": []
-      }
-    ],
-    "src/entities/requests/purchase-request/api/request.api.ts.deletePurchaseRequest": [
-      {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx",
-        "line": 152,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/features/purchasing/create-purchase-request/model/createPurchaseRequestWithProposal.ts",
-        "line": 38,
-        "context": "createPurchaseRequestWithProposal",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 35,
-            "action": "catch"
-          },
-          {
-            "line": 39,
-            "action": "catch"
-          }
-        ]
       }
     ],
     "src/shared/api/file/file.api.ts.uploadImage": [
