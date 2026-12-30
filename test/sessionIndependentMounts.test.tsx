@@ -10,7 +10,7 @@ import {
   getRefreshToken,
 } from "@fsd/shared/api/http";
 import { AppSiteHeader as Header } from "@fsd/_app/navigation";
-import LoginCard from "@/components/home/LoginCard";
+import { LoginCard } from "@fsd/_pages/public/home";
 import StaffSidebar from "@fsd/_app/navigation/staff-sidebar";
 import { useAuthSession } from "@fsd/_app/session";
 import {

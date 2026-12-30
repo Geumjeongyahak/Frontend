@@ -663,7 +663,7 @@
       "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/login/page.tsx",
-        "components/auth/LoginForm.tsx",
+        "src/_pages/auth/login/index.ts",
         "src/_pages/auth/login/ui/MobileLoginPage.tsx",
         "src/shared/config/index.ts"
       ],
@@ -760,7 +760,7 @@
       "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/register/page.tsx",
-        "components/auth/RegisterForm.tsx",
+        "src/_pages/auth/register/index.ts",
         "src/_pages/auth/register/ui/MobileRegisterPage.tsx",
         "src/shared/config/index.ts"
       ],

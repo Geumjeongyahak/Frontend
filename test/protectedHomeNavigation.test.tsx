@@ -3,7 +3,7 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { clearTokens, setAccessToken, setRefreshToken } from "@fsd/shared/api/http";
 import { useAuthSession } from "@fsd/entities/organization/user";
-import { useProtectedHomeNavigation } from "@/components/home/useProtectedHomeNavigation";
+import { useProtectedHomeNavigation } from "@fsd/_pages/public/home";
 
 const mocks = vi.hoisted(() => ({
   push: vi.fn(),
