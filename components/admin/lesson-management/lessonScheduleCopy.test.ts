@@ -6,7 +6,7 @@ import {
   formatCopyFailure,
   getCopySourceSubjectIds,
   getNextMonthRange,
-} from "./lessonScheduleCopy";
+} from "@fsd/widgets/admin/timetable-management";
 
 describe("getNextMonthRange", () => {
   it("returns the first and last day of the following month", () => {

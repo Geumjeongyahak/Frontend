@@ -5,16 +5,18 @@ import { AxiosError, AxiosHeaders } from "axios";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   assignSubjectTeacher,
-  copySubjects,
   getSubjects,
   updateSubjectSchedule,
 } from "@/api/subject/subject.api";
-import type { SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
+import { copySubjects, type SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 import { queryKeys } from "@/lib/queryKeys";
 import { AdminLessonScheduleTables } from "./AdminLessonScheduleTables";
 
-vi.mock("@/api/subject/subject.api", () => ({
+vi.mock(import("@fsd/entities/learning/subject"), async (original) => ({
+  ...(await original()),
   copySubjects: vi.fn(),
+}));
+vi.mock("@/api/subject/subject.api", () => ({
   getSubjects: vi.fn(),
   assignSubjectTeacher: vi.fn(),
   createSubject: vi.fn(),

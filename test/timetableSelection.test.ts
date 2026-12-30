@@ -4,7 +4,7 @@ import {
   getSubjectsForCell,
   type SubjectDetailResponseDto,
 } from "@fsd/entities/learning/subject";
-import { getCopySourceSubjectIds } from "@/components/admin/lesson-management/lessonScheduleCopy";
+import { getCopySourceSubjectIds } from "@fsd/widgets/admin/timetable-management";
 
 describe("timetable selection across a mid-month subject change", () => {
   it("uses the date for weekly cells and the latest monthly subject for display and copy", () => {
