@@ -2174,11 +2174,11 @@
       "role": "교원",
       "level": "integration",
       "expected": "위치와 시간 조건에 따라 출퇴근 결과를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 출석 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "교원 홈의 수업 시작 30분 경계와 가상 위치를 적용하고 정상 재조회 후 퇴근을 확인한다.",
+      "commit": "9e754d6a913dc10f96818414843e666e121a2a07",
+      "evidence": ["docs/migration/tasks/P4-01.md", "docs/migration/tasks/P4-12.md"]
     },
     {
       "id": "B04-boundary",
@@ -2186,11 +2186,11 @@
       "role": "교원",
       "level": "integration",
       "expected": "위치 확인 실패 시 출근 성공으로 표시하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 출석 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "권한 거부와 범위 밖에서 출근하지 않는지 확인하고 다시 시도한다.",
+      "commit": "9e754d6a913dc10f96818414843e666e121a2a07",
+      "evidence": ["docs/migration/tasks/P4-01.md", "docs/migration/tasks/P4-12.md"]
     },
     {
       "id": "B05-normal",
@@ -2210,11 +2210,11 @@
       "role": "교원",
       "level": "integration",
       "expected": "저장 실패 시 변경 입력을 잃지 않고 오류를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 학생 출석 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "일지 생성 후 학생 출석에만 500을 주입하고 오류 표시와 입력 유지를 확인한다.",
+      "commit": "885d1c252b26185909ccdd0727be1bee8c434aa8",
+      "evidence": ["docs/migration/tasks/P4-04.md", "docs/migration/tasks/P4-12.md"]
     },
     {
       "id": "B06-normal",
@@ -2234,11 +2234,11 @@
       "role": "교원",
       "level": "integration",
       "expected": "필수 입력 누락 시 저장을 막는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업일지 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "모바일에서 빈 교시 내용으로 제출해 일지와 출석 저장이 시작되지 않는지 확인한다.",
+      "commit": "5156c3756e096c3f639394bd9860d54acac99063",
+      "evidence": ["docs/migration/tasks/P4-02.md", "docs/migration/tasks/P4-12.md"]
     },
     {
       "id": "B07-normal",
@@ -3834,7 +3834,11 @@
       "expected": "이미 저장한 일지와 실패한 출석을 구분하고 완료 표시 및 홈 이동과 중복 요청을 확인한다.",
       "status": "FAIL",
       "commit": "92900564bd4925baa57545d8e0b968ea97fbd1d3",
-      "evidence": ["docs/migration/tasks/P0-05-mobile.md"],
+      "evidence": [
+        "docs/migration/tasks/P0-05-mobile.md",
+        "docs/migration/tasks/P4-04.md",
+        "docs/migration/tasks/P4-12.md"
+      ],
       "reason": "원본에서 출석 실패 후 일지 생성 요청이 반복되어 409로 종료된다. 출석 재시도와 부분 성공 안내가 없다."
     },
     {
