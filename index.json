@@ -8101,6 +8101,33 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-30T16:59:40.369Z"
+        },
+        {
+          "id": "212f23046457f3e61ab4dd55ab8eb421476e5c8d",
+          "commit": "212f23046457f3e61ab4dd55ab8eb421476e5c8d",
+          "date": "2026-12-30T16:59:11Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/212f23046457f3e61ab4dd55ab8eb421476e5c8d.json",
+          "pr": 554,
+          "title": "[P9-38] Phase 9 홈·관리자·모바일 통합 검증",
+          "originalTitle": "[P9-38] Phase 9 홈·관리자·모바일 통합 검증",
+          "runId": "52797322103",
+          "measuredAt": "2026-12-30T17:14:57.819Z",
+          "parent": "6000899e69ad6b404bd98a4ecc7dd013a41448aa",
+          "changes": {
+            "added": 3,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 9,
+            "measured": 0,
+            "prTotal": 9
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 9,
+          "metadataCheckedAt": "2026-12-30T17:20:45.515Z"
         }
       ],
       "status": "active",
@@ -8215,11 +8242,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "212f23046457f3e61ab4dd55ab8eb421476e5c8d",
-      "pr": 554,
-      "date": "2026-12-30T16:59:11Z",
+      "commit": "f20a76dcd998a5f7713f38e45d585241e382ba1a",
+      "pr": 555,
+      "date": "2026-12-30T17:17:54Z",
       "status": "pending",
-      "runId": "52797322103"
+      "runId": "52800754232"
     }
   ],
   "repository": {
