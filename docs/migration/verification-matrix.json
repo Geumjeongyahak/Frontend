@@ -96,7 +96,10 @@
       "name": "시간표",
       "role": "교원·관리자",
       "scope": "월·주 이동, 편성 조회·수정·복사, 교환·결강·출석 표시와 교시별 색상",
-      "sourceRefs": ["src/entities/learning/lesson/api/lesson.api.ts", "api/subject/subject.api.ts"],
+      "sourceRefs": [
+        "src/entities/learning/lesson/api/lesson.api.ts",
+        "api/subject/subject.api.ts"
+      ],
       "scenarioIds": ["B02-normal", "B02-boundary", "SCHEDULE-COPY-003", "SCHEDULE-COPY-004"]
     },
     {
