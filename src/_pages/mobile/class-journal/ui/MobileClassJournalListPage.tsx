@@ -50,15 +50,16 @@ function mapStudentAttendanceEntries(
 
 type MobileClassJournalListPageProps = {
   status: AuthSessionStatus;
-  hasStoredToken: boolean;
+  hasStoredToken: () => boolean;
   refreshSession: () => Promise<void>;
 };
 
 export function MobileClassJournalListPage({
   status,
-  hasStoredToken,
+  hasStoredToken: readStoredToken,
   refreshSession,
 }: MobileClassJournalListPageProps) {
+  const hasStoredToken = readStoredToken();
   const isAuthenticated = status === "authenticated";
   const isAuthPending = status === "loading" || (status === "error" && hasStoredToken);
   const [viewMode, setViewMode] = useState<ViewMode>("all");

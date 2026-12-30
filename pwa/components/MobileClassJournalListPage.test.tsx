@@ -90,7 +90,11 @@ it("keeps the list locked while refreshing a stored session", async () => {
   clients.push(client);
   const { rerender } = render(
     <QueryClientProvider client={client}>
-      <MobileJournalPage status="error" hasStoredToken refreshSession={refreshSession} />
+      <MobileJournalPage
+        status="error"
+        hasStoredToken={() => true}
+        refreshSession={refreshSession}
+      />
     </QueryClientProvider>,
   );
   expect(screen.getByText("로그인 상태를 확인하는 중입니다.")).toBeTruthy();
@@ -99,7 +103,7 @@ it("keeps the list locked while refreshing a stored session", async () => {
     <QueryClientProvider client={client}>
       <MobileJournalPage
         status="unauthenticated"
-        hasStoredToken={false}
+        hasStoredToken={() => false}
         refreshSession={refreshSession}
       />
     </QueryClientProvider>,
@@ -107,4 +111,24 @@ it("keeps the list locked while refreshing a stored session", async () => {
   expect(screen.getByRole("link", { name: "로그인하기" }).getAttribute("href")).toBe("/login");
   expect(screen.queryByRole("textbox", { name: "수업 일지 검색" })).toBeNull();
   expect(refreshSession).toHaveBeenCalledOnce();
+});
+
+it("reads the token again when the page rerenders independently", () => {
+  const hasStoredToken = vi.fn(() => false);
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  clients.push(client);
+  render(
+    <QueryClientProvider client={client}>
+      <MobileJournalPage
+        status="authenticated"
+        hasStoredToken={hasStoredToken}
+        refreshSession={vi.fn()}
+      />
+    </QueryClientProvider>,
+  );
+  const initialReads = hasStoredToken.mock.calls.length;
+  fireEvent.change(screen.getByRole("textbox", { name: "수업 일지 검색" }), {
+    target: { value: "국어" },
+  });
+  expect(hasStoredToken.mock.calls.length).toBeGreaterThan(initialReads);
 });
