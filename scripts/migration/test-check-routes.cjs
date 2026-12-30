@@ -55,10 +55,14 @@ test("results require execution evidence and exclusions require a reason", () =>
   const copy = structuredClone(matrix);
   copy.scenarios[0].status = "PASS";
   copy.scenarios[1].status = "FAIL";
+  delete copy.scenarios[0].commit;
+  delete copy.scenarios[1].evidence;
   copy.scenarios[2].status = "N/A";
   delete copy.scenarios[2].reason;
   const errors = validate(root, copy).join("\n");
-  assert.match(errors, /missing execution evidence/);
+  for (const s of copy.scenarios.slice(0, 2)) {
+    assert.ok(errors.split("\n").includes("missing execution evidence: " + s.id));
+  }
   assert.match(errors, /missing N\/A reason/);
   for (const s of copy.scenarios.slice(0, 2)) {
     s.commit = matrix.baseline;
