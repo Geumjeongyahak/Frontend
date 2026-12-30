@@ -3534,6 +3534,33 @@
           "metadataPartial": false,
           "prTotal": 7,
           "metadataCheckedAt": "2026-12-30T03:47:16.216Z"
+        },
+        {
+          "id": "d7f9b8208f50bcce3c133d589f3f2409d3df446c",
+          "commit": "d7f9b8208f50bcce3c133d589f3f2409d3df446c",
+          "date": "2026-12-30T03:36:22Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/d7f9b8208f50bcce3c133d589f3f2409d3df446c.json",
+          "pr": 382,
+          "title": "[P4-28] PC와 모바일의 일지 분반명 결정 규칙 공유",
+          "originalTitle": "[P4-28] PC와 모바일의 일지 분반명 결정 규칙 공유",
+          "runId": "52672306821",
+          "measuredAt": "2026-12-30T03:46:14.735Z",
+          "parent": "11c667a05550775e33630f92766151fcb5538bdb",
+          "changes": {
+            "added": 3,
+            "modified": 7,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 10,
+            "measured": 4,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-30T03:50:32.759Z"
         }
       ],
       "status": "active",
@@ -3621,14 +3648,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "d7f9b8208f50bcce3c133d589f3f2409d3df446c",
-      "pr": 382,
-      "date": "2026-12-30T03:36:22Z",
-      "status": "pending",
-      "runId": "52672306821"
     },
     {
       "branch": "migration/fsd",
