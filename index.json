@@ -3750,6 +3750,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T04:34:53.005Z"
+        },
+        {
+          "id": "00ede5ca905d1adad7f80c01470e5e9b294eb650",
+          "commit": "00ede5ca905d1adad7f80c01470e5e9b294eb650",
+          "date": "2026-12-30T04:23:46Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/00ede5ca905d1adad7f80c01470e5e9b294eb650.json",
+          "pr": 390,
+          "title": "[P4-36] PC 작성 이관 및 본문·학생 출석 저장 연결 (P4-34 포함)",
+          "originalTitle": "[P4-36] PC 작성 이관 및 본문·학생 출석 저장 연결 (P4-34 포함)",
+          "runId": "52678558014",
+          "measuredAt": "2026-12-30T04:32:10.942Z",
+          "parent": "220671596f39529af5f86e7e17e310b654cd4869",
+          "changes": {
+            "added": 6,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 14,
+            "measured": 9,
+            "prTotal": 14
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 14,
+          "metadataCheckedAt": "2026-12-30T04:35:48.845Z"
         }
       ],
       "status": "active",
@@ -3837,14 +3864,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "00ede5ca905d1adad7f80c01470e5e9b294eb650",
-      "pr": 390,
-      "date": "2026-12-30T04:23:46Z",
-      "status": "pending",
-      "runId": "52678558014"
     }
   ],
   "repository": {
