@@ -200,12 +200,19 @@
         "src/entities/organization/classroom/index.ts",
         "src/entities/organization/classroom/api/classroom.api.ts",
         "src/entities/organization/classroom/api/classroom.dto.ts",
-        "src/entities/organization/classroom/api/classroom.queryKeys.ts"
+        "src/entities/organization/classroom/api/classroom.queryKeys.ts",
+        "src/entities/organization/student/api/student.dto.ts",
+        "src/entities/organization/student/api/student.api.ts",
+        "src/entities/organization/student/index.ts"
       ],
       "decisions": [
         {
           "task": "P3-06",
           "reason": "분반 목록 요청·응답과 캐시 키를 분반 Entity에서 공유한다. 상세 변경과 관리 화면은 기존 경로에 둔다."
+        },
+        {
+          "task": "P4-08",
+          "reason": "분반 관리의 학생 목록 조회를 Entity에서 제공한다. 기존 API 경로는 호출자 전환까지 유지한다."
         }
       ],
       "legacy": [
@@ -423,12 +430,18 @@
       "actual": [
         "src/entities/learning/daily-schedule/index.ts",
         "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
-        "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts"
+        "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts",
+        "src/entities/learning/lesson/api/lesson.api.ts",
+        "src/entities/learning/lesson/index.ts"
       ],
       "decisions": [
         {
           "task": "P4-03",
           "reason": "일일 일정 DTO와 요청을 공통 Entity에 연결하고 기존 경로를 유지한다. 화면과 출결·일지 흐름은 후속 작업에서 이관한다."
+        },
+        {
+          "task": "P4-08",
+          "reason": "교원 홈의 당일 본인 수업 조회를 Entity에서 제공한다. 기존 API 경로는 호출자 전환까지 유지한다."
         }
       ],
       "legacy": [
@@ -449,12 +462,19 @@
       "actual": [
         "src/entities/learning/daily-schedule/index.ts",
         "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
-        "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts"
+        "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts",
+        "src/entities/organization/student/api/student.dto.ts",
+        "src/entities/organization/student/api/student.api.ts",
+        "src/entities/organization/student/index.ts"
       ],
       "decisions": [
         {
           "task": "P4-03",
           "reason": "일일 일정 DTO와 요청을 공통 Entity에 연결하고 기존 경로를 유지한다. 화면과 출결·일지 흐름은 후속 작업에서 이관한다."
+        },
+        {
+          "task": "P4-08",
+          "reason": "출석 대상 학생 목록 조회를 Entity에서 제공한다. 기존 API 경로는 호출자 전환까지 유지한다."
         }
       ],
       "legacy": [
@@ -481,12 +501,21 @@
       "actual": [
         "src/entities/learning/daily-schedule/index.ts",
         "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
-        "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts"
+        "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts",
+        "src/entities/learning/lesson/api/lesson.api.ts",
+        "src/entities/learning/lesson/index.ts",
+        "src/entities/organization/student/api/student.dto.ts",
+        "src/entities/organization/student/api/student.api.ts",
+        "src/entities/organization/student/index.ts"
       ],
       "decisions": [
         {
           "task": "P4-03",
           "reason": "일일 일정 DTO와 요청을 공통 Entity에 연결하고 기존 경로를 유지한다. 화면과 출결·일지 흐름은 후속 작업에서 이관한다."
+        },
+        {
+          "task": "P4-08",
+          "reason": "일지 작성의 본인 수업과 분반별 학생 목록 조회를 Entity에서 제공한다. 기존 API 경로는 호출자 전환까지 유지한다."
         }
       ],
       "legacy": [
@@ -774,9 +803,18 @@
         "src/entities/organization/student",
         "src/entities/organization/classroom"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/organization/student/api/student.dto.ts",
+        "src/entities/organization/student/api/student.api.ts",
+        "src/entities/organization/student/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P4-08",
+          "reason": "연락망의 학생 목록 조회를 Entity에서 제공한다. 기존 API 경로는 호출자 전환까지 유지한다."
+        }
+      ],
       "legacy": [
         "api/student/student.api.ts",
         "api/user/user.api.ts",

@@ -1,4 +1,4 @@
-export { getLessons } from "./api/lesson.api";
+export { getLessons, getMyLessons } from "./api/lesson.api";
 export { lessonQueryKeys } from "./api/lesson.queryKeys";
 export type {
   LessonStatus,
