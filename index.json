@@ -5210,6 +5210,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T09:52:43.498Z"
+        },
+        {
+          "id": "3aa2dae05a2970148ca5cc1942588599f42aa0f0",
+          "commit": "3aa2dae05a2970148ca5cc1942588599f42aa0f0",
+          "date": "2026-12-30T09:38:03Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/3aa2dae05a2970148ca5cc1942588599f42aa0f0.json",
+          "pr": 448,
+          "title": "[P6-25] 관리자 구매 심사와 거래처 등록을 위젯으로 이관",
+          "originalTitle": "[P6-25] 관리자 구매 심사와 거래처 등록을 위젯으로 이관",
+          "runId": "52722867086",
+          "measuredAt": "2026-12-30T09:51:07.641Z",
+          "parent": "16d21d3a4cd21e2fc68f3ddc752d450f0537a437",
+          "changes": {
+            "added": 4,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 9,
+            "measured": 5,
+            "prTotal": 9
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 9,
+          "metadataCheckedAt": "2026-12-30T09:55:38.457Z"
         }
       ],
       "status": "active",
@@ -5313,14 +5340,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "3aa2dae05a2970148ca5cc1942588599f42aa0f0",
-      "pr": 448,
-      "date": "2026-12-30T09:38:03Z",
-      "status": "pending",
-      "runId": "52722867086"
     },
     {
       "branch": "migration/fsd",
