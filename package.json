@@ -27,7 +27,8 @@
     "react-dom": "19.2.4",
     "react-hook-form": "^7.75.0",
     "react-toastify": "^11.1.0",
-    "styled-components": "^6.3.12"
+    "styled-components": "^6.3.12",
+    "zustand": "5.1.1"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",

@@ -297,7 +297,14 @@
         "src/entities/organization/teacher-application/lib/teacherApplicationUtils.ts",
         "src/widgets/admin/teacher-application-management/index.ts",
         "src/widgets/admin/teacher-application-management/model/useTeacherApplicationReview.ts",
-        "src/widgets/admin/teacher-application-management/ui/AdminTeacherApplicationsSection.tsx"
+        "src/widgets/admin/teacher-application-management/ui/AdminTeacherApplicationsSection.tsx",
+        "src/_pages/public/teacher-application/index.ts",
+        "src/_pages/public/teacher-application/ui/ApplyAction.tsx",
+        "src/_pages/public/teacher-application/ui/ApplyLayout.tsx",
+        "src/_pages/public/teacher-application/ui/TeacherApplyFormPage.tsx",
+        "src/_pages/public/teacher-application/ui/TeacherApplyIntroPage.tsx",
+        "src/_pages/public/teacher-application/ui/TeacherApplyStatusPage.tsx",
+        "src/_pages/public/teacher-application/ui/session.ts"
       ],
       "decisions": [
         {
@@ -307,6 +314,10 @@
         {
           "task": "P8-25",
           "reason": "관리자 교원 지원 심사 목록과 상세·승인·반려 처리를 Widget에서 관리한다."
+        },
+        {
+          "task": "P8-17",
+          "reason": "교원 지원 안내·신청·상태 공개 화면은 Page로 옮기고 세션을 기존 경로에서 전달한다."
         }
       ],
       "legacy": [
@@ -339,7 +350,9 @@
         "src/entities/organization/classroom/index.ts",
         "src/entities/organization/classroom/lib/classroomAppearance.ts",
         "src/entities/organization/classroom/lib/classroomScheduleDisplay.ts",
-        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx"
+        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx",
+        "src/widgets/admin/user-management/index.ts",
+        "src/widgets/admin/user-management/model/useUserSelection.ts"
       ],
       "decisions": [
         {
@@ -349,6 +362,10 @@
         {
           "task": "P8-20",
           "reason": "분반과 학생의 남은 관리 요청 및 DTO를 기존 Entity로 통합하고 기존 인증 초기화와 조회 키를 유지한다."
+        },
+        {
+          "task": "P8-23",
+          "reason": "대시보드별 Zustand 저장소에는 선택한 교원 ID, 편집 여부와 삭제 확인 여부만 둔다. 검색과 페이지는 대시보드에서 유지한다."
         }
       ],
       "legacy": [
