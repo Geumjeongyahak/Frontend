@@ -157,10 +157,12 @@ test("teacher application cancellation and admin review", async ({ browser }) =>
     "students",
     admin,
   );
-  const classroom = students
-    .find((s) => s.name === "테스트학생")
-    ?.classrooms.find((c) => c.name === "테스트분반");
-  requireIsolation(classroom && Number.isSafeInteger(classroom.id));
+  requireIsolation(
+    students.some(
+      (s) => s.name === "테스트학생" && s.classrooms.some((c) => c.name === "테스트분반"),
+    ),
+  );
+  let classroomId: number | undefined;
   let userId: number | undefined;
   let subjectId: number | undefined;
   const contexts: { close: () => Promise<void> }[] = [];
@@ -175,6 +177,12 @@ test("teacher application cancellation and admin review", async ({ browser }) =>
     });
     requireIsolation(Number.isSafeInteger(user.id) && user.id > 0);
     userId = user.id;
+    const classroom = await write<{ id: number }>("POST", "classrooms", admin, {
+      name: "신청분반-" + suffix,
+      type: "WEEKDAY",
+    });
+    requireIsolation(Number.isSafeInteger(classroom.id) && classroom.id > 0);
+    classroomId = classroom.id;
     const subject = await write<{ id: number }>("POST", "subjects", admin, {
       classroomId: classroom.id,
       name: "신청과목-" + suffix,
@@ -284,6 +292,7 @@ test("teacher application cancellation and admin review", async ({ browser }) =>
   } finally {
     for (const context of contexts) await context.close();
     if (subjectId) await apiRequest("DELETE", "subjects/" + subjectId, undefined, admin);
+    if (classroomId) await apiRequest("DELETE", "classrooms/" + classroomId, undefined, admin);
     if (userId) await apiRequest("DELETE", "users/" + userId, undefined, admin);
   }
 });
