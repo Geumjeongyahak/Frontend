@@ -6,7 +6,7 @@ import {
   toAllScheduleItems,
   toMyLessonCardItems,
 } from "@/pwa/pages/mobile-home/utils";
-import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
+import type { LessonSummaryResponseDto } from "@fsd/entities/learning/lesson";
 
 const lessons: LessonSummaryResponseDto[] = [
   {
