@@ -1,12 +1,20 @@
 import { randomUUID } from "node:crypto";
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { verifyStack, apiRequest, login, requireIsolation } from "./isolated-api";
 import type { DailyScheduleDetailResponseDto } from "../../../api/dailySchedule/dailySchedule.dto";
 test.use({ serviceWorkers: "block", locale: "ko-KR", timezoneId: "Asia/Seoul" });
+
 test("JOURNAL-PARTIAL-001 and ATTENDANCE-CHECKOUT-001 retry and checked-out edit", async ({
   page,
-  context,
 }) => {
+  await verifyPartialSave(page, "attendance");
+});
+test("JOURNAL-PARTIAL-001 retry after checkout failure", async ({ page }) => {
+  await verifyPartialSave(page, "checkout");
+});
+async function verifyPartialSave(page: Page, failure: "attendance" | "checkout") {
+  const context = page.context();
+  const checkoutFailure = failure === "checkout";
   verifyStack();
   const admin = await login("admin@example.test");
   const email = "teacher-" + randomUUID() + "@example.test";
@@ -30,7 +38,7 @@ test("JOURNAL-PARTIAL-001 and ATTENDANCE-CHECKOUT-001 retry and checked-out edit
     ?.classrooms?.find((c: { name: string }) => c.name === "테스트분반")?.id;
   requireIsolation(Number.isSafeInteger(classroomId));
 
-  const lessonDate = "2099-06-08";
+  const lessonDate = checkoutFailure ? "2099-06-15" : "2099-06-08";
 
   const subject = await apiRequest(
     "POST",
@@ -40,7 +48,7 @@ test("JOURNAL-PARTIAL-001 and ATTENDANCE-CHECKOUT-001 retry and checked-out edit
       classroomId,
       name: "모바일검증",
       startAt: lessonDate,
-      endAt: "2099-06-09",
+      endAt: checkoutFailure ? "2099-06-16" : "2099-06-09",
       dayOfWeek: "MONDAY",
       period: 1,
       startTime: "19:20:00",
@@ -73,7 +81,9 @@ test("JOURNAL-PARTIAL-001 and ATTENDANCE-CHECKOUT-001 retry and checked-out edit
   const site = "http://127.0.0.1:3000",
     api = "http://127.0.0.1:18080";
   const writes: string[] = [];
-  let failAttendance = true;
+  const failedEndpoint = checkoutFailure ? "/teacher-attendance/check-out" : "/student-attendances";
+  const failureMessage = checkoutFailure ? "퇴근 저장 실패" : "출석 저장 실패";
+  let injectFailure = true;
   await context.route("**/*", async (route) => {
     const req = route.request(),
       url = new URL(req.url());
@@ -84,10 +94,10 @@ test("JOURNAL-PARTIAL-001 and ATTENDANCE-CHECKOUT-001 retry and checked-out edit
       ["PATCH", "POST"].includes(req.method())
     ) {
       writes.push(req.method() + " " + url.pathname.slice(8));
-      if (failAttendance && url.pathname.endsWith("/student-attendances"))
+      if (injectFailure && url.pathname.endsWith(failedEndpoint))
         return route.fulfill({
           status: 500,
-          json: { message: "출석 저장 실패" },
+          json: { message: failureMessage },
           headers: {
             "Access-Control-Allow-Origin": site,
             "Access-Control-Allow-Credentials": "true",
@@ -119,10 +129,16 @@ test("JOURNAL-PARTIAL-001 and ATTENDANCE-CHECKOUT-001 retry and checked-out edit
   const first = journal();
   await submit.click();
   expect((await first).status()).toBe(200);
-  await expect(page.getByText("출석 저장 실패", { exact: true })).toBeVisible();
+  await expect(page.getByText(failureMessage, { exact: true })).toBeVisible();
   const saved = await read();
   expect(saved.lessons).toMatchObject([{ note: "부분 저장 확인" }]);
   await expect(note).toHaveValue("부분 저장 확인");
+  if (checkoutFailure) {
+    expect(saved.studentAttendances).toMatchObject([{ status: "ABSENT" }]);
+    expect(saved.teacherAttendance?.status).toBe("PRESENT");
+    expect(saved.teacherAttendance?.isCheckedOut).toBe(false);
+    await expect(page.getByLabel("테스트학생 출석 상태")).toHaveValue("ABSENT");
+  }
   const retry = journal();
   await submit.click();
   expect((await retry).status()).toBe(409);
@@ -130,14 +146,16 @@ test("JOURNAL-PARTIAL-001 and ATTENDANCE-CHECKOUT-001 retry and checked-out edit
   expect(writes).toEqual([
     "POST daily-schedules/journal",
     "PATCH " + path + "/student-attendances",
+    ...(checkoutFailure ? ["PATCH " + path + "/teacher-attendance/check-out"] : []),
     "POST daily-schedules/journal",
   ]);
   await expect(page).toHaveURL(site + "/journal/write");
   await expect(page.getByText("제출이 완료되었습니다.")).toHaveCount(0);
   expect(await read()).toEqual(saved);
+  if (checkoutFailure) return;
 
   // Start the edit with a persisted checkout, then use real attendance writes.
-  failAttendance = false;
+  injectFailure = false;
   const checkout = await apiRequest(
     "PATCH",
     path + "/teacher-attendance/adjustment",
@@ -164,4 +182,4 @@ test("JOURNAL-PARTIAL-001 and ATTENDANCE-CHECKOUT-001 retry and checked-out edit
   expect(result.lessons).toMatchObject([{ note: "퇴근 후 수정" }]);
   expect(result.studentAttendances).toMatchObject([{ status: "ABSENT" }]);
   expect(result.teacherAttendance?.isCheckedOut).toBe(true);
-});
+}
