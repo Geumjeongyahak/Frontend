@@ -2240,6 +2240,33 @@
           "metadataCheckedAt": "2026-12-30T00:32:20.443Z"
         },
         {
+          "id": "22d4b24d55034a85ec3d2a3246e76bc82d702898",
+          "commit": "22d4b24d55034a85ec3d2a3246e76bc82d702898",
+          "date": "2026-12-30T00:32:00Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/22d4b24d55034a85ec3d2a3246e76bc82d702898.json",
+          "pr": 334,
+          "title": "[P3-18] Inspector에서 승인된 통합 이력의 화면과 소스 연결",
+          "originalTitle": "[P3-18] Inspector에서 승인된 통합 이력의 화면과 소스 연결",
+          "runId": "52646572663",
+          "measuredAt": "2026-12-30T00:40:20.749Z",
+          "parent": "0943669b857e02ba13360578bf5cc4e401a75612",
+          "changes": {
+            "added": 1,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 0,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T00:44:28.712Z"
+        },
+        {
           "id": "61bc17b0f8ecfb499640cccd7722a85213f27361",
           "commit": "61bc17b0f8ecfb499640cccd7722a85213f27361",
           "date": "2026-12-30T00:32:33Z",
@@ -2249,7 +2276,6 @@
           "originalTitle": "[P3-19] 관리자 공통 컨트롤과 로딩 표시를 Shared UI로 이동",
           "runId": "52646655275",
           "measuredAt": "2026-12-30T00:40:23.010Z",
-          "gapBefore": true,
           "parent": "22d4b24d55034a85ec3d2a3246e76bc82d702898",
           "changes": {
             "added": 6,
@@ -2381,14 +2407,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "22d4b24d55034a85ec3d2a3246e76bc82d702898",
-      "pr": 334,
-      "date": "2026-12-30T00:32:00Z",
-      "status": "pending",
-      "runId": "52646572663"
     },
     {
       "branch": "migration/fsd",
