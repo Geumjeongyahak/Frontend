@@ -9264,6 +9264,33 @@
           "metadataCheckedAt": "2026-12-30T20:09:16.644Z"
         },
         {
+          "id": "68cd3692e8511d40b86d94830a9bd391a4e5d133",
+          "commit": "68cd3692e8511d40b86d94830a9bd391a4e5d133",
+          "date": "2026-12-30T19:55:05Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/68cd3692e8511d40b86d94830a9bd391a4e5d133.json",
+          "pr": 598,
+          "title": "[P10-43] 정식 dev 병합 후 Inspector 이력 검증 유지",
+          "originalTitle": "[P10-43] 정식 dev 병합 후 Inspector 이력 검증 유지",
+          "runId": "52828126340",
+          "measuredAt": "2026-12-30T20:08:33.953Z",
+          "parent": "a8bec7c020e5b5b08e741166191f37294c63d528",
+          "changes": {
+            "added": 1,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T20:14:00.253Z"
+        },
+        {
           "id": "89cd34b75dcb004c61f8b35de57841bb78b59de4",
           "commit": "89cd34b75dcb004c61f8b35de57841bb78b59de4",
           "date": "2026-12-30T19:55:18Z",
@@ -9273,7 +9300,6 @@
           "originalTitle": "[P10-44] 대시보드에 병합 PR과 모델 배정 기록 연결",
           "runId": "52828166605",
           "measuredAt": "2026-12-30T20:06:32.766Z",
-          "gapBefore": true,
           "parent": "68cd3692e8511d40b86d94830a9bd391a4e5d133",
           "changes": {
             "added": 1,
@@ -9401,14 +9427,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "68cd3692e8511d40b86d94830a9bd391a4e5d133",
-      "pr": 598,
-      "date": "2026-12-30T19:55:05Z",
-      "status": "pending",
-      "runId": "52828126340"
     }
   ],
   "repository": {
