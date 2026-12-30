@@ -2595,11 +2595,14 @@
       "role": "교원·관리자",
       "level": "integration",
       "expected": "편집 권한이 없으면 변경을 허용하지 않는다",
-      "status": "NOT RUN",
-      "initialState": "격리 환경의 합성 계정과 교칙 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "status": "PASS",
+      "initialState": "격리 환경의 합성 계정과 관리자가 게시한 교칙",
+      "input": "교원 토큰으로 교칙 게시글 수정을 요청해 403을 확인하고 관리자 재조회에서 제목·본문·게시 상태가 유지되는지 비교했다.",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": [
+        "docs/migration/tasks/P7-25.md",
+        "tools/quality/verification/school-directory.pw.ts"
+      ]
     },
     {
       "id": "D07-normal",
