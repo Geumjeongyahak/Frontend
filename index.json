@@ -7401,6 +7401,33 @@
           "metadataCheckedAt": "2026-12-30T14:58:02.158Z"
         },
         {
+          "id": "cf703d9078aa5162408c6cefd2c6acb4296d20df",
+          "commit": "cf703d9078aa5162408c6cefd2c6acb4296d20df",
+          "date": "2026-12-30T14:42:18Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/cf703d9078aa5162408c6cefd2c6acb4296d20df.json",
+          "pr": 529,
+          "title": "[P9-19] 홈 로그인 카드와 독립 세션을 공개 홈으로 이관",
+          "originalTitle": "[P9-19] 홈 로그인 카드와 독립 세션을 공개 홈으로 이관",
+          "runId": "52772590536",
+          "measuredAt": "2026-12-30T14:56:22.231Z",
+          "parent": "6ad7d7fa8f4ce6838e7bd1bbf7ee2651f8df0f7d",
+          "changes": {
+            "added": 4,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 7,
+            "measured": 3,
+            "prTotal": 7
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 7,
+          "metadataCheckedAt": "2026-12-30T15:03:07.492Z"
+        },
+        {
           "id": "16886a20778b02ebd36add1aff79871b9928b99a",
           "commit": "16886a20778b02ebd36add1aff79871b9928b99a",
           "date": "2026-12-30T14:43:51Z",
@@ -7410,7 +7437,6 @@
           "originalTitle": "[P8-38] 계정·조직·기관 정보 이관 결과와 화면 비교 기록",
           "runId": "52772862278",
           "measuredAt": "2026-12-30T14:56:57.122Z",
-          "gapBefore": true,
           "parent": "cf703d9078aa5162408c6cefd2c6acb4296d20df",
           "changes": {
             "added": 3,
@@ -7538,14 +7564,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "cf703d9078aa5162408c6cefd2c6acb4296d20df",
-      "pr": 529,
-      "date": "2026-12-30T14:42:18Z",
-      "status": "pending",
-      "runId": "52772590536"
     },
     {
       "branch": "migration/fsd",
