@@ -11,7 +11,7 @@ import {
   updateTeacherApplication,
 } from "@/api/teacherApplication/teacherApplication.api";
 import type { UpdateTeacherApplicationRequestDto } from "@/api/teacherApplication/teacherApplication.dto";
-import { queryKeys } from "@/lib/queryKeys";
+
 import { teacherApplicationQueryKeys } from "@fsd/entities/organization/teacher-application";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
@@ -97,19 +97,18 @@ describe("teacher application authenticated contracts", () => {
   });
 
   it("retains legacy query keys", () => {
-    expect(queryKeys.teacherApplications).toBe(teacherApplicationQueryKeys);
-    expect(queryKeys.teacherApplications.my()).toEqual(["teacher-applications", "me"]);
-    expect(queryKeys.teacherApplications.availableSchedules()).toEqual([
+    expect(teacherApplicationQueryKeys.my()).toEqual(["teacher-applications", "me"]);
+    expect(teacherApplicationQueryKeys.availableSchedules()).toEqual([
       "teacher-applications",
       "available-schedules",
     ]);
-    expect(queryKeys.teacherApplications.adminList()).toEqual([
+    expect(teacherApplicationQueryKeys.adminList()).toEqual([
       "admin",
       "teacher-applications",
       "list",
       {},
     ]);
-    expect(queryKeys.teacherApplications.adminDetail(12)).toEqual([
+    expect(teacherApplicationQueryKeys.adminDetail(12)).toEqual([
       "admin",
       "teacher-applications",
       "detail",

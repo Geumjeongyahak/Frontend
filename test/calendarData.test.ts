@@ -5,7 +5,7 @@ import { server } from "@/mocks/server";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { getAllEvents } from "@/api/event/event.api";
 import { filterEventsInDateRange } from "@/api/event/eventDisplay";
-import { queryKeys } from "@/lib/queryKeys";
+import { eventQueryKeys } from "@fsd/entities/learning/event";
 
 it("collects public event pages in order and preserves the date range", async () => {
   const startDate = "2097-05-01",
@@ -31,12 +31,12 @@ it("collects public event pages in order and preserves the date range", async ()
   expect(filterEventsInDateRange(result.content, startDate, endDate).map((x) => x.id)).toEqual([
     0, 1,
   ]);
-  expect(queryKeys.events.monthly(startDate, endDate)).toEqual([
+  expect(eventQueryKeys.monthly(startDate, endDate)).toEqual([
     "events",
     "monthly",
     { from: startDate, to: endDate },
   ]);
-  expect(queryKeys.events.weekly(startDate, endDate)).toEqual([
+  expect(eventQueryKeys.weekly(startDate, endDate)).toEqual([
     "events",
     "weekly",
     { from: startDate, to: endDate },

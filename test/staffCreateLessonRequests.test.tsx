@@ -3,7 +3,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import ExchangeForm from "@/app/staff/class-management/exchange-request/new/page";
 import { AbsenceRequestCreatePage as AbsenceForm } from "@fsd/_pages/staff/absence-request";
-import { queryKeys } from "@/lib/queryKeys";
+import { lessonExchangeQueryKeys } from "@fsd/entities/requests/lesson-exchange";
+import { absenceRequestQueryKeys } from "@fsd/entities/requests/absence-request";
 
 const mocks = vi.hoisted(() => ({
   user: vi.fn(),
@@ -82,7 +83,7 @@ function submit() {
 it("validates exchange dates and retains inputs on failure before retrying with an earlier expiry", async () => {
   mocks.exchange.mockRejectedValueOnce(new Error("저장 실패")).mockResolvedValueOnce({});
   const check = expectRefreshOrder(
-    queryKeys.requests.lessonExchangeList(),
+    lessonExchangeQueryKeys.list(),
     "/staff/class-management/exchange-request",
   );
   const { container } = render(
@@ -148,7 +149,7 @@ it("omits the exchange expiry when it equals the lesson date", async () => {
 it("requires an absence date and refreshes the list before navigating on success", async () => {
   mocks.absence.mockResolvedValueOnce({});
   const check = expectRefreshOrder(
-    queryKeys.requests.absenceList(),
+    absenceRequestQueryKeys.list(),
     "/staff/class-management/absence-request",
   );
   const { container } = render(
@@ -177,7 +178,7 @@ it("requires an absence date and refreshes the list before navigating on success
 it("retains the absence form after failure and refreshes only on successful retry", async () => {
   mocks.absence.mockRejectedValueOnce(new Error("저장 실패")).mockResolvedValueOnce({});
   const check = expectRefreshOrder(
-    queryKeys.requests.absenceList(),
+    absenceRequestQueryKeys.list(),
     "/staff/class-management/absence-request",
   );
   const { container } = render(

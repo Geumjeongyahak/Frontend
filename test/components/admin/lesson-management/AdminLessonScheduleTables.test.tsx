@@ -10,7 +10,9 @@ import {
   copySubjects,
   type SubjectDetailResponseDto,
 } from "@fsd/entities/learning/subject";
-import { queryKeys } from "@/lib/queryKeys";
+import { classroomQueryKeys } from "@fsd/entities/organization/classroom";
+import { subjectQueryKeys } from "@fsd/entities/learning/subject";
+import { userQueryKeys } from "@fsd/entities/organization/user";
 import { AdminLessonScheduleTables } from "@fsd/widgets/admin/timetable-management";
 
 vi.mock(import("@fsd/entities/learning/subject"), async (original) => ({
@@ -107,8 +109,8 @@ async function setCopySourceCount(count: number) {
   }));
   vi.mocked(getSubjects).mockResolvedValue(source);
   await act(async () => {
-    client.setQueryData(queryKeys.admin.classrooms(), { content: classrooms });
-    client.setQueryData(queryKeys.admin.subjects(), source);
+    client.setQueryData(classroomQueryKeys.admin.classrooms(), { content: classrooms });
+    client.setQueryData(subjectQueryKeys.admin.subjects(), source);
   });
 }
 
@@ -125,11 +127,11 @@ beforeEach(async () => {
   window.localStorage.clear();
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
   client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
-  client.setQueryData(queryKeys.admin.classrooms(), {
+  client.setQueryData(classroomQueryKeys.admin.classrooms(), {
     content: [{ id: 1, name: "중등반", type: "WEEKDAY" }],
   });
-  client.setQueryData(queryKeys.admin.subjects(), subjects);
-  client.setQueryData(queryKeys.admin.activeAssignableTeachers(), { content: [] });
+  client.setQueryData(subjectQueryKeys.admin.subjects(), subjects);
+  client.setQueryData(userQueryKeys.admin.activeAssignableTeachers(), { content: [] });
   vi.mocked(getSubjects).mockResolvedValue(subjects);
   container = document.createElement("div");
   document.body.append(container);
@@ -279,7 +281,7 @@ describe("schedule settings", () => {
     await flushMutation();
     expect(copySubjects).toHaveBeenCalledTimes(2);
     expect(vi.mocked(copySubjects).mock.calls[1]).toEqual(vi.mocked(copySubjects).mock.calls[0]);
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.admin.subjects() });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: subjectQueryKeys.admin.subjects() });
     expect(container.querySelector('[role="dialog"]')).toBeNull();
     expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe("2027년 4월");
     expect(getSubjects).toHaveBeenCalled();
@@ -302,7 +304,7 @@ describe("schedule settings", () => {
       },
     ];
     await act(async () => {
-      client.setQueryData(queryKeys.admin.subjects(), initial);
+      client.setQueryData(subjectQueryKeys.admin.subjects(), initial);
     });
     const cell = [...container.querySelectorAll<HTMLButtonElement>("button")].find((element) =>
       element.textContent?.includes("김교사"),
@@ -327,7 +329,7 @@ describe("schedule settings", () => {
       },
     );
     expect(assignSubjectTeacher).not.toHaveBeenCalled();
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.admin.subjects() });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: subjectQueryKeys.admin.subjects() });
     expect(container.querySelector('[role="dialog"]')).toBeNull();
     invalidate.mockRestore();
   });
@@ -347,8 +349,8 @@ describe("schedule settings", () => {
       },
     ];
     await act(async () => {
-      client.setQueryData(queryKeys.admin.subjects(), initial);
-      client.setQueryData(queryKeys.admin.activeAssignableTeachers(), {
+      client.setQueryData(subjectQueryKeys.admin.subjects(), initial);
+      client.setQueryData(userQueryKeys.admin.activeAssignableTeachers(), {
         content: [{ id: 4, name: "이교사", role: "VOLUNTEER" }],
       });
     });
@@ -395,7 +397,7 @@ describe("schedule settings", () => {
     expect(assignSubjectTeacher).toHaveBeenCalledTimes(2);
     expect(assignSubjectTeacher).toHaveBeenNthCalledWith(1, { subjectId: 7 }, { teacherId: 4 });
     expect(assignSubjectTeacher).toHaveBeenNthCalledWith(2, { subjectId: 8 }, { teacherId: 4 });
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.admin.subjects() });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: subjectQueryKeys.admin.subjects() });
     expect(container.querySelector('[role="dialog"]')).toBeNull();
     invalidate.mockRestore();
   });
@@ -419,8 +421,8 @@ describe("schedule settings", () => {
       return saved.find((s) => s.id === subjectId)!;
     });
     await act(async () => {
-      client.setQueryData(queryKeys.admin.subjects(), initial);
-      client.setQueryData(queryKeys.admin.activeAssignableTeachers(), {
+      client.setQueryData(subjectQueryKeys.admin.subjects(), initial);
+      client.setQueryData(userQueryKeys.admin.activeAssignableTeachers(), {
         content: [{ id: 4, name: "이교사", role: "VOLUNTEER" }],
       });
     });
@@ -443,7 +445,7 @@ describe("schedule settings", () => {
       "1교시는 저장됐고 2교시에서 멈췄습니다. 교사 배정 실패",
     );
     expectDialog("중등반 월요일 시간표");
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.admin.subjects() });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: subjectQueryKeys.admin.subjects() });
     await click("저장");
     await flushMutation();
     expect(assignSubjectTeacher).toHaveBeenCalledTimes(3);
@@ -468,7 +470,7 @@ describe("schedule settings", () => {
       startAt: "2027-01-01",
       endAt: "2027-01-31",
     });
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.admin.subjects() });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: subjectQueryKeys.admin.subjects() });
     expect(getSubjects).toHaveBeenCalled();
     expect(container.querySelector('[role="dialog"]')).toBeNull();
     invalidate.mockRestore();
@@ -527,7 +529,7 @@ describe("schedule settings", () => {
     await flushMutation();
     expect(copySubjects).toHaveBeenCalledTimes(2);
     expect(vi.mocked(copySubjects).mock.calls[1]).toEqual(vi.mocked(copySubjects).mock.calls[0]);
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.admin.subjects() });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: subjectQueryKeys.admin.subjects() });
     expect(container.querySelector('[role="dialog"]')).toBeNull();
     expect(container.querySelector('[aria-live="polite"]')?.textContent).toBe("2027년 4월");
     invalidate.mockRestore();
