@@ -521,7 +521,10 @@
         "src/features/attendance/record-student-attendance/index.ts",
         "src/features/attendance/record-student-attendance/ui/MobileStudentAttendanceList.tsx",
         "src/features/attendance/record-student-attendance/model/buildAttendances.ts",
-        "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx"
+        "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
+        "src/_pages/staff/class-journal/model/useJournalSubmission.ts",
+        "src/_pages/staff/class-journal/ui/ClassJournalCreatePage.tsx",
+        "src/features/attendance/record-student-attendance/model/useSaveAttendances.ts"
       ],
       "decisions": [
         {
@@ -551,6 +554,14 @@
         {
           "task": "P4-31",
           "reason": "PC 상세에서 편집한 출석과 원래 출석을 합치고 숫자형 학생 ID가 있는 항목을 순서대로 저장한다."
+        },
+        {
+          "task": "P4-34",
+          "reason": "PC에서 입력 순서를 유지해 일지 작성 후 출석을 저장한다."
+        },
+        {
+          "task": "P4-36",
+          "reason": "출석이 없는 경우를 건너뛰고 지정한 일정 ID를 유지한다."
         }
       ],
       "legacy": [
@@ -601,7 +612,10 @@
         "src/entities/learning/daily-schedule/model/dailyStudentAttendance.ts",
         "src/entities/learning/daily-schedule/model/mapClassJournalListItem.ts",
         "src/entities/learning/daily-schedule/model/orderDailyScheduleLessons.ts",
-        "src/entities/learning/daily-schedule/model/hasWrittenClassJournal.ts"
+        "src/entities/learning/daily-schedule/model/hasWrittenClassJournal.ts",
+        "src/_pages/staff/class-journal/model/useJournalSubmission.ts",
+        "src/_pages/staff/class-journal/ui/ClassJournalCreatePage.tsx",
+        "src/features/learning/write-class-journal/model/useSaveJournal.ts"
       ],
       "decisions": [
         {
@@ -643,6 +657,14 @@
         {
           "task": "P4-32",
           "reason": "홈 퇴근과 모바일 일지 작성에서 공백을 제외한 교시별 내용으로 기존 일지 여부를 확인한다."
+        },
+        {
+          "task": "P4-34",
+          "reason": "PC에서 입력 순서를 유지해 일지 작성 후 출석을 저장한다."
+        },
+        {
+          "task": "P4-36",
+          "reason": "PC 작성과 상세 수정의 요청을 구분하고 캐시 처리는 각 Page에 둔다."
         }
       ],
       "legacy": [
