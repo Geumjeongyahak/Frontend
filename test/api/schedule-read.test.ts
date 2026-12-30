@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 import { getClassrooms } from "@/api/classroom/classroom.api";
-import { getLessons } from "@/api/lesson/lesson.api";
+import { getLessons } from "@fsd/entities/learning/lesson";
 import { setAccessToken } from "@/api/client/tokenStorage";
 import { queryKeys } from "@/lib/queryKeys";
 import {
