@@ -7345,6 +7345,33 @@
           "metadataPartial": false,
           "prTotal": 7,
           "metadataCheckedAt": "2026-12-30T14:47:07.843Z"
+        },
+        {
+          "id": "1ac5d8d652f4291c5368039a644854d51d9bcec9",
+          "commit": "1ac5d8d652f4291c5368039a644854d51d9bcec9",
+          "date": "2026-12-30T14:35:02Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1ac5d8d652f4291c5368039a644854d51d9bcec9.json",
+          "pr": 527,
+          "title": "[P9-14] 부서 관리와 권한 입력을 관리자 위젯으로 이관",
+          "originalTitle": "[P9-14] 부서 관리와 권한 입력을 관리자 위젯으로 이관",
+          "runId": "52771303457",
+          "measuredAt": "2026-12-30T14:47:14.360Z",
+          "parent": "89de1549dda1d0e9c717adc91ba1823e78e6b334",
+          "changes": {
+            "added": 2,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 5,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T14:52:17.388Z"
         }
       ],
       "status": "active",
@@ -7459,14 +7486,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "1ac5d8d652f4291c5368039a644854d51d9bcec9",
-      "pr": 527,
-      "date": "2026-12-30T14:35:02Z",
-      "status": "pending",
-      "runId": "52771303457"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "6ad7d7fa8f4ce6838e7bd1bbf7ee2651f8df0f7d",
       "pr": 526,
       "date": "2026-12-30T14:40:15Z",
@@ -7494,7 +7513,16 @@
       "commit": "d3d724f9efcb98f256954a587b8ed45451b93ce9",
       "pr": 531,
       "date": "2026-12-30T14:47:08Z",
-      "status": "missing"
+      "status": "pending",
+      "runId": "52773450979"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "20a2d5deefbeff07b42567eeb4640b7643831c1c",
+      "pr": 530,
+      "date": "2026-12-30T14:52:02Z",
+      "status": "pending",
+      "runId": "52774312547"
     }
   ],
   "repository": {
