@@ -3685,108 +3685,6 @@
         "effects": []
       }
     ],
-    "src/features/auth/auth-by-email/api/auth.api.ts.login": [
-      {
-        "file": "pwa/components/MobileLoginPage.tsx",
-        "line": 45,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 41,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 42,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 49,
-            "action": "router.replace"
-          },
-          {
-            "line": 50,
-            "action": "catch"
-          },
-          {
-            "line": 51,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 53,
-            "action": "setIsSubmitting"
-          }
-        ]
-      },
-      {
-        "file": "src/_pages/auth/login/ui/LoginPage.tsx",
-        "line": 56,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 52,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 53,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 60,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 61,
-            "action": "router.replace"
-          },
-          {
-            "line": 62,
-            "action": "catch"
-          },
-          {
-            "line": 63,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 65,
-            "action": "setIsSubmitting"
-          }
-        ]
-      },
-      {
-        "file": "src/_pages/public/home/ui/LoginCard.tsx",
-        "line": 58,
-        "context": "handleLogin",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 54,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 55,
-            "action": "setErrorMessage"
-          },
-          {
-            "line": 62,
-            "action": "setForm"
-          },
-          {
-            "line": 63,
-            "action": "catch"
-          },
-          {
-            "line": 64,
-            "action": "setErrorMessage"
-          },
-          {
-            "line": 66,
-            "action": "setIsSubmitting"
-          }
-        ]
-      }
-    ],
     "src/features/auth/auth-by-email/api/auth.api.ts.signup": [
       {
         "file": "pwa/components/MobileRegisterPage.tsx",
@@ -4710,6 +4608,108 @@
           },
           {
             "line": 80,
+            "action": "setIsSubmitting"
+          }
+        ]
+      }
+    ],
+    "src/features/auth/auth-by-email/api/auth.api.ts.login": [
+      {
+        "file": "src/_pages/auth/login/ui/LoginPage.tsx",
+        "line": 56,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 52,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 53,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 60,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 61,
+            "action": "router.replace"
+          },
+          {
+            "line": 62,
+            "action": "catch"
+          },
+          {
+            "line": 63,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 65,
+            "action": "setIsSubmitting"
+          }
+        ]
+      },
+      {
+        "file": "src/_pages/auth/login/ui/MobileLoginPage.tsx",
+        "line": 44,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 40,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 41,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 48,
+            "action": "router.replace"
+          },
+          {
+            "line": 49,
+            "action": "catch"
+          },
+          {
+            "line": 50,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 52,
+            "action": "setIsSubmitting"
+          }
+        ]
+      },
+      {
+        "file": "src/_pages/public/home/ui/LoginCard.tsx",
+        "line": 58,
+        "context": "handleLogin",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 54,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 55,
+            "action": "setErrorMessage"
+          },
+          {
+            "line": 62,
+            "action": "setForm"
+          },
+          {
+            "line": 63,
+            "action": "catch"
+          },
+          {
+            "line": 64,
+            "action": "setErrorMessage"
+          },
+          {
+            "line": 66,
             "action": "setIsSubmitting"
           }
         ]

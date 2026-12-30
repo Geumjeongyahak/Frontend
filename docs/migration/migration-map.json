@@ -149,7 +149,9 @@
         "src/widgets/navigation/site-header/index.ts",
         "src/widgets/navigation/site-header/ui/SiteHeader.tsx",
         "src/_pages/public/home/index.ts",
-        "src/_pages/public/home/ui/LoginCard.tsx"
+        "src/_pages/public/home/ui/LoginCard.tsx",
+        "src/_pages/auth/login/ui/LoginScreen.tsx",
+        "src/_pages/auth/login/ui/MobileLoginPage.tsx"
       ],
       "decisions": [
         {
@@ -195,6 +197,10 @@
         {
           "task": "P9-19",
           "reason": "홈 로그인 카드에서 독립 세션과 로그인·로그아웃 기능을 연결한다."
+        },
+        {
+          "task": "P9-30",
+          "reason": "PC·모바일 로그인과 반응형 화면을 Login Page에 두고 기존 이동 조건을 유지한다."
         }
       ],
       "legacy": [
