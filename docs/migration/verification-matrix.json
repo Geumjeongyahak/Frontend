@@ -4093,11 +4093,14 @@
       "role": "회원",
       "level": "browser",
       "initialState": "만료된 세션과 동시에 발생한 조회",
-      "input": "401 갱신 중 로그아웃 또는 갱신 실패",
+      "input": "동시 조회 401 시 한 번 갱신 후 각각 새 토큰으로 재시도, 갱신 거절 시 이전 시간표 제거와 로그인 링크 이동 확인",
       "expected": "이전 세션 데이터를 노출하지 않고 재시도 요청과 로그인 이동을 확인한다.",
-      "status": "NOT RUN",
-      "reason": "#269 모의 HTTP로 갱신과 로그아웃을 확인했다. 브라우저 검증은 미실행이다.",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 검사를 실행한다."
+      "status": "PASS",
+      "commit": "865ddd0771cdf47ab411123f293317421fa255f6",
+      "evidence": [
+        "docs/migration/tasks/P9-40.md",
+        "tools/quality/verification/session-retry.pw.ts"
+      ]
     },
     {
       "id": "NOTIFICATION-ACCOUNT-001",
