@@ -885,6 +885,33 @@
           "metadataCheckedAt": "2026-12-29T19:33:25.320Z"
         },
         {
+          "id": "e41795024d34eec8d2b69708963cd242a3745da8",
+          "commit": "e41795024d34eec8d2b69708963cd242a3745da8",
+          "date": "2026-12-29T19:25:57Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/e41795024d34eec8d2b69708963cd242a3745da8.json",
+          "pr": 275,
+          "title": "[P0-05-staff-routes] 교직원 경로 27개의 초기 화면과 주간 시간표 이동 검증",
+          "originalTitle": "[P0-05-staff-routes] 교직원 경로 27개의 초기 화면과 주간 시간표 이동 검증",
+          "runId": "52596209550",
+          "measuredAt": "2026-12-30T20:45:49.242Z",
+          "parent": "12fd55dc257a0bca3db90776d7c2bbdf3c37d58e",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T20:52:39.290Z"
+        },
+        {
           "id": "72811a51ed041119f11dbb45469b1e1a50081048",
           "commit": "72811a51ed041119f11dbb45469b1e1a50081048",
           "date": "2026-12-29T19:29:47Z",
@@ -894,7 +921,6 @@
           "originalTitle": "[P0-04-structure] 대시보드에 업무별 원본과 목표 및 실제 이관 경로 표시",
           "runId": "52596866051",
           "measuredAt": "2026-12-30T20:36:54.571Z",
-          "gapBefore": true,
           "parent": "e41795024d34eec8d2b69708963cd242a3745da8",
           "changes": {
             "added": 3,
@@ -9542,14 +9568,6 @@
   "gaps": [
     {
       "branch": "migration/fsd",
-      "commit": "e41795024d34eec8d2b69708963cd242a3745da8",
-      "pr": 275,
-      "date": "2026-12-29T19:25:57Z",
-      "status": "failed",
-      "runId": "52596209550"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "79b618fcf7f822785e7dd9961968246a2b84eca1",
       "pr": 277,
       "date": "2026-12-29T19:30:54Z",
@@ -9585,7 +9603,7 @@
       "commit": "e640a742da1161ec3b954d4fcf87b249bd0ed292",
       "pr": 599,
       "date": "2026-12-30T20:22:41Z",
-      "status": "pending",
+      "status": "failed",
       "runId": "52832791127"
     },
     {
