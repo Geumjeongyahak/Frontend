@@ -2211,6 +2211,33 @@
           "metadataPartial": false,
           "prTotal": 12,
           "metadataCheckedAt": "2026-12-30T00:31:58.687Z"
+        },
+        {
+          "id": "0943669b857e02ba13360578bf5cc4e401a75612",
+          "commit": "0943669b857e02ba13360578bf5cc4e401a75612",
+          "date": "2026-12-30T00:21:19Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/0943669b857e02ba13360578bf5cc4e401a75612.json",
+          "pr": 333,
+          "title": "[P3-13] 단일 로그아웃 요청과 토큰 정리를 sign-out Feature로 분리",
+          "originalTitle": "[P3-13] 단일 로그아웃 요청과 토큰 정리를 sign-out Feature로 분리",
+          "runId": "52644966392",
+          "measuredAt": "2026-12-30T00:28:57.536Z",
+          "parent": "ae79c077d345148afe1f107436c645b21fb668f2",
+          "changes": {
+            "added": 4,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 12,
+            "measured": 7,
+            "prTotal": 13
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 13,
+          "metadataCheckedAt": "2026-12-30T00:32:20.443Z"
         }
       ],
       "status": "active",
@@ -2301,11 +2328,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "0943669b857e02ba13360578bf5cc4e401a75612",
-      "pr": 333,
-      "date": "2026-12-30T00:21:19Z",
+      "commit": "22d4b24d55034a85ec3d2a3246e76bc82d702898",
+      "pr": 334,
+      "date": "2026-12-30T00:32:00Z",
       "status": "pending",
-      "runId": "52644966392"
+      "runId": "52646572663"
     }
   ],
   "repository": {
