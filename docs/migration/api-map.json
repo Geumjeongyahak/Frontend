@@ -5253,7 +5253,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.getClassInfos": [
       {
         "file": "src/_pages/public/school-classes/ui/SchoolClassesPage.tsx",
-        "line": 108,
+        "line": 75,
         "context": "SchoolClassesPage",
         "conditions": [],
         "kind": "reference",
@@ -5264,7 +5264,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.createClassInfo": [
       {
         "file": "src/_pages/public/school-classes/ui/SchoolClassesPage.tsx",
-        "line": 133,
+        "line": 100,
         "context": "SchoolClassesPage",
         "conditions": [],
         "kind": "reference",
@@ -5275,7 +5275,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.updateClassInfo": [
       {
         "file": "src/_pages/public/school-classes/ui/SchoolClassesPage.tsx",
-        "line": 139,
+        "line": 106,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5284,7 +5284,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.deleteClassInfo": [
       {
         "file": "src/_pages/public/school-classes/ui/SchoolClassesPage.tsx",
-        "line": 144,
+        "line": 111,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5293,7 +5293,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.getDepartmentInfos": [
       {
         "file": "src/_pages/public/school-departments/ui/SchoolDepartmentsPage.tsx",
-        "line": 81,
+        "line": 70,
         "context": "SchoolDepartmentsPage",
         "conditions": [],
         "kind": "reference",
@@ -5304,7 +5304,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.createDepartmentInfo": [
       {
         "file": "src/_pages/public/school-departments/ui/SchoolDepartmentsPage.tsx",
-        "line": 110,
+        "line": 99,
         "context": "SchoolDepartmentsPage",
         "conditions": [],
         "kind": "reference",
@@ -5315,7 +5315,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.updateDepartmentInfo": [
       {
         "file": "src/_pages/public/school-departments/ui/SchoolDepartmentsPage.tsx",
-        "line": 116,
+        "line": 105,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5324,7 +5324,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.deleteDepartmentInfo": [
       {
         "file": "src/_pages/public/school-departments/ui/SchoolDepartmentsPage.tsx",
-        "line": 121,
+        "line": 110,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5333,7 +5333,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.getHistories": [
       {
         "file": "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
-        "line": 151,
+        "line": 92,
         "context": "SchoolHistoryPage",
         "conditions": [],
         "kind": "reference",
@@ -5344,7 +5344,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.createHistory": [
       {
         "file": "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
-        "line": 172,
+        "line": 113,
         "context": "SchoolHistoryPage",
         "conditions": [],
         "kind": "reference",
@@ -5355,7 +5355,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.updateHistory": [
       {
         "file": "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
-        "line": 178,
+        "line": 119,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5364,7 +5364,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.deleteHistory": [
       {
         "file": "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
-        "line": 183,
+        "line": 124,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5373,7 +5373,7 @@
     "src/entities/content/site-content/api/siteContent.api.ts.uploadSiteContentImage": [
       {
         "file": "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
-        "line": 225,
+        "line": 166,
         "context": "callback",
         "conditions": [],
         "effects": []
