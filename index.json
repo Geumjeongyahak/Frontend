@@ -4641,6 +4641,33 @@
           "metadataPartial": false,
           "prTotal": 10,
           "metadataCheckedAt": "2026-12-30T08:14:17.149Z"
+        },
+        {
+          "id": "dca2adf010e7a44f08ecbd6de18e3ce0aecd4584",
+          "commit": "dca2adf010e7a44f08ecbd6de18e3ce0aecd4584",
+          "date": "2026-12-30T08:01:45Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/dca2adf010e7a44f08ecbd6de18e3ce0aecd4584.json",
+          "pr": 423,
+          "title": "[P6-10] 구매 신청과 재무 문서 요청을 구매 신청 Entity로 이관",
+          "originalTitle": "[P6-10] 구매 신청과 재무 문서 요청을 구매 신청 Entity로 이관",
+          "runId": "52707957897",
+          "measuredAt": "2026-12-30T08:11:58.077Z",
+          "parent": "e6842bb2dfede9f20884f656ba56c7f7023307af",
+          "changes": {
+            "added": 4,
+            "modified": 4,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 5,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T08:16:06.059Z"
         }
       ],
       "status": "active",
@@ -4731,19 +4758,19 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "dca2adf010e7a44f08ecbd6de18e3ce0aecd4584",
-      "pr": 423,
-      "date": "2026-12-30T08:01:45Z",
-      "status": "pending",
-      "runId": "52707957897"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "4cc4ad2fa6ffaf33609563db89a168eb576fcc86",
       "pr": 424,
       "date": "2026-12-30T08:07:31Z",
       "status": "pending",
       "runId": "52708821192"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "521e8f1b934bac88d3bd791f7e4ce7298dca66ef",
+      "pr": 425,
+      "date": "2026-12-30T08:14:31Z",
+      "status": "pending",
+      "runId": "52709857143"
     }
   ],
   "repository": {
