@@ -17,6 +17,300 @@
       "to": "src/widgets/learning/teacher-attendance-panel/lib/attendanceLocation.test.ts",
       "reason": "#379에서 위치 판정과 해당 테스트를 출퇴근 패널로 이동했다.",
       "evidence": "docs/migration/tasks/P4-29.md"
+    },
+    {
+      "from": "api/auth/auth.api.test.ts",
+      "to": "test/api/auth/auth.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/auth/googleOAuthState.test.ts",
+      "to": "test/api/auth/googleOAuthState.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/channel/channel.api.test.ts",
+      "to": "test/api/channel/channel.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/classroom/classroom.api.test.ts",
+      "to": "test/api/classroom/classroom.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/client/authClient.test.ts",
+      "to": "test/api/client/authClient.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/client/publicClient.test.ts",
+      "to": "test/api/client/publicClient.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/client/tokenStorage.test.ts",
+      "to": "test/api/client/tokenStorage.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/comment/comment.api.test.ts",
+      "to": "test/api/comment/comment.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/dailySchedule/dailySchedule.api.test.ts",
+      "to": "test/api/dailySchedule/dailySchedule.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/department/department.api.test.ts",
+      "to": "test/api/department/department.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/event/event.api.test.ts",
+      "to": "test/api/event/event.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/file/file.api.test.ts",
+      "to": "test/api/file/file.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/lesson/lesson.api.test.ts",
+      "to": "test/api/lesson/lesson.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/lessonExchange/lessonExchange.api.test.ts",
+      "to": "test/api/lessonExchange/lessonExchange.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/meetingRecord/meetingRecord.api.test.ts",
+      "to": "test/api/meetingRecord/meetingRecord.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/post/post.api.test.ts",
+      "to": "test/api/post/post.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/push/push.api.test.ts",
+      "to": "test/api/push/push.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/request/request.api.test.ts",
+      "to": "test/api/request/request.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/siteContent/siteContent.api.test.ts",
+      "to": "test/api/siteContent/siteContent.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/student/student.api.test.ts",
+      "to": "test/api/student/student.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/subject/subject.api.test.ts",
+      "to": "test/api/subject/subject.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/teacherApplication/teacherApplication.api.test.ts",
+      "to": "test/api/teacherApplication/teacherApplication.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/user/user.api.test.ts",
+      "to": "test/api/user/user.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "api/vendor/vendor.api.test.ts",
+      "to": "test/api/vendor/vendor.api.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/admin/classes/classroomMembership.test.tsx",
+      "to": "test/components/admin/classes/classroomMembership.test.tsx",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/admin/lesson-management/AdminLessonScheduleTables.test.tsx",
+      "to": "test/components/admin/lesson-management/AdminLessonScheduleTables.test.tsx",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/admin/lesson-management/lessonCreateError.test.ts",
+      "to": "test/components/admin/lesson-management/lessonCreateError.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/admin/lesson-management/lessonScheduleCellSave.test.ts",
+      "to": "test/components/admin/lesson-management/lessonScheduleCellSave.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/admin/lesson-management/lessonScheduleCopy.test.ts",
+      "to": "test/components/admin/lesson-management/lessonScheduleCopy.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/admin/permissions/permissionDescription.test.ts",
+      "to": "test/components/admin/permissions/permissionDescription.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/apply/teacherApplicationUtils.test.ts",
+      "to": "test/components/apply/teacherApplicationUtils.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/auth/EmailVerificationForm.test.ts",
+      "to": "test/components/auth/EmailVerificationForm.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/auth/authErrorMessages.test.ts",
+      "to": "test/components/auth/authErrorMessages.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/auth/emailVerificationSession.test.ts",
+      "to": "test/components/auth/emailVerificationSession.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/staff/board/BoardCreatePageClient.attachments.test.tsx",
+      "to": "test/components/staff/board/BoardCreatePageClient.attachments.test.tsx",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/staff/class-management/weekly-schedule/weeklyScheduleState.test.ts",
+      "to": "test/components/staff/class-management/weekly-schedule/weeklyScheduleState.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/staff/finance-management/proposalReceiptFiles.test.ts",
+      "to": "test/components/staff/finance-management/proposalReceiptFiles.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "components/staff/finance-management/replaceProposalReceipts.test.ts",
+      "to": "test/components/staff/finance-management/replaceProposalReceipts.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "lib/extractApiErrorMessage.test.ts",
+      "to": "test/lib/extractApiErrorMessage.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "lib/navigation/backNavigation.test.ts",
+      "to": "test/lib/navigation/backNavigation.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "lib/navigation/loginRedirect.test.ts",
+      "to": "test/lib/navigation/loginRedirect.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "lib/post/attachmentChanges.test.ts",
+      "to": "test/lib/post/attachmentChanges.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "pwa/lib/pushNotifications.test.ts",
+      "to": "test/pwa/lib/pushNotifications.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "pwa/pages/mobile-home/utils.test.ts",
+      "to": "test/pwa/pages/mobile-home/utils.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "pwa/requests/requestFormUtils.test.ts",
+      "to": "test/pwa/requests/requestFormUtils.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "utils/birthDate.test.ts",
+      "to": "test/utils/birthDate.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "utils/kstShortDate.test.ts",
+      "to": "test/utils/kstShortDate.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "utils/mapLessonsToWeeklySchedule.test.ts",
+      "to": "test/utils/mapLessonsToWeeklySchedule.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
+    },
+    {
+      "from": "utils/phoneNumber.test.ts",
+      "to": "test/utils/phoneNumber.test.ts",
+      "reason": "기존 구현 경로 제거 전에 회귀 검사를 test 아래 같은 업무 경로로 이동했다.",
+      "evidence": "docs/migration/tasks/P10-09.md"
     }
   ]
 }
