@@ -6859,6 +6859,34 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T13:35:26.355Z"
+        },
+        {
+          "id": "1a010e5b702e382a7a2e0e9ab0f5b593c6e4950c",
+          "commit": "1a010e5b702e382a7a2e0e9ab0f5b593c6e4950c",
+          "date": "2026-12-30T13:21:10Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1a010e5b702e382a7a2e0e9ab0f5b593c6e4950c.json",
+          "pr": 503,
+          "title": "[P7-25] 교원의 교칙 수정 거부와 원문 보존 검증",
+          "originalTitle": "[P7-25] 교원의 교칙 수정 거부와 원문 보존 검증",
+          "runId": "52758661869",
+          "measuredAt": "2026-12-30T13:32:43.369Z",
+          "gapBefore": true,
+          "parent": "d7fbc87834c43e4b278b4cceef6e9dd21e3ab7f0",
+          "changes": {
+            "added": 1,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T13:37:26.844Z"
         }
       ],
       "status": "active",
@@ -6978,14 +7006,6 @@
       "date": "2026-12-30T13:21:06Z",
       "status": "pending",
       "runId": "52758652527"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "1a010e5b702e382a7a2e0e9ab0f5b593c6e4950c",
-      "pr": 503,
-      "date": "2026-12-30T13:21:10Z",
-      "status": "pending",
-      "runId": "52758661869"
     },
     {
       "branch": "migration/fsd",
