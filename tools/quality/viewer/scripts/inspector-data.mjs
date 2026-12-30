@@ -189,6 +189,38 @@ function functionEvidence(root, revision, tracked) {
   };
 }
 
+function inIntegrationHistory(root, revision, buildRevision) {
+  const firstParentIncludes = (tip) =>
+    git(root, ["rev-list", "--first-parent", tip]).split(/\r?\n/).includes(revision);
+  const integration = "refs/remotes/origin/migration/fsd";
+  const refs = git(root, ["for-each-ref", "--format=%(refname)", integration]).split(/\r?\n/);
+  if (refs.includes(integration) && firstParentIncludes(integration)) return true;
+
+  // After branch deletion, recover the integration tip from a verified dev merge.
+  const merges = git(root, [
+    "log",
+    "--first-parent",
+    "--merges",
+    "--max-parents=2",
+    "--format=%H %P %s",
+    "refs/remotes/origin/dev",
+  ]);
+  for (const line of merges.split(/\r?\n/)) {
+    const [merge, , tip, ...subject] = line.split(" ");
+    if (
+      !/^Merge pull request #[1-9]\d* from Geumjeongyahak\/migration\/fsd$/.test(subject.join(" "))
+    )
+      continue;
+    try {
+      git(root, ["merge-base", "--is-ancestor", merge, buildRevision]);
+    } catch {
+      continue;
+    }
+    if (firstParentIncludes(tip)) return true;
+  }
+  return false;
+}
+
 export function readInspector(root, buildRevision, supplied) {
   try {
     const dir = resolve(root, ".quality-results/inspector");
@@ -223,12 +255,7 @@ export function readInspector(root, buildRevision, supplied) {
       });
       // PR checkouts can contain their own merge commits. Require the measured
       // merge on the integration branch's first-parent history as well.
-      const officialParents = new Set(
-        git(root, ["rev-list", "--first-parent", "refs/remotes/origin/migration/fsd"])
-          .trim()
-          .split(/\r?\n/),
-      );
-      if (!officialParents.has(revision)) return unavailable();
+      if (!inIntegrationHistory(root, revision, buildRevision)) return unavailable();
       const [parents, subject] = git(root, ["show", "-s", "--format=%P%n%s", revision])
         .trim()
         .split(/\r?\n/);
