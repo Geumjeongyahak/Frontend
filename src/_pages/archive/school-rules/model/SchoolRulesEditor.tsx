@@ -1,12 +1,25 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useMemo,
+  useState,
+  type ComponentType,
+  type ReactNode,
+} from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import { getChannels } from "@/api/channel/channel.api";
-import { createPost, deletePost, getChannelPosts, getPost, updatePost } from "@/api/post/post.api";
-import ToastEditorField from "@/components/admin/posts/ToastEditorField";
-import ToastViewerField from "@/components/admin/posts/ToastViewerField";
+import type { AuthSessionStatus, UserResponseDto } from "@fsd/entities/organization/user";
+import { getChannels } from "@fsd/entities/content/channel";
+import {
+  createPost,
+  deletePost,
+  getChannelPosts,
+  getPost,
+  updatePost,
+  postQueryKeys,
+} from "@fsd/entities/content/post";
 import {
   CompleteEditButton,
   EditButton,
@@ -14,9 +27,7 @@ import {
   RulesPanel,
   RulesViewerBox,
   StateMessage,
-} from "@/components/staff/archive/school-rules/SchoolRulesPage.styles";
-import { useAuthSession } from "@/hooks/useAuthSession";
-import { queryKeys } from "@/lib/queryKeys";
+} from "../ui/SchoolRulesPage.styles";
 
 const SCHOOL_RULES_CHANNEL_NAME = "교칙";
 const SCHOOL_RULES_CHANNEL_TYPE = "GUIDE";
@@ -58,13 +69,19 @@ function findSchoolRulesChannel(channels: Awaited<ReturnType<typeof getChannels>
   );
 }
 
-type SchoolRulesEditorProviderProps = {
-  children: ReactNode;
+export type SchoolRulesSession = {
+  status: AuthSessionStatus;
+  user: Pick<UserResponseDto, "role"> | null;
 };
 
-export function SchoolRulesEditorProvider({ children }: SchoolRulesEditorProviderProps) {
+type SchoolRulesEditorProviderProps = {
+  children: ReactNode;
+  session: SchoolRulesSession;
+};
+
+export function SchoolRulesEditorProvider({ children, session }: SchoolRulesEditorProviderProps) {
   const queryClient = useQueryClient();
-  const { status, user } = useAuthSession();
+  const { status, user } = session;
   const [isEditing, setIsEditing] = useState(false);
   const [draftContentHtml, setDraftContentHtml] = useState<string | undefined>(undefined);
 
@@ -83,16 +100,13 @@ export function SchoolRulesEditorProvider({ children }: SchoolRulesEditorProvide
   const channelId = channel?.id;
 
   const postsQuery = useQuery({
-    queryKey: queryKeys.posts.boardList({
+    queryKey: postQueryKeys.boardList({
       page: 0,
       channelType: SCHOOL_RULES_CHANNEL_TYPE,
       boardScope: String(channelId ?? ""),
     }),
     queryFn: () =>
-      getChannelPosts(
-        { channelId: channelId ?? 0 },
-        { status: "PUBLISHED", page: 0, size: 1 },
-      ),
+      getChannelPosts({ channelId: channelId ?? 0 }, { status: "PUBLISHED", page: 0, size: 1 }),
     enabled: typeof channelId === "number",
     retry: false,
   });
@@ -101,7 +115,7 @@ export function SchoolRulesEditorProvider({ children }: SchoolRulesEditorProvide
   const postId = post?.id;
 
   const postDetailQuery = useQuery({
-    queryKey: queryKeys.posts.boardDetail(channelId ?? 0, postId ?? 0),
+    queryKey: postQueryKeys.boardDetail(channelId ?? 0, postId ?? 0),
     queryFn: () => getPost({ channelId: channelId ?? 0, postId: postId ?? 0 }),
     enabled: typeof channelId === "number" && typeof postId === "number",
     retry: false,
@@ -150,7 +164,7 @@ export function SchoolRulesEditorProvider({ children }: SchoolRulesEditorProvide
         }),
         typeof savedPost.channelId === "number" && typeof savedPost.id === "number"
           ? queryClient.invalidateQueries({
-              queryKey: queryKeys.posts.boardDetail(savedPost.channelId, savedPost.id),
+              queryKey: postQueryKeys.boardDetail(savedPost.channelId, savedPost.id),
             })
           : Promise.resolve(),
       ]);
@@ -239,15 +253,8 @@ export function SchoolRulesEditorProvider({ children }: SchoolRulesEditorProvide
 }
 
 export function SchoolRulesEditAction() {
-  const {
-    canEdit,
-    contentHtml,
-    isEditing,
-    isLoading,
-    isSaving,
-    saveEditing,
-    startEditing,
-  } = useSchoolRulesEditor();
+  const { canEdit, contentHtml, isEditing, isLoading, isSaving, saveEditing, startEditing } =
+    useSchoolRulesEditor();
 
   if (!canEdit) return null;
 
@@ -266,7 +273,13 @@ export function SchoolRulesEditAction() {
   );
 }
 
-export function SchoolRulesContentPanel() {
+export function SchoolRulesContentPanel({
+  EditorField,
+  ViewerField,
+}: {
+  EditorField: ComponentType<{ initialValue: string; onChange: (value: string) => void }>;
+  ViewerField: ComponentType<{ value: string }>;
+}) {
   const {
     cancelEditing,
     contentHtml,
@@ -283,7 +296,7 @@ export function SchoolRulesContentPanel() {
       {stateMessage ? <StateMessage>{stateMessage}</StateMessage> : null}
       {isEditing ? (
         <RulesEditorBox>
-          <ToastEditorField initialValue={contentHtml} onChange={updateDraftContent} />
+          <EditorField initialValue={contentHtml} onChange={updateDraftContent} />
           <div>
             {hasPost ? (
               <CompleteEditButton
@@ -302,7 +315,7 @@ export function SchoolRulesContentPanel() {
         </RulesEditorBox>
       ) : contentHtml ? (
         <RulesViewerBox>
-          <ToastViewerField value={contentHtml} />
+          <ViewerField value={contentHtml} />
         </RulesViewerBox>
       ) : null}
     </RulesPanel>

@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { colors, layout, radii, spacing, typography } from "@/styles/tokens";
+import { colors, layout, radii, spacing, typography } from "@fsd/shared/config";
 
 export const PageSection = styled.section`
   min-height: calc(100vh - ${layout.headerHeight});
@@ -83,8 +83,7 @@ export const CompleteEditButton = styled.button<{ $variant?: "danger" | "default
       $variant === "muted" ? colors.border : $variant === "danger" ? colors.notice : colors.point};
   border-radius: ${radii.radius15};
   padding: 0.8125rem ${spacing.space20};
-  background-color: ${({ $variant }) =>
-    $variant === "muted" ? colors.background : colors.white};
+  background-color: ${({ $variant }) => ($variant === "muted" ? colors.background : colors.white)};
   color: ${({ $variant }) =>
     $variant === "muted" ? colors.text : $variant === "danger" ? colors.notice : colors.point};
   font-size: ${typography.fontSize14};

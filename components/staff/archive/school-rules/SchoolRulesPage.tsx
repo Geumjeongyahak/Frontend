@@ -1,24 +1,20 @@
-import {
-  SchoolRulesEditAction,
-  SchoolRulesEditorProvider,
-  SchoolRulesContentPanel,
-} from "@/components/staff/archive/school-rules/SchoolRulesEditor";
-import {
-  HeaderRow,
-  PageSection,
-  Title,
-} from "@/components/staff/archive/school-rules/SchoolRulesPage.styles";
+"use client";
 
-export default function SchoolRulesPage() {
+import { SchoolRulesPage } from "@fsd/_pages/archive/school-rules";
+import { configureAuth } from "@fsd/_app/bootstrap";
+import { useAuthSession } from "@/hooks/useAuthSession";
+import ToastEditorField from "@/components/admin/posts/ToastEditorField";
+import ToastViewerField from "@/components/admin/posts/ToastViewerField";
+
+configureAuth();
+
+export default function SchoolRulesPageAdapter() {
+  const session = useAuthSession();
   return (
-    <PageSection>
-      <SchoolRulesEditorProvider>
-        <HeaderRow>
-          <Title>교칙</Title>
-          <SchoolRulesEditAction />
-        </HeaderRow>
-        <SchoolRulesContentPanel />
-      </SchoolRulesEditorProvider>
-    </PageSection>
+    <SchoolRulesPage
+      session={session}
+      EditorField={ToastEditorField}
+      ViewerField={ToastViewerField}
+    />
   );
 }

@@ -15,8 +15,12 @@ const api = vi.hoisted(() => ({
   error: vi.fn(),
 }));
 vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: () => api.session }));
-vi.mock("@/api/channel/channel.api", () => ({ getChannels: api.channels }));
-vi.mock("@/api/post/post.api", () => ({
+vi.mock("@fsd/entities/content/channel", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/content/channel")>()),
+  getChannels: api.channels,
+}));
+vi.mock("@fsd/entities/content/post", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/content/post")>()),
   getChannelPosts: api.posts,
   getPost: api.detail,
   createPost: api.create,
@@ -79,6 +83,21 @@ it("관리자는 교칙을 조회하고 비관리자는 편집할 수 없다", a
     { status: "PUBLISHED", page: 0, size: 1 },
   );
   expect(api.detail).toHaveBeenCalledWith({ channelId: 3, postId: 8 });
+  expect(client.getQueryData(["staff", "archive", "school-rules", "channels"])).toBeDefined();
+  expect(
+    client.getQueryData(["posts", "board", "detail", { channelId: 3, postId: 8 }]),
+  ).toBeDefined();
+});
+
+it("편집 취소는 저장하지 않고 기존 본문으로 돌아간다", async () => {
+  openPage();
+  await screen.findByText("<p>기존</p>");
+  fireEvent.click(screen.getByRole("button", { name: "편집" }));
+  fireEvent.change(screen.getByLabelText("교칙 편집"), { target: { value: "임시 본문" } });
+  fireEvent.click(screen.getByRole("button", { name: "취소" }));
+  expect(screen.getByText("<p>기존</p>")).toBeTruthy();
+  expect(api.update).not.toHaveBeenCalled();
+  expect(api.create).not.toHaveBeenCalled();
 });
 
 it("저장 실패 시 편집을 유지하고 재시도 성공 시 캐시를 갱신한다", async () => {
