@@ -96,6 +96,10 @@ export interface InspectorData {
         slice: string;
         segment: string;
         dependencies: { path: string; typeOnly: boolean }[];
+        functions?: {
+          name: string;
+          declaration: { path: string; startLine: number; endLine: number } | null;
+        }[];
       } | null;
       links: {
         workId: string;

@@ -37,7 +37,38 @@ test("verifies image, revision, source and linked records against a tracked fixt
     git("init");
     git("config", "user.name", "Fixture");
     git("config", "user.email", "fixture@example.test");
-    put("components/Example.tsx", "export function Example() {\n  return null;\n}\n");
+    put(
+      "components/Example.tsx",
+      'import { getSubjectsForCell as pick, getPeriodSubject } from "@fsd/entities/learning/subject";\nexport function Example() {\n  return helper();\n}\nfunction helper() { return pick(); }\nfunction unused() { return getPeriodSubject(); }\n',
+    );
+    put(
+      "src/entities/learning/subject/index.ts",
+      'export { getSubjectsForCell, getPeriodSubject } from "./model/selectSubjects";\n',
+    );
+    put(
+      "src/entities/learning/subject/model/selectSubjects.ts",
+      "export function getSubjectsForCell() { return []; }\nexport function getPeriodSubject() { return null; }\n",
+    );
+    put(
+      "components/Shadow.tsx",
+      'import { getSubjectsForCell } from "@fsd/entities/learning/subject";\nexport function Shadow(getSubjectsForCell) { return getSubjectsForCell(); }\n',
+    );
+    put(
+      "components/TypeOnly.tsx",
+      'import type { getSubjectsForCell } from "@fsd/entities/learning/subject";\nexport function TypeOnly() { return getSubjectsForCell(); }\n',
+    );
+    put(
+      "src/entities/learning/subject/ambiguous.ts",
+      'export { getSubjectsForCell } from "./model/selectSubjects";\nexport { getSubjectsForCell } from "./model/other";\n',
+    );
+    put(
+      "src/entities/learning/subject/model/other.ts",
+      "export function getSubjectsForCell() { return []; }\n",
+    );
+    put(
+      "components/Ambiguous.tsx",
+      'import { getSubjectsForCell } from "@fsd/entities/learning/subject/ambiguous";\nexport function Example() { return getSubjectsForCell(); }\n',
+    );
     put(
       "docs/migration/verification-matrix.json",
       JSON.stringify({ businesses: [{ id: "B02" }], scenarios: [{ id: "B02-normal" }] }),
@@ -76,7 +107,7 @@ test("verifies image, revision, source and linked records against a tracked fixt
               box: { x: 0, y: 0, width: 1, height: 1 },
               source: {
                 path: "components/Example.tsx",
-                startLine: 1,
+                startLine: 2,
                 endLine: 3,
                 layer: "legacy",
                 slice: "example",
@@ -96,6 +127,39 @@ test("verifies image, revision, source and linked records against a tracked fixt
     const result = readInspector(root, revision, manifest);
     assert.equal(result.status, "available");
     assert.equal(result.screens[0].regions[0].source.endLine, 3);
+    const functions = result.screens[0].regions[0].source.functions;
+    assert.deepEqual(functions.find((f) => f.name === "getSubjectsForCell").declaration, {
+      path: "src/entities/learning/subject/model/selectSubjects.ts",
+      startLine: 1,
+      endLine: 1,
+    });
+    assert.equal(functions.find((f) => f.name === "getPeriodSubject").declaration, null);
+    for (const path of [
+      "components/Shadow.tsx",
+      "components/Ambiguous.tsx",
+      "components/TypeOnly.tsx",
+    ]) {
+      manifest.screens[0].regions[0].source = {
+        ...manifest.screens[0].regions[0].source,
+        path,
+        startLine: 2,
+        endLine: 2,
+      };
+      assert.equal(
+        readInspector(root, revision, manifest).screens[0].regions[0].source.functions.find(
+          (f) => f.name === "getSubjectsForCell",
+        ).declaration,
+        null,
+      );
+    }
+    manifest.screens[0].regions[0].source = {
+      path: "components/Example.tsx",
+      startLine: 2,
+      endLine: 3,
+      layer: "legacy",
+      slice: "example",
+      segment: "ui",
+    };
     assert.deepEqual(result.screens[0].regions[0].links.scenarioIds, ["B02-normal"]);
     assert.deepEqual(result.screens[0].regions[0].links.apiIds, ["subject.getSubjects"]);
     manifest.screens[0].regions[0].source.endLine = 99;

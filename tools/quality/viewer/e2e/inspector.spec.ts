@@ -30,6 +30,17 @@ test("selects a captured region and opens revision-pinned evidence", async ({ pa
                 slice: "lesson-management",
                 segment: "ui",
                 dependencies: [{ path: "api/subject.ts", typeOnly: true }],
+                functions: [
+                  {
+                    name: "getSubjectsForCell",
+                    declaration: {
+                      path: "src/entities/subject/select.ts",
+                      startLine: 4,
+                      endLine: 12,
+                    },
+                  },
+                  { name: "getPeriodSubject", declaration: null },
+                ],
               },
               links: {
                 workId: "B02",
@@ -59,6 +70,12 @@ test("selects a captured region and opens revision-pinned evidence", async ({ pa
     new RegExp("/blob/" + revision + "/components/Example.tsx#L1-L3$"),
   );
   await expect(page.getByText(/SCHEDULE-COPY-003/)).toBeVisible();
+  await page.getByText("시간표 선택 함수 호출 근거").click();
+  await expect(page.getByRole("link", { name: /getSubjectsForCell/ })).toHaveAttribute(
+    "href",
+    new RegExp("/blob/" + revision + "/src/entities/subject/select.ts#L4-L12$"),
+  );
+  await expect(page.getByText("getPeriodSubject · 미확인")).toBeVisible();
   await page.getByText("파일의 정적 import 의존 관계").click();
   await expect(page.getByRole("link", { name: "api/subject.ts" })).toBeVisible();
   await page.getByRole("button", { name: "뒤로" }).click();

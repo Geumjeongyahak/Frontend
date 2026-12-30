@@ -26,6 +26,169 @@ const git = (root, args) =>
     maxBuffer: 8 * 1024 * 1024,
   });
 
+function resolveImport(from, spec, tracked) {
+  const base = spec.startsWith("@fsd/")
+    ? "src/" + spec.slice(5)
+    : spec.startsWith("@/")
+      ? spec.slice(2)
+      : spec.startsWith(".")
+        ? posix.normalize(posix.join(posix.dirname(from), spec))
+        : null;
+  if (!base || base.startsWith("../")) return null;
+  return (
+    [base, base + ".ts", base + ".tsx", base + "/index.ts", base + "/index.tsx"].find(
+      (p) => tracked.has(p) && sourcePath(p),
+    ) ?? null
+  );
+}
+
+// Only explicit value imports and named exports are followed. Ambiguity, shadowing,
+// unsupported exports and cycles leave the declaration unverified.
+function functionEvidence(root, revision, tracked) {
+  const cache = new Map();
+  function parse(file) {
+    if (!cache.has(file)) {
+      const content = git(root, ["show", revision + ":" + file]);
+      const ast = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true);
+      if (ast.parseDiagnostics.length) throw Error();
+      cache.set(file, ast);
+    }
+    return cache.get(file);
+  }
+  function exported(file, name, seen = new Set()) {
+    const key = file + ":" + name;
+    if (seen.has(key)) throw Error();
+    const next = new Set(seen).add(key);
+    const ast = parse(file);
+    const found = [];
+    for (const statement of ast.statements) {
+      if (
+        ts.isFunctionDeclaration(statement) &&
+        statement.name?.text === name &&
+        statement.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword) &&
+        !statement.modifiers?.some((m) => m.kind === ts.SyntaxKind.DefaultKeyword)
+      ) {
+        if (!statement.body) throw Error();
+        found.push({
+          path: file,
+          startLine: ast.getLineAndCharacterOfPosition(statement.getStart(ast)).line + 1,
+          endLine: ast.getLineAndCharacterOfPosition(statement.end - 1).line + 1,
+        });
+      }
+      if (!ts.isExportDeclaration(statement) || statement.isTypeOnly) continue;
+      if (!statement.exportClause) throw Error();
+      if (!ts.isNamedExports(statement.exportClause)) continue;
+      for (const item of statement.exportClause.elements) {
+        if (item.isTypeOnly || item.name.text !== name) continue;
+        if (!statement.moduleSpecifier || !ts.isStringLiteral(statement.moduleSpecifier))
+          throw Error();
+        const target = resolveImport(file, statement.moduleSpecifier.text, tracked);
+        if (!target) throw Error();
+        found.push(...exported(target, (item.propertyName ?? item.name).text, next));
+      }
+    }
+    return found;
+  }
+  return (file, content, range) => {
+    const names = ["getSubjectsForCell", "getPeriodSubject"];
+    if (file.endsWith("/AdminLessonScheduleTables.tsx")) names.push("getCopySourceSubjectIds");
+    const ast = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true);
+    const imports = new Map();
+    const bindings = new Set();
+    const shadowedLocals = new Set();
+    const calls = new Set();
+    const declarations = ast.statements.filter(
+      (node) => ts.isFunctionDeclaration(node) && node.name && node.body,
+    );
+    const owners = declarations.filter((node) => {
+      const start = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1;
+      const end = ast.getLineAndCharacterOfPosition(node.end - 1).line + 1;
+      return start <= range.startLine && end >= range.endLine;
+    });
+    function visit(node) {
+      if (
+        (ts.isParameter(node) ||
+          ts.isVariableDeclaration(node) ||
+          ts.isBindingElement(node) ||
+          ts.isFunctionDeclaration(node) ||
+          ts.isFunctionExpression(node) ||
+          ts.isClassDeclaration(node)) &&
+        node.name &&
+        ts.isIdentifier(node.name)
+      )
+        bindings.add(node.name.text);
+      if (
+        (ts.isParameter(node) || ts.isVariableDeclaration(node) || ts.isBindingElement(node)) &&
+        ts.isIdentifier(node.name)
+      )
+        shadowedLocals.add(node.name.text);
+      ts.forEachChild(node, visit);
+    }
+    visit(ast);
+    const localFunctions = new Map();
+    for (const declaration of declarations) {
+      const name = declaration.name.text;
+      localFunctions.set(name, [...(localFunctions.get(name) ?? []), declaration]);
+    }
+    const visited = new Set();
+    function reachable(node) {
+      if (visited.has(node)) return;
+      visited.add(node);
+      function scan(child) {
+        const expression = ts.isCallExpression(child)
+          ? child.expression
+          : ts.isJsxOpeningElement(child) || ts.isJsxSelfClosingElement(child)
+            ? child.tagName
+            : null;
+        if (expression && ts.isIdentifier(expression)) {
+          const name = expression.text;
+          calls.add(name);
+          const local = localFunctions.get(name);
+          if (local?.length === 1 && !shadowedLocals.has(name)) reachable(local[0]);
+        }
+        ts.forEachChild(child, scan);
+      }
+      scan(node.body);
+    }
+    if (owners.length === 1) reachable(owners[0]);
+    for (const statement of ast.statements) {
+      if (
+        !ts.isImportDeclaration(statement) ||
+        statement.importClause?.isTypeOnly ||
+        !ts.isStringLiteral(statement.moduleSpecifier)
+      )
+        continue;
+      const named = statement.importClause?.namedBindings;
+      if (!named || !ts.isNamedImports(named)) continue;
+      const target = resolveImport(file, statement.moduleSpecifier.text, tracked);
+      if (!target) continue;
+      for (const item of named.elements) {
+        if (item.isTypeOnly) continue;
+        const name = (item.propertyName ?? item.name).text;
+        if (!names.includes(name)) continue;
+        const local = item.name.text;
+        imports.set(name, [...(imports.get(name) ?? []), { local, target }]);
+      }
+    }
+    return names.map((name) => {
+      let declaration = null;
+      try {
+        const candidates = imports.get(name) ?? [];
+        if (!ast.parseDiagnostics.length && candidates.length === 1) {
+          const { local, target } = candidates[0];
+          if (calls.has(local) && !bindings.has(local)) {
+            const matches = exported(target, name);
+            if (matches.length === 1) declaration = matches[0];
+          }
+        }
+      } catch {
+        /* Unverified call or declaration. */
+      }
+      return { name, declaration };
+    });
+  };
+}
+
 export function readInspector(root, revision, supplied) {
   try {
     const dir = resolve(root, ".quality-results/inspector");
@@ -50,26 +213,13 @@ export function readInspector(root, revision, supplied) {
     const api = readMap("api-map");
     const state = readMap("state-map");
     const tracked = new Set(git(root, ["ls-tree", "-r", "--name-only", revision]).split(/\r?\n/));
+    const traceFunctions = functionEvidence(root, revision, tracked);
     function dependencies(path, content) {
       const ast = ts.createSourceFile(path, content, ts.ScriptTarget.Latest, true);
       return ast.statements.filter(ts.isImportDeclaration).flatMap((node) => {
         if (!ts.isStringLiteral(node.moduleSpecifier)) return [];
         const spec = node.moduleSpecifier.text;
-        const base = spec.startsWith("@fsd/")
-          ? "src/" + spec.slice(5)
-          : spec.startsWith("@/")
-            ? spec.slice(2)
-            : spec.startsWith(".")
-              ? posix.normalize(posix.join(posix.dirname(path), spec))
-              : null;
-        if (!base || base.startsWith("../")) return [];
-        const target = [
-          base,
-          base + ".ts",
-          base + ".tsx",
-          base + "/index.ts",
-          base + "/index.tsx",
-        ].find((p) => tracked.has(p) && sourcePath(p));
+        const target = resolveImport(path, spec, tracked);
         return target ? [{ path: target, typeOnly: Boolean(node.importClause?.isTypeOnly) }] : [];
       });
     }
@@ -152,6 +302,7 @@ export function readInspector(root, revision, supplied) {
                 slice: s.slice,
                 segment: s.segment,
                 dependencies: dependencies(s.path, content),
+                functions: traceFunctions(s.path, content, s),
               };
           } catch {
             /* Unverified source remains unmapped. */
