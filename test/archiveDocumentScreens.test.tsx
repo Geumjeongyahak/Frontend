@@ -17,31 +17,30 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: api.replace }) 
 vi.mock("@/hooks/useAuthSession", () => ({
   useAuthSession: () => ({ status: "authenticated", user: { id: 7, name: "교원" } }),
 }));
-vi.mock("@/api/channel/channel.api", () => ({ getChannels: api.channels }));
-vi.mock("@/api/classroom/classroom.api", () => ({
+vi.mock("../src/entities/content/channel/api/channel.api", () => ({ getChannels: api.channels }));
+vi.mock("../src/entities/organization/classroom/api/classroom.api", () => ({
   getClassrooms: async () => ({ content: [{ id: 1, name: "개나리반" }] }),
 }));
-vi.mock("@/api/department/department.api", () => ({
+vi.mock("../src/entities/organization/department/api/department.api", () => ({
   getDepartments: async () => ({ departments: [{ id: 2, name: "총무부" }] }),
 }));
-vi.mock("@/api/post/post.api", () => ({
+vi.mock("../src/entities/content/post/api/post.api", () => ({
   getPosts: api.posts,
   getPost: api.post,
   deletePost: vi.fn(),
   updatePost: vi.fn(),
   pinPost: vi.fn(),
 }));
-vi.mock("@fsd/entities/content/post", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@fsd/entities/content/post")>()),
+vi.mock("../src/entities/content/post/api/comment.api", () => ({
   getComments: api.comments,
   createComment: api.comment,
   updateComment: vi.fn(),
   deleteComment: vi.fn(),
 }));
-vi.mock("@/components/admin/posts/ToastViewerField", () => ({
-  default: ({ value }: { value: string }) => <div>{value}</div>,
+vi.mock("@fsd/shared/ui/rich-text", () => ({
+  ToastViewerField: ({ value }: { value: string }) => <div>{value}</div>,
+  ToastEditorField: () => null,
 }));
-vi.mock("@/components/admin/posts/ToastEditorField", () => ({ default: () => null }));
 
 let client: QueryClient;
 beforeEach(() => {
