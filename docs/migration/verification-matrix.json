@@ -2496,11 +2496,14 @@
       "role": "교원",
       "level": "integration",
       "expected": "반·부서별 인수인계서와 댓글을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 인수인계서 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "반·부서 채널별 인수인계서, 첨부와 댓글을 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-07.md",
+        "tools/quality/verification/archive-documents.pw.ts"
+      ]
     },
     {
       "id": "D03-boundary",
@@ -2520,11 +2523,14 @@
       "role": "교원",
       "level": "integration",
       "expected": "시험 문제 자료와 첨부·댓글을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 시험 문제 자료 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "시험 문제 자료의 본문과 첨부, 제출한 댓글을 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-07.md",
+        "tools/quality/verification/archive-documents.pw.ts"
+      ]
     },
     {
       "id": "D04-boundary",
@@ -2544,11 +2550,14 @@
       "role": "교원",
       "level": "integration",
       "expected": "서류 양식과 첨부·댓글을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 서류 양식 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "서류 양식 본문과 첨부 및 댓글 저장 결과를 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-07.md",
+        "tools/quality/verification/archive-documents.pw.ts"
+      ]
     },
     {
       "id": "D05-boundary",
@@ -3134,11 +3143,14 @@
       "role": "교원",
       "level": "browser",
       "expected": "서류 양식 상세와 댓글을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 서류 양식 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "서류 양식 상세에서 첨부와 댓글을 보고 댓글 저장 후 다시 조회했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-07.md",
+        "tools/quality/verification/archive-documents.pw.ts"
+      ]
     },
     {
       "id": "R31-route",
@@ -3146,11 +3158,14 @@
       "role": "교원",
       "level": "browser",
       "expected": "서류 양식을 작성하거나 postId로 수정한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 서류 양식 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "서류 양식 작성 화면에서 제목과 본문을 제출하고 채널·게시 상태와 내용을 다시 조회했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-07.md",
+        "tools/quality/verification/archive-documents.pw.ts"
+      ]
     },
     {
       "id": "R32-route",
@@ -3158,11 +3173,14 @@
       "role": "교원",
       "level": "browser",
       "expected": "서류 양식 목록을 페이지별로 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 서류 양식 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "서류 양식 10개를 검색하고 9개와 1개로 나뉜 1·2페이지를 서버와 대조했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-07.md",
+        "tools/quality/verification/archive-documents.pw.ts"
+      ]
     },
     {
       "id": "R33-route",
@@ -3170,11 +3188,14 @@
       "role": "교원",
       "level": "browser",
       "expected": "시험 문제 자료 상세와 댓글을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 시험 문제 자료 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "시험 문제 자료 상세에서 첨부와 댓글을 보고 댓글 저장 후 다시 조회했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-07.md",
+        "tools/quality/verification/archive-documents.pw.ts"
+      ]
     },
     {
       "id": "R34-route",
@@ -3182,11 +3203,14 @@
       "role": "교원",
       "level": "browser",
       "expected": "시험 문제 자료를 작성하거나 postId로 수정한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 시험 문제 자료 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "시험 문제 자료 작성 화면에서 제목과 본문을 제출하고 채널·게시 상태와 내용을 다시 조회했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-07.md",
+        "tools/quality/verification/archive-documents.pw.ts"
+      ]
     },
     {
       "id": "R35-route",
@@ -3194,11 +3218,14 @@
       "role": "교원",
       "level": "browser",
       "expected": "시험 문제 자료 목록을 페이지별로 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 시험 문제 자료 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "시험 문제 자료 10개를 검색하고 9개와 1개로 나뉜 1·2페이지를 서버와 대조했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-07.md",
+        "tools/quality/verification/archive-documents.pw.ts"
+      ]
     },
     {
       "id": "R36-route",
@@ -3206,11 +3233,14 @@
       "role": "교원",
       "level": "browser",
       "expected": "인수인계서 상세와 댓글을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 인수인계서 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "인수인계서 상세에서 첨부와 댓글을 보고 댓글 저장 후 다시 조회했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-07.md",
+        "tools/quality/verification/archive-documents.pw.ts"
+      ]
     },
     {
       "id": "R37-route",
@@ -3218,11 +3248,14 @@
       "role": "교원",
       "level": "browser",
       "expected": "인수인계서를 작성하거나 postId로 수정한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 인수인계서 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "인수인계서 작성 화면에서 제목과 본문을 제출하고 채널·게시 상태와 내용을 다시 조회했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-07.md",
+        "tools/quality/verification/archive-documents.pw.ts"
+      ]
     },
     {
       "id": "R38-route",
@@ -3230,11 +3263,14 @@
       "role": "교원",
       "level": "browser",
       "expected": "인수인계서 목록과 반·부서 조건을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 인수인계서 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "반별·부서별 조건을 전환해 해당 채널의 인수인계서에 진입했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-07.md",
+        "tools/quality/verification/archive-documents.pw.ts"
+      ]
     },
     {
       "id": "R39-route",
