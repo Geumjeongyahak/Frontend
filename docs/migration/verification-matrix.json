@@ -2179,11 +2179,11 @@
       "role": "교원·관리자",
       "level": "integration",
       "expected": "일정이 없는 달은 빈 상태로 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 학사일정 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "빈 달 API와 30일의 0개 일정 및 선택일 상세 빈 안내 확인",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P10-12.md", "tools/quality/verification/calendar.pw.ts"]
     },
     {
       "id": "B04-normal",
@@ -2639,11 +2639,14 @@
       "role": "교원",
       "level": "integration",
       "expected": "조회 결과가 없으면 빈 상태를 표시한다",
-      "status": "NOT RUN",
+      "status": "FAIL",
       "initialState": "격리 환경의 합성 계정과 연락망 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "합성 빈 연락망 응답에서 교사와 학생 연락망의 빈 안내 문구 확인",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": [
+        "docs/migration/tasks/P10-12.md",
+        "tools/quality/verification/school-directory.pw.ts"
+      ]
     },
     {
       "id": "E01-normal",
@@ -2820,11 +2823,11 @@
       "role": "지원자·관리자",
       "level": "browser",
       "expected": "모집 안내를 열면 지원 안내가 표시된다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 모집 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "모집 화면 진입과 신청 안내 및 작성 이동",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P10-12.md", "tools/quality/verification/institution.pw.ts"]
     },
     {
       "id": "R01-route",
@@ -2832,11 +2835,11 @@
       "role": "지원자·관리자",
       "level": "browser",
       "expected": "지원 현황에서 신청 상태를 확인한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 모집 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "신청 취소·반려·승인 뒤 상태 화면 확인",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P10-12.md", "tools/quality/verification/institution.pw.ts"]
     },
     {
       "id": "R02-route",
@@ -2844,11 +2847,11 @@
       "role": "지원자·관리자",
       "level": "browser",
       "expected": "지원서를 작성하고 필수 입력을 확인한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 모집 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "필수 항목 누락 차단과 작성값 유지 및 정상 제출",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P10-12.md", "tools/quality/verification/institution.pw.ts"]
     },
     {
       "id": "R03-route",
@@ -2917,11 +2920,11 @@
       "role": "방문자·관리자",
       "level": "browser",
       "expected": "반 소개 목록을 조회한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 기관 정보 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "분반 소개 공개 조회와 관리자 저장 후 다시 조회",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P10-12.md", "tools/quality/verification/institution.pw.ts"]
     },
     {
       "id": "R09-route",
@@ -2929,11 +2932,11 @@
       "role": "방문자·관리자",
       "level": "browser",
       "expected": "부서 소개 목록을 조회한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 기관 정보 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "부서 소개 공개 조회와 관리자 저장 후 다시 조회",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P10-12.md", "tools/quality/verification/institution.pw.ts"]
     },
     {
       "id": "R10-route",
@@ -2941,11 +2944,14 @@
       "role": "방문자·작성 권한 회원",
       "level": "browser",
       "expected": "행사 상세와 첨부를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 행사 정보 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "행사 상세와 이미지 및 첨부 다운로드 표시",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": [
+        "docs/migration/tasks/P10-12.md",
+        "tools/quality/verification/school-events.pw.ts"
+      ]
     },
     {
       "id": "R11-route",
@@ -2953,11 +2959,14 @@
       "role": "방문자·작성 권한 회원",
       "level": "browser",
       "expected": "행사 작성과 기존 글 수정 조건을 구분한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 행사 정보 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "관리자 작성과 수정, 비로그인 작성 제한과 교원 수정 거부",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": [
+        "docs/migration/tasks/P10-12.md",
+        "tools/quality/verification/school-events.pw.ts"
+      ]
     },
     {
       "id": "R12-route",
@@ -2965,11 +2974,14 @@
       "role": "방문자·작성 권한 회원",
       "level": "browser",
       "expected": "행사 목록의 페이지 조건을 반영한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 행사 정보 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "합성 글 7개의 1·2페이지 목록과 서버 조회 결과 대조",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": [
+        "docs/migration/tasks/P10-12.md",
+        "tools/quality/verification/school-events.pw.ts"
+      ]
     },
     {
       "id": "R13-route",
@@ -2977,11 +2989,11 @@
       "role": "방문자·관리자",
       "level": "browser",
       "expected": "기관 연혁을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 기관 정보 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "연혁 공개 조회와 관리자 저장 후 다시 조회",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P10-12.md", "tools/quality/verification/institution.pw.ts"]
     },
     {
       "id": "R14-route",

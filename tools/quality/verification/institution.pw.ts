@@ -200,6 +200,11 @@ test("teacher application cancellation and admin review", async ({ browser }) =>
     const administrator = await session(browser, admin);
     contexts.push(applicant.context, administrator.context);
     const page = applicant.page;
+    await page.goto(site + "/apply", { waitUntil: "networkidle" });
+    await expect(page.getByRole("heading", { name: "교사 신청" })).toBeVisible();
+    await expect(page.getByText(/고등학교를 졸업하신 분이라면/)).toBeVisible();
+    await page.getByRole("link", { name: "지원서 작성하기" }).click();
+    await expect(page).toHaveURL(site + "/apply/write");
     async function submit() {
       await page.goto(site + "/apply/write", { waitUntil: "networkidle" });
       await page.getByLabel("주소", { exact: true }).fill("합성 주소");
@@ -207,6 +212,27 @@ test("teacher application cancellation and admin review", async ({ browser }) =>
       await page.getByLabel("지원 희망하는 과목과 요일").selectOption(String(subjectId));
       await page.locator("#motivation").fill("합성 동기");
       await page.locator("#desiredTeacherImage").fill("합성 교사상");
+      let submissions = 0;
+      const countSubmission = (request: import("@playwright/test").Request) => {
+        if (
+          request.method() === "POST" &&
+          new URL(request.url()).pathname === "/api/v1/teacher-applications"
+        )
+          submissions++;
+      };
+      page.on("request", countSubmission);
+      await page.getByRole("button", { name: "제출", exact: true }).click();
+      expect(
+        await page
+          .locator("#meaningOfSharing")
+          .evaluate((element: HTMLTextAreaElement) => element.validity.valueMissing),
+      ).toBe(true);
+      expect(submissions).toBe(0);
+      await expect(page.getByLabel("주소", { exact: true })).toHaveValue("합성 주소");
+      await expect(page.getByLabel("최종 학력 및 전공")).toHaveValue("합성 학력");
+      await expect(page.locator("#motivation")).toHaveValue("합성 동기");
+      await expect(page.locator("#desiredTeacherImage")).toHaveValue("합성 교사상");
+      page.off("request", countSubmission);
       await page.locator("#meaningOfSharing").fill("합성 나눔");
       await mutation(page, "POST", "teacher-applications", () =>
         page.getByRole("button", { name: "제출", exact: true }).click(),

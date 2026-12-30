@@ -209,3 +209,106 @@ test("school event publishing, images, attachments and public permissions", asyn
     ]);
   }
 });
+
+test("R12 event list applies the page parameter to published posts", async ({ browser }) => {
+  test.setTimeout(180000);
+  verifyStack();
+  const admin = await login("admin@example.test");
+  const suffix = randomUUID();
+  const owned: number[] = [];
+  let ownedChannel: number | undefined;
+  let channelId: number | undefined;
+  const viewer = await session(browser, admin);
+  let failed = false;
+  try {
+    const channels = await request<{ id: number; channelType: string; isDefault?: boolean }[]>(
+      "GET",
+      "channels?channelType=EVENT&isActive=true",
+      admin,
+    );
+    channelId = (
+      channels.find((item) => item.channelType === "EVENT" && item.isDefault) ??
+      channels.find((item) => item.channelType === "EVENT")
+    )?.id;
+    if (channelId === undefined) {
+      const channel = await request<{ id: number }>("POST", "channels", admin, {
+        name: "페이지검증-" + suffix,
+        channelType: "EVENT",
+        accessLevel: "READ_WRITE",
+        allowGuestRead: true,
+        isDefault: true,
+        isActive: true,
+      });
+      channelId = channel.id;
+      ownedChannel = channel.id;
+    }
+    requireIsolation(Number.isSafeInteger(channelId) && channelId > 0);
+    const listPath = "posts?channelType=EVENT&channelId=" + channelId + "&status=PUBLISHED";
+    const initial = await request<{ content: unknown[] }>(
+      "GET",
+      listPath + "&page=0&size=6",
+      admin,
+    );
+    requireIsolation(Array.isArray(initial.content) && initial.content.length === 0);
+    for (let index = 0; index < 7; index++) {
+      const title = "페이지검증-" + suffix + "-" + index;
+      const draft = await request<{ id: number }>(
+        "POST",
+        "channels/" + channelId + "/posts",
+        admin,
+        {
+          title,
+          contentHtml: "<p>합성 행사</p>",
+          status: "DRAFT",
+        },
+      );
+      requireIsolation(Number.isSafeInteger(draft.id) && draft.id > 0);
+      owned.push(draft.id);
+      await request("PUT", "channels/" + channelId + "/posts/" + draft.id + "/publish", admin, {
+        title,
+        contentHtml: "<p>합성 행사</p>",
+      });
+    }
+    const first = await request<{ content: { title: string }[] }>(
+      "GET",
+      listPath + "&page=0&size=6",
+      admin,
+    );
+    const second = await request<{ content: { title: string }[] }>(
+      "GET",
+      listPath + "&page=1&size=6",
+      admin,
+    );
+    expect(first.content).toHaveLength(6);
+    expect(second.content).toHaveLength(1);
+    await viewer.page.goto(site + "/info/events");
+    for (const item of first.content)
+      await expect(viewer.page.getByRole("link").filter({ hasText: item.title })).toBeVisible();
+    await viewer.page.getByRole("button", { name: "다음 페이지" }).click();
+    await expect(viewer.page).toHaveURL(site + "/info/events?page=2");
+    await expect(viewer.page.getByRole("button", { name: "2", exact: true })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    for (const item of second.content)
+      await expect(viewer.page.getByRole("link").filter({ hasText: item.title })).toBeVisible();
+    for (const item of first.content)
+      await expect(viewer.page.getByRole("link").filter({ hasText: item.title })).toHaveCount(0);
+  } catch (error) {
+    failed = true;
+    throw error;
+  } finally {
+    await viewer.context.close();
+    const cleanup: string[] = [];
+    for (const path of [
+      ...owned.map((id) => "channels/" + channelId + "/posts/" + id),
+      ...(ownedChannel ? ["channels/" + ownedChannel] : []),
+    ]) {
+      const result = await apiRequest("DELETE", path, undefined, admin);
+      if (result.status < 200 || result.status >= 300) cleanup.push(path + ": " + result.status);
+    }
+    if (failed && cleanup.length)
+      test.info().annotations.push({ type: "cleanup", description: cleanup.join(", ") });
+    else if (!failed) expect(cleanup, "synthetic cleanup").toEqual([]);
+  }
+});
