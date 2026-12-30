@@ -1,6 +1,7 @@
 export {
   authClient,
   clearTokens,
+  setTokens,
   baseURL,
   baseClientConfig,
   configureAuthClient,
