@@ -83,3 +83,8 @@ export async function getAttachmentDownloadUrl(pathParams: FilePathParamsDto) {
 export async function deleteAttachment(pathParams: FilePathParamsDto) {
   await authClient.delete(`/api/v1/files/attachments/${pathParams.fileId}`);
 }
+
+// 게시글 본문용 이미지를 업로드하는 요청
+export async function uploadPostImage(file: Blob, filename?: string) {
+  return uploadImage("/api/v1/files/images/posts", file, filename);
+}

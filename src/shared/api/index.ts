@@ -8,5 +8,5 @@ export {
 } from "./http";
 
 export { extractApiErrorMessage } from "./error";
-export { uploadImage } from "./file";
+export { uploadImage, uploadPostImage } from "./file";
 export type { FileUploadResponseDto } from "./file";

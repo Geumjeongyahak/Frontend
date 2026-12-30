@@ -4,6 +4,7 @@ import { uploadImage } from "@fsd/shared/api/file";
 configureAuth();
 
 export {
+  uploadPostImage,
   uploadDriveFile,
   uploadAttachment,
   getAttachmentDownloadUrl,
@@ -18,11 +19,6 @@ export {
 // 사용자 프로필 이미지를 업로드하는 요청
 export async function uploadProfileImage(file: Blob, filename?: string) {
   return uploadImage("/api/v1/files/images/profile", file, filename);
-}
-
-// 게시글 본문용 이미지를 업로드하는 요청
-export async function uploadPostImage(file: Blob, filename?: string) {
-  return uploadImage("/api/v1/files/images/posts", file, filename);
 }
 
 // 사이트 콘텐츠 이미지를 업로드하는 요청
