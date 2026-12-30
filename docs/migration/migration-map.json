@@ -724,12 +724,22 @@
       ],
       "status": "in_progress",
       "actual": [
+        "src/widgets/admin/exchange-management/index.ts",
+        "src/widgets/admin/exchange-management/model/lessonExchangeRequestConstants.ts",
+        "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts",
+        "src/widgets/admin/exchange-management/ui/AdminLessonExchangeRequestsDetailPanel.tsx",
+        "src/widgets/admin/exchange-management/ui/AdminLessonExchangeRequestsListPanel.tsx",
+        "src/widgets/admin/exchange-management/ui/AdminLessonExchangeSection.tsx",
         "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts",
         "src/entities/requests/lesson-exchange/api/lessonExchange.dto.ts",
         "src/entities/requests/lesson-exchange/api/lessonExchange.queryKeys.ts",
         "src/entities/requests/lesson-exchange/index.ts"
       ],
       "decisions": [
+        {
+          "task": "P5-13",
+          "reason": "교환 목록과 선택 상세를 함께 갱신하는 관리자 심사 UI를 독립 Widget으로 이동한다."
+        },
         {
           "task": "P5-07",
           "reason": "교환 전용 요청과 목록·상세·제안 조회 키를 같은 Entity로 이동한다."
@@ -766,12 +776,22 @@
       ],
       "status": "in_progress",
       "actual": [
+        "src/widgets/admin/absence-management/index.ts",
+        "src/widgets/admin/absence-management/model/absenceRequestConstants.ts",
+        "src/widgets/admin/absence-management/model/useAdminAbsenceRequests.ts",
+        "src/widgets/admin/absence-management/ui/AdminAbsenceRequestsDetailPanel.tsx",
+        "src/widgets/admin/absence-management/ui/AdminAbsenceRequestsListPanel.tsx",
+        "src/widgets/admin/absence-management/ui/AdminAbsenceRequestsSection.tsx",
         "src/entities/requests/absence-request/api/absenceRequest.dto.ts",
         "src/entities/requests/absence-request/api/absenceRequest.queryKeys.ts",
         "src/entities/requests/absence-request/api/request.api.ts",
         "src/entities/requests/absence-request/index.ts"
       ],
       "decisions": [
+        {
+          "task": "P5-13",
+          "reason": "결강 목록 조회와 심사 UI를 독립 Widget으로 이동한다."
+        },
         {
           "task": "P5-08",
           "reason": "결강 신청과 관리자 심사 API 및 조회 키를 결강 Entity로 옮긴다."

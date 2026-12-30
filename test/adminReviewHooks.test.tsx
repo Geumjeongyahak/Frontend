@@ -17,13 +17,15 @@ const api = vi.hoisted(() => ({
   absenceReject: vi.fn(),
 }));
 
-vi.mock("@/api/lessonExchange/lessonExchange.api", () => ({
+vi.mock("@fsd/entities/requests/lesson-exchange", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/lesson-exchange")>()),
   getLessonExchangeRequests: api.exchangeList,
   getLessonExchangeRequestDetail: api.exchangeDetail,
   approveLessonExchangeRequest: api.exchangeApprove,
   rejectLessonExchangeRequest: api.exchangeReject,
 }));
-vi.mock("@/api/request/request.api", () => ({
+vi.mock("@fsd/entities/requests/absence-request", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/absence-request")>()),
   getAbsenceRequests: api.absenceList,
   approveAbsenceRequest: api.absenceApprove,
   rejectAbsenceRequest: api.absenceReject,
