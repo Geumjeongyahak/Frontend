@@ -206,7 +206,13 @@ test("archive document categories show published attachments and comments", asyn
 
       const comment = "검증 댓글 " + randomUUID();
       await page.getByPlaceholder("내용", { exact: true }).fill(comment);
+      const commentCreated = page.waitForResponse(
+        (r) =>
+          r.request().method() === "POST" && r.url() === api + "/api/v1/" + postPath + "/comments",
+      );
       await page.getByRole("button", { name: "작성 완료" }).click();
+      expect((await commentCreated).ok()).toBe(true);
+      await expect(page.getByPlaceholder("내용", { exact: true })).toHaveValue("");
       await expect(page.getByText(comment, { exact: true })).toBeVisible();
       const comments = await read<{ content: string }[]>(postPath + "/comments", teacher);
       expect(comments.map((item) => item.content)).toContain(comment);
