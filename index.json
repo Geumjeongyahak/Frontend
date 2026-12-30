@@ -4209,6 +4209,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T06:51:52.550Z"
+        },
+        {
+          "id": "f6f4651ed4260f17c4d7abda044cc8435b1195db",
+          "commit": "f6f4651ed4260f17c4d7abda044cc8435b1195db",
+          "date": "2026-12-30T06:47:54Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/f6f4651ed4260f17c4d7abda044cc8435b1195db.json",
+          "pr": 407,
+          "title": "[P5-23] 교환·결강 상세의 PC 상태 배지 공유",
+          "originalTitle": "[P5-23] 교환·결강 상세의 PC 상태 배지 공유",
+          "runId": "52697566946",
+          "measuredAt": "2026-12-30T06:59:06.817Z",
+          "parent": "d55221017d82c4afa5b053674a22551171775aa0",
+          "changes": {
+            "added": 3,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 4,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T07:03:27.832Z"
         }
       ],
       "status": "active",
@@ -4296,14 +4323,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "f6f4651ed4260f17c4d7abda044cc8435b1195db",
-      "pr": 407,
-      "date": "2026-12-30T06:47:54Z",
-      "status": "pending",
-      "runId": "52697566946"
     },
     {
       "branch": "migration/fsd",
