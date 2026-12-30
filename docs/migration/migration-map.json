@@ -431,10 +431,7 @@
       "status": "planned",
       "actual": [],
       "decisions": [],
-      "legacy": [
-        "api/event/event.api.ts",
-        "components/staff/calendar/StaffCalendarPage.tsx"
-      ]
+      "legacy": ["api/event/event.api.ts", "components/staff/calendar/StaffCalendarPage.tsx"]
     },
     "B04": {
       "targets": [
@@ -841,10 +838,7 @@
       ]
     },
     "C04": {
-      "targets": [
-        "src/_pages/staff/purchase-request",
-        "src/entities/requests/purchase-request"
-      ],
+      "targets": ["src/_pages/staff/purchase-request", "src/entities/requests/purchase-request"],
       "status": "planned",
       "actual": [],
       "decisions": [],
@@ -897,10 +891,7 @@
       ]
     },
     "D02": {
-      "targets": [
-        "src/_pages/archive/meeting-records",
-        "src/entities/meeting-record"
-      ],
+      "targets": ["src/_pages/archive/meeting-records", "src/entities/meeting-record"],
       "status": "planned",
       "actual": [],
       "decisions": [],
@@ -1110,9 +1101,7 @@
       ]
     },
     "F01": {
-      "targets": [
-        "src/widgets/navigation/staff-sidebar"
-      ],
+      "targets": ["src/widgets/navigation/staff-sidebar"],
       "status": "in_progress",
       "actual": [
         "src/widgets/navigation/staff-sidebar/index.ts",
@@ -1131,17 +1120,11 @@
       ]
     },
     "F02": {
-      "targets": [
-        "src/widgets/navigation/site-header"
-      ],
+      "targets": ["src/widgets/navigation/site-header"],
       "status": "planned",
       "actual": [],
       "decisions": [],
-      "legacy": [
-        "app/layout.tsx",
-        "components/layout/Header.tsx",
-        "config/headerMenus.ts"
-      ]
+      "legacy": ["app/layout.tsx", "components/layout/Header.tsx", "config/headerMenus.ts"]
     }
   }
 }
