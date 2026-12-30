@@ -8,7 +8,10 @@ import type {
   DepartmentListItemDto,
   PermissionResponseDto,
 } from "@fsd/entities/organization/department";
-import type { PermissionDefinitionDto } from "@fsd/entities/organization/user";
+import {
+  getPermissionDescription,
+  type PermissionDefinitionDto,
+} from "@fsd/entities/organization/user";
 import {
   ButtonRow,
   ControlRow,
@@ -88,11 +91,6 @@ type PermissionFormState = {
 };
 
 export type AdminDepartmentsSectionProps = {
-  getPermissionDescription: (
-    code: string,
-    definitions?: PermissionDefinitionDto[],
-    permission?: PermissionResponseDto,
-  ) => string;
   departments: DepartmentListItemDto[];
   selectedDepartmentId: number | null;
   isDepartmentEditing: boolean;
@@ -122,7 +120,6 @@ export type AdminDepartmentsSectionProps = {
 };
 
 export function AdminDepartmentsSection({
-  getPermissionDescription,
   departments,
   selectedDepartmentId,
   isDepartmentEditing,

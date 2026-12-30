@@ -3100,7 +3100,7 @@
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 298,
+        "line": 227,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3239,63 +3239,10 @@
         "effects": []
       }
     ],
-    "src/entities/organization/department/api/department.api.ts.getDepartments": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 278,
-        "context": "AdminDashboardPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
-        "line": 233,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
-        "line": 116,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
-        "line": 88,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 170,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
-        "line": 274,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx",
-        "line": 147,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/entities/requests/absence-request/api/request.api.ts.getAbsenceRequests": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 283,
+        "line": 212,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3339,7 +3286,7 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeRequests": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 288,
+        "line": 217,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3383,7 +3330,7 @@
     "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getTeacherApplications": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 293,
+        "line": 222,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3391,53 +3338,6 @@
       {
         "file": "src/widgets/admin/teacher-application-management/ui/AdminTeacherApplicationsSection.tsx",
         "line": 56,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/user/api/user.api.ts.getAssignablePermissions": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 311,
-        "context": "AdminDashboardPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      }
-    ],
-    "src/entities/organization/department/api/department.api.ts.getDepartmentDetail": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 318,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/department/api/department.api.ts.createDepartment": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 486,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/department/api/department.api.ts.updateDepartment": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 496,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/department/api/department.api.ts.deleteDepartment": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 510,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4302,6 +4202,59 @@
         "line": 203,
         "context": "callback",
         "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/department/api/department.api.ts.getDepartments": [
+      {
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
+        "line": 233,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
+        "line": 116,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "line": 88,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 170,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
+        "line": 274,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestDetailPage.tsx",
+        "line": 147,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/department-management/model/useAdminDepartmentManagement.ts",
+        "line": 131,
+        "context": "useAdminDepartmentManagement",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
         "effects": []
       }
     ],
@@ -6119,6 +6072,53 @@
       {
         "file": "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
         "line": 226,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/user/api/user.api.ts.getAssignablePermissions": [
+      {
+        "file": "src/widgets/admin/department-management/model/useAdminDepartmentManagement.ts",
+        "line": 136,
+        "context": "useAdminDepartmentManagement",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      }
+    ],
+    "src/entities/organization/department/api/department.api.ts.getDepartmentDetail": [
+      {
+        "file": "src/widgets/admin/department-management/model/useAdminDepartmentManagement.ts",
+        "line": 143,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/department/api/department.api.ts.createDepartment": [
+      {
+        "file": "src/widgets/admin/department-management/model/useAdminDepartmentManagement.ts",
+        "line": 212,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/department/api/department.api.ts.updateDepartment": [
+      {
+        "file": "src/widgets/admin/department-management/model/useAdminDepartmentManagement.ts",
+        "line": 222,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/department/api/department.api.ts.deleteDepartment": [
+      {
+        "file": "src/widgets/admin/department-management/model/useAdminDepartmentManagement.ts",
+        "line": 236,
         "context": "callback",
         "conditions": [],
         "effects": []

@@ -528,7 +528,8 @@
         "src/widgets/admin/classroom-management/index.ts",
         "src/widgets/admin/classroom-management/model/formTypes.ts",
         "src/widgets/admin/classroom-management/ui/AdminClassroomsSection.tsx",
-        "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts"
+        "src/widgets/admin/classroom-management/model/useAdminClassroomManagement.ts",
+        "src/widgets/admin/department-management/model/useAdminDepartmentManagement.ts"
       ],
       "decisions": [
         {
@@ -554,6 +555,10 @@
         {
           "task": "P9-13",
           "reason": "분반·학생 조회와 등록·수정·선택 초기화를 위젯에서 처리하고 분반 목록을 대시보드에서 공유한다."
+        },
+        {
+          "task": "P9-14",
+          "reason": "부서 관리 상태와 권한 코드를 위젯에서 관리하고 교원 관리에 캐시 갱신을 연결한다."
         }
       ],
       "legacy": [
