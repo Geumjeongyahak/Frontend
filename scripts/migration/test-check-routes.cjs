@@ -73,3 +73,9 @@ test("missing administrator menus are rejected", () => {
   copy.adminMenus.pop();
   assert.match(validate(root, copy).join("\n"), /missing admin menu:/);
 });
+
+test("invented administrator menus are rejected", () => {
+  const copy = structuredClone(matrix);
+  copy.adminMenus.push({ ...copy.adminMenus[0], key: "invented" });
+  assert.match(validate(root, copy).join("\n"), /unknown admin menu: invented/);
+});

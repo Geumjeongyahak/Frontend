@@ -128,12 +128,15 @@ function validate(root, matrix) {
     for (const id of menu.businessIds)
       if (!businessIds.has(id)) errors.push("unknown menu business: " + menu.key);
   }
-  const adminSource = fs.readFileSync(
-    path.join(root, "components/admin/AdminDashboardPage.tsx"),
-    "utf8",
-  );
-  const navigation = adminSource.match(/const navigationItems:[\s\S]*?\n\];/)?.[0] ?? "";
-  const actualMenus = new Set([...navigation.matchAll(/key: "([^"]+)"/g)].map((m) => m[1]));
+  const adminMenuPath = path.join(root, "src/_pages/admin/dashboard/model/adminMenu.ts");
+  const adminSource = fs.existsSync(adminMenuPath) ? fs.readFileSync(adminMenuPath, "utf8") : "";
+  const navigation = adminSource.match(
+    /export const navigationItems\s*:[\s\S]*?=\s*\[([\s\S]*?)\n\];/,
+  )?.[1];
+  const menuKeys = [...(navigation ?? "").matchAll(/key:\s*"([^"]+)"/g)].map((m) => m[1]);
+  if (!navigation || !menuKeys.length) errors.push("missing admin menu definition");
+  const actualMenus = new Set(menuKeys);
+  if (actualMenus.size !== menuKeys.length) errors.push("duplicate admin menu definition");
   const listedMenus = new Set(matrix.adminMenus.map((m) => m.key));
   for (const key of actualMenus)
     if (!listedMenus.has(key)) errors.push("missing admin menu: " + key);
