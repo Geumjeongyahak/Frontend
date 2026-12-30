@@ -2839,11 +2839,12 @@
       "role": "방문자·회원",
       "level": "browser",
       "expected": "이메일 인증 결과를 표시하고 재발송을 안내한다",
-      "status": "NOT RUN",
-      "initialState": "격리 환경의 합성 계정과 인증 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "status": "FAIL",
+      "initialState": "루프백 공개 빌드와 브라우저에서 모의 처리한 인증 API",
+      "input": "인증 코드 성공·실패 후 본문과 재발송 거절·재시도·대기 시간 확인",
+      "commit": "17951ea1d0e4b514daeec411c027d8441145966c",
+      "evidence": ["docs/migration/tasks/P9-33.md", "tools/quality/verification/auth-flows.pw.ts"],
+      "reason": "인증 확인 후 주소와 제목이 바뀌어도 본문에는 진행 안내가 남는다. 이관 전과 후에 같은 두 결과 표시 실패를 확인했다."
     },
     {
       "id": "R04-route",
@@ -2851,11 +2852,11 @@
       "role": "방문자·회원",
       "level": "browser",
       "expected": "Google 콜백 결과에 따라 로그인 또는 가입 화면으로 이동한다",
-      "status": "NOT RUN",
-      "initialState": "격리 환경의 합성 계정과 인증 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "status": "PASS",
+      "initialState": "루프백 공개 빌드와 브라우저에서 모의 처리한 인증 API",
+      "input": "Google 콜백에서 가입 이동과 취소, 합성 토큰으로 로그인 확인",
+      "commit": "17951ea1d0e4b514daeec411c027d8441145966c",
+      "evidence": ["docs/migration/tasks/P9-33.md", "tools/quality/verification/auth-flows.pw.ts"]
     },
     {
       "id": "R05-route",
@@ -2863,11 +2864,11 @@
       "role": "방문자·회원",
       "level": "browser",
       "expected": "Google 가입 정보를 확인하고 가입을 진행한다",
-      "status": "NOT RUN",
-      "initialState": "격리 환경의 합성 계정과 인증 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "status": "PASS",
+      "initialState": "루프백 공개 빌드와 브라우저에서 모의 처리한 인증 API",
+      "input": "추가 가입 입력과 합성 토큰 응답 확인",
+      "commit": "17951ea1d0e4b514daeec411c027d8441145966c",
+      "evidence": ["docs/migration/tasks/P9-33.md", "tools/quality/verification/auth-flows.pw.ts"]
     },
     {
       "id": "R06-route",
@@ -2875,11 +2876,11 @@
       "role": "방문자·회원",
       "level": "browser",
       "expected": "이메일로 비밀번호 재설정을 요청한다",
-      "status": "NOT RUN",
-      "initialState": "격리 환경의 합성 계정과 인증 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "status": "PASS",
+      "initialState": "루프백 공개 빌드와 브라우저에서 모의 처리한 인증 API",
+      "input": "비밀번호 재설정 메일 요청 검사",
+      "commit": "17951ea1d0e4b514daeec411c027d8441145966c",
+      "evidence": ["docs/migration/tasks/P9-33.md", "tools/quality/verification/auth-flows.pw.ts"]
     },
     {
       "id": "R07-route",
@@ -2887,11 +2888,11 @@
       "role": "방문자·회원",
       "level": "browser",
       "expected": "이메일과 코드를 전달해 비밀번호를 변경한다",
-      "status": "NOT RUN",
-      "initialState": "격리 환경의 합성 계정과 인증 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "status": "PASS",
+      "initialState": "루프백 공개 빌드와 브라우저에서 모의 처리한 인증 API",
+      "input": "재설정 링크 검증과 비밀번호 확인 요청 검사",
+      "commit": "17951ea1d0e4b514daeec411c027d8441145966c",
+      "evidence": ["docs/migration/tasks/P9-33.md", "tools/quality/verification/auth-flows.pw.ts"]
     },
     {
       "id": "R08-route",
@@ -3055,11 +3056,11 @@
       "role": "방문자·회원",
       "level": "browser",
       "expected": "가입 입력을 검증하고 계정 등록을 요청한다",
-      "status": "NOT RUN",
-      "initialState": "격리 환경의 합성 계정과 인증 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "status": "PASS",
+      "initialState": "루프백 공개 빌드와 브라우저에서 모의 처리한 인증 API",
+      "input": "PC·모바일 가입 입력과 등록 요청 및 재발송 확인",
+      "commit": "17951ea1d0e4b514daeec411c027d8441145966c",
+      "evidence": ["docs/migration/tasks/P9-33.md", "tools/quality/verification/auth-flows.pw.ts"]
     },
     {
       "id": "R22-route",
