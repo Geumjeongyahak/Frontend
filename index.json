@@ -2427,6 +2427,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T00:55:27.671Z"
+        },
+        {
+          "id": "91550e36398e07a454937cf67f607cf4b5c94974",
+          "commit": "91550e36398e07a454937cf67f607cf4b5c94974",
+          "date": "2026-12-30T00:47:10Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/91550e36398e07a454937cf67f607cf4b5c94974.json",
+          "pr": 342,
+          "title": "[P3-27] 시간표 파일럿의 통합 이력과 검증 결과 갱신",
+          "originalTitle": "[P3-27] 시간표 파일럿의 통합 이력과 검증 결과 갱신",
+          "runId": "52648813579",
+          "measuredAt": "2026-12-30T00:54:34.781Z",
+          "parent": "b8b6b05e6842b71b59df56b37a2ff87cae0fbbbf",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T00:58:02.382Z"
         }
       ],
       "status": "active",
@@ -2517,14 +2544,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "91550e36398e07a454937cf67f607cf4b5c94974",
-      "pr": 342,
-      "date": "2026-12-30T00:47:10Z",
-      "status": "pending",
-      "runId": "52648813579"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "6a3268c14a85d9c589b7b941a9d2caaacf7983c4",
       "pr": 343,
       "date": "2026-12-30T00:50:02Z",
@@ -2554,6 +2573,14 @@
       "date": "2026-12-30T00:55:16Z",
       "status": "pending",
       "runId": "52650009788"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "9594f714aba85334a584cec997ca6966cd56375e",
+      "pr": 346,
+      "date": "2026-12-30T00:55:56Z",
+      "status": "pending",
+      "runId": "52650108290"
     }
   ],
   "repository": {
