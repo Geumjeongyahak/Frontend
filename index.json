@@ -2236,7 +2236,7 @@
       "commit": "9e8f672611b3e99ea0cc5ec6b50ef845dec7a070",
       "pr": 328,
       "date": "2026-12-29T23:55:36Z",
-      "status": "pending",
+      "status": "failed",
       "runId": "52641050266"
     },
     {
@@ -2254,6 +2254,14 @@
       "date": "2026-12-29T23:56:42Z",
       "status": "pending",
       "runId": "52641207120"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "3fd19c0a2d310bcead0bdf28f8183034f2823264",
+      "pr": 325,
+      "date": "2026-12-30T00:00:06Z",
+      "status": "pending",
+      "runId": "52641690218"
     }
   ],
   "repository": {
