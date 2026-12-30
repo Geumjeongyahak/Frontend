@@ -2400,6 +2400,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T00:54:38.785Z"
+        },
+        {
+          "id": "b8b6b05e6842b71b59df56b37a2ff87cae0fbbbf",
+          "commit": "b8b6b05e6842b71b59df56b37a2ff87cae0fbbbf",
+          "date": "2026-12-30T00:44:45Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/b8b6b05e6842b71b59df56b37a2ff87cae0fbbbf.json",
+          "pr": 341,
+          "title": "[P3-21] 교원 주간 시간표의 렌더링과 조회를 Pages로 이동",
+          "originalTitle": "[P3-21] 교원 주간 시간표의 렌더링과 조회를 Pages로 이동",
+          "runId": "52648450145",
+          "measuredAt": "2026-12-30T00:52:23.233Z",
+          "parent": "9d1d453d9a101f688187c35d41a26c7181a59f3b",
+          "changes": {
+            "added": 3,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 3,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T00:55:27.671Z"
         }
       ],
       "status": "active",
@@ -2490,14 +2517,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "b8b6b05e6842b71b59df56b37a2ff87cae0fbbbf",
-      "pr": 341,
-      "date": "2026-12-30T00:44:45Z",
-      "status": "pending",
-      "runId": "52648450145"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "91550e36398e07a454937cf67f607cf4b5c94974",
       "pr": 342,
       "date": "2026-12-30T00:47:10Z",
@@ -2527,6 +2546,14 @@
       "date": "2026-12-30T00:52:02Z",
       "status": "pending",
       "runId": "52649533331"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "a0f41e44c6f9ff48f98ad1c91108dab9e4a761ab",
+      "pr": 340,
+      "date": "2026-12-30T00:55:16Z",
+      "status": "pending",
+      "runId": "52650009788"
     }
   ],
   "repository": {
