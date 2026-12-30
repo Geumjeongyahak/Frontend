@@ -6455,6 +6455,33 @@
           "metadataCheckedAt": "2026-12-30T12:41:54.125Z"
         },
         {
+          "id": "70a34c4c734732312b283dbcf31208b415a641c3",
+          "commit": "70a34c4c734732312b283dbcf31208b415a641c3",
+          "date": "2026-12-30T12:26:51Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/70a34c4c734732312b283dbcf31208b415a641c3.json",
+          "pr": 492,
+          "title": "[P8-20] 분반과 학생 관리 요청 및 DTO 이관",
+          "originalTitle": "[P8-20] 분반과 학생 관리 요청 및 DTO 이관",
+          "runId": "52749752164",
+          "measuredAt": "2026-12-30T12:38:43.759Z",
+          "parent": "8cc76aea2efc8e325f16c1315b5fe3e994849e8e",
+          "changes": {
+            "added": 1,
+            "modified": 12,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 13,
+            "measured": 10,
+            "prTotal": 13
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 13,
+          "metadataCheckedAt": "2026-12-30T12:45:19.561Z"
+        },
+        {
           "id": "b420b072a47c7ad35ddec66db0be54e3d4224ab7",
           "commit": "b420b072a47c7ad35ddec66db0be54e3d4224ab7",
           "date": "2026-12-30T12:27:09Z",
@@ -6464,7 +6491,6 @@
           "originalTitle": "[P7-23] 인수인계서·시험 자료·서류 양식 화면 이관",
           "runId": "52749800096",
           "measuredAt": "2026-12-30T12:38:35.954Z",
-          "gapBefore": true,
           "parent": "70a34c4c734732312b283dbcf31208b415a641c3",
           "changes": {
             "added": 6,
@@ -6587,14 +6613,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "70a34c4c734732312b283dbcf31208b415a641c3",
-      "pr": 492,
-      "date": "2026-12-30T12:26:51Z",
-      "status": "pending",
-      "runId": "52749752164"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "7d1b3e37a8f2d642eece069a8fe74176d0c6d0bb",
       "pr": 494,
       "date": "2026-12-30T12:31:40Z",
@@ -6624,6 +6642,14 @@
       "date": "2026-12-30T12:42:26Z",
       "status": "pending",
       "runId": "52752283382"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "82263df1b1710bf03dec760126654270c49a02ff",
+      "pr": 499,
+      "date": "2026-12-30T12:45:08Z",
+      "status": "pending",
+      "runId": "52752725343"
     }
   ],
   "repository": {
