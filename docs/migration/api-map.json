@@ -3528,7 +3528,7 @@
       },
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
-        "line": 369,
+        "line": 353,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3565,7 +3565,7 @@
       },
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
-        "line": 359,
+        "line": 343,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4467,7 +4467,7 @@
     "src/entities/learning/subject/api/subject.api.ts.getSubjects": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
-        "line": 364,
+        "line": 348,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4504,16 +4504,16 @@
     "src/entities/learning/subject/api/subject.api.ts.deleteSubject": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
-        "line": 448,
+        "line": 432,
         "context": "callback",
         "conditions": [],
         "effects": [
           {
-            "line": 449,
+            "line": 433,
             "action": "catch"
           },
           {
-            "line": 450,
+            "line": 434,
             "action": "failedSubjectIds.push"
           }
         ]
@@ -4529,16 +4529,16 @@
     "src/entities/learning/subject/api/subject.api.ts.createSubject": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
-        "line": 541,
+        "line": 525,
         "context": "callback",
         "conditions": ["subjectId == null"],
         "effects": [
           {
-            "line": 558,
+            "line": 542,
             "action": "catch"
           },
           {
-            "line": 568,
+            "line": 552,
             "action": "savedPeriods.push"
           }
         ]
@@ -4547,16 +4547,16 @@
     "src/entities/learning/subject/api/subject.api.ts.updateSubject": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
-        "line": 550,
+        "line": 534,
         "context": "callback",
         "conditions": ["steps.includes(\"name\")", "subjectId == null"],
         "effects": [
           {
-            "line": 558,
+            "line": 542,
             "action": "catch"
           },
           {
-            "line": 568,
+            "line": 552,
             "action": "savedPeriods.push"
           }
         ]
@@ -4572,16 +4572,16 @@
     "src/entities/learning/subject/api/subject.api.ts.updateSubjectSchedule": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
-        "line": 552,
+        "line": 536,
         "context": "callback",
         "conditions": ["steps.includes(\"schedule\")", "subjectId == null"],
         "effects": [
           {
-            "line": 558,
+            "line": 542,
             "action": "catch"
           },
           {
-            "line": 568,
+            "line": 552,
             "action": "savedPeriods.push"
           }
         ]
@@ -4597,16 +4597,16 @@
     "src/entities/learning/subject/api/subject.api.ts.assignSubjectTeacher": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
-        "line": 555,
+        "line": 539,
         "context": "callback",
         "conditions": ["steps.includes(\"teacher\")", "subjectId == null"],
         "effects": [
           {
-            "line": 558,
+            "line": 542,
             "action": "catch"
           },
           {
-            "line": 568,
+            "line": 552,
             "action": "savedPeriods.push"
           }
         ]
@@ -4622,7 +4622,7 @@
     "src/entities/learning/subject/api/subject.api.ts.copySubjects": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
-        "line": 651,
+        "line": 635,
         "context": "callback",
         "conditions": [],
         "effects": []

@@ -8,6 +8,10 @@ import { IconCalendarMonth } from "@tabler/icons-react";
 import styled from "styled-components";
 import {
   getClassrooms,
+  getClassroomId,
+  isClassroomType,
+  sortClassrooms,
+  formatClassroomTypeLabel,
   classroomQueryKeys,
   type ClassroomListItemDto,
   type ClassroomType,
@@ -41,10 +45,6 @@ import {
   type WeeklyScheduleAttendanceStatus,
   type WeeklyScheduleLessonStatus,
   type WeeklyScheduleOverride,
-  getClassroomId,
-  isClassroomType,
-  sortClassrooms,
-  formatClassroomTypeLabel,
   getTeacherName,
   hasAssignedTeacher,
   formatSubjectName,

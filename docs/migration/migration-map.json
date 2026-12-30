@@ -320,6 +320,7 @@
         "src/entities/organization/classroom/api/classroom.api.ts",
         "src/entities/organization/classroom/api/classroom.dto.ts",
         "src/entities/organization/classroom/api/classroom.queryKeys.ts",
+        "src/entities/organization/classroom/lib/classroomScheduleDisplay.ts",
         "src/entities/learning/subject/api/subject.api.ts",
         "src/entities/learning/subject/api/query-keys.ts",
         "src/widgets/learning/weekly-schedule/index.ts",
@@ -358,6 +359,10 @@
         {
           "task": "P3-22",
           "reason": "모바일 주간 화면의 렌더링과 조회를 Pages로 이동한다. 기존 진입점은 인증 상태만 전달하고 재시도 설정을 유지한다."
+        },
+        {
+          "task": "P3-32",
+          "reason": "분반 ID, 종류 판정, 정렬과 종류 라벨을 분반 Entity에서 공유한다. 관리자와 교원·모바일 시간표는 공개 API를 사용한다."
         }
       ],
       "legacy": [

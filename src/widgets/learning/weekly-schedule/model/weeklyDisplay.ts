@@ -1,33 +1,10 @@
 import dayjs from "dayjs";
-import type { ClassroomListItemDto, ClassroomType } from "@fsd/entities/organization/classroom";
 import type { LessonSummaryResponseDto } from "@fsd/entities/learning/lesson";
 import {
   formatSubjectTeacherName,
   type SubjectDetailResponseDto,
 } from "@fsd/entities/learning/subject";
 import { getDateForColumn, type WeeklyScheduleOverride } from "./weeklyScheduleState";
-
-export function getClassroomId(classroom: ClassroomListItemDto) {
-  return typeof classroom.id === "number" ? classroom.id : null;
-}
-
-export function isClassroomType(classroom: ClassroomListItemDto, type: "WEEKDAY" | "WEEKEND") {
-  return classroom.type === type;
-}
-
-export function sortClassrooms(classrooms: ClassroomListItemDto[]) {
-  return [...classrooms].sort((a, b) => {
-    const aId = getClassroomId(a) ?? Number.MAX_SAFE_INTEGER;
-    const bId = getClassroomId(b) ?? Number.MAX_SAFE_INTEGER;
-    return aId - bId;
-  });
-}
-
-export function formatClassroomTypeLabel(type?: ClassroomType) {
-  if (type === "WEEKDAY") return "주중";
-  if (type === "WEEKEND") return "주말";
-  return "기타";
-}
 
 export function getTeacherName(
   subjects: SubjectDetailResponseDto[],
