@@ -4939,6 +4939,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T09:03:16.443Z"
+        },
+        {
+          "id": "912b0a2900df8eb008c4bf129bd830d6b45ce5b5",
+          "commit": "912b0a2900df8eb008c4bf129bd830d6b45ce5b5",
+          "date": "2026-12-30T08:50:13Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/912b0a2900df8eb008c4bf129bd830d6b45ce5b5.json",
+          "pr": 435,
+          "title": "[P6-24] 부서 API와 관리자 조회 키를 부서 Entity로 이관",
+          "originalTitle": "[P6-24] 부서 API와 관리자 조회 키를 부서 Entity로 이관",
+          "runId": "52715291421",
+          "measuredAt": "2026-12-30T09:00:36.467Z",
+          "parent": "2107e9876ba725ed511543311f14176c42654f31",
+          "changes": {
+            "added": 6,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 11,
+            "measured": 7,
+            "prTotal": 11
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 11,
+          "metadataCheckedAt": "2026-12-30T09:04:39.594Z"
         }
       ],
       "status": "active",
@@ -5034,14 +5061,6 @@
       "date": "2026-12-30T08:22:13Z",
       "status": "failed",
       "runId": "52711018215"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "912b0a2900df8eb008c4bf129bd830d6b45ce5b5",
-      "pr": 435,
-      "date": "2026-12-30T08:50:13Z",
-      "status": "pending",
-      "runId": "52715291421"
     },
     {
       "branch": "migration/fsd",
