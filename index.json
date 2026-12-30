@@ -3210,6 +3210,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T03:12:21.991Z"
+        },
+        {
+          "id": "b7cadbdb313e40334a9fcefde7fc8318afe3a411",
+          "commit": "b7cadbdb313e40334a9fcefde7fc8318afe3a411",
+          "date": "2026-12-30T03:03:32Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/b7cadbdb313e40334a9fcefde7fc8318afe3a411.json",
+          "pr": 370,
+          "title": "[P4-14] 학생 출석 상태와 기본값을 일일 일정 Entity로 이관",
+          "originalTitle": "[P4-14] 학생 출석 상태와 기본값을 일일 일정 Entity로 이관",
+          "runId": "52667801786",
+          "measuredAt": "2026-12-30T03:11:30.337Z",
+          "parent": "94645785fc477e28a34a173aaf6f13b5c2a2a2a0",
+          "changes": {
+            "added": 3,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 3,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T03:14:26.275Z"
         }
       ],
       "status": "active",
@@ -3297,14 +3324,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "b7cadbdb313e40334a9fcefde7fc8318afe3a411",
-      "pr": 370,
-      "date": "2026-12-30T03:03:32Z",
-      "status": "pending",
-      "runId": "52667801786"
     },
     {
       "branch": "migration/fsd",
