@@ -30,12 +30,10 @@ test("actual JSON cards and 31-metric matrix; definition navigation", async ({ p
   const manifest = (await indexResponse.json()) as {
     branches: { reports: { file: string }[] }[];
   };
-  await page.waitForLoadState("networkidle");
   const files = new Set(manifest.branches.flatMap((branch) => branch.reports.map((r) => r.file)));
   for (const file of files) {
-    const response = responses.get("/data/" + file);
-    expect(response, file + " 응답").toBeDefined();
-    if (!response) throw Error("보고서 응답 없음: " + file);
+    await expect.poll(() => responses.has("/data/" + file), { message: file + " 응답" }).toBe(true);
+    const response = responses.get("/data/" + file)!;
     expect(response.ok(), file + " 응답 상태").toBeTruthy();
     expect(await response.finished(), file + " 응답 완료").toBeNull();
   }
