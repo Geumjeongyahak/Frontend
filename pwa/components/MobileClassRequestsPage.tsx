@@ -19,7 +19,10 @@ import styled from "styled-components";
 import { getAccessToken, getRefreshToken } from "@/api/client/tokenStorage";
 import { getCurrentUser } from "@/api/user/user.api";
 import { getAbsenceRequestDetail } from "@/api/request/request.api";
-import { getLessonExchangeRequestDetail, getLessonExchangeRequests } from "@/api/lessonExchange/lessonExchange.api";
+import {
+  getLessonExchangeRequestDetail,
+  getLessonExchangeRequests,
+} from "@/api/lessonExchange/lessonExchange.api";
 import { getAbsenceRequests } from "@/api/request/request.api";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import { useAuthSession } from "@/hooks/useAuthSession";
@@ -227,9 +230,10 @@ export default function MobileClassRequestsPage() {
       }
 
       return previousQuery.queryKey.length === exchangeListQueryKey.length &&
-      previousQuery.queryKey.every(
-        (value, index) => index === exchangeListQueryKey.length - 2 || value === exchangeListQueryKey[index],
-      )
+        previousQuery.queryKey.every(
+          (value, index) =>
+            index === exchangeListQueryKey.length - 2 || value === exchangeListQueryKey[index],
+        )
         ? previousData
         : undefined;
     },
@@ -272,9 +276,10 @@ export default function MobileClassRequestsPage() {
       }
 
       return previousQuery.queryKey.length === absenceListQueryKey.length &&
-      previousQuery.queryKey.every(
-        (value, index) => index === absenceListQueryKey.length - 2 || value === absenceListQueryKey[index],
-      )
+        previousQuery.queryKey.every(
+          (value, index) =>
+            index === absenceListQueryKey.length - 2 || value === absenceListQueryKey[index],
+        )
         ? previousData
         : undefined;
     },
@@ -470,7 +475,6 @@ export default function MobileClassRequestsPage() {
       expiresOn: value,
     }));
   }
-
 
   function submitExchange(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -709,11 +713,7 @@ export default function MobileClassRequestsPage() {
                           ref={exchangeExpireDateInputRef}
                           type="date"
                           value={exchangeForm.expiresOn}
-                          max={
-                            exchangeForm.lessonDate
-                              ? exchangeForm.lessonDate
-                              : undefined
-                          }
+                          max={exchangeForm.lessonDate ? exchangeForm.lessonDate : undefined}
                           onChange={(event) =>
                             setExchangeForm((current) => ({
                               ...current,

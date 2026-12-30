@@ -58,7 +58,6 @@ export default function AbsenceRequestForm() {
     },
   });
 
-
   const handleDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     if (!value) return;
@@ -129,7 +128,13 @@ export default function AbsenceRequestForm() {
               )}
 
               <FieldLabel htmlFor="writer">작성자</FieldLabel>
-              <InlineInput id="writer" name="writer" placeholder="홍길동" value={writerName} readOnly />
+              <InlineInput
+                id="writer"
+                name="writer"
+                placeholder="홍길동"
+                value={writerName}
+                readOnly
+              />
 
               <FieldLabel htmlFor="lessonDate">수업 일자</FieldLabel>
               <DateRow>

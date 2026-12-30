@@ -67,7 +67,6 @@ export default function Page() {
     },
   });
 
-
   const handleDateChange = (
     event: React.ChangeEvent<HTMLInputElement>,
     setter: React.Dispatch<React.SetStateAction<string>>,
@@ -177,7 +176,13 @@ export default function Page() {
                 />
               )}
               <FieldLabel htmlFor="writer">작성자</FieldLabel>
-              <InlineInput id="writer" name="writer" placeholder="홍길동" value={writerName} readOnly />
+              <InlineInput
+                id="writer"
+                name="writer"
+                placeholder="홍길동"
+                value={writerName}
+                readOnly
+              />
               <FieldLabel htmlFor="lessonDate">수업 일자</FieldLabel>
               <DateRow>
                 <DateInput
