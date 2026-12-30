@@ -7669,6 +7669,33 @@
           "metadataPartial": false,
           "prTotal": 7,
           "metadataCheckedAt": "2026-12-30T15:28:49.756Z"
+        },
+        {
+          "id": "dc2eadef166e63dfc0d61869ad51d93ffc4dc773",
+          "commit": "dc2eadef166e63dfc0d61869ad51d93ffc4dc773",
+          "date": "2026-12-30T15:17:12Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/dc2eadef166e63dfc0d61869ad51d93ffc4dc773.json",
+          "pr": 538,
+          "title": "[P9-21] 모바일 초기화와 푸시 수신을 App으로 이관",
+          "originalTitle": "[P9-21] 모바일 초기화와 푸시 수신을 App으로 이관",
+          "runId": "52778870171",
+          "measuredAt": "2026-12-30T15:31:42.653Z",
+          "parent": "58cf08d1a6cb92f6d0639d563dbeb2cc7d1697d7",
+          "changes": {
+            "added": 3,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 4,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T15:36:54.272Z"
         }
       ],
       "status": "active",
@@ -7783,14 +7810,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "dc2eadef166e63dfc0d61869ad51d93ffc4dc773",
-      "pr": 538,
-      "date": "2026-12-30T15:17:12Z",
-      "status": "pending",
-      "runId": "52778870171"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "df8a8e15b4d6027285a9ecd7920dbd200768ae4b",
       "pr": 539,
       "date": "2026-12-30T15:19:59Z",
@@ -7820,6 +7839,22 @@
       "date": "2026-12-30T15:28:32Z",
       "status": "pending",
       "runId": "52780935349"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "ebacbc1b69954f3438c797ce8b94ed3e6d328ba4",
+      "pr": 542,
+      "date": "2026-12-30T15:28:49Z",
+      "status": "pending",
+      "runId": "52780986078"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "95c7b1793a8b57eda8cbdde7fc8106fae378c212",
+      "pr": 544,
+      "date": "2026-12-30T15:32:17Z",
+      "status": "pending",
+      "runId": "52781630559"
     }
   ],
   "repository": {
