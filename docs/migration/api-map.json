@@ -4379,20 +4379,20 @@
     "src/features/auth/auth-by-email/api/auth.api.ts.confirmEmailVerification": [
       {
         "file": "components/auth/EmailVerificationForm.tsx",
-        "line": 100,
+        "line": 103,
         "context": "callback",
         "conditions": [],
         "effects": [
-          {
-            "line": 103,
-            "action": "router.replace"
-          },
           {
             "line": 106,
             "action": "router.replace"
           },
           {
             "line": 109,
+            "action": "router.replace"
+          },
+          {
+            "line": 112,
             "action": "setIsSubmitting"
           }
         ]
@@ -4401,28 +4401,28 @@
     "src/features/auth/auth-by-email/api/auth.api.ts.resendEmailVerification": [
       {
         "file": "components/auth/EmailVerificationForm.tsx",
-        "line": 123,
+        "line": 126,
         "context": "handleResend",
         "conditions": [],
         "effects": [
           {
-            "line": 124,
-            "action": "setStatusTone"
-          },
-          {
-            "line": 125,
-            "action": "setStatusMessage"
-          },
-          {
             "line": 127,
-            "action": "catch"
+            "action": "setStatusTone"
           },
           {
             "line": 128,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 130,
+            "action": "catch"
+          },
+          {
+            "line": 131,
             "action": "setStatusTone"
           },
           {
-            "line": 129,
+            "line": 132,
             "action": "setStatusMessage"
           }
         ]
@@ -4431,10 +4431,18 @@
     "src/features/auth/auth-by-google/api/auth.api.ts.connectLocalAccount": [
       {
         "file": "components/auth/GoogleCallbackPage.tsx",
-        "line": 83,
+        "line": 77,
         "context": "handleCallback",
         "conditions": ["intent === \"connect\" && hasStoredToken()"],
         "effects": [
+          {
+            "line": 41,
+            "action": "setHasError"
+          },
+          {
+            "line": 42,
+            "action": "setStatusMessage"
+          },
           {
             "line": 48,
             "action": "setHasError"
@@ -4444,51 +4452,43 @@
             "action": "setStatusMessage"
           },
           {
-            "line": 55,
-            "action": "setHasError"
-          },
-          {
             "line": 56,
             "action": "setStatusMessage"
           },
           {
-            "line": 63,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 64,
+            "line": 57,
             "action": "setPendingConnect"
           },
           {
-            "line": 74,
+            "line": 68,
             "action": "router.replace"
           },
           {
-            "line": 84,
+            "line": 78,
             "action": "setStatusMessage"
           },
           {
-            "line": 86,
+            "line": 80,
             "action": "router.replace"
           },
           {
-            "line": 91,
+            "line": 85,
             "action": "setStatusMessage"
           },
           {
-            "line": 93,
+            "line": 87,
             "action": "router.replace"
           },
           {
-            "line": 94,
+            "line": 88,
             "action": "catch"
           },
           {
-            "line": 95,
+            "line": 89,
             "action": "setHasError"
           },
           {
-            "line": 96,
+            "line": 90,
             "action": "setStatusMessage"
           }
         ]
@@ -4497,10 +4497,18 @@
     "src/features/auth/auth-by-google/api/auth.api.ts.googleLogin": [
       {
         "file": "components/auth/GoogleCallbackPage.tsx",
-        "line": 90,
+        "line": 84,
         "context": "handleCallback",
         "conditions": [],
         "effects": [
+          {
+            "line": 41,
+            "action": "setHasError"
+          },
+          {
+            "line": 42,
+            "action": "setStatusMessage"
+          },
           {
             "line": 48,
             "action": "setHasError"
@@ -4510,51 +4518,43 @@
             "action": "setStatusMessage"
           },
           {
-            "line": 55,
-            "action": "setHasError"
-          },
-          {
             "line": 56,
             "action": "setStatusMessage"
           },
           {
-            "line": 63,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 64,
+            "line": 57,
             "action": "setPendingConnect"
           },
           {
-            "line": 74,
+            "line": 68,
             "action": "router.replace"
           },
           {
-            "line": 84,
+            "line": 78,
             "action": "setStatusMessage"
           },
           {
-            "line": 86,
+            "line": 80,
             "action": "router.replace"
           },
           {
-            "line": 91,
+            "line": 85,
             "action": "setStatusMessage"
           },
           {
-            "line": 93,
+            "line": 87,
             "action": "router.replace"
           },
           {
-            "line": 94,
+            "line": 88,
             "action": "catch"
           },
           {
-            "line": 95,
+            "line": 89,
             "action": "setHasError"
           },
           {
-            "line": 96,
+            "line": 90,
             "action": "setStatusMessage"
           }
         ]
@@ -4563,44 +4563,44 @@
     "src/features/auth/auth-by-google/api/auth.api.ts.connectGoogleToLocalAccount": [
       {
         "file": "components/auth/GoogleCallbackPage.tsx",
-        "line": 109,
+        "line": 103,
         "context": "handleConfirmConnect",
         "conditions": [],
         "effects": [
           {
-            "line": 107,
+            "line": 101,
             "action": "setIsConnecting"
           },
           {
-            "line": 111,
+            "line": 105,
             "action": "setStatusMessage"
           },
           {
-            "line": 112,
+            "line": 106,
             "action": "setPendingConnect"
           },
           {
-            "line": 113,
+            "line": 107,
             "action": "router.replace"
           },
           {
-            "line": 114,
+            "line": 108,
             "action": "catch"
           },
           {
-            "line": 115,
+            "line": 109,
             "action": "setHasError"
           },
           {
-            "line": 116,
+            "line": 110,
             "action": "setStatusMessage"
           },
           {
-            "line": 117,
+            "line": 111,
             "action": "setPendingConnect"
           },
           {
-            "line": 120,
+            "line": 114,
             "action": "setIsConnecting"
           }
         ]
@@ -4803,60 +4803,60 @@
     "src/features/auth/auth-by-email/api/auth.api.ts.confirmPasswordReset": [
       {
         "file": "components/auth/PasswordResetForm.tsx",
-        "line": 80,
+        "line": 75,
         "context": "handleSubmit",
         "conditions": [],
         "effects": [
           {
-            "line": 69,
+            "line": 64,
             "action": "setStatusTone"
+          },
+          {
+            "line": 65,
+            "action": "setStatusMessage"
           },
           {
             "line": 70,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 75,
             "action": "setIsSubmitting"
           },
           {
-            "line": 76,
+            "line": 71,
             "action": "setStatusTone"
           },
           {
-            "line": 77,
+            "line": 72,
             "action": "setStatusMessage"
           },
           {
-            "line": 85,
+            "line": 80,
             "action": "setStatusTone"
           },
           {
-            "line": 86,
+            "line": 81,
             "action": "setStatusMessage"
           },
           {
-            "line": 87,
+            "line": 82,
             "action": "setTimeout"
           },
           {
-            "line": 87,
+            "line": 82,
             "action": "router.replace"
           },
           {
-            "line": 88,
+            "line": 83,
             "action": "catch"
           },
           {
-            "line": 89,
+            "line": 84,
             "action": "setStatusTone"
           },
           {
-            "line": 90,
+            "line": 85,
             "action": "setStatusMessage"
           },
           {
-            "line": 92,
+            "line": 87,
             "action": "setIsSubmitting"
           }
         ]
@@ -4865,44 +4865,44 @@
     "src/features/auth/auth-by-email/api/auth.api.ts.requestPasswordReset": [
       {
         "file": "components/auth/PasswordResetRequestForm.tsx",
-        "line": 45,
+        "line": 39,
         "context": "handleSubmit",
         "conditions": [],
         "effects": [
           {
-            "line": 40,
+            "line": 34,
             "action": "setIsSubmitting"
           },
           {
-            "line": 41,
+            "line": 35,
             "action": "setStatusTone"
           },
           {
+            "line": 36,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 40,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 41,
+            "action": "setStatusMessage"
+          },
+          {
             "line": 42,
+            "action": "catch"
+          },
+          {
+            "line": 43,
+            "action": "setStatusTone"
+          },
+          {
+            "line": 44,
             "action": "setStatusMessage"
           },
           {
             "line": 46,
-            "action": "setStatusTone"
-          },
-          {
-            "line": 47,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 48,
-            "action": "catch"
-          },
-          {
-            "line": 49,
-            "action": "setStatusTone"
-          },
-          {
-            "line": 50,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 52,
             "action": "setIsSubmitting"
           }
         ]
