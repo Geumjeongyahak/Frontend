@@ -46,3 +46,9 @@ export type {
   StudentAttendanceSheetScheduleResponseDto,
   StudentAttendanceSheetResponseDto,
 } from "./api/dailySchedule.dto";
+
+export {
+  dailyStudentAttendanceOptions,
+  getDailyStudentAttendanceLabel,
+  getDailyStudentAttendanceStatusOrDefault,
+} from "./model/dailyStudentAttendance";
