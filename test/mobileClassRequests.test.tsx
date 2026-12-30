@@ -31,20 +31,12 @@ const session = vi.hoisted(() => ({
 }));
 vi.mock("@fsd/entities/requests/absence-request", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@fsd/entities/requests/absence-request")>()),
-  createAbsenceRequest: api.absenceCreate,
-}));
-vi.mock("@fsd/entities/requests/lesson-exchange", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@fsd/entities/requests/lesson-exchange")>()),
-  createLessonExchangeRequest: api.exchangeCreate,
-}));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: () => session }));
-vi.mock("@/api/user/user.api", () => ({ getCurrentUser: api.user }));
-vi.mock("@/api/request/request.api", () => ({
   getAbsenceRequests: api.absenceList,
   getAbsenceRequestDetail: api.absenceDetail,
   createAbsenceRequest: api.absenceCreate,
 }));
-vi.mock("@/api/lessonExchange/lessonExchange.api", () => ({
+vi.mock("@fsd/entities/requests/lesson-exchange", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/lesson-exchange")>()),
   getLessonExchangeRequests: api.exchangeList,
   getLessonExchangeRequestDetail: api.exchangeDetail,
   createLessonExchangeRequest: api.exchangeCreate,
@@ -54,10 +46,16 @@ vi.mock("@/api/lessonExchange/lessonExchange.api", () => ({
   withdrawLessonExchangeProposal: api.proposalWithdraw,
   acceptLessonExchangeProposal: api.proposalAccept,
 }));
+vi.mock("@fsd/entities/organization/user", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/user")>()),
+  getCurrentUser: api.user,
+}));
+vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: () => session }));
 vi.mock("react-toastify", () => ({ toast: { success: api.success, error: api.error } }));
 vi.mock("next/navigation", () => ({ notFound: api.notFound }));
-vi.mock("@/pwa/requests/components/MobileRequestShell", () => ({
-  default: ({
+vi.mock("@fsd/shared/ui", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/shared/ui")>()),
+  MobileRequestShell: ({
     title,
     action,
     children,
