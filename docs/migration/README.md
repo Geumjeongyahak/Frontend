@@ -76,3 +76,5 @@ PR을 생성한 뒤 정한 시간 범위 안에서 리뷰 응답을 확인한다
 [Phase 5 수업 교환·결강 이관 결과](reports/P5.md)
 
 [Phase 6 결제·재무 이관 결과](reports/P6.md)
+
+[Phase 7 게시판·자료실·교학회의 이관 결과](reports/P7.md)
