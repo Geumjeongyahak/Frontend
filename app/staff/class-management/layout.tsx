@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import StaffSidebar from "@/components/staff/common/StaffSidebar";
+import StaffSidebar from "@fsd/_app/navigation/staff-sidebar";
 import { colors, layout } from "@/styles/tokens";
 
 export default function ClassLayout({ children }: { children: React.ReactNode }) {

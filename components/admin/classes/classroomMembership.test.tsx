@@ -7,14 +7,14 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { StudentResponseDto } from "@/api/student/student.dto";
 import { setAccessToken } from "@/api/client/tokenStorage";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { useAuthSession } from "@fsd/_app/session";
 import { queryKeys } from "@/lib/queryKeys";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 import AdminDashboardPage from "../AdminDashboardPage";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: vi.fn() }));
+vi.mock("@fsd/_app/session", () => ({ useAuthSession: vi.fn() }));
 
 const studentsUrl = API_BASE_URL + "/api/v1/students";
 const classroom = { id: 1, name: "Blue Room" };

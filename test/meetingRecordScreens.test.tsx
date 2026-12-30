@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   status: "authenticated",
 }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: mocks.replace }) }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({ status: mocks.status, user: { id: 7, name: "교원" } }),
 }));
 vi.mock("@fsd/entities/meeting-record", async (importOriginal) => ({

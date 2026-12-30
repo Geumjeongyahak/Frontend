@@ -32,7 +32,7 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 vi.mock("next/navigation", () => ({ useRouter: () => mocks }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({
     status: "authenticated",
     user: mocks.user,

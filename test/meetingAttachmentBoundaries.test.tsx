@@ -14,7 +14,7 @@ const api = vi.hoisted(() => ({
   error: vi.fn(),
 }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: api.push }) }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({ status: "authenticated", user: { id: 7, name: "교원" } }),
 }));
 vi.mock("react-toastify", () => ({ toast: { success: api.success, error: api.error } }));

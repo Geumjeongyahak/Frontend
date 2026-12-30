@@ -1,5 +1,5 @@
 "use client";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { useAuthSession } from "@fsd/_app/session";
 import {
   EventFormPageClient as View,
   type EventFormPageClientProps,

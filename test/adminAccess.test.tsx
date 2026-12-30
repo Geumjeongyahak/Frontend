@@ -6,7 +6,7 @@ import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { getAccessToken, setAccessToken } from "@/api/client/tokenStorage";
 import { AdminDashboardPage } from "@fsd/_pages/admin/dashboard";
-import StaffSidebar from "@/components/staff/common/StaffSidebar";
+import StaffSidebar from "@fsd/_app/navigation/staff-sidebar";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 

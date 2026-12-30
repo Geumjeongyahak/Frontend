@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import ToastEditorField from "@/components/admin/posts/ToastEditorField";
 import ToastViewerField from "@/components/admin/posts/ToastViewerField";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { useAuthSession } from "@fsd/_app/session";
 import { MeetingRecordProvider } from "@fsd/_pages/archive/meeting-records";
 
 export default function MeetingRecordAdapter({ children }: { children: ReactNode }) {

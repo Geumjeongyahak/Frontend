@@ -10,7 +10,7 @@ import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers
 import { server } from "@/mocks/server";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({ status: "authenticated", user: { role: "ADMIN", permissions: [] } }),
 }));
 vi.mock("react-toastify", () => ({

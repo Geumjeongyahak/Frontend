@@ -2,7 +2,7 @@
 
 import { SchoolRulesPage } from "@fsd/_pages/archive/school-rules";
 import { configureAuth } from "@fsd/_app/bootstrap";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { useAuthSession } from "@fsd/_app/session";
 import ToastEditorField from "@/components/admin/posts/ToastEditorField";
 import ToastViewerField from "@/components/admin/posts/ToastViewerField";
 

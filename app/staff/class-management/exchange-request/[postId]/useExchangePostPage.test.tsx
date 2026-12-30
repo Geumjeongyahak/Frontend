@@ -21,7 +21,7 @@ vi.mock("next/navigation", () => ({
   useParams: () => ({ postId: mocks.postId }),
   useRouter: () => ({ push: mocks.push }),
 }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({
     status: "authenticated",
     user: { id: 7, name: "신청자", teacherAssignments: [] },

@@ -14,7 +14,7 @@ const api = vi.hoisted(() => ({
   replace: vi.fn(),
 }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: api.replace }) }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({ status: "authenticated", user: { id: 7, name: "교원" } }),
 }));
 vi.mock("../src/entities/content/channel/api/channel.api", () => ({ getChannels: api.channels }));

@@ -7,7 +7,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { setAccessToken } from "@/api/client/tokenStorage";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { useAuthSession } from "@fsd/_app/session";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 
@@ -18,7 +18,7 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/staff/board",
   useSearchParams: () => new URLSearchParams(),
 }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: vi.fn() }));
+vi.mock("@fsd/_app/session", () => ({ useAuthSession: vi.fn() }));
 vi.mock("@/components/admin/posts/ToastEditorField", () => ({ default: () => null }));
 
 const channelId = 5;
@@ -136,7 +136,9 @@ it("refuses to change attachments on someone else's post before turning it into 
   flushSync(() => submitButton()?.click());
 
   await vi.waitFor(() =>
-    expect(container.textContent).toContain("다른 사람이 작성한 글의 첨부파일은 변경할 수 없습니다."),
+    expect(container.textContent).toContain(
+      "다른 사람이 작성한 글의 첨부파일은 변경할 수 없습니다.",
+    ),
   );
   expect(calls).toEqual([]);
 });

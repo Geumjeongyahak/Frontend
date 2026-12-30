@@ -1,6 +1,6 @@
 "use client";
 
-import { configureAuth } from "@fsd/_app/bootstrap";
+import { configureAuth } from "../bootstrap";
 import { useAuthSession as useUserAuthSession } from "@fsd/entities/organization/user";
 import { clearLocalSession, logout } from "@fsd/features/auth/sign-out";
 

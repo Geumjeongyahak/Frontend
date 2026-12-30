@@ -2,8 +2,8 @@
 
 import { BoardDetailPageClient } from "@fsd/_pages/staff/board";
 import { configureAuth } from "@fsd/_app/bootstrap";
-import StaffSidebar from "@/components/staff/common/StaffSidebar";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import StaffSidebar from "@fsd/_app/navigation/staff-sidebar";
+import { useAuthSession } from "@fsd/_app/session";
 import ToastViewerField from "@/components/admin/posts/ToastViewerField";
 
 configureAuth();

@@ -12,7 +12,7 @@ import { server } from "@/mocks/server";
 const notices = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 vi.mock("react-toastify", () => ({ toast: notices, ToastContainer: () => null }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn(), push: vi.fn() }) }));
-vi.mock("@/hooks/useAuthSession", () => ({
+vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({
     status: "authenticated",
     user: { id: 1, role: "ADMIN", permissions: [] },

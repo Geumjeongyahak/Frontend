@@ -1,7 +1,7 @@
 "use client";
 
 import { MobileClassRequestsPage } from "@fsd/_pages/mobile/class-requests";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { useAuthSession } from "@fsd/_app/session";
 import { getAccessToken, getRefreshToken } from "@/api/client/tokenStorage";
 
 function hasStoredToken() {
