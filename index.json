@@ -4860,6 +4860,33 @@
           "metadataCheckedAt": "2026-12-30T08:50:15.441Z"
         },
         {
+          "id": "89ad70fea258ed48a8714e2d65bccac1be084410",
+          "commit": "89ad70fea258ed48a8714e2d65bccac1be084410",
+          "date": "2026-12-30T08:43:55Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/89ad70fea258ed48a8714e2d65bccac1be084410.json",
+          "pr": 432,
+          "title": "[P6-22] 재무와 게시판의 공통 드롭다운을 Shared UI로 이관",
+          "originalTitle": "[P6-22] 재무와 게시판의 공통 드롭다운을 Shared UI로 이관",
+          "runId": "52714339434",
+          "measuredAt": "2026-12-30T08:55:00.989Z",
+          "parent": "78c217c3233a5a3daa34a8a9b21142cd047ab60c",
+          "changes": {
+            "added": 4,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 3,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-30T08:59:51.130Z"
+        },
+        {
           "id": "3b823e785356f00017f69ab0e234ee15e298755d",
           "commit": "3b823e785356f00017f69ab0e234ee15e298755d",
           "date": "2026-12-30T08:46:40Z",
@@ -4869,7 +4896,6 @@
           "originalTitle": "[P6-23] 첨부 편집·다운로드 필드를 Shared UI로 이관",
           "runId": "52714754392",
           "measuredAt": "2026-12-30T08:55:26.504Z",
-          "gapBefore": true,
           "parent": "89ad70fea258ed48a8714e2d65bccac1be084410",
           "changes": {
             "added": 4,
@@ -4984,14 +5010,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "89ad70fea258ed48a8714e2d65bccac1be084410",
-      "pr": 432,
-      "date": "2026-12-30T08:43:55Z",
-      "status": "pending",
-      "runId": "52714339434"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "2107e9876ba725ed511543311f14176c42654f31",
       "pr": 433,
       "date": "2026-12-30T08:49:50Z",
@@ -5005,6 +5023,14 @@
       "date": "2026-12-30T08:50:13Z",
       "status": "pending",
       "runId": "52715291421"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "3bb250c6d47d120ab4d44249d7c6662878b63d80",
+      "pr": 436,
+      "date": "2026-12-30T08:59:28Z",
+      "status": "pending",
+      "runId": "52716668996"
     }
   ],
   "repository": {
