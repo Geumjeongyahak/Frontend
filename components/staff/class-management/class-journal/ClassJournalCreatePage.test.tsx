@@ -28,17 +28,25 @@ vi.mock("@/hooks/useAuthSession", () => ({
 vi.mock("react-toastify", () => ({
   toast: { success: mocks.success, error: mocks.error, info: mocks.info },
 }));
-vi.mock("@/api/dailySchedule/dailySchedule.api", () => ({
+vi.mock("@fsd/entities/learning/daily-schedule", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/learning/daily-schedule")>()),
   createJournal: mocks.createJournal,
   updateStudentAttendances: mocks.updateStudentAttendances,
   checkOutTeacherAttendance: mocks.checkOutTeacherAttendance,
   getDailyScheduleDetailIfExists: mocks.getDailyScheduleDetailIfExists,
 }));
-vi.mock("@/api/lesson/lesson.api", () => ({ getMyLessons: mocks.getMyLessons }));
-vi.mock("@/api/subject/subject.api", () => ({
+vi.mock("@fsd/entities/learning/lesson", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/learning/lesson")>()),
+  getMyLessons: mocks.getMyLessons,
+}));
+vi.mock("@fsd/entities/learning/subject", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/learning/subject")>()),
   getMyAssignedSubjects: mocks.getMyAssignedSubjects,
 }));
-vi.mock("@/api/student/student.api", () => ({ getStudents: mocks.getStudents }));
+vi.mock("@fsd/entities/organization/student", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/student")>()),
+  getStudents: mocks.getStudents,
+}));
 
 let client: QueryClient;
 
@@ -229,4 +237,27 @@ describe("PC journal creation", () => {
     expect(mocks.updateStudentAttendances).not.toHaveBeenCalled();
     expect(mocks.checkOutTeacherAttendance).not.toHaveBeenCalled();
   });
+});
+
+it("reads attendance from the original ten-column positions across rows", async () => {
+  mocks.getStudents.mockResolvedValue(
+    Array.from({ length: 12 }, (_, index) => ({
+      id: index === 2 ? undefined : 21 + index,
+      name: index === 0 ? "학생 A" : "학생 " + index,
+      classrooms: [{ id: 3 }],
+    })),
+  );
+  await openForm();
+  enterNotes();
+  fireEvent.change(screen.getByLabelText("10번 학생 출석 상태"), { target: { value: "PRESENT" } });
+  fireEvent.change(screen.getByLabelText("11번 학생 출석 상태"), { target: { value: "LATE" } });
+  submit();
+  await waitFor(() => expect(mocks.updateStudentAttendances).toHaveBeenCalled());
+  const attendances = mocks.updateStudentAttendances.mock.calls[0][1].attendances;
+  expect(attendances).toHaveLength(11);
+  expect(attendances.slice(-3)).toEqual([
+    { studentId: 30, status: "PRESENT" },
+    { studentId: 31, status: "LATE" },
+    { studentId: 32, status: "ABSENT" },
+  ]);
 });
