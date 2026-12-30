@@ -141,6 +141,24 @@ test("calendar shows monthly events and restricts administration", async ({ brow
     eventId = undefined;
     await page.reload();
     await expect(page.getByText(title + "-수정", { exact: true })).toHaveCount(0);
+
+    // The full calendar grid includes adjacent-month days.
+    const emptyMonth = await apiRequest(
+      "GET",
+      "events?startDate=2097-05-25&endDate=2097-07-07&page=0&size=100",
+    );
+    expect(emptyMonth.status).toBe(200);
+    expect((emptyMonth.data as { content: unknown[] }).content).toEqual([]);
+    await staff.page.goto(site + "/staff/calendar?date=2097-06-13");
+    const month = staff.page.getByLabel("2097년 6월 학사 일정");
+    await expect(month).toBeVisible();
+    await expect(
+      staff.page
+        .getByRole("dialog", { name: /6월 13일/ })
+        .getByText("등록된 상세 일정이 없습니다."),
+    ).toBeVisible();
+    await staff.page.getByRole("button", { name: "상세 일정 닫기" }).click();
+    await expect(month.getByRole("button", { name: /2097년 6월 \d+일 0개 일정/ })).toHaveCount(30);
   } catch (error) {
     failed = true;
     throw error;

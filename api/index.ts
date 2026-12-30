@@ -21,8 +21,8 @@ export * as dailyScheduleDto from "./dailySchedule/dailySchedule.dto";
 export * as departmentApi from "./department/department.api";
 export * as departmentDto from "./department/department.dto";
 
-export * as lessonApi from "./lesson/lesson.api";
-export * as lessonDto from "./lesson/lesson.dto";
+export * as lessonApi from "@fsd/entities/learning/lesson";
+export type * as lessonDto from "@fsd/entities/learning/lesson";
 
 export * as lessonExchangeApi from "./lessonExchange/lessonExchange.api";
 export * as lessonExchangeDto from "./lessonExchange/lessonExchange.dto";
