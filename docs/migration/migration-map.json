@@ -1019,7 +1019,9 @@
         "src/entities/requests/purchase-request/api/purchaseRequest.queryKeys.ts",
         "src/entities/requests/purchase-request/model/getPurchaseRequestPermissions.ts",
         "src/features/purchasing/report-purchase/index.ts",
-        "src/features/purchasing/report-purchase/model/buildPurchaseReport.ts"
+        "src/features/purchasing/report-purchase/model/buildPurchaseReport.ts",
+        "src/features/purchasing/submit-receipts/index.ts",
+        "src/features/purchasing/submit-receipts/model/submitReceipts.ts"
       ],
       "decisions": [
         {
@@ -1041,6 +1043,10 @@
         {
           "task": "P6-17",
           "reason": "PC·모바일의 구매 보고 본문을 공유하고 선금 신규와 편집, 결제 수단 전송 차이를 유지한다."
+        },
+        {
+          "task": "P6-26",
+          "reason": "품목별 병렬 영수증 업로드와 권한별 수정 요청을 공유한다. 파일 ID 누락 처리와 수정 분기는 각 화면의 기존 기준을 따른다."
         }
       ],
       "legacy": [
