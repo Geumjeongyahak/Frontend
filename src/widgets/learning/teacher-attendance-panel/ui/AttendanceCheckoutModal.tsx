@@ -1,17 +1,14 @@
 "use client";
 
 import styled from "styled-components";
-import { colors, radii, spacing, typography } from "@/styles/tokens";
+import { colors, radii, spacing, typography } from "@fsd/shared/config";
 
 type AttendanceCheckoutModalProps = {
   onConfirm: () => void;
   onCancel: () => void;
 };
 
-export default function AttendanceCheckoutModal({
-  onConfirm,
-  onCancel,
-}: AttendanceCheckoutModalProps) {
+export function AttendanceCheckoutModal({ onConfirm, onCancel }: AttendanceCheckoutModalProps) {
   return (
     <Backdrop onMouseDown={onCancel}>
       <Dialog

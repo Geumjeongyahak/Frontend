@@ -8,7 +8,6 @@ import {
   MOBILE_HOME_PAGE_MAX_WIDTH,
   MOBILE_HOME_SURFACE,
 } from "@/pwa/pages/mobile-home/constants";
-import AttendanceCheckoutModal from "@/pwa/pages/mobile-home/components/AttendanceCheckoutModal";
 import AttendanceSection from "@/pwa/pages/mobile-home/components/AttendanceSection";
 import AttendanceSuccessOverlay from "@/pwa/pages/mobile-home/components/AttendanceSuccessOverlay";
 import ClassJournalShortcutSection from "@/pwa/pages/mobile-home/components/ClassJournalShortcutSection";
@@ -17,7 +16,10 @@ import RequestShortcutSection from "@/pwa/pages/mobile-home/components/RequestSh
 import TimetableShortcutSection from "@/pwa/pages/mobile-home/components/TimetableShortcutSection";
 import WeeklyScheduleSection from "@/pwa/pages/mobile-home/components/WeeklyScheduleSection";
 import { useMobileHomeScreen } from "@/pwa/pages/mobile-home/hooks/useMobileHomeScreen";
-import { useSlideToConfirm } from "@/pwa/pages/mobile-home/hooks/useSlideToConfirm";
+import {
+  AttendanceCheckoutModal,
+  useSlideToConfirm,
+} from "@fsd/widgets/learning/teacher-attendance-panel";
 
 export default function MobileHomeScreen() {
   const router = useRouter();
@@ -55,10 +57,7 @@ export default function MobileHomeScreen() {
   }, [screen.isAuthenticated]);
 
   useEffect(() => {
-    if (
-      previousSliderModeRef.current === "attendance" &&
-      screen.sliderMode === "checkout"
-    ) {
+    if (previousSliderModeRef.current === "attendance" && screen.sliderMode === "checkout") {
       slider.reset();
     }
 
@@ -77,9 +76,7 @@ export default function MobileHomeScreen() {
             screen.navigateWhenAuthenticated(screen.isAuthenticated ? "/mypage" : "/login")
           }
           onNotificationClick={() =>
-            screen.navigateWhenAuthenticated(
-              screen.isAuthenticated ? "/notifications" : "/login",
-            )
+            screen.navigateWhenAuthenticated(screen.isAuthenticated ? "/notifications" : "/login")
           }
           onLoginClick={() => router.push("/login")}
         />
