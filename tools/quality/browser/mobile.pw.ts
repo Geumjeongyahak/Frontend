@@ -247,14 +247,19 @@ test("PC journal creation, edit and list are reflected in mobile journal", async
     await expect(page.getByText("테스트학생", { exact: true })).toBeVisible();
     checkingInvalidId = true;
     for (const id of ["invalid-id", "0"]) {
-      const authenticated = page.waitForResponse(
-        (response) =>
-          response.request().method() === "GET" &&
-          response.url() === api + "/api/v1/users/me" &&
-          response.status() === 200,
+      const detailUrl = list + "/" + id;
+      const authenticated = page.waitForRequest(
+        (request) =>
+          request.method() === "GET" &&
+          request.url() === api + "/api/v1/users/me" &&
+          request.frame() === page.mainFrame() &&
+          request.frame().url() === detailUrl,
       );
-      await page.goto(list + "/" + id);
-      expect(await (await authenticated).json()).toMatchObject({ email });
+      await page.goto(detailUrl);
+      const response = await (await authenticated).response();
+      expect(response?.status()).toBe(200);
+      if (!response) throw new Error("사용자 조회 응답이 없습니다.");
+      expect(await response.json()).toMatchObject({ email });
       await expect(page.getByRole("button", { name: "로그아웃", exact: true })).toBeVisible();
       await expect(page.getByText("수업 내용", { exact: true })).toBeVisible();
       await expect(page.getByRole("link", { name: "목록", exact: true })).toBeVisible();
