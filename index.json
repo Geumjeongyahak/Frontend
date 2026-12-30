@@ -3860,6 +3860,33 @@
           "metadataCheckedAt": "2026-12-30T05:24:21.818Z"
         },
         {
+          "id": "47cc43c1af614778f8178b83bc5108239308adc3",
+          "commit": "47cc43c1af614778f8178b83bc5108239308adc3",
+          "date": "2026-12-30T05:31:07Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/47cc43c1af614778f8178b83bc5108239308adc3.json",
+          "pr": 394,
+          "title": "[P5-01] 교환과 결강 처리 전후 주간 시간표 검증",
+          "originalTitle": "[P5-01] 교환과 결강 처리 전후 주간 시간표 검증",
+          "runId": "52687329674",
+          "measuredAt": "2026-12-30T05:40:59.770Z",
+          "parent": "7eea5640a9a729e980c7c76bdcca85874403b077",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T05:45:06.866Z"
+        },
+        {
           "id": "3fd79164d01dd6cdf6db639c0ff063e20bb86139",
           "commit": "3fd79164d01dd6cdf6db639c0ff063e20bb86139",
           "date": "2026-12-30T05:32:10Z",
@@ -3884,8 +3911,7 @@
           "issues": [],
           "metadataPartial": false,
           "prTotal": 6,
-          "metadataCheckedAt": "2026-12-30T05:43:59.630Z",
-          "gapBefore": true
+          "metadataCheckedAt": "2026-12-30T05:43:59.630Z"
         }
       ],
       "status": "active",
@@ -3973,14 +3999,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "47cc43c1af614778f8178b83bc5108239308adc3",
-      "pr": 394,
-      "date": "2026-12-30T05:31:07Z",
-      "status": "pending",
-      "runId": "52687329674"
     },
     {
       "branch": "migration/fsd",
