@@ -3696,6 +3696,33 @@
           "metadataPartial": false,
           "prTotal": 11,
           "metadataCheckedAt": "2026-12-30T04:18:13.870Z"
+        },
+        {
+          "id": "f93e11d59b80f27397d80500fa06e3d084853869",
+          "commit": "f93e11d59b80f27397d80500fa06e3d084853869",
+          "date": "2026-12-30T04:11:44Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/f93e11d59b80f27397d80500fa06e3d084853869.json",
+          "pr": 388,
+          "title": "[P4-33] 모바일 일지 목록과 PC 출력 링크 이관 (P4-35 포함)",
+          "originalTitle": "[P4-33] 모바일 일지 목록과 PC 출력 링크 이관 (P4-35 포함)",
+          "runId": "52676960185",
+          "measuredAt": "2026-12-30T04:20:48.471Z",
+          "parent": "f39a85af250d38d08df7f05f02838a097082c81d",
+          "changes": {
+            "added": 5,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 11,
+            "measured": 5,
+            "prTotal": 11
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 11,
+          "metadataCheckedAt": "2026-12-30T04:24:03.362Z"
         }
       ],
       "status": "active",
@@ -3786,11 +3813,19 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "f93e11d59b80f27397d80500fa06e3d084853869",
-      "pr": 388,
-      "date": "2026-12-30T04:11:44Z",
+      "commit": "220671596f39529af5f86e7e17e310b654cd4869",
+      "pr": 389,
+      "date": "2026-12-30T04:23:16Z",
       "status": "pending",
-      "runId": "52676960185"
+      "runId": "52678491583"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "00ede5ca905d1adad7f80c01470e5e9b294eb650",
+      "pr": 390,
+      "date": "2026-12-30T04:23:46Z",
+      "status": "pending",
+      "runId": "52678558014"
     }
   ],
   "repository": {
