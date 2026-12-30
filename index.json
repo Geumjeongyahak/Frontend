@@ -8913,6 +8913,33 @@
           "metadataCheckedAt": "2026-12-30T19:20:11.405Z"
         },
         {
+          "id": "d42de77285f2f2d8af97dc7e8d9d5f1e7610b446",
+          "commit": "d42de77285f2f2d8af97dc7e8d9d5f1e7610b446",
+          "date": "2026-12-30T19:03:21Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/d42de77285f2f2d8af97dc7e8d9d5f1e7610b446.json",
+          "pr": 584,
+          "title": "[P10-31] 관리자 게시판과 글 상세의 댓글·첨부 통합 검증",
+          "originalTitle": "[P10-31] 관리자 게시판과 글 상세의 댓글·첨부 통합 검증",
+          "runId": "52819254132",
+          "measuredAt": "2026-12-30T19:18:58.373Z",
+          "parent": "6d69963f2dc71c3506ace6a54e3f898880a39a00",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T19:25:54.956Z"
+        },
+        {
           "id": "473b16601f8223fa992991dafad20863d5d33b38",
           "commit": "473b16601f8223fa992991dafad20863d5d33b38",
           "date": "2026-12-30T19:08:10Z",
@@ -8922,7 +8949,6 @@
           "originalTitle": "[P10-20] 인증과 HTTP 클라이언트의 기존 경로 제거",
           "runId": "52820101284",
           "measuredAt": "2026-12-30T19:19:14.789Z",
-          "gapBefore": true,
           "parent": "d42de77285f2f2d8af97dc7e8d9d5f1e7610b446",
           "changes": {
             "added": 1,
@@ -9050,14 +9076,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "d42de77285f2f2d8af97dc7e8d9d5f1e7610b446",
-      "pr": 584,
-      "date": "2026-12-30T19:03:21Z",
-      "status": "pending",
-      "runId": "52819254132"
     },
     {
       "branch": "migration/fsd",
