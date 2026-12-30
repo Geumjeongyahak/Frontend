@@ -826,9 +826,17 @@
     },
     "F01": {
       "targets": ["src/widgets/navigation/staff-sidebar"],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/widgets/navigation/staff-sidebar/index.ts",
+        "src/widgets/navigation/staff-sidebar/ui/StaffSidebar.tsx"
+      ],
+      "decisions": [
+        {
+          "task": "P3-30",
+          "reason": "교원 메뉴와 경로 상태, 스타일을 Widget으로 옮기고 기존 인증 훅에서 관리자 접근 여부와 표시 모드를 전달한다."
+        }
+      ],
       "legacy": [
         "app/staff/archive/layout.tsx",
         "app/staff/class-management/layout.tsx",
