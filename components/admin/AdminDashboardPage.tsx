@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { isAxiosError } from "axios";
@@ -10,7 +10,7 @@ import { canAccessAdmin } from "@fsd/entities/organization/user";
 import { AdminPurchasesSection, useAdminPurchases } from "@fsd/widgets/admin/purchase-management";
 import { AdminMainDashboardSection } from "@/components/admin/AdminMainDashboardSection";
 import { StatePanel } from "@/components/admin/AdminDashboardSectionParts";
-import { AdminChannelsSection } from "@/components/admin/channels/AdminChannelsSection";
+import { AdminChannelsSection, useAdminChannels } from "@fsd/widgets/admin/channel-management";
 import { AdminClassroomsSection } from "@/components/admin/classes/AdminClassroomsSection";
 import { AdminDepartmentsSection } from "@/components/admin/departments/AdminDepartmentsSection";
 import {
@@ -28,7 +28,6 @@ import {
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import type {
   AdminMenu,
-  ChannelFormState,
   ClassroomFormState,
   DepartmentFormState,
   PermissionFormState,
@@ -37,13 +36,7 @@ import type {
   StudentCreateFormState,
   UserFormState,
 } from "@/components/admin/AdminDashboardTypes";
-import {
-  createChannel,
-  deleteChannel,
-  getChannel,
-  getChannels,
-  updateChannel,
-} from "@/api/channel/channel.api";
+import { getChannels } from "@fsd/entities/content/channel";
 import {
   createClassroom,
   deleteClassroom,
@@ -208,16 +201,6 @@ const emptyUserForm: UserFormState = {
   classroomId: "",
 };
 
-const emptyChannelForm: ChannelFormState = {
-  name: "",
-  description: "",
-  channelType: "NOTICE",
-  accessLevel: "READ_WRITE",
-  allowGuestRead: false,
-  isDefault: false,
-  isActive: true,
-};
-
 const emptyDepartmentForm: DepartmentFormState = {
   name: "",
   description: "",
@@ -354,18 +337,6 @@ function mapUserToFormState(user?: UserResponseDto, fallback?: UserFormState): U
   };
 }
 
-function mapChannelFormToPayload(form: ChannelFormState) {
-  return {
-    name: form.name.trim(),
-    description: form.description.trim() || undefined,
-    channelType: form.channelType,
-    accessLevel: form.accessLevel,
-    allowGuestRead: form.allowGuestRead,
-    isDefault: form.isDefault,
-    isActive: form.isActive,
-  };
-}
-
 function mapStudentCreateFormToPayload(form: StudentCreateFormState, classroomId: number) {
   return {
     name: form.name.trim(),
@@ -412,7 +383,6 @@ export default function AdminDashboardPage() {
   const [studentSearch, setStudentSearch] = useState<string | null>(null);
   const [activeMenu, setActiveMenu] = useState<AdminMenu>("dashboard");
   const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
-  const [selectedChannelId, setSelectedChannelId] = useState<number | null>(null);
   const [selectedPost, setSelectedPost] = useState<{ channelId: number; postId: number } | null>(
     null,
   );
@@ -421,7 +391,6 @@ export default function AdminDashboardPage() {
   const [userSearch, setUserSearch] = useState("");
   const [userPage, setUserPage] = useState(1);
   const [departmentSearch, setDepartmentSearch] = useState("");
-  const [channelSearch, setChannelSearch] = useState("");
   const [postTitleSearch, setPostTitleSearch] = useState("");
   const [postPage, setPostPage] = useState(1);
   const [postCategoryFilter, setPostCategoryFilter] = useState<AdminPostCategoryFilter>("all");
@@ -429,7 +398,6 @@ export default function AdminDashboardPage() {
   const [postScopeFilter, setPostScopeFilter] = useState("all");
   const [classroomSearch, setClassroomSearch] = useState("");
   const [userForm, setUserForm] = useState<UserFormState>(emptyUserForm);
-  const [channelForm, setChannelForm] = useState<ChannelFormState>(emptyChannelForm);
   const [departmentForm, setDepartmentForm] = useState<DepartmentFormState>(emptyDepartmentForm);
   const [classroomForm, setClassroomForm] = useState<ClassroomFormState>(emptyClassroomForm);
   const [studentCreateForm, setStudentCreateForm] =
@@ -439,9 +407,6 @@ export default function AdminDashboardPage() {
   const [isUserEditing, setIsUserEditing] = useState(false);
   const [isUserCreateModalOpen, setIsUserCreateModalOpen] = useState(false);
   const [isUserDeleteConfirmOpen, setIsUserDeleteConfirmOpen] = useState(false);
-  const [isChannelEditing, setIsChannelEditing] = useState(false);
-  const [isChannelCreateModalOpen, setIsChannelCreateModalOpen] = useState(false);
-  const [isChannelDeleteConfirmOpen, setIsChannelDeleteConfirmOpen] = useState(false);
   const [isDepartmentEditing, setIsDepartmentEditing] = useState(false);
   const [isDepartmentCreateModalOpen, setIsDepartmentCreateModalOpen] = useState(false);
   const [isDepartmentDeleteConfirmOpen, setIsDepartmentDeleteConfirmOpen] = useState(false);
@@ -461,19 +426,17 @@ export default function AdminDashboardPage() {
   });
 
   function resetTransientPanels() {
+    channelManagement.resetSelection();
     setSelectedUserId(null);
-    setSelectedChannelId(null);
     setSelectedPost(null);
     setSelectedDepartmentId(null);
     setSelectedClassroomId(null);
     purchases.resetSelection();
     setIsUserEditing(false);
-    setIsChannelEditing(false);
     setIsPostEditing(false);
     setIsDepartmentEditing(false);
     setIsClassroomEditing(false);
     setIsUserDeleteConfirmOpen(false);
-    setIsChannelDeleteConfirmOpen(false);
     setIsDepartmentDeleteConfirmOpen(false);
     setIsClassroomDeleteConfirmOpen(false);
     setIsStudentCreateModalOpen(false);
@@ -693,13 +656,6 @@ export default function AdminDashboardPage() {
     queryFn: () => getUserPermissions({ userId: selectedUserId ?? 0 }),
     enabled: hasAdminAccess && selectedUserId !== null,
   });
-  const channelDetailQuery = useQuery({
-    queryKey: selectedChannelId
-      ? queryKeys.admin.channelDetail(selectedChannelId)
-      : ["admin", "channels", "detail", "none"],
-    queryFn: () => getChannel({ id: selectedChannelId ?? 0 }),
-    enabled: hasAdminAccess && selectedChannelId !== null,
-  });
   const postDetailQuery = useQuery({
     queryKey: selectedPost
       ? queryKeys.admin.postDetail(selectedPost.channelId, selectedPost.postId)
@@ -787,24 +743,12 @@ export default function AdminDashboardPage() {
     });
   }, [classroomSearch, classrooms]);
   const channels = useMemo(() => channelsQuery.data ?? [], [channelsQuery.data]);
-  const filteredChannels = useMemo(() => {
-    const keyword = channelSearch.trim().toLowerCase();
-    const searchedChannels = keyword
-      ? channels.filter(
-          (item) =>
-            item.name?.toLowerCase().includes(keyword) ||
-            item.description?.toLowerCase().includes(keyword) ||
-            String(item.id ?? "").includes(keyword),
-        )
-      : channels;
-
-    return [...searchedChannels].sort((first, second) => {
-      const firstId = typeof first.id === "number" ? first.id : Number.POSITIVE_INFINITY;
-      const secondId = typeof second.id === "number" ? second.id : Number.POSITIVE_INFINITY;
-
-      return firstId - secondId;
-    });
-  }, [channelSearch, channels]);
+  const channelManagement = useAdminChannels({
+    enabled: hasAdminAccess,
+    channels,
+    notifySuccess,
+    notifyError,
+  });
   const posts = postsQuery.data?.content ?? [];
   const registry = permissionRegistryQuery.data?.length
     ? permissionRegistryQuery.data
@@ -905,24 +849,6 @@ export default function AdminDashboardPage() {
             : "",
       }),
     );
-  }
-
-  function selectChannel(item: (typeof channels)[number]) {
-    if (!item.id) {
-      return;
-    }
-    setSelectedChannelId(item.id);
-    setIsChannelEditing(false);
-    setIsChannelDeleteConfirmOpen(false);
-    setChannelForm({
-      name: item.name ?? "",
-      description: item.description ?? "",
-      channelType: item.channelType ?? "NOTICE",
-      accessLevel: item.accessLevel ?? "READ_WRITE",
-      allowGuestRead: item.allowGuestRead ?? false,
-      isDefault: item.isDefault ?? false,
-      isActive: item.isActive ?? true,
-    });
   }
 
   function selectPost(item: (typeof posts)[number]) {
@@ -1098,44 +1024,6 @@ export default function AdminDashboardPage() {
       }
     },
     onError: (error) => notifyError(getErrorMessage(error, "권한 제거에 실패했습니다.")),
-  });
-
-  const createChannelMutation = useMutation({
-    mutationFn: () => createChannel(mapChannelFormToPayload(channelForm)),
-    onSuccess: () => {
-      notifySuccess("채널을 생성했습니다.");
-      setIsChannelCreateModalOpen(false);
-      setChannelForm(emptyChannelForm);
-      queryClient.invalidateQueries({ queryKey: queryKeys.admin.channels() });
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "채널 생성에 실패했습니다.")),
-  });
-  const updateChannelMutation = useMutation({
-    mutationFn: () =>
-      updateChannel({ id: selectedChannelId ?? 0 }, mapChannelFormToPayload(channelForm)),
-    onSuccess: () => {
-      notifySuccess("채널을 수정했습니다.");
-      setIsChannelEditing(false);
-      queryClient.invalidateQueries({ queryKey: queryKeys.admin.channels() });
-      if (selectedChannelId) {
-        queryClient.invalidateQueries({
-          queryKey: queryKeys.admin.channelDetail(selectedChannelId),
-        });
-      }
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "채널 수정에 실패했습니다.")),
-  });
-  const deleteChannelMutation = useMutation({
-    mutationFn: () => deleteChannel({ id: selectedChannelId ?? 0 }),
-    onSuccess: () => {
-      notifySuccess("채널을 삭제했습니다.");
-      setSelectedChannelId(null);
-      setIsChannelEditing(false);
-      setIsChannelDeleteConfirmOpen(false);
-      setChannelForm(emptyChannelForm);
-      queryClient.invalidateQueries({ queryKey: queryKeys.admin.channels() });
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "채널 삭제에 실패했습니다.")),
   });
 
   const createPostMutation = useMutation({
@@ -1541,28 +1429,7 @@ export default function AdminDashboardPage() {
             />
           ) : null}
           {activeMenu === "channels" ? (
-            <AdminChannelsSection
-              channels={filteredChannels}
-              selectedChannelId={selectedChannelId}
-              isChannelEditing={isChannelEditing}
-              isChannelCreateModalOpen={isChannelCreateModalOpen}
-              isChannelDeleteConfirmOpen={isChannelDeleteConfirmOpen}
-              channelSearch={channelSearch}
-              channelForm={channelForm}
-              channelsQuery={channelsQuery}
-              channelDetailQuery={channelDetailQuery}
-              createChannelMutation={createChannelMutation}
-              updateChannelMutation={updateChannelMutation}
-              deleteChannelMutation={deleteChannelMutation}
-              setSelectedChannelId={setSelectedChannelId}
-              setIsChannelEditing={setIsChannelEditing}
-              setIsChannelCreateModalOpen={setIsChannelCreateModalOpen}
-              setIsChannelDeleteConfirmOpen={setIsChannelDeleteConfirmOpen}
-              setChannelSearch={setChannelSearch}
-              setChannelForm={setChannelForm}
-              selectChannel={selectChannel}
-              emptyChannelForm={emptyChannelForm}
-            />
+            <AdminChannelsSection {...channelManagement} channelsQuery={channelsQuery} />
           ) : null}
           {activeMenu === "posts" ? (
             <AdminPostsSection

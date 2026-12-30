@@ -1,4 +1,3 @@
-import type { ChannelAccessLevel, ChannelType } from "@/api/channel/channel.dto";
 import type { ClassroomType } from "@/api/classroom/classroom.dto";
 import type { PostStatus } from "@/api/post/post.dto";
 import type { UserRole } from "@/api/user/user.dto";
@@ -27,16 +26,6 @@ export type UserFormState = {
   role: UserRole;
   departmentId: string;
   classroomId: string;
-};
-
-export type ChannelFormState = {
-  name: string;
-  description: string;
-  channelType: ChannelType;
-  accessLevel: ChannelAccessLevel;
-  allowGuestRead: boolean;
-  isDefault: boolean;
-  isActive: boolean;
 };
 
 export type DepartmentFormState = {

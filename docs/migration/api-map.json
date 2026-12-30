@@ -3134,7 +3134,7 @@
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 586,
+        "line": 549,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3218,7 +3218,7 @@
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 665,
+        "line": 628,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3276,7 +3276,7 @@
     "src/entities/organization/user/api/user.api.ts.getUsers": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 550,
+        "line": 513,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3313,7 +3313,7 @@
     "src/entities/organization/department/api/department.api.ts.getDepartments": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 560,
+        "line": 523,
         "context": "AdminDashboardPage",
         "conditions": [],
         "kind": "reference",
@@ -3366,7 +3366,7 @@
     "src/entities/organization/classroom/api/classroom.api.ts.getClassrooms": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 565,
+        "line": 528,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3459,7 +3459,7 @@
     "src/entities/requests/absence-request/api/request.api.ts.getAbsenceRequests": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 571,
+        "line": 534,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3503,7 +3503,7 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeRequests": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 576,
+        "line": 539,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3547,7 +3547,7 @@
     "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getTeacherApplications": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 581,
+        "line": 544,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3563,7 +3563,7 @@
     "src/entities/organization/user/api/user.api.ts.getAssignablePermissions": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 679,
+        "line": 642,
         "context": "AdminDashboardPage",
         "conditions": [],
         "kind": "reference",
@@ -3574,14 +3574,14 @@
     "src/entities/organization/user/api/user.api.ts.getUserDetail": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 686,
+        "line": 649,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1023,
+        "line": 949,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3597,16 +3597,7 @@
     "src/entities/organization/user/api/user.api.ts.getUserPermissions": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 693,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/channel/api/channel.api.ts.getChannel": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 700,
+        "line": 656,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3615,7 +3606,7 @@
     "src/entities/content/post/api/post.api.ts.getPost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 707,
+        "line": 663,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3673,7 +3664,7 @@
     "src/entities/organization/department/api/department.api.ts.getDepartmentDetail": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 714,
+        "line": 670,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3682,7 +3673,7 @@
     "classroom.getClassroomDetail": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 721,
+        "line": 677,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3691,7 +3682,7 @@
     "src/entities/organization/student/api/student.api.ts.getStudents": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 729,
+        "line": 685,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3728,7 +3719,7 @@
     "src/entities/organization/user/api/user.api.ts.createUser": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 987,
+        "line": 913,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3737,7 +3728,7 @@
     "src/entities/organization/user/api/user.api.ts.updateUser": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1017,
+        "line": 943,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3753,7 +3744,7 @@
     "src/entities/organization/user/api/user.api.ts.releaseUserDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1020,
+        "line": 946,
         "context": "callback",
         "conditions": ["previousDepartmentId !== null && nextDepartmentId === null"],
         "effects": []
@@ -3762,7 +3753,7 @@
     "src/entities/organization/user/api/user.api.ts.deleteUser": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1061,
+        "line": 987,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3771,7 +3762,7 @@
     "src/entities/organization/user/api/user.api.ts.addUserPermission": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1075,
+        "line": 1001,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3780,34 +3771,7 @@
     "src/entities/organization/user/api/user.api.ts.removeUserPermission": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1091,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/channel/api/channel.api.ts.createChannel": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1104,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/channel/api/channel.api.ts.updateChannel": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1115,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/channel/api/channel.api.ts.deleteChannel": [
-      {
-        "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1129,
+        "line": 1017,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3816,7 +3780,7 @@
     "src/entities/content/post/api/post.api.ts.createPost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1143,
+        "line": 1031,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3849,7 +3813,7 @@
     "src/entities/content/post/api/post.api.ts.updatePost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1166,
+        "line": 1054,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3882,14 +3846,14 @@
     "src/entities/content/post/api/post.api.ts.pinPost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1176,
+        "line": 1064,
         "context": "callback",
         "conditions": ["postEdit.isPinned !== currentPinned"],
         "effects": []
       },
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1210,
+        "line": 1098,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3905,7 +3869,7 @@
     "src/entities/content/post/api/post.api.ts.deletePost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1198,
+        "line": 1086,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3942,7 +3906,7 @@
     "src/entities/organization/department/api/department.api.ts.createDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1224,
+        "line": 1112,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3951,7 +3915,7 @@
     "src/entities/organization/department/api/department.api.ts.updateDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1234,
+        "line": 1122,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3960,7 +3924,7 @@
     "src/entities/organization/department/api/department.api.ts.deleteDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1248,
+        "line": 1136,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3969,7 +3933,7 @@
     "classroom.createClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1296,
+        "line": 1184,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3978,7 +3942,7 @@
     "classroom.updateClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1306,
+        "line": 1194,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3987,7 +3951,7 @@
     "classroom.deleteClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1320,
+        "line": 1208,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3996,7 +3960,7 @@
     "student.createStudent": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1334,
+        "line": 1222,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4005,18 +3969,18 @@
     "student.addStudentToClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1357,
+        "line": 1245,
         "context": "AdminDashboardPage",
         "conditions": [],
         "kind": "reference",
         "callback": "mutationFn",
         "effects": [
           {
-            "line": 1360,
+            "line": 1248,
             "action": "setStudentSearch"
           },
           {
-            "line": 1361,
+            "line": 1249,
             "action": "queryClient.invalidateQueries",
             "query": "{ queryKey: queryKeys.students.list() }"
           }
@@ -4026,19 +3990,19 @@
     "student.removeStudentFromClassroom": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1366,
+        "line": 1254,
         "context": "AdminDashboardPage",
         "conditions": [],
         "kind": "reference",
         "callback": "mutationFn",
         "effects": [
           {
-            "line": 1369,
+            "line": 1257,
             "action": "queryClient.invalidateQueries",
             "query": "{ queryKey: queryKeys.students.list() }"
           },
           {
-            "line": 1374,
+            "line": 1262,
             "action": "queryClient.invalidateQueries",
             "query": "{ queryKey: queryKeys.students.list() }"
           }
@@ -4048,7 +4012,7 @@
     "student.updateStudent": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
-        "line": 1382,
+        "line": 1270,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6293,6 +6257,42 @@
       {
         "file": "src/widgets/admin/absence-management/model/useAdminAbsenceRequests.ts",
         "line": 85,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/channel/api/channel.api.ts.getChannel": [
+      {
+        "file": "src/widgets/admin/channel-management/model/useAdminChannels.ts",
+        "line": 69,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/channel/api/channel.api.ts.createChannel": [
+      {
+        "file": "src/widgets/admin/channel-management/model/useAdminChannels.ts",
+        "line": 113,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/channel/api/channel.api.ts.updateChannel": [
+      {
+        "file": "src/widgets/admin/channel-management/model/useAdminChannels.ts",
+        "line": 124,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/channel/api/channel.api.ts.deleteChannel": [
+      {
+        "file": "src/widgets/admin/channel-management/model/useAdminChannels.ts",
+        "line": 138,
         "context": "callback",
         "conditions": [],
         "effects": []

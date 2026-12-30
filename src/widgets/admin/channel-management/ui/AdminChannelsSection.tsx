@@ -7,8 +7,8 @@ import type {
   ChannelAccessLevel,
   ChannelListItemDto,
   ChannelType,
-} from "@/api/channel/channel.dto";
-import type { ChannelFormState } from "@/components/admin/AdminDashboardTypes";
+} from "@fsd/entities/content/channel";
+import type { ChannelFormState } from "../model/useAdminChannels";
 import {
   ButtonRow,
   CheckLabel,
@@ -26,8 +26,8 @@ import {
   Table,
   TablePaddingRows,
   TextInput,
-} from "@/components/admin/AdminDashboardSectionParts";
-import { colors, layout, radii, spacing, typography } from "@/styles/tokens";
+} from "@fsd/shared/ui/admin-controls";
+import { colors, layout, radii, spacing, typography } from "@fsd/shared/config";
 
 const CHANNELS_PER_PAGE = 11;
 const CHANNEL_TYPE_OPTIONS: ChannelType[] = [
