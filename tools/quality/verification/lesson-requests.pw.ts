@@ -143,4 +143,32 @@ test("B07 B08 review outcomes and weekly schedule re-entry", async ({ page, cont
       await expect(page.getByText(label, { exact: true }).first()).toBeVisible();
     }
   }
+  const staff = "/staff/class-management/";
+  const exchangePage = staff + "exchange-request";
+  const absencePage = staff + "absence-request";
+  const mobile = "/requests/class";
+  const verifyPage = async (route: string, ...labels: string[]) => {
+    await page.goto(site + route);
+    for (const label of labels) {
+      await expect(page.getByText(label, { exact: true }).first()).toBeVisible();
+    }
+  };
+
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await verifyPage(exchangePage, "완료", "거절됨");
+  await verifyPage(exchangePage + "/new", "교환 신청서 작성하기");
+  await verifyPage(exchangePage + "/" + request.id, "검증 신청", "검증 제안");
+  await verifyPage(
+    exchangePage + "/" + request.id + "/accepted?proposalId=" + proposal.id,
+    "검증 제안",
+  );
+  await verifyPage(exchangePage + "/bad", "대기 중", "00.00.00");
+  await verifyPage(absencePage, "승인", "거절됨");
+  await verifyPage(absencePage + "/new", "결강 신청서 작성하기");
+  await verifyPage(absencePage + "/" + approved.id, "검증 사유", "승인");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await verifyPage(mobile, "완료", "거절됨");
+  await verifyPage(mobile + "/" + request.id + "/proposals", "검증 제안", "검증 신청");
+  await verifyPage(mobile + "/bad/proposals", "404");
 });
