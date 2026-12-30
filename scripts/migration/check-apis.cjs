@@ -14,7 +14,7 @@ const scopes = {
   ],
   A02: ["auth:."],
   A03: ["user:getCurrentUser|updateCurrentUser", "auth:connect|logout", "file:uploadProfileImage"],
-  A04: ["siteContent:.", "file:uploadSiteContentImage"],
+  A04: ["siteContent:^(?!uploadSiteContentImage$).", "siteContent:^uploadSiteContentImage$"],
   A05: ["post:.", "channel:get", "file:uploadPost|uploadAttachment"],
   A06: ["teacherApplication:."],
   A07: ["user:.", "department:get", "classroom:get"],

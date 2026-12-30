@@ -1,5 +1,6 @@
 export {
   getHistories,
+  uploadSiteContentImage,
   createHistory,
   updateHistory,
   deleteHistory,
@@ -31,4 +32,3 @@ export type {
   SiteContentClassPathParamsDto,
 } from "./api/siteContent.dto";
 export { siteContentQueryKeys } from "./api/siteContent.queryKeys";
-export { uploadSiteContentImage } from "./api/siteContent.api";
