@@ -5536,42 +5536,6 @@
         "effects": []
       }
     ],
-    "src/entities/content/post/api/comment.api.ts.getComments": [
-      {
-        "file": "components/staff/board/BoardCommentSection.tsx",
-        "line": 39,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/comment.api.ts.createComment": [
-      {
-        "file": "components/staff/board/BoardCommentSection.tsx",
-        "line": 50,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/comment.api.ts.updateComment": [
-      {
-        "file": "components/staff/board/BoardCommentSection.tsx",
-        "line": 67,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/comment.api.ts.deleteComment": [
-      {
-        "file": "components/staff/board/BoardCommentSection.tsx",
-        "line": 79,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/entities/content/post/api/post.api.ts.getPublicPost": [
       {
         "file": "components/staff/board/BoardDetailPageClient.tsx",
@@ -6665,6 +6629,42 @@
       {
         "file": "src/widgets/admin/timetable-management/model/useCopyTimetable.ts",
         "line": 62,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/comment.api.ts.getComments": [
+      {
+        "file": "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "line": 40,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/comment.api.ts.createComment": [
+      {
+        "file": "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "line": 51,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/comment.api.ts.updateComment": [
+      {
+        "file": "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "line": 68,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/comment.api.ts.deleteComment": [
+      {
+        "file": "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "line": 80,
         "context": "callback",
         "conditions": [],
         "effects": []

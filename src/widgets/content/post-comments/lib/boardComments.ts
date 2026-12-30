@@ -1,4 +1,4 @@
-import type { CommentResponseDto } from "@/api/comment/comment.dto";
+import type { CommentResponseDto } from "@fsd/entities/content/post";
 
 export type BoardCommentThreadItem = CommentResponseDto & {
   replies: CommentResponseDto[];
@@ -17,9 +17,7 @@ function sortCommentsByCreatedAt<T extends CommentResponseDto>(comments: T[]) {
   });
 }
 
-export function buildBoardCommentThread(
-  comments: CommentResponseDto[],
-): BoardCommentThreadItem[] {
+export function buildBoardCommentThread(comments: CommentResponseDto[]): BoardCommentThreadItem[] {
   const sortedComments = sortCommentsByCreatedAt(comments);
   const parentIds = new Set(
     sortedComments
