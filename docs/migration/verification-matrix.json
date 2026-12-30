@@ -2744,11 +2744,15 @@
       "role": "교원·관리자·관리 권한 회원",
       "level": "integration",
       "expected": "현재 경로를 강조하고 메뉴를 펼쳐 이동한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 사이드바 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "교원 수업에서 자료실 교칙으로 이동 후 복귀하고 관리자 권한 대행 계정의 선택 메뉴와 펼침 상태 확인",
+      "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+      "evidence": [
+        "docs/migration/tasks/P9-32.md",
+        "tools/quality/verification/navigation-boundaries.pw.ts",
+        "tools/quality/verification/staff-sidebar.pw.ts"
+      ]
     },
     {
       "id": "F01-boundary",
@@ -2756,11 +2760,15 @@
       "role": "교원·관리자·관리 권한 회원",
       "level": "integration",
       "expected": "관리 메뉴는 ADMIN 또는 MANAGER에만 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 사이드바 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "ADMIN·MANAGER 표시와 일반 교원·비로그인 관리 메뉴 부재 확인",
+      "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+      "evidence": [
+        "docs/migration/tasks/P9-32.md",
+        "tools/quality/verification/navigation-boundaries.pw.ts",
+        "tools/quality/verification/staff-sidebar.pw.ts"
+      ]
     },
     {
       "id": "F02-normal",
@@ -2780,11 +2788,14 @@
       "role": "방문자·회원",
       "level": "integration",
       "expected": "이메일 인증 화면에서 헤더를 숨기고 리다이렉트 목적지를 유지한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 공통 헤더와 이동 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "이메일 인증 화면 390·769px 최초 방문과 새로고침, 쿼리를 포함한 리다이렉트 4개 최종 주소 확인",
+      "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+      "evidence": [
+        "docs/migration/tasks/P9-32.md",
+        "tools/quality/verification/navigation-boundaries.pw.ts"
+      ]
     },
     {
       "id": "R00-route",
