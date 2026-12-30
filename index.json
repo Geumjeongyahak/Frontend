@@ -7264,6 +7264,34 @@
           "metadataPartial": false,
           "prTotal": 15,
           "metadataCheckedAt": "2026-12-30T14:36:37.362Z"
+        },
+        {
+          "id": "1a805767a81cb88fbfeb3b8a0fb21852f38b3803",
+          "commit": "1a805767a81cb88fbfeb3b8a0fb21852f38b3803",
+          "date": "2026-12-30T14:22:34Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1a805767a81cb88fbfeb3b8a0fb21852f38b3803.json",
+          "pr": 524,
+          "title": "[P9-13] 관리자 분반과 학생 관리 상태를 위젯으로 분리",
+          "originalTitle": "[P9-13] 관리자 분반과 학생 관리 상태를 위젯으로 분리",
+          "runId": "52769092408",
+          "measuredAt": "2026-12-30T14:34:39.911Z",
+          "gapBefore": true,
+          "parent": "36922ebd05090a7f7ef28e4ac8cf3ac8afc6aaad",
+          "changes": {
+            "added": 2,
+            "modified": 4,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 3,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T14:39:15.023Z"
         }
       ],
       "status": "active",
@@ -7383,14 +7411,6 @@
       "date": "2026-12-30T14:20:00Z",
       "status": "pending",
       "runId": "52768635337"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "1a805767a81cb88fbfeb3b8a0fb21852f38b3803",
-      "pr": 524,
-      "date": "2026-12-30T14:22:34Z",
-      "status": "pending",
-      "runId": "52769092408"
     },
     {
       "branch": "migration/fsd",
