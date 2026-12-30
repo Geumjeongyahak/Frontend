@@ -110,6 +110,24 @@ test("B07 B08 review outcomes and weekly schedule re-entry", async ({ page, cont
     await page.goto(url + "/new", { waitUntil: "networkidle" });
     await page.getByPlaceholder("제목", { exact: true }).fill(label + " 작성 검사");
     await page.locator('input[type="date"]').first().fill(date, { force: true });
+    if (kind === "absence") {
+      const writes: string[] = [];
+      const record = (req: import("@playwright/test").Request) => {
+        if (req.method() === "POST" && req.url().endsWith("/" + endpoint))
+          writes.push(req.method());
+      };
+      page.on("request", record);
+      const dialog = page.waitForEvent("dialog", { timeout: 5000 }).then(async (dialog) => {
+        const msg = dialog.message();
+        await dialog.accept();
+        return msg;
+      });
+      await page.getByRole("button", { name: "작성 완료" }).click();
+      expect(await dialog).toBe("필수 입력값을 확인해주세요.");
+      await page.waitForLoadState("networkidle");
+      page.off("request", record);
+      expect(writes).toEqual([]);
+    }
     await page.getByPlaceholder(label + " 신청 사유").fill("검증 본문");
     const response = page.waitForResponse(
       (r) => r.request().method() === "POST" && r.url().endsWith("/" + endpoint),
