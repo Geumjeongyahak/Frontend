@@ -2969,6 +2969,33 @@
           "metadataCheckedAt": "2026-12-30T02:41:12.919Z"
         },
         {
+          "id": "61b5d0a46e12c4990e3e740d3ab4bc2dd5fdf27e",
+          "commit": "61b5d0a46e12c4990e3e740d3ab4bc2dd5fdf27e",
+          "date": "2026-12-30T02:33:08Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/61b5d0a46e12c4990e3e740d3ab4bc2dd5fdf27e.json",
+          "pr": 362,
+          "title": "[P4-07] PC와 모바일의 일지 목록과 출석 표시 검증",
+          "originalTitle": "[P4-07] PC와 모바일의 일지 목록과 출석 표시 검증",
+          "runId": "52663735013",
+          "measuredAt": "2026-12-30T02:41:33.302Z",
+          "parent": "1eb533193c51eb2f40f75f6e7e6c06ff196a29a4",
+          "changes": {
+            "added": 3,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T02:45:39.594Z"
+        },
+        {
           "id": "6bf431f47c3ba35524fed16d2572c0d827b5c3da",
           "commit": "6bf431f47c3ba35524fed16d2572c0d827b5c3da",
           "date": "2026-12-30T02:33:39Z",
@@ -2978,7 +3005,6 @@
           "originalTitle": "[P4-05] PC 일지 작성과 학생 출석 저장의 회귀 검사",
           "runId": "52663803747",
           "measuredAt": "2026-12-30T02:41:38.061Z",
-          "gapBefore": true,
           "parent": "61b5d0a46e12c4990e3e740d3ab4bc2dd5fdf27e",
           "changes": {
             "added": 2,
@@ -3085,14 +3111,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "61b5d0a46e12c4990e3e740d3ab4bc2dd5fdf27e",
-      "pr": 362,
-      "date": "2026-12-30T02:33:08Z",
-      "status": "pending",
-      "runId": "52663735013"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "ede3b38e8354d17b95de7984f4860e10d595cd7e",
       "pr": 364,
       "date": "2026-12-30T02:34:36Z",
@@ -3106,6 +3124,14 @@
       "date": "2026-12-30T02:38:19Z",
       "status": "pending",
       "runId": "52664442411"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "1d5eba91462025380c1d40564bb77c8bc964b147",
+      "pr": 365,
+      "date": "2026-12-30T02:45:18Z",
+      "status": "pending",
+      "runId": "52665381386"
     }
   ],
   "repository": {
