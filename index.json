@@ -8452,6 +8452,33 @@
           "metadataPartial": false,
           "prTotal": 10,
           "metadataCheckedAt": "2026-12-30T18:07:46.876Z"
+        },
+        {
+          "id": "2f2d3c2fff54b583d9d38391f802d65e5d01d0c2",
+          "commit": "2f2d3c2fff54b583d9d38391f802d65e5d01d0c2",
+          "date": "2026-12-30T17:55:25Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/2f2d3c2fff54b583d9d38391f802d65e5d01d0c2.json",
+          "pr": 567,
+          "title": "[P10-13] 수업일지 작성 폼의 입력 준비를 직접 검증",
+          "originalTitle": "[P10-13] 수업일지 작성 폼의 입력 준비를 직접 검증",
+          "runId": "52807384002",
+          "measuredAt": "2026-12-30T18:10:57.428Z",
+          "parent": "8f590801c3e52a8cf2a3f5722cebf6215d707585",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T18:16:42.666Z"
         }
       ],
       "status": "active",
@@ -8566,14 +8593,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "2f2d3c2fff54b583d9d38391f802d65e5d01d0c2",
-      "pr": 567,
-      "date": "2026-12-30T17:55:25Z",
-      "status": "pending",
-      "runId": "52807384002"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "f71c75980f6fdd4c64cb548f9b3761103086c22c",
       "pr": 570,
       "date": "2026-12-30T18:00:52Z",
@@ -8595,6 +8614,14 @@
       "date": "2026-12-30T18:04:00Z",
       "status": "pending",
       "runId": "52808882689"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "0eeb5bd8509b5a31027c49d020c2f6189dc87c6f",
+      "pr": 572,
+      "date": "2026-12-30T18:14:21Z",
+      "status": "pending",
+      "runId": "52810719465"
     }
   ],
   "repository": {
