@@ -1,18 +1,11 @@
 "use client";
 
 import type { ChangeEvent, FormEvent } from "react";
-import type { MeetingRecordStatus } from "@/api/meetingRecord/meetingRecord.dto";
-import ToastEditorField from "@/components/admin/posts/ToastEditorField";
-import { AttachmentEditorPanel } from "@/components/common/AttachmentField";
-import type { MeetingRecordAttachment } from "@/components/staff/archive/meeting-records/meetingRecordAttachments";
-import {
-  EditorBox,
-  Form,
-  Input,
-  Label,
-  TabButton,
-  TabRow,
-} from "@/components/staff/archive/meeting-records/MeetingRecordDocument.styles";
+import type { MeetingRecordStatus } from "@fsd/entities/meeting-record";
+import { useMeetingRecordDependencies } from "../model/meetingRecordDependencies";
+import { AttachmentEditorPanel } from "@fsd/shared/ui/attachment-field";
+import type { MeetingRecordAttachment } from "../model/meetingRecordAttachments";
+import { EditorBox, Form, Input, Label, TabButton, TabRow } from "./MeetingRecordDocument.styles";
 
 export type MeetingRecordFormValues = {
   status: MeetingRecordStatus;
@@ -47,12 +40,10 @@ export default function MeetingRecordFormFields({
   onFilesChange,
   onSubmit,
 }: MeetingRecordFormFieldsProps) {
+  const { Editor: ToastEditorField } = useMeetingRecordDependencies();
   const isBeforeMeeting = values.status === "BEFORE_MEETING";
 
-  function updateField(
-    key: keyof MeetingRecordFormValues,
-    event: ChangeEvent<HTMLInputElement>,
-  ) {
+  function updateField(key: keyof MeetingRecordFormValues, event: ChangeEvent<HTMLInputElement>) {
     onChange({ [key]: event.target.value });
   }
 
@@ -104,7 +95,10 @@ export default function MeetingRecordFormFields({
         안건
       </Label>
       <EditorBox id="meeting-agenda">
-        <ToastEditorField initialValue={values.agenda} onChange={(agenda) => onChange({ agenda })} />
+        <ToastEditorField
+          initialValue={values.agenda}
+          onChange={(agenda) => onChange({ agenda })}
+        />
       </EditorBox>
 
       {!isBeforeMeeting ? (

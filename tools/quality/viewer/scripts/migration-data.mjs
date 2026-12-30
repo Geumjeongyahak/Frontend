@@ -42,7 +42,11 @@ const target = (v) =>
   !v.includes("//")
     ? v
     : "";
-const actual = (v) => (source(v) && target(v.slice(0, v.lastIndexOf("/"))) ? v : "");
+const approvedEntityCrossReference = "src/entities/content/channel/@x/content/post.ts";
+const actual = (v) =>
+  v === approvedEntityCrossReference || (source(v) && target(v.slice(0, v.lastIndexOf("/"))))
+    ? v
+    : "";
 
 export function sanitizeStructure(map) {
   if (

@@ -3177,7 +3177,7 @@
       },
       {
         "file": "components/info/events/EventFormPageClient.tsx",
-        "line": 72,
+        "line": 61,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3191,14 +3191,14 @@
       },
       {
         "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
-        "line": 74,
+        "line": 68,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
-        "line": 230,
+        "line": 222,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3212,7 +3212,7 @@
       },
       {
         "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 86,
+        "line": 74,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3351,7 +3351,7 @@
       },
       {
         "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
-        "line": 242,
+        "line": 234,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3365,7 +3365,7 @@
       },
       {
         "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 96,
+        "line": 84,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3409,7 +3409,7 @@
       },
       {
         "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
-        "line": 236,
+        "line": 228,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3422,15 +3422,8 @@
         "effects": []
       },
       {
-        "file": "components/staff/archive/phone-book/useStudentContactSection.ts",
-        "line": 11,
-        "context": "getStudentContactClasses",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 91,
+        "line": 79,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3439,6 +3432,13 @@
         "file": "components/staff/board/BoardListPageClient.tsx",
         "line": 158,
         "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
+        "line": 10,
+        "context": "getStudentContactClasses",
         "conditions": [],
         "effects": []
       },
@@ -3658,28 +3658,28 @@
       },
       {
         "file": "components/info/events/EventFormPageClient.tsx",
-        "line": 77,
+        "line": 66,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
-        "line": 108,
+        "line": 102,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
-        "line": 249,
+        "line": 241,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 101,
+        "line": 89,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3733,8 +3733,8 @@
         "effects": []
       },
       {
-        "file": "components/staff/archive/phone-book/useStudentContactSection.ts",
-        "line": 19,
+        "file": "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
+        "line": 18,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3851,56 +3851,27 @@
         "effects": []
       },
       {
-        "file": "components/info/events/EventFormPageClient.tsx",
-        "line": 135,
-        "context": "callback",
-        "conditions": [
-          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
-        ],
-        "effects": []
-      },
-      {
-        "file": "components/info/events/EventFormPageClient.tsx",
-        "line": 164,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
-        "line": 414,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/archive/archive-document-section/archiveDocumentUpload.ts",
-        "line": 43,
-        "context": "publishArchivePostWithNewFiles",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 272,
-        "context": "callback",
-        "conditions": [
-          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
-        ],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 313,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
         "line": 149,
         "context": "callback",
         "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/features/content/write-post/model/writePost.ts",
+        "line": 44,
+        "context": "writePost",
+        "conditions": ["params.forceDraft || needsDraftForAttachmentChanges(changes)"],
+        "effects": []
+      },
+      {
+        "file": "src/features/content/write-post/model/writePost.ts",
+        "line": 62,
+        "context": "writePost",
+        "conditions": [
+          "params.mode === \"update\"",
+          "params.forceDraft || needsDraftForAttachmentChanges(changes)"
+        ],
         "effects": []
       }
     ],
@@ -3913,68 +3884,27 @@
         "effects": []
       },
       {
-        "file": "components/info/events/EventFormPageClient.tsx",
-        "line": 134,
-        "context": "callback",
-        "conditions": [
-          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
-        ],
-        "effects": []
-      },
-      {
-        "file": "components/info/events/EventFormPageClient.tsx",
-        "line": 158,
-        "context": "callback",
-        "conditions": ["isEditMode"],
-        "effects": []
-      },
-      {
-        "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
-        "line": 166,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 140,
-            "action": "setIsUploadingFiles"
-          }
-        ]
-      },
-      {
-        "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
-        "line": 402,
-        "context": "callback",
-        "conditions": ["isEditMode"],
-        "effects": []
-      },
-      {
-        "file": "components/staff/archive/archive-document-section/archiveDocumentUpload.ts",
-        "line": 44,
-        "context": "publishArchivePostWithNewFiles",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 268,
-        "context": "callback",
-        "conditions": [
-          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
-        ],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 301,
-        "context": "callback",
-        "conditions": ["isEditMode"],
-        "effects": []
-      },
-      {
         "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
         "line": 138,
         "context": "callback",
         "conditions": ["typeof postId === \"number\""],
+        "effects": []
+      },
+      {
+        "file": "src/features/content/write-post/model/writePost.ts",
+        "line": 43,
+        "context": "writePost",
+        "conditions": ["params.forceDraft || needsDraftForAttachmentChanges(changes)"],
+        "effects": []
+      },
+      {
+        "file": "src/features/content/write-post/model/writePost.ts",
+        "line": 60,
+        "context": "writePost",
+        "conditions": [
+          "params.mode === \"update\"",
+          "params.forceDraft || needsDraftForAttachmentChanges(changes)"
+        ],
         "effects": []
       }
     ],
@@ -3994,49 +3924,10 @@
         "effects": []
       },
       {
-        "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
-        "line": 172,
-        "context": "callback",
-        "conditions": ["canPinPost && editIsPinned !== (visiblePost?.isPinned ?? false)"],
-        "effects": [
-          {
-            "line": 140,
-            "action": "setIsUploadingFiles"
-          }
-        ]
-      },
-      {
-        "file": "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
-        "line": 408,
-        "context": "callback",
-        "conditions": [
-          "canPinPost && visibleIsPinned !== (postDetailQuery.data?.isPinned ?? false)",
-          "isEditMode"
-        ],
-        "effects": []
-      },
-      {
-        "file": "components/staff/archive/archive-document-section/archiveDocumentUpload.ts",
-        "line": 76,
-        "context": "publishArchivePostWithNewFiles",
-        "conditions": ["shouldUpdatePinned"],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 294,
-        "context": "callback",
-        "conditions": [
-          "canPinPost && visibleIsPinned !== (isEditMode ? initialPinned : false)",
-          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
-        ],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 307,
-        "context": "callback",
-        "conditions": ["canPinPost && visibleIsPinned !== initialPinned", "isEditMode"],
+        "file": "src/features/content/write-post/model/writePost.ts",
+        "line": 72,
+        "context": "writePost",
+        "conditions": ["params.pinChange"],
         "effects": []
       }
     ],
@@ -4057,7 +3948,7 @@
       },
       {
         "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
-        "line": 85,
+        "line": 79,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5177,7 +5068,7 @@
         "effects": []
       },
       {
-        "file": "components/staff/archive/meeting-records/MeetingRecordsPage.tsx",
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordsPage.tsx",
         "line": 54,
         "context": "callback",
         "conditions": [],
@@ -5303,83 +5194,6 @@
         "effects": []
       }
     ],
-    "src/entities/content/post/api/post.api.ts.attachPostAttachment": [
-      {
-        "file": "components/info/events/EventFormPageClient.tsx",
-        "line": 142,
-        "context": "callback",
-        "conditions": [
-          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
-        ],
-        "effects": []
-      },
-      {
-        "file": "components/staff/archive/archive-document-section/archiveDocumentUpload.ts",
-        "line": 54,
-        "context": "publishArchivePostWithNewFiles",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 279,
-        "context": "callback",
-        "conditions": [
-          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
-        ],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/post.api.ts.detachPostAttachment": [
-      {
-        "file": "components/info/events/EventFormPageClient.tsx",
-        "line": 151,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/archive/archive-document-section/archiveDocumentUpload.ts",
-        "line": 67,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 288,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/post.api.ts.publishPost": [
-      {
-        "file": "components/info/events/EventFormPageClient.tsx",
-        "line": 154,
-        "context": "callback",
-        "conditions": [
-          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
-        ],
-        "effects": []
-      },
-      {
-        "file": "components/staff/archive/archive-document-section/archiveDocumentUpload.ts",
-        "line": 70,
-        "context": "publishArchivePostWithNewFiles",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 291,
-        "context": "callback",
-        "conditions": [
-          "needsDraftForAttachmentChanges({\n        newFileCount: selectedFiles.length,\n        removedFileIds: removedAttachmentIds,\n      })"
-        ],
-        "effects": []
-      }
-    ],
     "src/entities/content/site-content/api/siteContent.api.ts.getHistories": [
       {
         "file": "components/info/history/HistoryPage.tsx",
@@ -5424,149 +5238,6 @@
       {
         "file": "components/info/history/HistoryPage.tsx",
         "line": 223,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.createAbsenceReport": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
-        "line": 68,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.updateAbsenceReport": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
-        "line": 87,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteAbsenceReport": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
-        "line": 107,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.getMeetingRecord": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx",
-        "line": 51,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteMeetingRecord": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx",
-        "line": 56,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.updateMeetingRecord": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
-        "line": 135,
-        "context": "callback",
-        "conditions": ["mode === \"edit\" && initialRecord?.id"],
-        "effects": []
-      },
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
-        "line": 152,
-        "context": "callback",
-        "conditions": [
-          "values.status === \"AFTER_MEETING\" && created.id",
-          "mode === \"edit\" && initialRecord?.id"
-        ],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.createMeetingRecord": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
-        "line": 146,
-        "context": "callback",
-        "conditions": ["mode === \"edit\" && initialRecord?.id"],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.attachMeetingRecordFile": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
-        "line": 170,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteMeetingRecordAttachment": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
-        "line": 241,
-        "context": "handleRemoveExistingAttachment",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 242,
-            "action": "setAttachments"
-          }
-        ]
-      }
-    ],
-    "src/entities/organization/user/api/user.api.ts.getTeacherContacts": [
-      {
-        "file": "components/staff/archive/phone-book/useTeacherContactSection.ts",
-        "line": 52,
-        "context": "useTeacherContactSection",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/comment.api.ts.getComments": [
-      {
-        "file": "components/staff/board/BoardCommentSection.tsx",
-        "line": 39,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/comment.api.ts.createComment": [
-      {
-        "file": "components/staff/board/BoardCommentSection.tsx",
-        "line": 50,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/comment.api.ts.updateComment": [
-      {
-        "file": "components/staff/board/BoardCommentSection.tsx",
-        "line": 67,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/comment.api.ts.deleteComment": [
-      {
-        "file": "components/staff/board/BoardCommentSection.tsx",
-        "line": 79,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5741,6 +5412,113 @@
         "line": 64,
         "context": "callback",
         "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.createAbsenceReport": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordAbsenceSection.tsx",
+        "line": 68,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.updateAbsenceReport": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordAbsenceSection.tsx",
+        "line": 87,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteAbsenceReport": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordAbsenceSection.tsx",
+        "line": 107,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.getMeetingRecord": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordDetailPage.tsx",
+        "line": 47,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteMeetingRecord": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordDetailPage.tsx",
+        "line": 52,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.updateMeetingRecord": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordFormPage.tsx",
+        "line": 138,
+        "context": "callback",
+        "conditions": ["mode === \"edit\" && initialRecord?.id"],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordFormPage.tsx",
+        "line": 155,
+        "context": "callback",
+        "conditions": [
+          "values.status === \"AFTER_MEETING\" && created.id",
+          "mode === \"edit\" && initialRecord?.id"
+        ],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.createMeetingRecord": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordFormPage.tsx",
+        "line": 149,
+        "context": "callback",
+        "conditions": ["mode === \"edit\" && initialRecord?.id"],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.attachMeetingRecordFile": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordFormPage.tsx",
+        "line": 173,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteMeetingRecordAttachment": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordFormPage.tsx",
+        "line": 244,
+        "context": "handleRemoveExistingAttachment",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 245,
+            "action": "setAttachments"
+          }
+        ]
+      }
+    ],
+    "src/entities/organization/user/api/user.api.ts.getTeacherContacts": [
+      {
+        "file": "src/_pages/archive/phone-book/model/useTeacherContactSection.ts",
+        "line": 49,
+        "context": "useTeacherContactSection",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
         "effects": []
       }
     ],
@@ -6376,6 +6154,33 @@
         "effects": []
       }
     ],
+    "src/entities/content/post/api/post.api.ts.attachPostAttachment": [
+      {
+        "file": "src/features/content/write-post/model/writePost.ts",
+        "line": 48,
+        "context": "writePost",
+        "conditions": ["params.forceDraft || needsDraftForAttachmentChanges(changes)"],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/post.api.ts.detachPostAttachment": [
+      {
+        "file": "src/features/content/write-post/model/writePost.ts",
+        "line": 55,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/post.api.ts.publishPost": [
+      {
+        "file": "src/features/content/write-post/model/writePost.ts",
+        "line": 57,
+        "context": "writePost",
+        "conditions": ["params.forceDraft || needsDraftForAttachmentChanges(changes)"],
+        "effects": []
+      }
+    ],
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.updateJournal": [
       {
         "file": "src/features/learning/write-class-journal/model/useSaveJournal.ts",
@@ -6665,6 +6470,42 @@
       {
         "file": "src/widgets/admin/timetable-management/model/useCopyTimetable.ts",
         "line": 62,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/comment.api.ts.getComments": [
+      {
+        "file": "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "line": 40,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/comment.api.ts.createComment": [
+      {
+        "file": "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "line": 51,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/comment.api.ts.updateComment": [
+      {
+        "file": "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "line": 68,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/comment.api.ts.deleteComment": [
+      {
+        "file": "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "line": 80,
         "context": "callback",
         "conditions": [],
         "effects": []
