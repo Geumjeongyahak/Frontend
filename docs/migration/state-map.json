@@ -162,22 +162,31 @@
       "verification": "source-review"
     },
     "B07": {
-      "trigger": "교환 신청·제안·심사 실행",
-      "success": "목록·상세와 제안 상태 재조회",
-      "failure": "실패 시 오류 표시 확인 필요",
-      "reset": "취소·이동 시 선택 상태 종료",
+      "trigger": "교환 신청 작성·수정, 관리자 심사, 제안 작성과 수락",
+      "success": "신청 생성 후 목록, 심사 후 목록과 선택 상세, 수락 후 상세·제안·목록을 갱신한다.",
+      "failure": "제출 실패 시 입력을 유지하고, 심사 실패 시 처리 중 상태를 해제하고 반려 사유를 유지한다.",
+      "reset": "모바일 작성 성공 시 창을 닫고 폼을 초기화한다. 닫기만 하면 입력이 남는다. 관리자 검색 시 선택과 사유를 지운다.",
       "refs": [
-        "src/_pages/staff/exchange-request/ui/ExchangeRequestPage.tsx",
-        "src/_pages/staff/exchange-request/model/useExchangePostPage.ts"
+        "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "src/_pages/staff/exchange-request/ui/ExchangeRequestDetail.tsx",
+        "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
+        "src/features/lesson-requests/manage-exchange-proposal/model/manageExchangeProposal.ts",
+        "src/features/lesson-requests/request-lesson-exchange/model/useRequestLessonExchange.ts",
+        "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts"
       ],
       "verification": "source-review"
     },
     "B08": {
-      "trigger": "결강 신청 승인·반려",
-      "success": "결강 목록 캐시 무효화",
-      "failure": "심사 오류를 호출부에서 처리",
-      "reset": "선택 변경 시 상세 재조회",
-      "refs": ["components/admin/absence-requests/useAdminAbsenceRequests.ts"],
+      "trigger": "결강 신청 작성·수정·삭제와 관리자 승인·반려",
+      "success": "신청 생성과 심사 후 목록을 갱신한다. 승인 후 주간 시간표 재진입 시 결강으로 표시한다.",
+      "failure": "제출 실패 시 입력을 유지하고, 심사 실패 시 처리 중 상태를 해제하고 반려 사유를 유지한다.",
+      "reset": "모바일 작성 성공 시 창을 닫고 폼을 초기화한다. 닫기만 하면 입력이 남는다. 관리자 검색 시 선택과 사유를 지운다.",
+      "refs": [
+        "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "src/_pages/staff/absence-request/ui/AbsenceRequestDetailPage.tsx",
+        "src/features/lesson-requests/request-absence/model/useRequestAbsence.ts",
+        "src/widgets/admin/absence-management/model/useAdminAbsenceRequests.ts"
+      ],
       "verification": "source-review"
     },
     "C01": {

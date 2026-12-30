@@ -722,7 +722,7 @@
         "src/entities/requests/lesson-exchange",
         "src/entities/organization/user"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/_pages/staff/exchange-request/index.ts",
         "src/_pages/staff/exchange-request/model/useExchangePostPage.ts",
@@ -791,6 +791,10 @@
         {
           "task": "P5-24",
           "reason": "교환 신청 작성 화면을 목록과 같은 Page로 옮기고 별도 만료일 검증을 유지한다."
+        },
+        {
+          "task": "P5-27",
+          "reason": "PC와 모바일 신청, 관리자 심사 및 시간표 재진입을 검증했다. 대시보드 조립은 후속 이관 범위다."
         }
       ],
       "legacy": [
@@ -822,7 +826,7 @@
         "src/entities/requests/absence-request",
         "src/entities/organization/user"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/_pages/staff/absence-request/ui/AbsenceRequestDetailPage.tsx",
         "src/features/lesson-requests/request-absence/index.ts",
@@ -877,6 +881,10 @@
         {
           "task": "P5-24",
           "reason": "결강 작성 화면을 목록과 같은 Page로 옮기고 날짜와 사유 검증을 유지한다."
+        },
+        {
+          "task": "P5-27",
+          "reason": "PC와 모바일 신청, 관리자 심사 및 시간표 재진입을 검증했다. 대시보드 조립은 후속 이관 범위다."
         }
       ],
       "legacy": [
