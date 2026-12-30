@@ -7,20 +7,8 @@ describe("attendanceLocation", () => {
   });
 
   it("detects whether the user is inside the allowed radius", () => {
-    const withinRange = isWithinAttendanceRange(
-      35.2432,
-      129.0923,
-      35.2433,
-      129.0924,
-      20,
-    );
-    const outsideRange = isWithinAttendanceRange(
-      35.2432,
-      129.0923,
-      35.2445,
-      129.094,
-      20,
-    );
+    const withinRange = isWithinAttendanceRange(35.2432, 129.0923, 35.2433, 129.0924, 20);
+    const outsideRange = isWithinAttendanceRange(35.2432, 129.0923, 35.2445, 129.094, 20);
 
     expect(withinRange).toBe(true);
     expect(outsideRange).toBe(false);

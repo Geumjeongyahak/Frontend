@@ -30,11 +30,7 @@ export function isWithinAttendanceRange(
   radiusMeters: number,
 ) {
   return (
-    calculateDistanceMeters(
-      currentLatitude,
-      currentLongitude,
-      targetLatitude,
-      targetLongitude,
-    ) <= radiusMeters
+    calculateDistanceMeters(currentLatitude, currentLongitude, targetLatitude, targetLongitude) <=
+    radiusMeters
   );
 }
