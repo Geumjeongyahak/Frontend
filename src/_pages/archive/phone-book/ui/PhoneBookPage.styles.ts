@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { colors, layout, radii, spacing, typography } from "@/styles/tokens";
+import { colors, layout, radii, spacing, typography } from "@fsd/shared/config";
 
 export const PhoneBookPageSection = styled.section`
   min-height: calc(100vh - ${layout.headerHeight});

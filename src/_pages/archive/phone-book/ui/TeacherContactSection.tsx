@@ -1,8 +1,8 @@
 "use client";
 
-import * as S from "@/components/staff/archive/phone-book/PhoneBookPage.styles";
-import type { TeacherContact } from "@/components/staff/archive/phone-book/PhoneBookPage.types";
-import { useTeacherContactSection } from "./useTeacherContactSection";
+import * as S from "./PhoneBookPage.styles";
+import type { TeacherContact } from "../model/PhoneBookPage.types";
+import { useTeacherContactSection } from "../model/useTeacherContactSection";
 
 export default function TeacherContactSection() {
   const { classes, openClassIds, toggleClass } = useTeacherContactSection();

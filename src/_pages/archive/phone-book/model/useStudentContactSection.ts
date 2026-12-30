@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getClassrooms } from "@/api/classroom/classroom.api";
-import { getStudents } from "@/api/student/student.api";
-import { queryKeys } from "@/lib/queryKeys";
-import type { StudentClass } from "@/components/staff/archive/phone-book/PhoneBookPage.types";
+import { getClassrooms } from "@fsd/entities/organization/classroom";
+import { getStudents, studentQueryKeys } from "@fsd/entities/organization/student";
+import type { StudentClass } from "./PhoneBookPage.types";
 
 async function getStudentContactClasses(): Promise<StudentClass[]> {
   const classroomsResponse = await getClassrooms({ page: 0, size: 100 });
@@ -41,7 +40,7 @@ export function useStudentContactSection() {
     isError,
     isLoading,
   } = useQuery({
-    queryKey: queryKeys.students.contactClasses(),
+    queryKey: studentQueryKeys.contactClasses(),
     queryFn: getStudentContactClasses,
   });
 

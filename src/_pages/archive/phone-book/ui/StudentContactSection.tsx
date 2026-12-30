@@ -1,15 +1,11 @@
 "use client";
 
-import * as S from "@/components/staff/archive/phone-book/PhoneBookPage.styles";
-import type { StudentContact } from "@/components/staff/archive/phone-book/PhoneBookPage.types";
-import { useStudentContactSection } from "./useStudentContactSection";
+import * as S from "./PhoneBookPage.styles";
+import type { StudentContact } from "../model/PhoneBookPage.types";
+import { useStudentContactSection } from "../model/useStudentContactSection";
 
 export default function StudentContactSection() {
-  const {
-    classes,
-    openClassIds,
-    toggleClass,
-  } = useStudentContactSection();
+  const { classes, openClassIds, toggleClass } = useStudentContactSection();
 
   return (
     <S.ContactGroup aria-labelledby="student-contact-title">
