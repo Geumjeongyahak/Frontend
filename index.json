@@ -2643,6 +2643,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T01:13:30.065Z"
+        },
+        {
+          "id": "0befc801cac4e841e4d27c826bf1506684221be1",
+          "commit": "0befc801cac4e841e4d27c826bf1506684221be1",
+          "date": "2026-12-30T01:06:53Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/0befc801cac4e841e4d27c826bf1506684221be1.json",
+          "pr": 349,
+          "title": "[P3-31] 교원 배정 시간표의 복사 충돌 전후 수업 재조회 검증",
+          "originalTitle": "[P3-31] 교원 배정 시간표의 복사 충돌 전후 수업 재조회 검증",
+          "runId": "52651698392",
+          "measuredAt": "2026-12-30T01:14:30.666Z",
+          "parent": "981216e05328f30dd001184c20af50952f3010b0",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T01:17:37.792Z"
         }
       ],
       "status": "active",
@@ -2730,14 +2757,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "0befc801cac4e841e4d27c826bf1506684221be1",
-      "pr": 349,
-      "date": "2026-12-30T01:06:53Z",
-      "status": "pending",
-      "runId": "52651698392"
     },
     {
       "branch": "migration/fsd",
