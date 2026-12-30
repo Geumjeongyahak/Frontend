@@ -18,7 +18,7 @@ function axiosErrorWith(status: number, data: unknown) {
   return error;
 }
 
-describe("shared error extraction with the retired lesson-create caller", () => {
+describe("resolveLessonCreateErrorMessage", () => {
   it("shows the server message for a 409 instead of always claiming a time overlap", () => {
     const error = axiosErrorWith(409, { detail: "이미 같은 교시에 배정된 교사입니다." });
 
