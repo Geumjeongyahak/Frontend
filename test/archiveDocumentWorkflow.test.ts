@@ -15,7 +15,7 @@ const api = vi.hoisted(() => ({
   publish: vi.fn(),
   pin: vi.fn(),
 }));
-vi.mock("@/api/post/post.api", () => ({
+vi.mock("@fsd/entities/content/post", () => ({
   createPost: api.create,
   updatePost: api.update,
   attachPostAttachment: api.upload,
@@ -115,5 +115,17 @@ it("첨부 ID 누락은 발행하지 않고 성공 시에는 업로드·해제·
   );
   expect(api.detach.mock.invocationCallOrder[0]).toBeLessThan(
     api.publish.mock.invocationCallOrder[0],
+  );
+});
+
+it("기존 자료실 발행 진입점은 파일 배열이 비어도 초안으로 발행한다", async () => {
+  await publishArchivePostWithNewFiles({ ...common, mode: "create", files: [] });
+  expect(api.create).toHaveBeenCalledWith(
+    { channelId: 20 },
+    { title: "제목", contentHtml: "내용", status: "DRAFT", allowComment: true },
+  );
+  expect(api.publish).toHaveBeenCalledWith(
+    { channelId: 20, postId: 8 },
+    { title: "제목", contentHtml: "내용", allowComment: true },
   );
 });
