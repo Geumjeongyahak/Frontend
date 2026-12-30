@@ -16,3 +16,5 @@ export {
   clearGoogleOAuthIntent,
 } from "./model/googleOAuthState";
 export type { GoogleOAuthIntent } from "./model/googleOAuthState";
+export { GoogleLoginButton } from "./ui/GoogleLoginButton";
+export type { GoogleLoginButtonProps } from "./ui/GoogleLoginButton";
