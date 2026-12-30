@@ -2185,6 +2185,34 @@
           "metadataCheckedAt": "2026-12-29T23:59:32.971Z"
         },
         {
+          "id": "b24cd89dbe250166fc853b9b9f7c2ecc47e07e9c",
+          "commit": "b24cd89dbe250166fc853b9b9f7c2ecc47e07e9c",
+          "date": "2026-12-29T23:56:02Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/b24cd89dbe250166fc853b9b9f7c2ecc47e07e9c.json",
+          "pr": 329,
+          "title": "[P3-10] 시간표 복사 충돌과 교원 배정 부분 실패의 재시도 검증",
+          "originalTitle": "[P3-10] 시간표 복사 충돌과 교원 배정 부분 실패의 재시도 검증",
+          "runId": "52641112629",
+          "measuredAt": "2026-12-30T20:36:26.697Z",
+          "gapBefore": true,
+          "parent": "9e8f672611b3e99ea0cc5ec6b50ef845dec7a070",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T20:42:40.819Z"
+        },
+        {
           "id": "ff9f593004644227f2cd62c55dba0b5863ae69e6",
           "commit": "ff9f593004644227f2cd62c55dba0b5863ae69e6",
           "date": "2026-12-29T23:56:42Z",
@@ -2194,7 +2222,6 @@
           "originalTitle": "[P3-11] 시간표 조회·저장·실패 흐름과 검증 근거 연결",
           "runId": "52641207120",
           "measuredAt": "2026-12-30T20:34:36.869Z",
-          "gapBefore": true,
           "parent": "b24cd89dbe250166fc853b9b9f7c2ecc47e07e9c",
           "changes": {
             "added": 2,
@@ -9426,14 +9453,6 @@
       "date": "2026-12-29T23:55:36Z",
       "status": "failed",
       "runId": "52641050266"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "b24cd89dbe250166fc853b9b9f7c2ecc47e07e9c",
-      "pr": 329,
-      "date": "2026-12-29T23:56:02Z",
-      "status": "failed",
-      "runId": "52641112629"
     },
     {
       "branch": "migration/fsd",
