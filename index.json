@@ -2724,6 +2724,33 @@
           "metadataPartial": false,
           "prTotal": 11,
           "metadataCheckedAt": "2026-12-30T01:29:58.927Z"
+        },
+        {
+          "id": "722e1c7175c74fae021e5e6d1608edd7434f4ebf",
+          "commit": "722e1c7175c74fae021e5e6d1608edd7434f4ebf",
+          "date": "2026-12-30T01:25:19Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/722e1c7175c74fae021e5e6d1608edd7434f4ebf.json",
+          "pr": 352,
+          "title": "[P3-34] 수업 관리와 자료실 사이드바의 역할별 왕복 이동 검증",
+          "originalTitle": "[P3-34] 수업 관리와 자료실 사이드바의 역할별 왕복 이동 검증",
+          "runId": "52654363891",
+          "measuredAt": "2026-12-30T01:33:09.210Z",
+          "parent": "a897b6f669c71beb9acab495be59d48b0f1e675f",
+          "changes": {
+            "added": 2,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T01:36:18.523Z"
         }
       ],
       "status": "active",
@@ -2814,11 +2841,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "722e1c7175c74fae021e5e6d1608edd7434f4ebf",
-      "pr": 352,
-      "date": "2026-12-30T01:25:19Z",
+      "commit": "245cc17a376aa57532b28596ceeee46a0d0b0cde",
+      "pr": 353,
+      "date": "2026-12-30T01:30:19Z",
       "status": "pending",
-      "runId": "52654363891"
+      "runId": "52655046063"
     }
   ],
   "repository": {
