@@ -9019,6 +9019,33 @@
           "metadataPartial": false,
           "prTotal": 5,
           "metadataCheckedAt": "2026-12-30T19:29:24.548Z"
+        },
+        {
+          "id": "1fa82ad7ed52ac65ed252ab6f0877813c0f2e655",
+          "commit": "1fa82ad7ed52ac65ed252ab6f0877813c0f2e655",
+          "date": "2026-12-30T19:18:02Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1fa82ad7ed52ac65ed252ab6f0877813c0f2e655.json",
+          "pr": 589,
+          "title": "[P10-37] 모바일 시간표와 교환 제안 스타일 분리",
+          "originalTitle": "[P10-37] 모바일 시간표와 교환 제안 스타일 분리",
+          "runId": "52821811798",
+          "measuredAt": "2026-12-30T19:28:38.621Z",
+          "parent": "606a107c1f7a576c7ac8d1feda9ae94b30840f89",
+          "changes": {
+            "added": 3,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 4,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T19:34:35.116Z"
         }
       ],
       "status": "active",
@@ -9133,14 +9160,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "1fa82ad7ed52ac65ed252ab6f0877813c0f2e655",
-      "pr": 589,
-      "date": "2026-12-30T19:18:02Z",
-      "status": "pending",
-      "runId": "52821811798"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "7e8fdea7b2529623b4887417389bc1bd68ac7366",
       "pr": 588,
       "date": "2026-12-30T19:18:52Z",
@@ -9162,6 +9181,14 @@
       "date": "2026-12-30T19:29:47Z",
       "status": "pending",
       "runId": "52823818816"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "1749fe82cbe192c06facced25ac455ae2b3d8c54",
+      "pr": 592,
+      "date": "2026-12-30T19:33:30Z",
+      "status": "pending",
+      "runId": "52824473814"
     }
   ],
   "repository": {
