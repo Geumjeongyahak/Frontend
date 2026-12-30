@@ -2778,6 +2778,33 @@
           "metadataPartial": false,
           "prTotal": 14,
           "metadataCheckedAt": "2026-12-30T01:43:17.563Z"
+        },
+        {
+          "id": "1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d",
+          "commit": "1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d",
+          "date": "2026-12-30T01:43:35Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d.json",
+          "pr": 354,
+          "title": "[P3-35] 관리자 시간표의 편집과 복사 화면을 Widget으로 이동",
+          "originalTitle": "[P3-35] 관리자 시간표의 편집과 복사 화면을 Widget으로 이동",
+          "runId": "52656904934",
+          "measuredAt": "2026-12-30T01:51:19.025Z",
+          "parent": "245cc17a376aa57532b28596ceeee46a0d0b0cde",
+          "changes": {
+            "added": 1,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 1,
+            "total": 10,
+            "measured": 3,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-30T01:55:00.252Z"
         }
       ],
       "status": "active",
