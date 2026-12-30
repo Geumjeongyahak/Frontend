@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import FinanceRequestDetailPage from "@/components/staff/finance-management/FinanceRequestDetailPage";
+import FinanceRequestDetailPage from "@fsd/_app/routes/staff-finance-request-detail";
 
 type PageProps = {
   params: Promise<{

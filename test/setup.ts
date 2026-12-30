@@ -1,9 +1,11 @@
+import "./apiEnvironment";
 import { afterAll, afterEach, beforeAll, beforeEach } from "vitest";
 
-import { clearTokens } from "../api/client/tokenStorage";
+import { clearTokens } from "@fsd/shared/api/http";
 import { server } from "../mocks/server";
+import { configureAuth } from "../src/_app/bootstrap";
 
-process.env.NEXT_PUBLIC_API_BASE_URL = "http://localhost:8080";
+configureAuth();
 
 beforeAll(() => {
   server.listen({ onUnhandledRequest: "error" });

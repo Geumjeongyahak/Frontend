@@ -9,7 +9,7 @@ test.use({
   viewport: { width: 1440, height: 960 },
   locale: "ko-KR",
   timezoneId: "Asia/Seoul",
-  reducedMotion: "reduce",
+  contextOptions: { reducedMotion: "reduce" },
   serviceWorkers: "block",
   deviceScaleFactor: 1,
 });
@@ -92,6 +92,9 @@ test("admin login and classroom roster", async ({
   );
   const form = page.getByRole("form", { name: "로그인 폼" });
   await expect(form).toBeVisible();
+  expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(
+    true,
+  );
   await capture("login");
   await form.getByLabel("이메일", { exact: true }).fill("admin@example.test");
   await form.getByLabel("비밀번호", { exact: true }).fill(password);

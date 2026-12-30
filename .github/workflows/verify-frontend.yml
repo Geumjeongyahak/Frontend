@@ -35,12 +35,31 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Summarize migration evidence (report only)
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          MIGRATION_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MIGRATION_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/migration/pr-report.cjs >> "$GITHUB_STEP_SUMMARY"
+      - name: Test migration report (report only)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: node --test scripts/migration/test-pr-report.cjs
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
       - name: Record all checks
         run: bash tools/quality/scripts/verify-ci.sh
       - name: Install locked structural analyzer
         run: npm ci --prefix tools/quality/analyzer --no-audit --no-fund
+      - name: Collect migration checks (report only)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          MIGRATION_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          MIGRATION_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/migration/ci-report.cjs >> "$GITHUB_STEP_SUMMARY"
       - name: Collect structural analyzer inputs
         run: node tools/quality/scripts/collect-structural.cjs
       - name: Run isolated SonarQube Community Build
@@ -58,6 +77,7 @@ jobs:
             .quality-results/coverage-v8/
             .quality-results/coverage-istanbul/
             .quality-results/analysis/
+            .quality-results/migration/ci-report.json
           if-no-files-found: warn
           include-hidden-files: true
           retention-days: 14

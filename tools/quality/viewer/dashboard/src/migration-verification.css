@@ -1,0 +1,69 @@
+.migration-verify .migration-metadata,
+.migration-verify .migration-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+}
+.migration-verify section {
+  margin-bottom: 2rem;
+}
+.migration-verify dt {
+  color: var(--muted);
+}
+.migration-verify dd {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+}
+.migration-verify .migration-filters label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.migration-verify select,
+.migration-verify input,
+.migration-verify button {
+  font: inherit;
+  color: inherit;
+  background: var(--panel, #20252d);
+  border: 1px solid var(--line, #555d69);
+  border-radius: 0.4rem;
+  padding: 0.5rem;
+  min-width: 0;
+}
+.migration-verify .migration-filters button {
+  align-self: end;
+  cursor: pointer;
+}
+.migration-verify .migration-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+}
+.migration-verify .migration-counts li,
+.migration-verify details {
+  border: 1px solid var(--line, #555d69);
+  border-radius: 0.5rem;
+  padding: 0.65rem;
+}
+.migration-verify .migration-list {
+  display: grid;
+  gap: 0.5rem;
+}
+.migration-verify summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.migration-verify details dd a {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.migration-verify details dd code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.migration-verify :focus-visible {
+  outline: 2px solid #79aaff;
+  outline-offset: 3px;
+}

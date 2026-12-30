@@ -1,5 +1,5 @@
-import BoardListPageClient from "@/components/staff/board/BoardListPageClient";
-import type { BoardType } from "@/components/staff/board/boardOptions";
+import BoardListPageClient from "@fsd/_app/routes/staff-board-list-page";
+import type { BoardType } from "@fsd/entities/content/channel";
 
 type PageProps = {
   searchParams?: Promise<{

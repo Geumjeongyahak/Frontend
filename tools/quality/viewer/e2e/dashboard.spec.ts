@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page, type Request } from "@playwright/test";
 // Browser traffic for these tests is restricted to the local fixture server.
 test.beforeEach(async ({ context }) => {
   await context.route("**/*", (route) => {
@@ -8,13 +8,106 @@ test.beforeEach(async ({ context }) => {
       : route.abort("blockedbyclient");
   });
 });
+
+async function expectDashboardHeading(page: Page, url: string) {
+  const diagnostics: string[] = [];
+  const safePath = (address: string) => {
+    try {
+      const parsed = new URL(address);
+      return ["127.0.0.1", "localhost", "[::1]"].includes(parsed.hostname)
+        ? parsed.pathname.slice(0, 200)
+        : "<external>";
+    } catch {
+      return "<invalid URL>";
+    }
+  };
+  const onError = (error: Error) =>
+    diagnostics.push(
+      "pageerror: " + error.message.replace(/https?:\/\/[^\s)]+/g, safePath).slice(0, 300),
+    );
+  const onFailed = (request: Request) =>
+    diagnostics.push("requestfailed: " + safePath(request.url()));
+  const onResponse = (response: import("@playwright/test").Response) => {
+    if (response.status() >= 400)
+      diagnostics.push("HTTP " + response.status() + " " + safePath(response.url()));
+  };
+  page.on("pageerror", onError);
+  page.on("requestfailed", onFailed);
+  page.on("response", onResponse);
+  try {
+    await page.goto(url);
+    await expect(page.getByRole("heading", { name: "프로젝트 전체" })).toBeVisible({
+      timeout: 15000,
+    });
+  } catch (error) {
+    const body = await page
+      .locator("body")
+      .innerText()
+      .catch(() => "<unavailable>");
+    throw new Error(
+      "Dashboard startup: " +
+        JSON.stringify({ body: body.slice(0, 1000), diagnostics: diagnostics.slice(0, 20) }),
+      { cause: error },
+    );
+  } finally {
+    page.off("pageerror", onError);
+    page.off("requestfailed", onFailed);
+    page.off("response", onResponse);
+  }
+}
+
 import fs from "node:fs";
 const snapshot = JSON.parse(fs.readFileSync("dashboard/public/data/snapshot.json", "utf8"));
 test("actual JSON cards and 31-metric matrix; definition navigation", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
-  await expect(page.getByRole("heading", { name: "프로젝트 전체" })).toBeVisible();
+  const completed = new Map<string, Request>();
+  let started = new WeakSet<Request>();
+  // Vite can reload the page while optimizing dependencies on its first start.
+  // A previous document's requests may finish after the new navigation.
+  page.on("framenavigated", (frame) => {
+    if (frame === page.mainFrame()) {
+      completed.clear();
+      started = new WeakSet<Request>();
+    }
+  });
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (
+      url.pathname.startsWith("/data/") &&
+      url.pathname.endsWith(".json") &&
+      request.frame() === page.mainFrame()
+    ) {
+      started.add(request);
+    }
+  });
+  page.on("requestfinished", (request) => {
+    const url = new URL(request.url());
+    if (started.has(request)) {
+      completed.set(url.pathname, request);
+    }
+  });
+  await expectDashboardHeading(page, "/");
+  // The first Vite page may compile modules on a cold CI runner. Wait for the
+  // rendered result before checking the requests already consumed by the app.
+  // Use the fixture as the expected report list even if Chromium discards response bodies.
+  const manifest = JSON.parse(fs.readFileSync("dashboard/public/data/index.json", "utf8")) as {
+    branches: { reports: { file: string }[] }[];
+  };
+  const files = new Set([
+    "index.json",
+    ...manifest.branches.flatMap((branch) => branch.reports.map((r) => r.file)),
+  ]);
+  for (const file of files) {
+    await expect
+      .poll(() => completed.has("/data/" + file), { message: file + " 응답 완료" })
+      .toBe(true);
+    // requestfinished is emitted only after the body has been downloaded.
+    const response = await completed.get("/data/" + file)!.response();
+    expect(response, file + " 응답").not.toBeNull();
+    if (!response) throw Error("보고서 응답 없음: " + file);
+    expect(response.ok(), file + " 응답 상태").toBeTruthy();
+  }
   await expect(page.locator(".metric")).toHaveCount(13);
   await expect(page.locator(".metric").filter({ hasText: "최대 인지 복잡도" })).toContainText("21");
   await expect(page.locator(".metric").filter({ hasText: "코드 중복률" })).toContainText("28.2");

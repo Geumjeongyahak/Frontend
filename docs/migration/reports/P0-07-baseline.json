@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "commit": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+    "tree": "fb99b06a078bea49bf6a2f0a5d27ab9b1922bee0"
+  },
+  "isolatedBackend": {
+    "commit": "dc1f48003764a26f3fe2ac5cbca865990228073d",
+    "tree": "36af9f6f541fa8fe4c4189da97ec7b59a2026668"
+  },
+  "verificationTools": {
+    "commit": "6bee9d9f53c3454088f784ad70fde2ef65a5f880",
+    "tree": "2208adad2bd80809e28c1dae3c4718d187e9751c"
+  },
+  "sourceLock": {
+    "path": "package-lock.json",
+    "sha256": "64298616ed5af4881410fce65a267f8939725b7c6326168e45b997c5170e5062",
+    "bytes": 375603
+  },
+  "backendArtifacts": [
+    {
+      "path": "scripts/browser-e2e.sh",
+      "sha256": "995eba0d63f6ad4dace1561beef4f72e30b7cbbc9c59ff7593bd5adbb8805ba9",
+      "bytes": 1030
+    },
+    {
+      "path": "scripts/browser-e2e/compose.yml",
+      "sha256": "36f4db45e5d09ef1d544779ab6720787610595b47535b7e5942ebdecede86cfc",
+      "bytes": 991
+    },
+    {
+      "path": "scripts/browser-e2e/smoke.py",
+      "sha256": "1c904a21f84c6d64ef0382e7e71b213507b3e17baaab857f562ba26d2f410e3d",
+      "bytes": 1585
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/migration/api-map.json",
+      "sha256": "9342bf651a5c3601862969dbff24fe6ea1f60b868ac264f5d8ed0f71849549f7",
+      "bytes": 164116
+    },
+    {
+      "path": "docs/migration/migration-map.json",
+      "sha256": "919b8b9bbf01b0a19d90c426ede96f644abb9637dd6a15518478eb5dc1856f1b",
+      "bytes": 24158
+    },
+    {
+      "path": "docs/migration/reports/P0-01-browser.md",
+      "sha256": "70501131571ec63c3e20917bf692a65250ef289e3303b62a1a5ca292119055c7",
+      "bytes": 2636
+    },
+    {
+      "path": "docs/migration/reports/P0-05-evidence.md",
+      "sha256": "8bd030ec350431d8f1cec640d88f9c8a3451232ef49a6f6aa3462e3c71a3fb99",
+      "bytes": 1983
+    },
+    {
+      "path": "docs/migration/reports/P0-06-public.json",
+      "sha256": "0cee708d4c1b57477b044591ff4188ef96eebe2e5772947bd29a48c2d4b26614",
+      "bytes": 63055
+    },
+    {
+      "path": "docs/migration/reports/P0-07-checkpoint.md",
+      "sha256": "44bfe9f50ed73dbf4ee678099ca5d8aac0c5b98dbd69d7d0b70f4b793afddd52",
+      "bytes": 3515
+    },
+    {
+      "path": "docs/migration/state-map.json",
+      "sha256": "05ecc494b63ca29e14bf1a9926939fb4188e70b2a90d9f8389efa338efefd1a7",
+      "bytes": 13081
+    },
+    {
+      "path": "docs/migration/tasks/P0-00.md",
+      "sha256": "5fd17cee8f5e32d70bd23e884ddd2bf5b3cd437cd30b5067dcb1d6fa5967525a",
+      "bytes": 1059
+    },
+    {
+      "path": "docs/migration/tasks/P0-01.md",
+      "sha256": "8695f85150e5b04bf85edf8af5e836e6713f2f92d7d3cdcbfac665afd4507ce6",
+      "bytes": 3774
+    },
+    {
+      "path": "docs/migration/tasks/P0-02-model.md",
+      "sha256": "d60b15bb9b065e9a22e91bfe859920f22ecc5238e4d92dd6eae5a28b08b943b5",
+      "bytes": 3338
+    },
+    {
+      "path": "docs/migration/tasks/P0-02-pages.md",
+      "sha256": "597dd1d1f047a78709a04fdec42737a46a60f7b9a6a0d8a798286891606cc50e",
+      "bytes": 1823
+    },
+    {
+      "path": "docs/migration/tasks/P0-02-roles.md",
+      "sha256": "45206eca336ee0d4540bcc6467b063e110a59622e0549dba837ae97df047984b",
+      "bytes": 2304
+    },
+    {
+      "path": "docs/migration/tasks/P0-03.md",
+      "sha256": "0fdbe6fc3fb29b0ebb5e8321d793aa906d84fadb0069493271f4cfce2008b651",
+      "bytes": 4043
+    },
+    {
+      "path": "docs/migration/tasks/P0-04-api.md",
+      "sha256": "af23d3ee1cb565ba312937dc8ba45f444c2f6a64b1c8264f0ebedcda342c8f66",
+      "bytes": 2873
+    },
+    {
+      "path": "docs/migration/tasks/P0-04-dashboard.md",
+      "sha256": "9d40c1651230d9f42aee7f988d26511e1fc463a4bade5da83b60f352f77b35f7",
+      "bytes": 2557
+    },
+    {
+      "path": "docs/migration/tasks/P0-04-map.md",
+      "sha256": "d15591cb1031342355279d62f9698341ca40a33a01a938144034d33df1bb1779",
+      "bytes": 1618
+    },
+    {
+      "path": "docs/migration/tasks/P0-04-routes.md",
+      "sha256": "04fc77997f6dd955e0ba109bcbeac7e105be4559b9ea5c676c7654b7443259d4",
+      "bytes": 2846
+    },
+    {
+      "path": "docs/migration/tasks/P0-04-structure.md",
+      "sha256": "920c271a7b92552b5aec88462e6e202e28633c7a24f8f27c5f19c8ff617cb73b",
+      "bytes": 2458
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-admin-browser.md",
+      "sha256": "44b45ac1622975e35e66536eb4e088037dcc176ee91813459377ebefa93ab07b",
+      "bytes": 1691
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-board.md",
+      "sha256": "41bec4f44de2f9cebb13679c602263213ab9a9aed88e5b07a64f90c889c176af",
+      "bytes": 1955
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-boundaries.md",
+      "sha256": "cb698a7a52a104f132bd573b2576f71adf8ce63723fdcd6fd6aa483a004e5402",
+      "bytes": 1422
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-copy-api.md",
+      "sha256": "5c2a50808e11ffbfd9973876f9815633dfc52e458f72e1a4a17e1dd78c5971d8",
+      "bytes": 2358
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-copy-limit.md",
+      "sha256": "0693d41759eddbb7d3a5ee10ce9de04d850ef8248330efaf3dbddda0cf00d5cc",
+      "bytes": 1335
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-entry.md",
+      "sha256": "cb46a397f4549a8af45d323508600e239c8c28ede098837f89afe4ad4e6228f8",
+      "bytes": 1354
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-evidence.md",
+      "sha256": "875af75d871ba0415fd5bb95f0383da0ad0b960c896aa6aeeb7ccf0818592c1f",
+      "bytes": 1184
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-exchange.md",
+      "sha256": "c12ff8674fc0b42be61b8418f93a45460f7cd7fb0819c395d2d4de55bb32a86e",
+      "bytes": 1984
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-guest.md",
+      "sha256": "049e0e9ec2ae60d23117a2de8c7a8421022809c06877c86f0b632ea293b289a0",
+      "bytes": 1850
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-header.md",
+      "sha256": "887a9ed7f83658cd1e5f49676bbd912c52ab366a71a0a183b8716b3a20ddd4bd",
+      "bytes": 2665
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-journal-api.md",
+      "sha256": "3d23b162b9dfcac18f62ad05ba90dd68d1ce7e7b3fbba013bd6afd4b9a47baea",
+      "bytes": 1730
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-journal-stability.md",
+      "sha256": "c451ad02891a442247afcadd27458ee29fd27c1dba5a162380dcdcc01411f7f6",
+      "bytes": 1375
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-journal.md",
+      "sha256": "5fdf2ced299d44a4808e35e90d4f8be9319a1e28ac6622632a693f58128feedf",
+      "bytes": 2658
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-menu.md",
+      "sha256": "c5bd62c3a10e1db312d53e1eafb8dffa6fe2f08a50e2a2a2fe4e7ff28410efd4",
+      "bytes": 2334
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-mobile.md",
+      "sha256": "963b808a44eca99cc5085564c0874b49c773c83554ac277bf28febb53461a153",
+      "bytes": 2209
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-purchase.md",
+      "sha256": "40c8734f7e43cde02ce3f997b0ade43fbe45b1d7d2abbd2de15887ed9fb977a0",
+      "bytes": 3399
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-receipt.md",
+      "sha256": "d4de746002a2cbd21aeae907cc4e244239b2412393f4ed75869fa10422966b9b",
+      "bytes": 2121
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-schedule.md",
+      "sha256": "ee99c198a3fbe4ccac3d3db1e1def043b07457749762bc22c040ccdfa26b6d52",
+      "bytes": 2040
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-sequence.md",
+      "sha256": "d48350cecef70a4d18aa167b56d44b783e59b7e5b87ace402216d0bef07fd47d",
+      "bytes": 1140
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-session.md",
+      "sha256": "3d27e352583754c2296e506fa26dd8e7522d09dc55ba9b11203de2c023ceed48",
+      "bytes": 2093
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-staff-isolation.md",
+      "sha256": "fe1846222b2690c64e3850e1910c74b988a01986a3a1af8e2aa35924eca61df5",
+      "bytes": 1318
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-staff-routes.md",
+      "sha256": "1fc5c26e435fa1a63910f63564118ede20723215c2178dd85de6e8979e48d385",
+      "bytes": 1925
+    },
+    {
+      "path": "docs/migration/tasks/P0-05-testing-library.md",
+      "sha256": "cf31f9e7c316406c5385e0667e469fb8c7546eafb3fc81cd5f14e5283541de22",
+      "bytes": 1741
+    },
+    {
+      "path": "docs/migration/tasks/P0-06-compare.md",
+      "sha256": "f32b7297925306446c2b29351eb08acc57981ea0942c45d69fcdf83034301e74",
+      "bytes": 2216
+    },
+    {
+      "path": "docs/migration/tasks/P0-06-motion.md",
+      "sha256": "16a0b88d1c50140516d3602b5f32a1e8694de867306690aa6da8ef822113b220",
+      "bytes": 1260
+    },
+    {
+      "path": "docs/migration/tasks/P0-06-public.md",
+      "sha256": "c110df85d21913d0803107561987a3de4d79385704b2b384af31435e300572a0",
+      "bytes": 3629
+    },
+    {
+      "path": "docs/migration/tasks/P0-06-schedule.md",
+      "sha256": "23f63dcb93ab361f9203d79f69eb7cd71e3ed2121417b6363c9500ffd090f3ab",
+      "bytes": 4522
+    },
+    {
+      "path": "docs/migration/tasks/P0-07-behavior.md",
+      "sha256": "22860e4c16f2b2838689c057647824b3d92611ccf3962d67b19d5e81733e54ea",
+      "bytes": 3486
+    },
+    {
+      "path": "docs/migration/tasks/P0-07-checkpoint.md",
+      "sha256": "91b1f391c52a768d850c5312a15827225bc02a48551e1f9a09aa9c143da8af6d",
+      "bytes": 880
+    },
+    {
+      "path": "docs/migration/tasks/P0-07-evidence.md",
+      "sha256": "a42ad95e020b61b6fc7b21073f1b14135d28f82260846ca9158a896394636f85",
+      "bytes": 2026
+    },
+    {
+      "path": "docs/migration/tasks/P0-07-fsd-check.md",
+      "sha256": "a96f5364a015bfae432c5c182de1dbbdfb65b7105a77e7061302788318057056",
+      "bytes": 2679
+    },
+    {
+      "path": "docs/migration/tasks/P0-07-lint.md",
+      "sha256": "82dae7bb203d62a73617cea4fb14c0b2f7c2720bd1bcdaf56ab9301c8c0b9a70",
+      "bytes": 1300
+    },
+    {
+      "path": "docs/migration/tasks/P0-07-manifest.md",
+      "sha256": "d1bfdef8ab507217b97bf5ab100692de9930f51657e77be52fcd8c0ec4640db6",
+      "bytes": 3887
+    },
+    {
+      "path": "docs/migration/tasks/P0-07-report.md",
+      "sha256": "4a9bc37309bb20bf7b56e94ad92478162832a9d0047f999d390068f6e283a7a7",
+      "bytes": 1912
+    },
+    {
+      "path": "docs/migration/tasks/P0-07-test-inventory.md",
+      "sha256": "0ac09e09253a9a59d03c417a64a58cf2902a5fb57aebd4efc14c3ce9920da02e",
+      "bytes": 2549
+    },
+    {
+      "path": "docs/migration/tasks/P0-07-visual.md",
+      "sha256": "8014b23386f1b4d5d42eb8dfc3839420389ce3b6a6e77a4558b119cb2fd61220",
+      "bytes": 2021
+    },
+    {
+      "path": "docs/migration/verification-matrix.json",
+      "sha256": "6428da0bf68b16336c11fadbbd2c2aee98d1140177379a1e600aa01bc13530c7",
+      "bytes": 152930
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "bcb90ef53a0de829b0ed06bdf8a3543b8482700035a0bc60663343737f3fa5ab",
+      "bytes": 380765
+    },
+    {
+      "path": "tools/quality/analyzer/package-lock.json",
+      "sha256": "d3f2674284ad71fd1331553ae3979ae02c53171174ab6b7befc65e2ffdca24d2",
+      "bytes": 102108
+    },
+    {
+      "path": "tools/quality/browser/admin.pw.ts",
+      "sha256": "c9124cb7f9700b576fc4541cd1e106feb080aa6c9a8b9895f8865b7f6f41f6c2",
+      "bytes": 4237
+    },
+    {
+      "path": "tools/quality/browser/boundaries.pw.ts",
+      "sha256": "993dc71e31ea9f0323b65be3715f98ae35033c003b636a722307993736278e33",
+      "bytes": 1762
+    },
+    {
+      "path": "tools/quality/browser/copy.pw.ts",
+      "sha256": "70eca2fd5c6fcaf60039ce68bca4037bf76c8e6e41a99aad3400279eb98c4168",
+      "bytes": 5494
+    },
+    {
+      "path": "tools/quality/browser/entry.pw.ts",
+      "sha256": "1ab4a8b548893ee4bb0be65000c366941ced9251c0f00663dabc4dee77486134",
+      "bytes": 2889
+    },
+    {
+      "path": "tools/quality/browser/journal.pw.ts",
+      "sha256": "584c76181aebc32a743215f342d9b120f9f7de5eeb12799a6e352cf3828e5443",
+      "bytes": 2604
+    },
+    {
+      "path": "tools/quality/browser/limit.pw.ts",
+      "sha256": "640ab38c34e142dea617b3aeab4844ecec3cac3bfa274737b3db45ea4ef765d9",
+      "bytes": 3973
+    },
+    {
+      "path": "tools/quality/browser/menu.pw.ts",
+      "sha256": "9496551bb9b0b755f9bc6bf3816c7df0aba5215845d73f9cb4c31daecad8160a",
+      "bytes": 3578
+    },
+    {
+      "path": "tools/quality/browser/mobile.pw.ts",
+      "sha256": "31a3434731a99248e35b81fecd4635a0b99651611c4d243469e853cbf0d7583a",
+      "bytes": 6542
+    },
+    {
+      "path": "tools/quality/browser/playwright.config.ts",
+      "sha256": "d3d2da250cedfdf63c56569949eae9f49767f20e4917b65947431b17ed895d49",
+      "bytes": 962
+    },
+    {
+      "path": "tools/quality/browser/roles.pw.ts",
+      "sha256": "07b4cd4ad1342ddf39e1e188715fed5136405df2c0fb49d0f7dfdb1cc922a07f",
+      "bytes": 1896
+    },
+    {
+      "path": "tools/quality/browser/staff.pw.ts",
+      "sha256": "9f09541422f8ee58a9afc1105a4f2222c1859b7202e99b5b942d28fc783f00fa",
+      "bytes": 5747
+    },
+    {
+      "path": "tools/quality/verification/controls.pw.ts",
+      "sha256": "c482199a5769947cca772ebdcce633b343c4c029884c233d243522a194d5e4e0",
+      "bytes": 2590
+    },
+    {
+      "path": "tools/quality/verification/header.pw.ts",
+      "sha256": "737775f6bed8d9a1d41fef8425129160b42eff24de6b6ec8f5b3ec884dc8b41b",
+      "bytes": 4643
+    },
+    {
+      "path": "tools/quality/verification/playwright.config.ts",
+      "sha256": "e377a64bfe378d28d690cc8e9a77287050d7d20616d9a09dc1715ac3472338bc",
+      "bytes": 1136
+    },
+    {
+      "path": "tools/quality/verification/public.pw.ts",
+      "sha256": "58f75a409d410e70c1c3f7dca902de1688f5acf15eccc90818716afa25219ad1",
+      "bytes": 9099
+    },
+    {
+      "path": "tools/quality/verification/schedule-perf.pw.ts",
+      "sha256": "35ef5b2aeb9c54126d88314ca1d8484ea3e8bcbbbe9f063bb969b844d4cadc6d",
+      "bytes": 8950
+    },
+    {
+      "path": "tools/quality/viewer/e2e/dashboard.spec.ts",
+      "sha256": "3f23bda9e0bdfb6f9bbb63d93d828d562a0b3e326144f1b2b654e44ad8891a44",
+      "bytes": 39559
+    },
+    {
+      "path": "tools/quality/viewer/e2e/delivery.spec.ts",
+      "sha256": "8b2782617b2572a6c58f0da363de112b4dda96c3ac91e14b4abc0a37e57009a4",
+      "bytes": 3617
+    },
+    {
+      "path": "tools/quality/viewer/e2e/evaluation.spec.ts",
+      "sha256": "972583d71a2492c68213038e1083792413531138d291786701fe07a574ec204b",
+      "bytes": 4027
+    },
+    {
+      "path": "tools/quality/viewer/e2e/migration.spec.ts",
+      "sha256": "dce650d8e8aec6a4d1a5859261c0c78acb892bd7fdd16df604a89ba7a80d30a7",
+      "bytes": 4852
+    },
+    {
+      "path": "tools/quality/viewer/e2e/parity.spec.ts",
+      "sha256": "0132991ce3f5194363b459537a5cf1f7d6c38d5c38f4fee2ac2c7968babb0e94",
+      "bytes": 11707
+    },
+    {
+      "path": "tools/quality/viewer/e2e/publication.spec.ts",
+      "sha256": "dae77b8c9148d54d37151828a1b5e62dd52c721c629c052ed4cb12a5352a9f7d",
+      "bytes": 6107
+    },
+    {
+      "path": "tools/quality/viewer/e2e/scrollbar.spec.ts",
+      "sha256": "56b1cc954cb73536323711d5f6f73483d29a079f5e7e2c5d17842d334cc1d9e8",
+      "bytes": 2369
+    },
+    {
+      "path": "tools/quality/viewer/e2e/transition.spec.ts",
+      "sha256": "abdde1fabf44e6396e346e90b3bb67735e324e97518beb51e7edc77e092f2d74",
+      "bytes": 4197
+    },
+    {
+      "path": "tools/quality/viewer/package-lock.json",
+      "sha256": "514d0b1f677a647c7fddbe88a98d8b22644ef2a57d785c328473ae7a93203e65",
+      "bytes": 40971
+    }
+  ],
+  "scenarioStatusCounts": {
+    "FAIL": 1,
+    "NOT RUN": 133,
+    "PASS": 37
+  },
+  "publicMetrics": {
+    "records": 28,
+    "revisions": ["66b82299bc4d093c9cf0b9d65c0d484d97364fb3"],
+    "routes": [
+      "/admin/login",
+      "/auth/email-verification",
+      "/auth/password-reset",
+      "/auth/reset-password?email=test%40example.test&code=123456",
+      "/info",
+      "/login",
+      "/register"
+    ]
+  },
+  "browserTests": [
+    "tools/quality/browser/admin.pw.ts",
+    "tools/quality/browser/boundaries.pw.ts",
+    "tools/quality/browser/copy.pw.ts",
+    "tools/quality/browser/entry.pw.ts",
+    "tools/quality/browser/journal.pw.ts",
+    "tools/quality/browser/limit.pw.ts",
+    "tools/quality/browser/menu.pw.ts",
+    "tools/quality/browser/mobile.pw.ts",
+    "tools/quality/browser/roles.pw.ts",
+    "tools/quality/browser/staff.pw.ts",
+    "tools/quality/verification/controls.pw.ts",
+    "tools/quality/verification/header.pw.ts",
+    "tools/quality/verification/public.pw.ts",
+    "tools/quality/verification/schedule-perf.pw.ts",
+    "tools/quality/viewer/e2e/dashboard.spec.ts",
+    "tools/quality/viewer/e2e/delivery.spec.ts",
+    "tools/quality/viewer/e2e/evaluation.spec.ts",
+    "tools/quality/viewer/e2e/migration.spec.ts",
+    "tools/quality/viewer/e2e/parity.spec.ts",
+    "tools/quality/viewer/e2e/publication.spec.ts",
+    "tools/quality/viewer/e2e/scrollbar.spec.ts",
+    "tools/quality/viewer/e2e/transition.spec.ts"
+  ],
+  "evidence": {
+    "source": "https://github.com/Geumjeongyahak/Frontend/commit/f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+    "isolatedBackend": "https://github.com/Geumjeongyahak/Backend/commit/dc1f48003764a26f3fe2ac5cbca865990228073d",
+    "originalQuality": {
+      "url": "https://github.com/Geumjeongyahak/Frontend/blob/quality-history/branches/ef260e9aa3c673af240d17a2660480361a8e081d1ffeca2a5ed0e3219fc18567/reports/f91ea9b9aba255fe2451c38a3dacd2e613d5daca.json",
+      "verification": "linked-not-fetched"
+    },
+    "tasksAndReports": [
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/reports/P0-01-browser.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/reports/P0-05-evidence.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/reports/P0-07-checkpoint.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-00.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-01.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-02-model.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-02-pages.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-02-roles.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-03.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-04-api.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-04-dashboard.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-04-map.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-04-routes.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-04-structure.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-admin-browser.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-board.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-boundaries.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-copy-api.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-copy-limit.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-entry.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-evidence.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-exchange.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-guest.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-header.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-journal-api.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-journal-stability.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-journal.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-menu.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-mobile.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-purchase.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-receipt.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-schedule.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-sequence.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-session.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-staff-isolation.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-staff-routes.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-05-testing-library.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-06-compare.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-06-motion.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-06-public.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-06-schedule.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-07-behavior.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-07-checkpoint.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-07-evidence.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-07-fsd-check.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-07-lint.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-07-manifest.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-07-report.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-07-test-inventory.md",
+      "https://github.com/Geumjeongyahak/Frontend/blob/6bee9d9f53c3454088f784ad70fde2ef65a5f880/docs/migration/tasks/P0-07-visual.md"
+    ]
+  },
+  "manifestSha256": "0badc7a425181591edd8e72623bc69a541df1ee06de8ed53a9231c06acf2e624"
+}

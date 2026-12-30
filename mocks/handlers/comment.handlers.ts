@@ -1,6 +1,6 @@
 import { HttpResponse, http, type RequestHandler } from "msw";
 
-import type { CreateCommentRequestDto } from "../../api/comment/comment.dto";
+import type { CreateCommentRequestDto } from "@fsd/entities/content/post";
 import { API_BASE_URL, REFRESHED_ACCESS_TOKEN, VALID_ACCESS_TOKEN } from "./auth.handlers";
 
 export const COMMENT_RESPONSE = {

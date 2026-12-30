@@ -1,3 +1,4 @@
+import { sanitizePhaseEvidence } from "../scripts/phase-evidence.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -12,7 +13,7 @@ const require = createRequire(import.meta.url);
 const compiled = buildSync({
   stdin: {
     contents:
-      'export {Dashboard} from "./dashboard/src/main"; export {Diagnostics,ThresholdRanges} from "./dashboard/src/Diagnostics"; export {EvidencePanel,collectEvidence} from "./dashboard/src/Evidence"; export {buildVariables,coverageUnits} from "./dashboard/src/InputEvidence"; export {metric,defs,support,scopeNavigation,historyPointState,deltaTone,deltaLabel,compare} from "./dashboard/src/model";',
+      'export { PhaseEvidenceView } from "./dashboard/src/PhaseEvidenceView"; export {Dashboard} from "./dashboard/src/main"; export {Diagnostics,ThresholdRanges} from "./dashboard/src/Diagnostics"; export {EvidencePanel,collectEvidence} from "./dashboard/src/Evidence"; export {buildVariables,coverageUnits} from "./dashboard/src/InputEvidence"; export {metric,defs,support,scopeNavigation,historyPointState,deltaTone,deltaLabel,compare} from "./dashboard/src/model";',
     resolveDir: process.cwd(),
     loader: "ts",
   },
@@ -25,11 +26,17 @@ const compiled = buildSync({
 });
 const module = { exports: {} };
 new Function("require", "module", "exports", compiled.outputFiles[0].text)(
-  (specifier) => (specifier.endsWith(".css") ? {} : require(specifier)),
+  (specifier) =>
+    specifier === "virtual:migration-data"
+      ? { available: false }
+      : specifier.endsWith(".css")
+        ? {}
+        : require(specifier),
   module,
   module.exports,
 );
 const {
+  PhaseEvidenceView,
   Dashboard,
   Diagnostics,
   ThresholdRanges,
@@ -275,5 +282,32 @@ test("dashboard siblings have distinct reconciliation keys and complete dashboar
       1,
       String(re) + " must occur exactly once in the full Dashboard",
     );
+  }
+});
+
+test("records model assignments per merged PR without inferring actual model usage", () => {
+  const entry = { task: "P10-01", mergeCommit: "a".repeat(40) };
+  const evidence = sanitizePhaseEvidence({
+    completed: [
+      { ...entry, pr: 12, assignment: "luna-high" },
+      { ...entry, pr: 13, assignment: "astra-medium" },
+      { ...entry, pr: 14 },
+      { ...entry, pr: 15, assignment: "private@example.test" },
+      { ...entry, pr: "../unsafe", assignment: "luna-high" },
+    ],
+  });
+  assert.doesNotMatch(JSON.stringify(evidence), /private|unsafe/);
+  const html = renderToStaticMarkup(React.createElement(PhaseEvidenceView, { evidence }));
+  assert.match(html, /GPT-6 Luna High 1건 · GPT-6.3 Astra Medium 1건 · 미기록 2건/);
+  assert.match(html, /실제 실행 모델과 추론 수준, 사용량, 정책 준수 여부는 확인할 수 없습니다/);
+  for (const [pr, model] of [
+    [12, "GPT-6 Luna High"],
+    [13, "GPT-6.3 Astra Medium"],
+    [14, "미기록"],
+    [15, "미기록"],
+  ]) {
+    const row = html.split("<li>").find((line) => line.includes("PR #" + pr + "<"));
+    assert.ok(row?.includes('href="https://github.com/Geumjeongyahak/Frontend/pull/' + pr + '"'));
+    assert.ok(row.includes("배정 " + model));
   }
 });

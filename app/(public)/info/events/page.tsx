@@ -1,13 +1,14 @@
-import EventListPageClient from "@/components/info/events/EventListPageClient";
-import { getChannels } from "@/api/channel/channel.api";
-import { getPosts } from "@/api/post/post.api";
-import type { ChannelResponseDto } from "@/api/channel/channel.dto";
-import type { PostListResponseDto } from "@/api/post/post.dto";
+import { configureAuth } from "@fsd/_app/bootstrap";
+import EventListPageClient from "@fsd/_app/routes/event-list";
 import {
   EVENT_CHANNEL_TYPE,
-  EVENTS_PER_PAGE,
   findEventChannel,
-} from "@/components/info/events/eventUtils";
+  getChannels,
+  type ChannelResponseDto,
+} from "@fsd/entities/content/channel";
+import { EVENTS_PER_PAGE, getPosts, type PostListResponseDto } from "@fsd/entities/content/post";
+
+configureAuth();
 
 type PageProps = {
   searchParams?: Promise<{

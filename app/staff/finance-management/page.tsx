@@ -1,5 +1,5 @@
-import FinanceRequestListPage from "@/components/staff/finance-management/FinanceRequestListPage";
-import type { PaymentType } from "@/api/request/request.dto";
+import FinanceRequestListPage from "@fsd/_app/routes/staff-finance-request-list";
+import type { PaymentType } from "@fsd/entities/requests/purchase-request";
 
 type PageProps = {
   searchParams?: Promise<{
@@ -14,7 +14,8 @@ export default async function Page({ searchParams }: PageProps) {
   const rawPage = resolvedSearchParams?.page;
   const keyword = resolvedSearchParams?.keyword ?? "";
   const paymentType: PaymentType | undefined =
-    resolvedSearchParams?.paymentType === "PREPAID" || resolvedSearchParams?.paymentType === "ACTUAL"
+    resolvedSearchParams?.paymentType === "PREPAID" ||
+    resolvedSearchParams?.paymentType === "ACTUAL"
       ? resolvedSearchParams.paymentType
       : undefined;
   const parsedPage = rawPage ? Number(rawPage) : 1;

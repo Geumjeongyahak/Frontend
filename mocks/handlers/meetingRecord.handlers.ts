@@ -3,7 +3,7 @@ import type {
   MeetingAbsenceReportResponseDto,
   MeetingRecordAttachmentDto,
   MeetingRecordDetailResponseDto,
-} from "@/api/meetingRecord/meetingRecord.dto";
+} from "@fsd/entities/meeting-record";
 
 import { API_BASE_URL, REFRESHED_ACCESS_TOKEN, VALID_ACCESS_TOKEN } from "./auth.handlers";
 

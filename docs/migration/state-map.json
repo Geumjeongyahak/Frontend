@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+  "evidence": "정적 소스 검토. 실행 결과와 서버 상태 전이는 미확인. 호출부별 조건과 효과는 api-map.json의 callsites를 함께 확인한다.",
+  "businesses": {
+    "A01": {
+      "trigger": "홈 진입 시 카드별 조회",
+      "success": "조회 결과를 카드에 표시",
+      "failure": "세션과 카드별 요청을 분리하고 오류가 다른 카드로 전파되지 않도록 기존 표시 조건을 유지한다.",
+      "reset": "화면 재진입 시 조회 범위 재평가",
+      "refs": [
+        "src/_pages/public/home/ui/HomePage.tsx",
+        "src/_pages/public/home/ui/DesktopHomePage.tsx",
+        "src/_pages/public/home/ui/MeetingRecordsCard.tsx",
+        "src/_pages/public/home/ui/HomeWeeklySchedulePanel.tsx",
+        "src/widgets/learning/schedule-summary/ui/WeeklySchedulePanel.tsx"
+      ],
+      "verification": "docs/migration/reports/P9.md"
+    },
+    "A02": {
+      "trigger": "입력 검증 후 로그인 제출 또는 인증 요청의 최초 401",
+      "success": "로그인 토큰 저장 후 세션 조회와 이동. 동시 401은 갱신을 공유하고 같은 세션에서 요청별 한 번만 재시도",
+      "failure": "이메일 확인 주소 전환 후 본문에 진행 안내가 남는 기존 오류가 있다. P9-33에서 별도로 기록했다.",
+      "reset": "로그아웃 시 토큰과 세션 제거",
+      "refs": [
+        "src/_pages/auth/login/ui/LoginScreen.tsx",
+        "src/_pages/public/home/ui/LoginCard.tsx",
+        "src/_pages/auth/register/ui/RegisterScreen.tsx",
+        "src/_pages/auth/register/ui/MobileRegisterPage.tsx",
+        "src/_pages/auth/email-verification/ui/EmailVerificationPage.tsx",
+        "src/widgets/navigation/site-header/ui/SiteHeader.tsx"
+      ],
+      "verification": "docs/migration/reports/P9.md"
+    },
+    "A03": {
+      "trigger": "인증된 내 정보 화면과 수정 제출",
+      "success": "사용자 응답으로 표시 갱신",
+      "failure": "권한 거절 또는 구독 설정 실패 시 안내한다.",
+      "reset": "로그아웃은 세션 초기화",
+      "refs": [
+        "src/_pages/account/my-page/ui/MobileMyPage.tsx",
+        "src/_pages/mobile/settings/ui/MobileSettingsPage.tsx"
+      ],
+      "verification": "docs/migration/reports/P9.md"
+    },
+    "A04": {
+      "trigger": "기관 정보 화면 진입 및 편집 제출",
+      "success": "변경 후 해당 조회 캐시 무효화",
+      "failure": "편집 권한이 없는 사용자에게 관리 기능을 표시하지 않는다.",
+      "reset": "편집 종료 시 입력 상태 정리",
+      "refs": [
+        "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
+        "src/_pages/public/school-departments/ui/SchoolDepartmentsPage.tsx",
+        "src/_pages/public/school-classes/ui/SchoolClassesPage.tsx"
+      ],
+      "verification": "docs/migration/reports/P8.md"
+    },
+    "A05": {
+      "trigger": "행사 작성·수정 제출과 목록 진입",
+      "success": "게시글 저장 후 화면 이동",
+      "failure": "업로드 실패와 본문 저장 실패를 구분한다.",
+      "reset": "화면 이동 시 폼 상태 종료",
+      "refs": [
+        "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
+        "src/_pages/public/school-events/ui/EventFormPageClient.tsx",
+        "src/_pages/public/school-events/ui/EventListPageClient.tsx"
+      ],
+      "verification": "docs/migration/reports/P8.md"
+    },
+    "A06": {
+      "trigger": "지원 폼 제출과 심사 선택",
+      "success": "신청 저장 또는 심사 결과 갱신",
+      "failure": "신청 상태에 따라 지원·취소·심사 가능 여부를 표시한다.",
+      "reset": "취소·이동 시 폼 종료",
+      "refs": [
+        "src/_pages/public/teacher-application/ui/TeacherApplyFormPage.tsx",
+        "src/_pages/public/teacher-application/ui/TeacherApplyStatusPage.tsx",
+        "src/widgets/admin/teacher-application-management/ui/AdminTeacherApplicationsSection.tsx"
+      ],
+      "verification": "docs/migration/reports/P8.md"
+    },
+    "A07": {
+      "trigger": "교원 메뉴 선택 및 계정 저장",
+      "success": "사용자 목록·상세 캐시 갱신",
+      "failure": "저장 실패 시 입력을 유지하고 다시 시도한다.",
+      "reset": "메뉴 전환 시 선택·편집 상태 초기화",
+      "refs": ["src/widgets/admin/user-management/ui/AdminUsersSection.tsx"],
+      "verification": "docs/migration/reports/P8.md"
+    },
+    "A08": {
+      "trigger": "분반 선택 후 학생 조회·소속 변경",
+      "success": "학생·분반 조회 결과 갱신",
+      "failure": "학생 상태 변경 입력이 없는 기존 화면을 유지한다.",
+      "reset": "선택 분반 변경 시 상세 재조회",
+      "refs": ["src/widgets/admin/classroom-management/ui/AdminClassroomsSection.tsx"],
+      "verification": "docs/migration/reports/P8.md"
+    },
+    "A09": {
+      "trigger": "부서·분반 선택과 저장",
+      "success": "부서·분반 목록과 상세 갱신",
+      "failure": "권한 거절 시 기존 소속과 권한을 유지한다.",
+      "reset": "선택 변경 시 상세 상태 교체",
+      "refs": [
+        "src/widgets/admin/department-management/ui/AdminDepartmentsSection.tsx",
+        "src/widgets/admin/classroom-management/ui/AdminClassroomsSection.tsx",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
+      ],
+      "verification": "docs/migration/reports/P9.md"
+    },
+    "B01": {
+      "trigger": "과목 선택 후 이름·일정·교원 저장",
+      "success": "변경 항목별 요청 후 상세 갱신",
+      "failure": "부분 저장 시 생성된 과목 ID를 유지하고 다음 교시부터 재시도한다.",
+      "reset": "선택 과목 변경 시 편집 상태 교체",
+      "refs": [
+        "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
+      ],
+      "verification": "docs/migration/reports/P9.md"
+    },
+    "B02": {
+      "trigger": "주간 날짜 변경과 셀 선택",
+      "success": "일정 변동을 반영해 표시",
+      "failure": "시간표 복사 실패와 교시별 저장 실패를 구분한다.",
+      "reset": "주 이동 시 기준 날짜, 닫기 시 셀 선택 초기화",
+      "refs": [
+        "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
+        "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx"
+      ],
+      "verification": "docs/migration/reports/P9.md"
+    },
+    "B03": {
+      "trigger": "월 이동 또는 행사 폼 제출",
+      "success": "행사 목록 갱신",
+      "failure": "교원의 관리자 전용 수정 요청은 거절된다.",
+      "reset": "월·선택 행사 변경 시 상세 교체",
+      "refs": ["src/_pages/staff/calendar/ui/StaffCalendarPage.tsx"],
+      "verification": "docs/migration/reports/P8.md"
+    },
+    "B04": {
+      "trigger": "교원 홈에서 오늘 수업과 일정을 확인하고 출근·퇴근 슬라이드를 완료하거나 모바일 일지를 제출",
+      "success": "출근·퇴근 요청 뒤 일정 재조회와 성공 표시. 모바일 신규 일지의 조건부 퇴근은 출석 저장 뒤 실행",
+      "failure": "위치 거부·범위 밖은 출근 요청 없음. 최신 일정 재조회 실패 시 캐시의 일지로 퇴근 요청이 나갈 수 있는 #366 기존 결함 유지",
+      "reset": "슬라이드 실패·취소 시 초기화. 성공 표시 플래그는 한 번 소비하고 모바일 작성 폼은 이동 시 종료",
+      "refs": [
+        "src/widgets/learning/teacher-attendance-panel/ui/AttendanceSection.tsx",
+        "src/_pages/mobile/class-journal/ui/MobileClassJournalWritePage.tsx",
+        "src/_pages/public/home/ui/HomePage.tsx"
+      ],
+      "verification": "docs/migration/reports/P9.md"
+    },
+    "B05": {
+      "trigger": "PC 작성·상세 수정 또는 모바일 일지 제출에서 학생 출석을 저장",
+      "success": "일지 저장 뒤 학생 ID가 있는 출석을 저장. PC 상세는 조회한 일정 ID, 작성 화면은 일지 응답 ID 사용",
+      "failure": "출석 실패 시 이후 퇴근·완료 이동을 중단하고 입력 유지. 부분 저장 재제출 충돌은 #366 결정에 따라 유지",
+      "reset": "상세 편집 시작 시 일정 출석을 선택 상태로 변환. 모바일은 일정·학생 조회 변경 시 출석 입력과 편집 상태 초기화",
+      "refs": [
+        "src/features/attendance/record-student-attendance/model/buildAttendances.ts",
+        "src/features/attendance/record-student-attendance/model/useSaveAttendances.ts",
+        "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
+        "src/_pages/staff/class-journal/model/useJournalSubmission.ts",
+        "src/_pages/mobile/class-journal/model/useJournalSubmission.ts",
+        "src/_pages/mobile/class-journal/ui/MobileClassJournalWritePage.tsx"
+      ],
+      "verification": "source-review"
+    },
+    "B06": {
+      "trigger": "PC·모바일 일지 작성 또는 수정, PC 상세 삭제와 목록 조회",
+      "success": "PC 작성은 일지·출석 후 목록 무효화와 상세 캐시 설정 및 이동. PC 수정은 상세·목록 무효화, 삭제는 목록 무효화 후 이동. 모바일은 목록·상세·홈 일정 무효화 후 홈 이동",
+      "failure": "일지 실패 시 출석을 실행하지 않음. 출석·퇴근 실패 뒤 재제출은 이미 저장된 일지 생성의 409로 중단될 수 있음",
+      "reset": "페이지 이동 시 폼 종료. 실패 시 입력 유지. 모바일 기존 일지는 수정하고 신규·미퇴근일 때만 퇴근",
+      "refs": [
+        "src/_pages/staff/class-journal/ui/ClassJournalCreatePage.tsx",
+        "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
+        "src/_pages/staff/class-journal/ui/ClassJournalListPage.tsx",
+        "src/_pages/staff/class-journal/api/useJournalSheetLink.ts",
+        "src/_pages/staff/class-journal/model/useJournalSubmission.ts",
+        "src/_pages/mobile/class-journal/model/useJournalSubmission.ts",
+        "src/features/learning/write-class-journal/model/useSaveJournal.ts",
+        "src/entities/learning/daily-schedule/api/dailySchedule.api.ts"
+      ],
+      "verification": "source-review"
+    },
+    "B07": {
+      "trigger": "교환 신청 작성·수정, 관리자 심사, 제안 작성과 수락",
+      "success": "신청 생성 후 목록, 심사 후 목록과 선택 상세, 수락 후 상세·제안·목록을 갱신한다.",
+      "failure": "제출 실패 시 입력을 유지하고, 심사 실패 시 처리 중 상태를 해제하고 반려 사유를 유지한다.",
+      "reset": "모바일 작성 성공 시 창을 닫고 폼을 초기화한다. 닫기만 하면 입력이 남는다. 관리자 검색 시 선택과 사유를 지운다.",
+      "refs": [
+        "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "src/_pages/staff/exchange-request/ui/ExchangeRequestDetail.tsx",
+        "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
+        "src/features/lesson-requests/manage-exchange-proposal/model/manageExchangeProposal.ts",
+        "src/features/lesson-requests/request-lesson-exchange/model/useRequestLessonExchange.ts",
+        "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts"
+      ],
+      "verification": "source-review"
+    },
+    "B08": {
+      "trigger": "결강 신청 작성·수정·삭제와 관리자 승인·반려",
+      "success": "신청 생성과 심사 후 목록을 갱신한다. 승인 후 주간 시간표 재진입 시 결강으로 표시한다.",
+      "failure": "제출 실패 시 입력을 유지하고, 심사 실패 시 처리 중 상태를 해제하고 반려 사유를 유지한다.",
+      "reset": "모바일 작성 성공 시 창을 닫고 폼을 초기화한다. 닫기만 하면 입력이 남는다. 관리자 검색 시 선택과 사유를 지운다.",
+      "refs": [
+        "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "src/_pages/staff/absence-request/ui/AbsenceRequestDetailPage.tsx",
+        "src/features/lesson-requests/request-absence/model/useRequestAbsence.ts",
+        "src/widgets/admin/absence-management/model/useAdminAbsenceRequests.ts"
+      ],
+      "verification": "source-review"
+    },
+    "C01": {
+      "trigger": "결제 유형과 소속 입력 후 제출",
+      "success": "신청 저장 후 목록으로 이동",
+      "failure": "입력 조건이 맞지 않으면 제출하지 않는다. PC 품의 실패 시 생성한 신청 삭제를 시도한다.",
+      "reset": "이동 시 폼 종료",
+      "refs": [
+        "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
+        "src/features/purchasing/create-purchase-request/model/createPurchaseRequestWithProposal.ts",
+        "src/_pages/mobile/payment-requests/ui/MobilePaymentRequestsPage.tsx"
+      ],
+      "verification": "docs/migration/reports/P6.md"
+    },
+    "C02": {
+      "trigger": "관리자 심사·구매 확정",
+      "success": "신청과 거래처 잔액 조회 갱신",
+      "failure": "잔액 부족 시 구매 완료 상태를 유지하고 충전 후 재시도한다.",
+      "reset": "선택 신청 변경 시 상세 교체",
+      "refs": [
+        "src/widgets/admin/purchase-management/model/useAdminPurchases.ts",
+        "src/widgets/admin/purchase-management/ui/AdminPurchasesSection.tsx"
+      ],
+      "verification": "docs/migration/reports/P6.md"
+    },
+    "C03": {
+      "trigger": "구매 보고와 영수증 업로드",
+      "success": "신청 상세·목록·거래처 캐시 무효화",
+      "failure": "업로드 일부 실패 시 입력을 유지한다. 성공한 업로드가 남을 수 있다.",
+      "reset": "편집 취소 시 임시 파일 상태 정리",
+      "refs": [
+        "src/_pages/staff/purchase-request/model/usePurchaseReport.ts",
+        "src/features/purchasing/report-purchase/model/buildPurchaseReport.ts",
+        "src/features/purchasing/submit-receipts/model/submitReceipts.ts",
+        "src/_pages/mobile/payment-requests/ui/MobilePaymentRequestsPage.tsx"
+      ],
+      "verification": "docs/migration/reports/P6.md"
+    },
+    "C04": {
+      "trigger": "기안 저장·문서 생성·다운로드",
+      "success": "문서 응답 또는 저장된 품의 반영",
+      "failure": "출력 실패 시 다운로드하지 않는다. 본문에 품목 구역이 없으면 수정 후 품목이 사라질 수 있다.",
+      "reset": "편집 종료 시 입력 상태 정리",
+      "refs": [
+        "src/_pages/staff/purchase-request/model/useProposal.ts",
+        "src/_pages/staff/purchase-request/model/replaceProposalReceipts.ts"
+      ],
+      "verification": "docs/migration/reports/P6.md"
+    },
+    "C05": {
+      "trigger": "거래처 선택·등록·충전",
+      "success": "거래처 목록과 잔액 갱신",
+      "failure": "잘못된 충전액을 거절한 뒤 잔액과 다른 거래처를 재확인한다.",
+      "reset": "선택 변경 시 잔액 상세 교체",
+      "refs": [
+        "src/widgets/admin/purchase-management/model/useAdminPurchases.ts",
+        "src/widgets/admin/purchase-management/ui/AdminPurchasesSection.tsx",
+        "src/_pages/staff/purchase-request/ui/FinanceRequestCreatePage.tsx",
+        "src/_pages/mobile/payment-requests/ui/MobilePaymentRequestsPage.tsx"
+      ],
+      "verification": "docs/migration/reports/P6.md"
+    },
+    "D01": {
+      "trigger": "회의록 조회·편집·첨부 변경",
+      "success": "회의록 상세와 목록 갱신",
+      "failure": "잘못된 회의록 번호의 기존 요청과 오류 표시를 유지한다.",
+      "reset": "상세 이동 시 편집 상태 종료",
+      "refs": [
+        "src/_pages/archive/meeting-records/ui/MeetingRecordsPage.tsx",
+        "src/_pages/archive/meeting-records/ui/MeetingRecordDetailPage.tsx",
+        "src/_pages/archive/meeting-records/ui/MeetingRecordFormPage.tsx"
+      ],
+      "verification": "docs/migration/reports/P7.md"
+    },
+    "D02": {
+      "trigger": "불참 사유 등록·수정·삭제",
+      "success": "불참 사유 목록 반영",
+      "failure": "수정 실패 시 원문과 입력을 유지하고 다시 저장할 수 있다.",
+      "reset": "편집 종료 시 입력 정리",
+      "refs": [
+        "src/_pages/archive/meeting-records/ui/MeetingRecordAbsenceSection.tsx",
+        "src/_pages/archive/meeting-records/ui/MeetingRecordDetailPage.tsx"
+      ],
+      "verification": "docs/migration/reports/P7.md"
+    },
+    "D03": {
+      "trigger": "인수인계 채널 선택 후 게시·첨부",
+      "success": "게시글 저장 후 상세·목록 이동",
+      "failure": "잘못된 글 번호로 상세 데이터를 표시하지 않는다. 첨부 실패 시 임시 글과 재시도 경로를 유지한다.",
+      "reset": "채널·게시글 변경 시 폼 교체",
+      "refs": [
+        "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
+        "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
+        "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
+        "src/widgets/content/post-comments/ui/PostComments.tsx"
+      ],
+      "verification": "docs/migration/reports/P7.md"
+    },
+    "D04": {
+      "trigger": "시험 자료 채널 선택과 검색",
+      "success": "채널별 게시글 목록 표시",
+      "failure": "잘못된 글 번호로 상세 데이터를 표시하지 않는다. 첨부 실패 시 임시 글과 재시도 경로를 유지한다.",
+      "reset": "채널 변경 시 목록 재조회",
+      "refs": [
+        "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
+        "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
+        "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
+        "src/widgets/content/post-comments/ui/PostComments.tsx"
+      ],
+      "verification": "docs/migration/reports/P7.md"
+    },
+    "D05": {
+      "trigger": "서류 양식 상세와 댓글 조작",
+      "success": "댓글·게시글 상세 갱신",
+      "failure": "잘못된 글 번호로 상세 데이터를 표시하지 않는다. 첨부 실패 시 임시 글과 재시도 경로를 유지한다.",
+      "reset": "게시글 변경 시 상세 교체",
+      "refs": [
+        "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
+        "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
+        "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
+        "src/widgets/content/post-comments/ui/PostComments.tsx"
+      ],
+      "verification": "docs/migration/reports/P7.md"
+    },
+    "D06": {
+      "trigger": "관리자 교칙 편집 제출",
+      "success": "교칙 게시글 저장 후 조회 갱신",
+      "failure": "교원에게 편집 버튼을 표시하지 않는다. 교원 수정 요청은 403이며 기존 본문을 유지한다.",
+      "reset": "편집 종료 시 입력 상태 정리",
+      "refs": ["src/_pages/archive/school-rules/ui/SchoolRulesPage.tsx"],
+      "verification": "docs/migration/reports/P7.md"
+    },
+    "D07": {
+      "trigger": "분반 선택 후 연락망 조회",
+      "success": "교원·학생 연락처 표시",
+      "failure": "빈 결과의 실제 서버 검증은 남아 있다.",
+      "reset": "분반 선택 변경 시 재조회",
+      "refs": [
+        "src/_pages/archive/phone-book/ui/PhoneBookPage.tsx",
+        "src/_pages/archive/phone-book/ui/StudentContactSection.tsx",
+        "src/_pages/archive/phone-book/ui/TeacherContactSection.tsx"
+      ],
+      "verification": "docs/migration/reports/P7.md"
+    },
+    "E01": {
+      "trigger": "게시판 조회와 댓글 작성·수정·삭제",
+      "success": "댓글 조회 캐시 무효화",
+      "failure": "삭제 거절 시 상세를 유지한다. 관리 메뉴의 댓글·첨부 내역 표시는 별도 확인이 필요하다.",
+      "reset": "게시글 이동 시 댓글 입력 종료",
+      "refs": [
+        "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "src/_pages/staff/board/ui/BoardDetailPageClient.tsx",
+        "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "src/widgets/admin/post-management/ui/AdminPostsSection.tsx"
+      ],
+      "verification": "docs/migration/reports/P7.md"
+    },
+    "E02": {
+      "trigger": "채널 선택과 관리 폼 저장",
+      "success": "채널 목록·상세 갱신",
+      "failure": "채널 저장 실패 시 입력과 기존 서버 상태를 유지하고 재시도한다.",
+      "reset": "선택 변경 시 폼 교체",
+      "refs": ["src/widgets/admin/channel-management/ui/AdminChannelsSection.tsx"],
+      "verification": "docs/migration/reports/P7.md"
+    },
+    "E03": {
+      "trigger": "브라우저 지원·권한·설정 확인 후 구독 동기화",
+      "success": "토큰 변경 시 로컬 저장과 구독 요청",
+      "failure": "권한 허용 후에도 구독 설정에 실패하면 실패를 안내한다.",
+      "reset": "토큰 저장과 구독 해지 경로는 별도 확인",
+      "refs": [
+        "src/_pages/mobile/notifications/ui/MobileNotificationPage.tsx",
+        "src/_pages/mobile/settings/ui/MobileSettingsPage.tsx",
+        "src/_pages/public/home/ui/HomePage.tsx"
+      ],
+      "verification": "docs/migration/reports/P9.md"
+    },
+    "E04": {
+      "trigger": "관리자 경로 접근 시 세션·권한 판정",
+      "success": "권한에 따라 관리자 또는 거부 화면 표시",
+      "failure": "일반 교원의 관리자 접근을 거절하고 전용 화면으로 이동한다.",
+      "reset": "로그아웃 시 세션 초기화",
+      "refs": [
+        "src/_pages/admin/access-denied/ui/AdminAccessDeniedPage.tsx",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
+      ],
+      "verification": "docs/migration/reports/P9.md"
+    },
+    "F01": {
+      "trigger": "경로와 로그인 역할에 따라 메뉴 구성",
+      "success": "현재 경로의 메뉴 펼침·강조",
+      "failure": "권한이 없으면 관리자 항목이 나타나지 않는다.",
+      "reset": "경로 변경 시 펼침 상태 재계산",
+      "refs": ["src/widgets/navigation/staff-sidebar/ui/StaffSidebar.tsx"],
+      "verification": "docs/migration/reports/P9.md"
+    },
+    "F02": {
+      "trigger": "경로·세션에 따라 헤더 메뉴 표시",
+      "success": "로그인·로그아웃 후 메뉴 변경",
+      "failure": "모바일 인증 화면에서는 헤더를 숨기고 관리자 로그인 복귀 경로를 유지한다.",
+      "reset": "로그아웃 시 토큰·세션 초기화",
+      "refs": ["src/widgets/navigation/site-header/ui/SiteHeader.tsx"],
+      "verification": "docs/migration/reports/P9.md"
+    }
+  }
+}

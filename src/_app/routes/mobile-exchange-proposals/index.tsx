@@ -1,0 +1,22 @@
+"use client";
+
+import { MobileExchangeProposalsPage } from "@fsd/_pages/mobile/exchange-proposals";
+import { useAuthSession } from "../../session";
+import { getAccessToken, getRefreshToken } from "@fsd/shared/api";
+
+function hasStoredToken() {
+  return Boolean(getAccessToken() || getRefreshToken());
+}
+
+export default function MobileExchangeProposalsPageAdapter({ requestId }: { requestId: number }) {
+  const { status, user, refreshSession } = useAuthSession();
+  return (
+    <MobileExchangeProposalsPage
+      requestId={requestId}
+      authStatus={status}
+      user={user}
+      refreshSession={refreshSession}
+      hasStoredToken={hasStoredToken}
+    />
+  );
+}

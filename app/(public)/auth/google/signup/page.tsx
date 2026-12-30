@@ -1,5 +1,5 @@
-import type { GoogleCallbackRedirectQueryParamsDto } from "@/api/auth/auth.dto";
-import GoogleSignupForm from "@/components/auth/GoogleSignupForm";
+import type { GoogleCallbackRedirectQueryParamsDto } from "@fsd/features/auth/auth-by-google";
+import { GoogleSignupForm } from "@fsd/_pages/auth/google-signup";
 
 type PageProps = {
   searchParams?: Promise<GoogleCallbackRedirectQueryParamsDto>;

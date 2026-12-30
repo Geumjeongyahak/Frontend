@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import ArchiveDocumentListPage from "@/components/staff/archive/archive-document-section/ArchiveDocumentListPage";
-import { archiveDocumentConfigs } from "@/config/archiveDocuments";
+import ArchiveDocumentListPage from "@fsd/_app/routes/staff-archive-document-list-page";
+import { archiveDocumentConfigs } from "@fsd/entities/content/channel";
 
 type PageProps = {
   searchParams?: Promise<{

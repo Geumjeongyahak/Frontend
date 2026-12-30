@@ -1,4 +1,4 @@
-import EventFormPageClient from "@/components/info/events/EventFormPageClient";
+import EventFormPageClient from "@fsd/_app/routes/event-form";
 
 type PageProps = {
   searchParams?: Promise<{

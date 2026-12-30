@@ -27,12 +27,14 @@
     "react-dom": "19.2.4",
     "react-hook-form": "^7.75.0",
     "react-toastify": "^11.1.0",
-    "styled-components": "^6.3.12"
+    "styled-components": "^6.3.12",
+    "zustand": "5.1.1"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",
     "@tailwindcss/postcss": "^4",
-    "@types/dompurify": "^3.0.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -40,7 +42,6 @@
     "@vitest/coverage-v8": "4.1.4",
     "eslint": "^9",
     "eslint-config-next": "16.2.1",
-    "eslint-config-prettier": "^10.1.8",
     "husky": "9.1.7",
     "jsdom": "^29.0.2",
     "lint-staged": "16.2.7",

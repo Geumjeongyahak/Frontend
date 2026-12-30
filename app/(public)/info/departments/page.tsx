@@ -1,4 +1,4 @@
-import DepartmentsPage from "@/components/info/departments/DepartmentsPage";
+import DepartmentsPage from "@fsd/_app/routes/departments";
 
 export default function Page() {
   return <DepartmentsPage />;

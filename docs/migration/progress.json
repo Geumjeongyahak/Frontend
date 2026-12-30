@@ -1,0 +1,2830 @@
+{
+  "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
+  "phase": 11,
+  "task": "P11-01",
+  "owner": "Orchestrator",
+  "status": "blocked",
+  "branch": "work/fsd-P11-01",
+  "pr": null,
+  "lastVerifiedCommit": "96c5fc435710fbb3780519bd64bec382650f795b",
+  "blockedReason": "필수 시나리오 실패 3건·미실행 3건, 성능 허용 여부와 사용자 최종 검토가 남았다.",
+  "resume": "최종 PR과 공식 이력에서 병합 SHA, 예외와 사용자 검토 결과를 대조한다. 기존 오류를 보존하고 검증표의 미해결 조건을 재검사한다. dev 자동 병합과 배포는 수행하지 않는다.",
+  "next": "P11-02 최종 검토용 PR에 CI와 공식 측정 상태를 기록한다.",
+  "completed": [
+    {
+      "task": "P0-00",
+      "pr": 246,
+      "mergeCommit": "843a38c94fd75d18c7b253b1e6422f51c5b82573",
+      "checks": "browser, verify 통과",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-01",
+      "pr": 247,
+      "mergeCommit": "20eb1b1d1c9b227c3897dbf82fb534d72c65f795",
+      "checks": "browser, verify 통과. 원본 lint 실패, 기본 test 시간 초과 후 동시 실행 2개로 통과",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-02-model",
+      "pr": 248,
+      "mergeCommit": "40972fb66d6da15026752b52b65143414388c33f",
+      "checks": "browser, verify 통과. 자동 로드 비활성, 실제 실행 모델 확인 불가",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-02-roles",
+      "pr": 249,
+      "mergeCommit": "dfca925aaadefbc73f4810b82cf8b8c64ae7cadc",
+      "checks": "browser, verify, dashboard 통과",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-03",
+      "pr": 250,
+      "mergeCommit": "66b82299bc4d093c9cf0b9d65c0d484d97364fb3",
+      "checks": "browser, verify 통과",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-02-pages",
+      "pr": 251,
+      "mergeCommit": "ac7dc8e4df68b994284eb3b0f245e93a3d0592d3",
+      "checks": "browser, verify, dashboard 통과",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-04-routes",
+      "pr": 252,
+      "mergeCommit": "88fa481baa4874e2fdf6c8f1813039f209afdccb",
+      "checks": "browser, verify 통과",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-04-api",
+      "pr": 253,
+      "mergeCommit": "d39fb9ba3b34267d09e2d67f37ed0977c760112a",
+      "checks": "browser, verify 통과",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-schedule",
+      "pr": 254,
+      "mergeCommit": "0d7e3019573f4a82612991e74f416cb4bd030ee5",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-copy-api",
+      "pr": 255,
+      "mergeCommit": "e18f87dd46d469c2a86fbca828d1f06d9348278b",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-04-map",
+      "pr": 256,
+      "mergeCommit": "2116d04b9bf2a90300c7f6e996d13f9308697e30",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-04-dashboard",
+      "pr": 257,
+      "mergeCommit": "c2baf7062350e30d520ec0319a539ffe34d11c86",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-boundaries",
+      "pr": 258,
+      "mergeCommit": "a7df8b18d46b9a6aeb8e0faa012a941092ce9468",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-journal",
+      "pr": 259,
+      "mergeCommit": "41b747275f4ed2829ba7604e39b24afe12ebf8a6",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-entry",
+      "pr": 260,
+      "mergeCommit": "9e1740500b28744e5845f8c461af2a97159040db",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-journal-api",
+      "pr": 261,
+      "mergeCommit": "a89b7924a685f848a00d8cab97d9cc7dcece514f",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-menu",
+      "pr": 262,
+      "mergeCommit": "b5647e5d3d88b8dbcf086633257d49a54bab45f2",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-receipt",
+      "pr": 263,
+      "mergeCommit": "57e7b84cced61c52835f435990258255a04a40f0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-mobile",
+      "pr": 264,
+      "mergeCommit": "355fb086d459679c7f63cd242e0933d4f5df626c",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-board",
+      "pr": 265,
+      "mergeCommit": "940ae380bc831b6a69abeb15b0a7fd29246dbca1",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-exchange",
+      "pr": 266,
+      "mergeCommit": "a3ddf0385a6899d9abf4db13f2fbe90453ba5f35",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-06-public",
+      "pr": 267,
+      "mergeCommit": "2cfbfc6193ff3e738360b34e75712b2ef5b0e1f8",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-evidence",
+      "pr": 268,
+      "mergeCommit": "baaf4aecadf70b6dd5e35b13fcc95d848957d4df",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-session",
+      "pr": 269,
+      "mergeCommit": "7179f42dcae2490c44946fd6e0f326679f82ce1f",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-purchase",
+      "pr": 270,
+      "mergeCommit": "3636102fb93f3a5a3853bea09b9f7aeef53c14fe",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-copy-limit",
+      "pr": 271,
+      "mergeCommit": "e43d283313baaf69212df105af95db2e15898de4",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-admin-browser",
+      "pr": 272,
+      "mergeCommit": "58f62e34234ef00ea61399a23d4488c5bcc8b903",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-test-inventory",
+      "pr": 273,
+      "mergeCommit": "12fd55dc257a0bca3db90776d7c2bbdf3c37d58e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-04-structure",
+      "pr": 274,
+      "mergeCommit": "72811a51ed041119f11dbb45469b1e1a50081048",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-staff-routes",
+      "pr": 275,
+      "mergeCommit": "e41795024d34eec8d2b69708963cd242a3745da8",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-behavior",
+      "pr": 276,
+      "mergeCommit": "829ed472cdad7aa9ebb1592d12ed52c6ead38929",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-07-visual",
+      "pr": 277,
+      "mergeCommit": "79b618fcf7f822785e7dd9961968246a2b84eca1",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-06-compare",
+      "pr": 278,
+      "mergeCommit": "b9e13e551bcde48c7ef0d93f17b8be64df1e7f00",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-07-fsd-check",
+      "pr": 280,
+      "mergeCommit": "673b02b604655a7c550401f83ef65abbcb2e89d3",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-guest",
+      "pr": 281,
+      "mergeCommit": "8e6c02e4c6f06691ea3d0b9e54a53f9eb881b00b",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-07-report",
+      "pr": 279,
+      "mergeCommit": "1edcb998f2483dc48c9a6ff680c9f3ac331d9d15",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P0-05-journal-stability",
+      "pr": 282,
+      "mergeCommit": "02ecde796463b1496ef9c9dbb64b5e668b5d364f",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-staff-isolation",
+      "pr": 283,
+      "mergeCommit": "14e78a6bc5a5a129bdafed65b99d9821225d56ed",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-06-motion",
+      "pr": 284,
+      "mergeCommit": "883fdad6282351796e3405a0982763245fac65be",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-sequence",
+      "pr": 285,
+      "mergeCommit": "ea8d22d2eb2df222a3fbca2a0abc1b94427ed58a",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-checkpoint",
+      "pr": 286,
+      "mergeCommit": "453813c64043f162fa6ba16cdaa4f4563d33f232",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-lint",
+      "pr": 287,
+      "mergeCommit": "a23817ec301d21fd3186f24af029816d68b91ed8",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-testing-library",
+      "pr": 288,
+      "mergeCommit": "e77ad03a31a74be6ed99b3dd266a3e45251b4489",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-manifest",
+      "pr": 289,
+      "mergeCommit": "283c284c3204a3c3d664dca1f856926e419447bb",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-header",
+      "pr": 290,
+      "mergeCommit": "0c3eae0c5aef9a6c83597eeb31ab31d87f468159",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-evidence",
+      "pr": 291,
+      "mergeCommit": "3b9feb455187107a8244299ca070826f67319dfb",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-06-schedule",
+      "pr": 292,
+      "mergeCommit": "6bee9d9f53c3454088f784ad70fde2ef65a5f880",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-07-final",
+      "pr": 293,
+      "mergeCommit": "85d6c8480e69de8ab1975ad0c0ae61f0d6e4b92d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P0-05-purchase-entry",
+      "pr": 294,
+      "mergeCommit": "05835ba12c3d98c4e185a55990d361bf7efea6ab",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-04",
+      "pr": 295,
+      "mergeCommit": "f8fa754165ea502213fab97cf6a92a8900914dd8",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-01",
+      "pr": 296,
+      "mergeCommit": "afd18c4d38263bf3943a2f3b122847fe515f7f00",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-05",
+      "pr": 297,
+      "mergeCommit": "79645675f98731bec03f428998673f788a6fe00b",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-02",
+      "pr": 298,
+      "mergeCommit": "9c5553cc70279bdecf9e602a076cbeeaf00ae4b4",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-03",
+      "pr": 299,
+      "mergeCommit": "99d2fa3626afc1ced60ab96da060de824b3a7407",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P1-07",
+      "pr": 300,
+      "mergeCommit": "7cfa58d627bc8646014a7ce227f0654a50d17b61",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-06",
+      "pr": 301,
+      "mergeCommit": "d5f2b44e58c94106d1330375b062e803e670fc22",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P1-08",
+      "pr": 302,
+      "mergeCommit": "236dbd63fff31d911f16b6c34e3a6e9015ec36eb",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P2-03",
+      "pr": 303,
+      "mergeCommit": "a2b3cf9daf6f536c5b1c2e2dace39837a0bf14ce",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P2-04",
+      "pr": 304,
+      "mergeCommit": "0ad75731e31db1e5a07ef9780710ed9aef58c9ff",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P2-02",
+      "pr": 305,
+      "mergeCommit": "36b31afa9f55e007323ce0b26a387dd83783f743",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P2-06",
+      "pr": 306,
+      "mergeCommit": "1692d3e33fdc94d56300acc99306162a1c3aadd0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P2-01",
+      "pr": 307,
+      "mergeCommit": "f4f14e318e70f544efca74ee6c7d78c936de9b64",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P2-07",
+      "pr": 308,
+      "mergeCommit": "8d6662cab20d5df242e73078aa713cf052dc45e8",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P2-05",
+      "pr": 309,
+      "mergeCommit": "82b28539e76580a28effc7b3008ba901a6aa1cb4",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P2-08",
+      "pr": 310,
+      "mergeCommit": "0b9fcaeaa99a4261fc0f6bd55d5d2044fbd685af",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P2-09",
+      "pr": 311,
+      "mergeCommit": "fcd5ae521f8b46850e971cfcf8db01abe346eb29",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P2-10",
+      "pr": 312,
+      "mergeCommit": "08362ed953bb71cf405cc90c37e56c0601e14ca2",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P2-11",
+      "pr": 313,
+      "mergeCommit": "be3f2d957db43e5317baa33f9427386cd0d96e09",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P2-13",
+      "pr": 314,
+      "mergeCommit": "e0254cff7cb12b7cc7b4d8210115304ae2cbc7a1",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P2-14",
+      "pr": 315,
+      "mergeCommit": "8314e6213c3fe71efa87228c7514beb508a0b66d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P2-12",
+      "pr": 316,
+      "mergeCommit": "ee1785899c77788412ff6599ee7b9a898fe3bbb3",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P2-15",
+      "pr": 317,
+      "mergeCommit": "286a630868bff3610b734af0f0bccfffd43d529c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P2-16",
+      "pr": 318,
+      "mergeCommit": "9419defccbfd2377bc5226aebcfce4239ded4ed9",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-01",
+      "pr": 319,
+      "mergeCommit": "4c8749e6d374eb2fa09728296ae9d7bc20f5be31",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-03-01",
+      "pr": 320,
+      "mergeCommit": "481f513635c4185ae301e8055d3a855af533c55d",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-04",
+      "pr": 321,
+      "mergeCommit": "34b5892f75f2dd91a44fc85fd988a7da42447ca8",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-02",
+      "pr": 322,
+      "mergeCommit": "e8b13abdafc54c8d6d772f93f88f0d84f7da2ac4",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-05",
+      "pr": 323,
+      "mergeCommit": "4fd4c351ff8c472628dc0f74e929729fe05bfcd6",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-03-02",
+      "pr": 324,
+      "mergeCommit": "9120ee844d750b0cdc0dfdb18dcb50b938a5bb5d",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-07",
+      "pr": 325,
+      "mergeCommit": "3fd19c0a2d310bcead0bdf28f8183034f2823264",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-08",
+      "pr": 326,
+      "mergeCommit": "e521e2de5dd5a034e12730f0de62937f032bfc96",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-09",
+      "pr": 327,
+      "mergeCommit": "09fa48ca92a32e72787ca61585b97fc8b89de208",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-06",
+      "pr": 328,
+      "mergeCommit": "9e8f672611b3e99ea0cc5ec6b50ef845dec7a070",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-10",
+      "pr": 329,
+      "mergeCommit": "b24cd89dbe250166fc853b9b9f7c2ecc47e07e9c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-11",
+      "pr": 330,
+      "mergeCommit": "ff9f593004644227f2cd62c55dba0b5863ae69e6",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-14",
+      "pr": 331,
+      "mergeCommit": "439a52a85b03dd1f784868e13dbb7d15e4f53da2",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-12",
+      "pr": 332,
+      "mergeCommit": "ae79c077d345148afe1f107436c645b21fb668f2",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-13",
+      "pr": 333,
+      "mergeCommit": "0943669b857e02ba13360578bf5cc4e401a75612",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-18",
+      "pr": 334,
+      "mergeCommit": "22d4b24d55034a85ec3d2a3246e76bc82d702898",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-19",
+      "pr": 335,
+      "mergeCommit": "61bc17b0f8ecfb499640cccd7722a85213f27361",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-17",
+      "pr": 336,
+      "mergeCommit": "ce1f31270ae575d772b8e5f418625156b6fcacae",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-16",
+      "pr": 337,
+      "mergeCommit": "061a59c64ced1a053f9f948f3985e0656f08e6f8",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-15",
+      "pr": 338,
+      "mergeCommit": "c969f39b9fc8cdd554e276b2b559fcba6bb14ced",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-20",
+      "pr": 339,
+      "mergeCommit": "9d1d453d9a101f688187c35d41a26c7181a59f3b",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-24",
+      "pr": 340,
+      "mergeCommit": "a0f41e44c6f9ff48f98ad1c91108dab9e4a761ab",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-21",
+      "pr": 341,
+      "mergeCommit": "b8b6b05e6842b71b59df56b37a2ff87cae0fbbbf",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-27",
+      "pr": 342,
+      "mergeCommit": "91550e36398e07a454937cf67f607cf4b5c94974",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-26",
+      "pr": 343,
+      "mergeCommit": "6a3268c14a85d9c589b7b941a9d2caaacf7983c4",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-25",
+      "pr": 344,
+      "mergeCommit": "873b3b6fdf48c4bcc45c2d6dc5c352a43d073f17",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-23",
+      "pr": 345,
+      "mergeCommit": "b0156e76af7ba2db9fcd3d58527afab6f8d0fc01",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-22",
+      "pr": 346,
+      "mergeCommit": "9594f714aba85334a584cec997ca6966cd56375e",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-29",
+      "pr": 347,
+      "mergeCommit": "2c90290de5f9f3e707bfdeccdb8e80b41c354f5d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-30",
+      "pr": 348,
+      "mergeCommit": "981216e05328f30dd001184c20af50952f3010b0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-31",
+      "pr": 349,
+      "mergeCommit": "0befc801cac4e841e4d27c826bf1506684221be1",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-28",
+      "pr": 350,
+      "mergeCommit": "5519b1aef2bcfb9172478b3d19816ccdee30ce5e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-32",
+      "pr": 351,
+      "mergeCommit": "a897b6f669c71beb9acab495be59d48b0f1e675f",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-34",
+      "pr": 352,
+      "mergeCommit": "722e1c7175c74fae021e5e6d1608edd7434f4ebf",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-33",
+      "pr": 353,
+      "mergeCommit": "245cc17a376aa57532b28596ceeee46a0d0b0cde",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-35",
+      "pr": 354,
+      "mergeCommit": "1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-36",
+      "pr": 355,
+      "mergeCommit": "6855ac1c83eef6079c178ea4cc596e3e6420239c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P3-37",
+      "pr": 356,
+      "mergeCommit": "ab50249b3bd5e7992c9ceeb5ee2f77e8ba991873",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P3-38",
+      "pr": 357,
+      "mergeCommit": "13143c7342274a53ebc5f9d3213e0217b4a43d92",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P4-01",
+      "pr": 358,
+      "mergeCommit": "8bca78d89c5a3985ae93fd5892eda0fb584d65e9",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-02",
+      "pr": 359,
+      "mergeCommit": "ea6b5030141b7a4413e570e64642df79410cac56",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-04",
+      "pr": 360,
+      "mergeCommit": "1eb533193c51eb2f40f75f6e7e6c06ff196a29a4",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P4-03",
+      "pr": 361,
+      "mergeCommit": "e7edfd06412fc17860ce494d6ebcdcd3f593ee08",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-07",
+      "pr": 362,
+      "mergeCommit": "61b5d0a46e12c4990e3e740d3ab4bc2dd5fdf27e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-05",
+      "pr": 363,
+      "mergeCommit": "6bf431f47c3ba35524fed16d2572c0d827b5c3da",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-06",
+      "pr": 364,
+      "mergeCommit": "ede3b38e8354d17b95de7984f4860e10d595cd7e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-09",
+      "pr": 365,
+      "mergeCommit": "1d5eba91462025380c1d40564bb77c8bc964b147",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-12",
+      "pr": 366,
+      "mergeCommit": "76b7c841aec373d363c10ca1b0efb4f7e11f0d72",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P4-10",
+      "pr": 367,
+      "mergeCommit": "667867de023cb2fb68651096d25915fbbe451f9a",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-08",
+      "pr": 368,
+      "mergeCommit": "3e0cced5b89351f4fff7dd20979a3ee19a4b5b45",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P4-16",
+      "pr": 369,
+      "mergeCommit": "94645785fc477e28a34a173aaf6f13b5c2a2a2a0",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P4-14",
+      "pr": 370,
+      "mergeCommit": "b7cadbdb313e40334a9fcefde7fc8318afe3a411",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-15",
+      "pr": 371,
+      "mergeCommit": "cfbc2d464ad394203317e8370457dda467a5ab47",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-11",
+      "pr": 372,
+      "mergeCommit": "83ccd6dd6839b7e021a0930322c109a32c1945b7",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-20",
+      "pr": 373,
+      "mergeCommit": "e0bd8dfe1b153bfcd94ffd00c60d502b87179831",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P4-19",
+      "pr": 374,
+      "mergeCommit": "1b41ce62f582ed98d37e024307c318f877a62160",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-17",
+      "pr": 375,
+      "mergeCommit": "67477fa23f890543ba2ecc2d9b53437efe5cacdd",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-18",
+      "pr": 376,
+      "mergeCommit": "7d158b6be1a1bd675399c560342a3b6109a2a1b9",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-21",
+      "pr": 377,
+      "mergeCommit": "c7fab5a59b27115e30f4800ebcb8fcd571a6f750",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-22",
+      "pr": 378,
+      "mergeCommit": "3684bc41a9a07f3c61b535c59c8fb1667291f1b0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-23",
+      "pr": 379,
+      "mergeCommit": "54aea7764392fe83a617f1606b82068416b64039",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-26",
+      "pr": 380,
+      "mergeCommit": "8b916dfc345bc9d852a1dd93cf72ca0bb698555e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-27",
+      "pr": 381,
+      "mergeCommit": "11c667a05550775e33630f92766151fcb5538bdb",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-28",
+      "pr": 382,
+      "mergeCommit": "d7f9b8208f50bcce3c133d589f3f2409d3df446c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-29",
+      "pr": 383,
+      "mergeCommit": "05e733e65bbe93123d5e8835914c0bc39afa2546",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P4-30",
+      "pr": 384,
+      "mergeCommit": "1647f9d63e960a45eba08bb0e0c8cd16b1107fd1",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-25",
+      "pr": 385,
+      "mergeCommit": "51d0cb22b191a7da1343751b5616c9ff0c882e5c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-31",
+      "pr": 386,
+      "mergeCommit": "6b65a3e7a76476144a8d9b83152cd252ce9d9259",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-32",
+      "pr": 387,
+      "mergeCommit": "f39a85af250d38d08df7f05f02838a097082c81d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-33",
+      "pr": 388,
+      "mergeCommit": "f93e11d59b80f27397d80500fa06e3d084853869",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-37",
+      "pr": 389,
+      "mergeCommit": "220671596f39529af5f86e7e17e310b654cd4869",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-36",
+      "pr": 390,
+      "mergeCommit": "00ede5ca905d1adad7f80c01470e5e9b294eb650",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P4-40",
+      "pr": 391,
+      "mergeCommit": "a567ba8892471d6c6774224cffa019937b061283",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-38",
+      "pr": 392,
+      "mergeCommit": "effb6cbbcaa074c065cb741779e5b8068ce52c34",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P4-42",
+      "pr": 393,
+      "mergeCommit": "7eea5640a9a729e980c7c76bdcca85874403b077",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P5-01",
+      "pr": 394,
+      "mergeCommit": "47cc43c1af614778f8178b83bc5108239308adc3",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P5-02",
+      "pr": 395,
+      "mergeCommit": "3fd79164d01dd6cdf6db639c0ff063e20bb86139",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-05",
+      "pr": 396,
+      "mergeCommit": "2b175d45f152d4e1f4e8b223686d3680de9c935f",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-06",
+      "pr": 397,
+      "mergeCommit": "97eac90f24f9f35700ecebcff6766900c0c7c384",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-08",
+      "pr": 398,
+      "mergeCommit": "2c3ab24c5c8c3efd947ec6ed781d63ff75f06409",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P5-09",
+      "pr": 399,
+      "mergeCommit": "0a533fcdf15c27137ffbfbc1071eef837274fb74",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-12",
+      "pr": 400,
+      "mergeCommit": "75a293cab597302c158d62bff8e772fd18a25033",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-13",
+      "pr": 401,
+      "mergeCommit": "1d7eccff4085101ff14cd4e748f869df149e5696",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-15",
+      "pr": 402,
+      "mergeCommit": "f6db4a370d87ad4a168b7e4466727c0e4b3e728a",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-16",
+      "pr": 403,
+      "mergeCommit": "c75b71e16bd9dd508f5ec5cb6e8d9bd77978b7a7",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-17",
+      "pr": 404,
+      "mergeCommit": "cfa8e258cbaf6c753fa8737af676262f17a6d5ec",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-18",
+      "pr": 405,
+      "mergeCommit": "8b2e746340bd411548503044dc89f7a7ee48f202",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-22",
+      "pr": 406,
+      "mergeCommit": "d55221017d82c4afa5b053674a22551171775aa0",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-23",
+      "pr": 407,
+      "mergeCommit": "f6f4651ed4260f17c4d7abda044cc8435b1195db",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-19",
+      "pr": 408,
+      "mergeCommit": "a1b6907daf50e484fbb7cf93452964b2cee9f6ec",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-21",
+      "pr": 409,
+      "mergeCommit": "0a860bc40bcb3777f117bc5473e0ec5c93677856",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-24",
+      "pr": 410,
+      "mergeCommit": "3db7933d5839b0beb7d2d3b94455514c1a3da1d0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-25",
+      "pr": 411,
+      "mergeCommit": "0f9ddb718a38963b0e5b5eff5d6675903ac4041d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P5-27",
+      "pr": 412,
+      "mergeCommit": "721cb6c77f66789cb0d2d546e0c673553c06270b",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P6-01",
+      "pr": 413,
+      "mergeCommit": "ccd4aa596ae63c0dc7da9a9c9319bf20659a0e4b",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-02",
+      "pr": 414,
+      "mergeCommit": "0b9fe7a4e0c8b66c2080f7253f062c2e9da172cc",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-04",
+      "pr": 415,
+      "mergeCommit": "8cdb5ccf5dd94c8852a656d31a44c2bb2a7761ee",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-05",
+      "pr": 416,
+      "mergeCommit": "c38a6635ba3b4578d08893fcf94eeb5d4dfd45f2",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-03",
+      "pr": 417,
+      "mergeCommit": "0a00ff7d82635042da6fb7b3f69a601851e1ebff",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-07",
+      "pr": 418,
+      "mergeCommit": "499ca06e022d58480ca84be4a0b00d8c753a3bca",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-06",
+      "pr": 419,
+      "mergeCommit": "66583db2d76525aa267ab777928c318408b913cb",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-08",
+      "pr": 420,
+      "mergeCommit": "efd95c7857bccbd9dc1d841efa7b2a5fa9fd7e65",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-09",
+      "pr": 421,
+      "mergeCommit": "170787e9234cc5b147b177dfab3f8db9a518fad5",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-11",
+      "pr": 422,
+      "mergeCommit": "e6842bb2dfede9f20884f656ba56c7f7023307af",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-10",
+      "pr": 423,
+      "mergeCommit": "dca2adf010e7a44f08ecbd6de18e3ce0aecd4584",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-12",
+      "pr": 424,
+      "mergeCommit": "4cc4ad2fa6ffaf33609563db89a168eb576fcc86",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-13",
+      "pr": 425,
+      "mergeCommit": "521e8f1b934bac88d3bd791f7e4ce7298dca66ef",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-14",
+      "pr": 426,
+      "mergeCommit": "22310ba5ec2e9343cab4635de200138c2a3a0c1e",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-15",
+      "pr": 427,
+      "mergeCommit": "2eb7a91d80f44aa3c3286dbcae235ce63b7bc849",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-16",
+      "pr": 428,
+      "mergeCommit": "3325b191ba1ac4784a6ad374ec6ee83a2340cb9a",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-18",
+      "pr": 429,
+      "mergeCommit": "97972a1ff0c8818d871e5672c4fb6b6e00917e5f",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-19",
+      "pr": 430,
+      "mergeCommit": "5b45e90ad0696d4c251f9dfbb006792bc9225f9f",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-17",
+      "pr": 431,
+      "mergeCommit": "78c217c3233a5a3daa34a8a9b21142cd047ab60c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-22",
+      "pr": 432,
+      "mergeCommit": "89ad70fea258ed48a8714e2d65bccac1be084410",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-20",
+      "pr": 433,
+      "mergeCommit": "2107e9876ba725ed511543311f14176c42654f31",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-23",
+      "pr": 434,
+      "mergeCommit": "3b823e785356f00017f69ab0e234ee15e298755d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-24",
+      "pr": 435,
+      "mergeCommit": "912b0a2900df8eb008c4bf129bd830d6b45ce5b5",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-26",
+      "pr": 436,
+      "mergeCommit": "3bb250c6d47d120ab4d44249d7c6662878b63d80",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-28",
+      "pr": 437,
+      "mergeCommit": "30dad696f6a907960595160a13198d78de17dfae",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P7-01",
+      "pr": 438,
+      "mergeCommit": "aebf41f990fedee68a524ca4eb7abad399286915",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P6-29",
+      "pr": 439,
+      "mergeCommit": "9c09006b98ba966d6cf24d84add096cdfc398c5a",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-21",
+      "pr": 440,
+      "mergeCommit": "b9ea73cd4927c76ad986444fdb8ed37a6d406f5a",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-02",
+      "pr": 442,
+      "mergeCommit": "bb73f4357c6c2cf85de8c533e5ad2dadc96d61f0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-04",
+      "pr": 443,
+      "mergeCommit": "6f83a58049f73fa49fd7c18e9095704dd97679cf",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-03",
+      "pr": 444,
+      "mergeCommit": "cc907031c38fb19fb7bb347bb93c06ba50eb72ff",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-34",
+      "pr": 445,
+      "mergeCommit": "5a91287403b59ee796d8bec19130ecc0aa14187b",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P6-35",
+      "pr": 446,
+      "mergeCommit": "16d21d3a4cd21e2fc68f3ddc752d450f0537a437",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-25",
+      "pr": 448,
+      "mergeCommit": "3aa2dae05a2970148ca5cc1942588599f42aa0f0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-30",
+      "pr": 441,
+      "mergeCommit": "1c2588b2c597a2168af8324822a947a0564c8d0f",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-06",
+      "pr": 447,
+      "mergeCommit": "d3409d17a8c6881277015e8299db401caf8b5879",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-36",
+      "pr": 449,
+      "mergeCommit": "54b226bf520d44db5d5429e113f041c05fc35e36",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-32",
+      "pr": 450,
+      "mergeCommit": "5a2bbd0c09c8e2fee8fa3933d6d68e60fd8f189c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-07",
+      "pr": 451,
+      "mergeCommit": "dc02a299014167dc72dd54f78ae0be15bd879b61",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-38",
+      "pr": 452,
+      "mergeCommit": "0893432004dd8bf05747ecddd235e0f5e9273990",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P7-05",
+      "pr": 453,
+      "mergeCommit": "e28cecb19b61ca0869514dba4c84b8ce8c6bc88b",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-33",
+      "pr": 454,
+      "mergeCommit": "917ac57d4f09762f997ffb0e35c2c526f1f37eb0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-10",
+      "pr": 455,
+      "mergeCommit": "b09e70d019e3bc4e889d275cae7142fae88f9e7c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-08",
+      "pr": 456,
+      "mergeCommit": "f4123d2139ca096f79820b5b3f521b6eb7b4eec7",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-01",
+      "pr": 457,
+      "mergeCommit": "900b007e5025bffe49c222afe3882d45c348ba4d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-09",
+      "pr": 458,
+      "mergeCommit": "8e3441eab47776cb3f402fe07270c0de6373deb6",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-15",
+      "pr": 459,
+      "mergeCommit": "d825677ba39da6330af1513ae1f524ac927385d0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-02",
+      "pr": 460,
+      "mergeCommit": "aa9e683e87e48cbaf569e3b16215fc07809e4b49",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-14",
+      "pr": 461,
+      "mergeCommit": "ec485613171d0c4268050c9cc1a3fa920ab2ba55",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P6-39",
+      "pr": 462,
+      "mergeCommit": "485d4920123814208c848c3f73fdc297293024f7",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P7-17",
+      "pr": 463,
+      "mergeCommit": "e05ed9300e56c4ad47322050a0e8502d675a488d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-03",
+      "pr": 464,
+      "mergeCommit": "acbdf56e62d048feebc2d8fa7bce772d7f260621",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-13",
+      "pr": 465,
+      "mergeCommit": "4c0866710ba0a4ba44a51401e165241013c15592",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-12",
+      "pr": 466,
+      "mergeCommit": "87f73fc191a070bcfa7611a539eb96bba2ba1cdc",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-04",
+      "pr": 467,
+      "mergeCommit": "288ca3d9e1e02520af0f76ff24216953b85a8bdf",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-16",
+      "pr": 468,
+      "mergeCommit": "8eb7ae40ac81c26cda0ff2bfe3ee72865a769a17",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-11",
+      "pr": 469,
+      "mergeCommit": "80dcaead7a33db3b94702860707c98039d982fcf",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-06",
+      "pr": 470,
+      "mergeCommit": "09c4ae74fe7a2e3a367869812f630f00dc8df75b",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-20",
+      "pr": 471,
+      "mergeCommit": "93a4976bdb8ff000a4a9dd3b6672574d16338a61",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-18",
+      "pr": 472,
+      "mergeCommit": "15a9191c8c5f7cc2f5d478d92f33927b099f3f29",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-07",
+      "pr": 473,
+      "mergeCommit": "e32b24539540191bca2964cca090e5e587a9a259",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-19",
+      "pr": 474,
+      "mergeCommit": "3acca66b24e5e01ce6db943ba269605ee70995e5",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-08",
+      "pr": 475,
+      "mergeCommit": "cc52cf92ff874acf5090fd8034529cd7279a83ae",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-09",
+      "pr": 476,
+      "mergeCommit": "8bf0ec7f26883fde234019e57dac3e6c9b8d71ff",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-10",
+      "pr": 477,
+      "mergeCommit": "53c73a727e18cbd29d7c81dc79554ac319217a3f",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-11",
+      "pr": 478,
+      "mergeCommit": "fac2ec17f836f7d580367cc4a28923c0848c384c",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-12",
+      "pr": 479,
+      "mergeCommit": "5c0365c1dbadcdc2f5002f2c7bf5c157ef00e0a1",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-05",
+      "pr": 480,
+      "mergeCommit": "f18a4f7f491adf2e28d113af057220c3dc638080",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-21",
+      "pr": 481,
+      "mergeCommit": "917b8934058e74154fd245715cb0da4df8e7eaac",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-13",
+      "pr": 482,
+      "mergeCommit": "e95d1a5f75f74c007a98025de6085024f571a8e2",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-14",
+      "pr": 483,
+      "mergeCommit": "a7fd9dcc27d38b5bc4bc28f024a6abea4e45db5a",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P8-15",
+      "pr": 484,
+      "mergeCommit": "4f485c618a879548c726452a2317b201c36855a3",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-16",
+      "pr": 485,
+      "mergeCommit": "85ce52a648877ac9640df977d71ef72fc2e23535",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-18",
+      "pr": 486,
+      "mergeCommit": "5e9530f1ec0b252348da6a246720a5120c3a1224",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-19",
+      "pr": 487,
+      "mergeCommit": "369e9f3296f8b03a6521e4521e62896efd80be2a",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P7-22",
+      "pr": 488,
+      "mergeCommit": "be84fcf585849b4a5d79f38104eb669f4d268fdd",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P8-21",
+      "pr": 489,
+      "mergeCommit": "5c44cd95c549c613c2269fcbd7bcd593a651541d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-22",
+      "pr": 490,
+      "mergeCommit": "a0e4ef352e1b4145475e35139aff2a6e5a13d3e1",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-24",
+      "pr": 491,
+      "mergeCommit": "8cc76aea2efc8e325f16c1315b5fe3e994849e8e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-20",
+      "pr": 492,
+      "mergeCommit": "70a34c4c734732312b283dbcf31208b415a641c3",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-23",
+      "pr": 493,
+      "mergeCommit": "b420b072a47c7ad35ddec66db0be54e3d4224ab7",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-25",
+      "pr": 494,
+      "mergeCommit": "7d1b3e37a8f2d642eece069a8fe74176d0c6d0bb",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-26",
+      "pr": 495,
+      "mergeCommit": "1f49a107c3ae983b929dc9b7a8deed2241c7c7f0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-27",
+      "pr": 496,
+      "mergeCommit": "7e3c7ec83e9e8c7eea41b7bff5ec789cf9859a36",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-28",
+      "pr": 497,
+      "mergeCommit": "9486681971bb8a964e34d39e01cd44a5c5268fe2",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P8-23",
+      "pr": 498,
+      "mergeCommit": "48c95f313272558de544bceda2e6ed9c3c2d421e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P8-17",
+      "pr": 499,
+      "mergeCommit": "82263df1b1710bf03dec760126654270c49a02ff",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-24",
+      "pr": 500,
+      "mergeCommit": "c5ba99ece15ae40414707e7a412724c8d6a3bb60",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-33",
+      "pr": 501,
+      "mergeCommit": "f491a4ff33446f34839fdcb9d497c2d449317540",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-31",
+      "pr": 502,
+      "mergeCommit": "024efb10b09e6017b14b40b07fe3e6b68b19c19e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-25",
+      "pr": 503,
+      "mergeCommit": "1a010e5b702e382a7a2e0e9ab0f5b593c6e4950c",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-36",
+      "pr": 504,
+      "mergeCommit": "94a8818c2fdfbd2b19fef7f755c240f5813d3337",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P8-35",
+      "pr": 505,
+      "mergeCommit": "8364ad20598a13957b545f72da77cfd1c25e47ac",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-30",
+      "pr": 506,
+      "mergeCommit": "51090ebd7d205ff77ab5b208cc0566fa6bbb2d04",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-37",
+      "pr": 507,
+      "mergeCommit": "b0ec1f70b0540c404f3a65ae3743ae9bea1f93ed",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-34",
+      "pr": 508,
+      "mergeCommit": "7ce0502ea68ae4a28d8c53e29f07fc73e50e1445",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-02",
+      "pr": 509,
+      "mergeCommit": "f529a3e783af027af1e66928db56f2c75b186e62",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-01",
+      "pr": 510,
+      "mergeCommit": "d7fbc87834c43e4b278b4cceef6e9dd21e3ab7f0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-03",
+      "pr": 511,
+      "mergeCommit": "2f1bddee7f161e9dff62e0baac123beacf4b85b4",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-04",
+      "pr": 512,
+      "mergeCommit": "a6f25b6545fbcb96d4a8d088a4e2a1ddb3319879",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-32",
+      "pr": 513,
+      "mergeCommit": "3a0c6520fcc566050109085989d3b84d0a77c9af",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-06",
+      "pr": 514,
+      "mergeCommit": "4fb8a978beb863ad65bd97f66fb3565b4557a84c",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-07",
+      "pr": 515,
+      "mergeCommit": "d88ed67d505e5d6c09076d7d13a37aa1240b2417",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-05",
+      "pr": 516,
+      "mergeCommit": "34dbab5082e715bcd29aea90bb332b64001f3652",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-29",
+      "pr": 517,
+      "mergeCommit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P7-26",
+      "pr": 518,
+      "mergeCommit": "9268990a9ed08c09a8391afa352a9561088f5b52",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P9-09",
+      "pr": 519,
+      "mergeCommit": "f858f0a9ca94040c204b8662469b9b64c43ae63b",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-08",
+      "pr": 520,
+      "mergeCommit": "6c09fa9e6bc54d1ae06b01ec773281d5c923ef05",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-11",
+      "pr": 521,
+      "mergeCommit": "fc4bcc2a44335d7c5732c70231c4313bbe8f4d16",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-10",
+      "pr": 522,
+      "mergeCommit": "5fa185eb71ae27276d325912902b79e332a07601",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-15",
+      "pr": 523,
+      "mergeCommit": "36922ebd05090a7f7ef28e4ac8cf3ac8afc6aaad",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-13",
+      "pr": 524,
+      "mergeCommit": "1a805767a81cb88fbfeb3b8a0fb21852f38b3803",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-16",
+      "pr": 525,
+      "mergeCommit": "89de1549dda1d0e9c717adc91ba1823e78e6b334",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-12",
+      "pr": 526,
+      "mergeCommit": "6ad7d7fa8f4ce6838e7bd1bbf7ee2651f8df0f7d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-14",
+      "pr": 527,
+      "mergeCommit": "1ac5d8d652f4291c5368039a644854d51d9bcec9",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P8-38",
+      "pr": 528,
+      "mergeCommit": "16886a20778b02ebd36add1aff79871b9928b99a",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P9-19",
+      "pr": 529,
+      "mergeCommit": "cf703d9078aa5162408c6cefd2c6acb4296d20df",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-18",
+      "pr": 530,
+      "mergeCommit": "20a2d5deefbeff07b42567eeb4640b7643831c1c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-27",
+      "pr": 531,
+      "mergeCommit": "d3d724f9efcb98f256954a587b8ed45451b93ce9",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-17",
+      "pr": 532,
+      "mergeCommit": "17951ea1d0e4b514daeec411c027d8441145966c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-25",
+      "pr": 533,
+      "mergeCommit": "7d82e4f357cea5145ef2820f8ae953f575872fa9",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-29",
+      "pr": 534,
+      "mergeCommit": "e3078411ae8503205c33fb8a68b8578612e5e076",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-22",
+      "pr": 535,
+      "mergeCommit": "4de191b3b53e89be55584109359ca08aa5f8db62",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-20",
+      "pr": 536,
+      "mergeCommit": "58cf08d1a6cb92f6d0639d563dbeb2cc7d1697d7",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-32",
+      "pr": 537,
+      "mergeCommit": "302d4e7f571d0ac3c255fb486262e4c238527a12",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-21",
+      "pr": 538,
+      "mergeCommit": "dc2eadef166e63dfc0d61869ad51d93ffc4dc773",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-34",
+      "pr": 539,
+      "mergeCommit": "df8a8e15b4d6027285a9ecd7920dbd200768ae4b",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-23",
+      "pr": 540,
+      "mergeCommit": "f32afbb2ee11f9ba5c5469a74e13a95d07e32a63",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-30",
+      "pr": 541,
+      "mergeCommit": "389e78266b6a15b2252d986b284c204ca0e26fd3",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-35",
+      "pr": 542,
+      "mergeCommit": "ebacbc1b69954f3438c797ce8b94ed3e6d328ba4",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-33",
+      "pr": 543,
+      "mergeCommit": "fbfbed12f6b486ec276a6e0102e4890df25c31cb",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-37",
+      "pr": 544,
+      "mergeCommit": "95c7b1793a8b57eda8cbdde7fc8106fae378c212",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-36",
+      "pr": 545,
+      "mergeCommit": "1cac5aa594c8ae7c55fa04b3f0aceb909d37e8e1",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-24",
+      "pr": 546,
+      "mergeCommit": "7bd9629512702f7788ad4f85d7f772d598d6e767",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-40",
+      "pr": 547,
+      "mergeCommit": "6000899e69ad6b404bd98a4ecc7dd013a41448aa",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-26",
+      "pr": 548,
+      "mergeCommit": "07dc8a36ece35bbd82e1b5f3c3655133ffb99250",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-41",
+      "pr": 549,
+      "mergeCommit": "103aae7e648baffa1c02da21336468a458c15d9c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P9-39",
+      "pr": 550,
+      "mergeCommit": "a55382243e5d3af8f7566b8d7958b86c48b2795d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-28",
+      "pr": 551,
+      "mergeCommit": "107958cb71956da368f4c4e963b8ecae0d0729ea",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-42",
+      "pr": 552,
+      "mergeCommit": "dce8dae0d27fcda0d65518ba452be4256090e59c",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-31",
+      "pr": 553,
+      "mergeCommit": "41abfa8147298be7db58495ef576c0ab85afa355",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P9-38",
+      "pr": 554,
+      "mergeCommit": "212f23046457f3e61ab4dd55ab8eb421476e5c8d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-01",
+      "pr": 555,
+      "mergeCommit": "f20a76dcd998a5f7713f38e45d585241e382ba1a",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-05",
+      "pr": 556,
+      "mergeCommit": "7de9fe855f434dae1aaa0e4a97c779d456e4aab3",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-03",
+      "pr": 557,
+      "mergeCommit": "5dd09cde8dd7e270a1467888371e75f3fe198b75",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-04",
+      "pr": 558,
+      "mergeCommit": "4d22bcbdc6e949a5922d65519ca8e0829e5478b4",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-07",
+      "pr": 559,
+      "mergeCommit": "551ed72ec9b51e4aa94fed0a9b09741086cb99bd",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-06",
+      "pr": 560,
+      "mergeCommit": "d2de4c49323d5249411e59204c51e3ce13bb3ee5",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-02",
+      "pr": 561,
+      "mergeCommit": "daee6ebc29980b8fb6345e06e108fee72703fb5e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-08",
+      "pr": 562,
+      "mergeCommit": "fdaf8dcc62d5ccc3d504e78945625048e9e1d2c7",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-09",
+      "pr": 563,
+      "mergeCommit": "b8fcc86ed3e49f01ad384ef54b8893b7e97c55e2",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-14",
+      "pr": 564,
+      "mergeCommit": "db921fa1e1d8dd25ca91ecade1c39cf61a349b37",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-11",
+      "pr": 565,
+      "mergeCommit": "c23998c71e503f56293417382ef6b46ff7e8404f",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-10",
+      "pr": 566,
+      "mergeCommit": "8f590801c3e52a8cf2a3f5722cebf6215d707585",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-13",
+      "pr": 567,
+      "mergeCommit": "2f2d3c2fff54b583d9d38391f802d65e5d01d0c2",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-12",
+      "pr": 568,
+      "mergeCommit": "99c02584454a2b3f414ca6848f87bfe25d0ea655",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-15",
+      "pr": 569,
+      "mergeCommit": "173dfc6fc3aa012be5d91ecc4da80e35823afc05",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-17",
+      "pr": 570,
+      "mergeCommit": "f71c75980f6fdd4c64cb548f9b3761103086c22c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-16",
+      "pr": 571,
+      "mergeCommit": "e425724635eb8fea8b90279a588632919330c9fa",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-23",
+      "pr": 572,
+      "mergeCommit": "0eeb5bd8509b5a31027c49d020c2f6189dc87c6f",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-21",
+      "pr": 573,
+      "mergeCommit": "46937b96374ca31b0a8ec6475ce1042c43dceb65",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-19",
+      "pr": 574,
+      "mergeCommit": "0107893cded7eb186d57a37998d9ac36217d38c0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-24",
+      "pr": 575,
+      "mergeCommit": "5e7785de14cc36a0455f597f79a7978ce0fb0cae",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-25",
+      "pr": 576,
+      "mergeCommit": "828d02bafa62faf63996e783c3e99cfcf7d05d59",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-18",
+      "pr": 577,
+      "mergeCommit": "17d18c710808edf34c96042ab2958ea564706b20",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-22",
+      "pr": 578,
+      "mergeCommit": "1eaa7689329d7c5f83616f05ae3a41e711c446c9",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-27",
+      "pr": 579,
+      "mergeCommit": "eb1e07eb8d40aa26bc3a028c8766d28e63aeb64c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-30",
+      "pr": 580,
+      "mergeCommit": "666f6775bd3b1248a713de917239bbef0ca8bbca",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-28",
+      "pr": 581,
+      "mergeCommit": "277c044426827368990ce967b2f9b148dff93977",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-32",
+      "pr": 582,
+      "mergeCommit": "ec3f19296cbf2cdd86a06447763b2063189ddf0f",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-33",
+      "pr": 583,
+      "mergeCommit": "6d69963f2dc71c3506ace6a54e3f898880a39a00",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-31",
+      "pr": 584,
+      "mergeCommit": "d42de77285f2f2d8af97dc7e8d9d5f1e7610b446",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-20",
+      "pr": 585,
+      "mergeCommit": "473b16601f8223fa992991dafad20863d5d33b38",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-34",
+      "pr": 586,
+      "mergeCommit": "ca4139aa48e327bc89c8cb724570859e7be3d31b",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-35",
+      "pr": 587,
+      "mergeCommit": "606a107c1f7a576c7ac8d1feda9ae94b30840f89",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-36",
+      "pr": 588,
+      "mergeCommit": "7e8fdea7b2529623b4887417389bc1bd68ac7366",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-37",
+      "pr": 589,
+      "mergeCommit": "1fa82ad7ed52ac65ed252ab6f0877813c0f2e655",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-29",
+      "pr": 590,
+      "mergeCommit": "415ee2b5e2eb99bb7228462b37e719853c56333d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-26",
+      "pr": 591,
+      "mergeCommit": "950098cc789be930b4ca22d83e365a9793f38cc7",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-41",
+      "pr": 592,
+      "mergeCommit": "1749fe82cbe192c06facced25ac455ae2b3d8c54",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    },
+    {
+      "task": "P10-42",
+      "pr": 593,
+      "mergeCommit": "a8bec7c020e5b5b08e741166191f37294c63d528",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-39",
+      "pr": 594,
+      "mergeCommit": "c2ecfb65604beda9959caf8d8f6afb192f803368",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-38",
+      "pr": 595,
+      "mergeCommit": "46e4de6c0b0faa26eed712530e63e8cb3b58e6d6",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-40",
+      "pr": 596,
+      "mergeCommit": "e76edbf653d5ef226858be2719bdbad4047e4d2c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-44",
+      "pr": 597,
+      "mergeCommit": "89cd34b75dcb004c61f8b35de57841bb78b59de4",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-43",
+      "pr": 598,
+      "mergeCommit": "68cd3692e8511d40b86d94830a9bd391a4e5d133",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-45",
+      "pr": 599,
+      "mergeCommit": "e640a742da1161ec3b954d4fcf87b249bd0ed292",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "luna-high"
+    },
+    {
+      "task": "P10-46",
+      "pr": 600,
+      "mergeCommit": "96c5fc435710fbb3780519bd64bec382650f795b",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토",
+      "assignment": "astra-medium"
+    }
+  ],
+  "parallel": [
+    {
+      "task": "P0-05-notifications",
+      "status": "local_only"
+    }
+  ]
+}
