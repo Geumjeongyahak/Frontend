@@ -34,12 +34,15 @@ vi.mock("@/api/department/department.api", () => ({
   getDepartments: async () => ({ departments: [{ id: 2, name: "운영부" }] }),
 }));
 vi.mock("@/api/vendor/vendor.api", () => ({ getVendors: async () => [] }));
-vi.mock("@/api/file/file.api", () => ({ uploadPurchaseItemImage: mocks.upload }));
-vi.mock("@/api/request/request.api", () => ({
+vi.mock("@fsd/entities/requests/purchase-request", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/purchase-request")>()),
   createPurchaseRequest: mocks.create,
   savePurchaseRequestProposal: mocks.save,
+  uploadPurchaseItemImage: mocks.upload,
   attachPurchaseRequestProposalReceipt: mocks.attach,
   deletePurchaseRequest: mocks.remove,
+}));
+vi.mock("@/api/request/request.api", () => ({
   getPurchaseRequests: mocks.list,
 }));
 vi.mock("react-toastify", () => ({ toast: { error: mocks.error } }));
@@ -249,4 +252,47 @@ it("선금 품의 저장과 영수증 연결이 끝난 뒤 목록 캐시를 제�
   ]);
   expect(remove).toHaveBeenCalledWith({ queryKey: ["purchase-requests"] });
   expect(mocks.remove).not.toHaveBeenCalled();
+});
+
+it("선금 품의 저장 실패 시 정리를 시도하고 최초 오류를 유지한다", async () => {
+  const remove = vi.spyOn(client, "removeQueries");
+  const { container } = mount(<FinanceRequestCreatePage />);
+  await fillCommon();
+  fireEvent.click(screen.getByRole("checkbox", { name: "선금 결제" }));
+  selectOption("교통비");
+  selectOption("무급강사교통비");
+  const file = new File(["receipt"], "receipt.png", { type: "image/png" });
+  fireEvent.change(container.querySelector('input[type="file"]')!, { target: { files: [file] } });
+  mocks.save.mockRejectedValueOnce(new Error("품의 저장 실패"));
+  mocks.remove.mockRejectedValueOnce(new Error("정리 실패"));
+  fireEvent.click(submitButton());
+  await waitFor(() => expect(mocks.error).toHaveBeenCalledWith("품의 저장 실패"));
+  expect(mocks.remove).toHaveBeenCalledWith({ requestId: 12 });
+  expect(mocks.upload).not.toHaveBeenCalled();
+  expect(mocks.attach).not.toHaveBeenCalled();
+  expect(mocks.push).not.toHaveBeenCalled();
+  expect(remove).not.toHaveBeenCalled();
+  expect(screen.getByText("receipt.png")).toBeTruthy();
+});
+
+it("선금 업로드 응답에 파일 ID가 없으면 연결을 중단하고 요청을 정리한다", async () => {
+  const { container } = mount(<FinanceRequestCreatePage />);
+  await fillCommon();
+  fireEvent.click(screen.getByRole("checkbox", { name: "선금 결제" }));
+  selectOption("교통비");
+  selectOption("무급강사교통비");
+  const files = [
+    new File(["first"], "first.png", { type: "image/png" }),
+    new File(["second"], "second.png", { type: "image/png" }),
+  ];
+  fireEvent.change(container.querySelector('input[type="file"]')!, { target: { files } });
+  mocks.upload.mockResolvedValueOnce({});
+  fireEvent.click(submitButton());
+  await waitFor(() =>
+    expect(mocks.error).toHaveBeenCalledWith("영수증 파일 업로드에 실패했습니다."),
+  );
+  expect(mocks.upload).toHaveBeenCalledTimes(1);
+  expect(mocks.attach).not.toHaveBeenCalled();
+  expect(mocks.remove).toHaveBeenCalledWith({ requestId: 12 });
+  expect(mocks.push).not.toHaveBeenCalled();
 });

@@ -8,14 +8,8 @@ import { toast } from "react-toastify";
 import styled from "styled-components";
 import { getClassrooms } from "@/api/classroom/classroom.api";
 import { getDepartments } from "@/api/department/department.api";
-import { uploadPurchaseItemImage } from "@/api/file/file.api";
-import {
-  attachPurchaseRequestProposalReceipt,
-  createPurchaseRequest,
-  deletePurchaseRequest,
-  savePurchaseRequestProposal,
-} from "@/api/request/request.api";
-import type { CreatePurchaseRequestDto } from "@/api/request/request.dto";
+import { createPurchaseRequestWithProposal } from "@fsd/features/purchasing/create-purchase-request";
+import type { CreatePurchaseRequestDto } from "@fsd/entities/requests/purchase-request";
 import { getVendors } from "@/api/vendor/vendor.api";
 import { AttachmentEditorPanel } from "@/components/common/AttachmentField";
 import StaffSidebar from "@/components/staff/common/StaffSidebar";
@@ -64,9 +58,9 @@ const paymentAccountOptions = ["국비04", "구비01", "구비08"] as const;
 const customDetailBusinessOptionValue = "__custom_detail_business__";
 
 const paymentAccountValueMap = {
-  "국비04": "NATIONAL_SUBSIDY_04",
-  "구비01": "DISTRICT_BUDGET_01",
-  "구비08": "DISTRICT_BUDGET_08",
+  국비04: "NATIONAL_SUBSIDY_04",
+  구비01: "DISTRICT_BUDGET_01",
+  구비08: "DISTRICT_BUDGET_08",
 } as const;
 
 const budgetCategoryValueMap = {
@@ -328,98 +322,77 @@ export default function FinanceRequestCreatePage() {
   }, [paymentType]);
 
   const mutation = useMutation({
-    mutationFn: async (body: CreatePurchaseRequestDto) => {
-      const purchaseRequest = await createPurchaseRequest(body);
-
-      if (paymentType !== "PREPAID" || typeof purchaseRequest.id !== "number") {
-        return purchaseRequest;
-      }
-
-      try {
-        await savePurchaseRequestProposal(
-          { requestId: purchaseRequest.id },
-          {
-          proposalTitle: body.title,
-          resolutionTitle: body.title,
-          completionDate: approvalDate,
-          draftApprovals: approvalEntries,
-          resolutionApprovals: approvalEntries,
-          draftCooperations: cooperationEntries,
-          overview: prepaidSummary.trim(),
-          policyProject: getPolicyProjectLabel(approvalDate),
-          unitProject: unitBusinessLabel,
-          detailProject: detailBusiness,
-          ...(selectedDepartment?.id != null
-            ? { requestDepartmentId: selectedDepartment.id }
-            : {}),
-          proposalDate: approvalDate,
-          proposalAmount: approvalAmountValue,
-          ...(paymentAccountValueMap[paymentAccount as keyof typeof paymentAccountValueMap]
-            ? {
-                paymentAccount:
-                  paymentAccountValueMap[paymentAccount as keyof typeof paymentAccountValueMap],
-              }
-            : {}),
-          budget: {
-            ...(budgetCategoryValueMap[
-              (normalizedItems[0]?.reason ?? "") as keyof typeof budgetCategoryValueMap
-            ]
-              ? {
-                  itemCategory:
-                    budgetCategoryValueMap[
-                      (normalizedItems[0]?.reason ?? "") as keyof typeof budgetCategoryValueMap
-                    ],
-                }
-              : { itemCategory: "DIRECT_INPUT" as const, customItemCategory: normalizedItems[0]?.reason }),
-            ...(calculationDetailValueMap[
-              (normalizedItems[0]?.name ?? "") as keyof typeof calculationDetailValueMap
-            ]
-              ? {
-                  calculationDetail:
-                    calculationDetailValueMap[
-                      (normalizedItems[0]?.name ?? "") as keyof typeof calculationDetailValueMap
-                    ],
-                }
-              : {
-                  calculationDetail: "DIRECT_INPUT" as const,
-                  customCalculationDetail: normalizedItems[0]?.name,
-                }),
-          },
-          items: normalizedPrepaidProducts.map((item) => ({
-            content: item.description,
-            specification: item.specification,
-            quantity: item.quantity,
-            estimatedUnitPrice: item.unitPrice,
-            expectedAmountWithinRange: item.amount <= approvalAmountValue,
-          })),
-          },
-        );
-
-        for (const receiptFile of receiptFiles) {
-          const uploaded = await uploadPurchaseItemImage(receiptFile, receiptFile.name);
-          if (!uploaded.fileId) {
-            throw new Error("영수증 파일 업로드에 실패했습니다.");
-          }
-
-          await attachPurchaseRequestProposalReceipt(
-            { requestId: purchaseRequest.id },
-            { fileId: uploaded.fileId },
-          );
-        }
-      } catch (error) {
-        // 생성 직후의 PENDING 요청만 정리한다. 업로드된 파일 자체는 서버에서 원자적으로
-        // 되돌릴 수 없으므로, 원본 오류를 유지한 채 요청 레코드만 최선으로 삭제한다.
-        try {
-          await deletePurchaseRequest({ requestId: purchaseRequest.id });
-        } catch {
-          // 정리 실패가 최초 저장/업로드 오류를 가리지 않도록 한다.
-        }
-
-        throw error;
-      }
-
-      return purchaseRequest;
-    },
+    mutationFn: (body: CreatePurchaseRequestDto) =>
+      createPurchaseRequestWithProposal(
+        body,
+        paymentType === "PREPAID"
+          ? {
+              data: {
+                proposalTitle: body.title,
+                resolutionTitle: body.title,
+                completionDate: approvalDate,
+                draftApprovals: approvalEntries,
+                resolutionApprovals: approvalEntries,
+                draftCooperations: cooperationEntries,
+                overview: prepaidSummary.trim(),
+                policyProject: getPolicyProjectLabel(approvalDate),
+                unitProject: unitBusinessLabel,
+                detailProject: detailBusiness,
+                ...(selectedDepartment?.id != null
+                  ? { requestDepartmentId: selectedDepartment.id }
+                  : {}),
+                proposalDate: approvalDate,
+                proposalAmount: approvalAmountValue,
+                ...(paymentAccountValueMap[paymentAccount as keyof typeof paymentAccountValueMap]
+                  ? {
+                      paymentAccount:
+                        paymentAccountValueMap[
+                          paymentAccount as keyof typeof paymentAccountValueMap
+                        ],
+                    }
+                  : {}),
+                budget: {
+                  ...(budgetCategoryValueMap[
+                    (normalizedItems[0]?.reason ?? "") as keyof typeof budgetCategoryValueMap
+                  ]
+                    ? {
+                        itemCategory:
+                          budgetCategoryValueMap[
+                            (normalizedItems[0]?.reason ??
+                              "") as keyof typeof budgetCategoryValueMap
+                          ],
+                      }
+                    : {
+                        itemCategory: "DIRECT_INPUT" as const,
+                        customItemCategory: normalizedItems[0]?.reason,
+                      }),
+                  ...(calculationDetailValueMap[
+                    (normalizedItems[0]?.name ?? "") as keyof typeof calculationDetailValueMap
+                  ]
+                    ? {
+                        calculationDetail:
+                          calculationDetailValueMap[
+                            (normalizedItems[0]?.name ??
+                              "") as keyof typeof calculationDetailValueMap
+                          ],
+                      }
+                    : {
+                        calculationDetail: "DIRECT_INPUT" as const,
+                        customCalculationDetail: normalizedItems[0]?.name,
+                      }),
+                },
+                items: normalizedPrepaidProducts.map((item) => ({
+                  content: item.description,
+                  specification: item.specification,
+                  quantity: item.quantity,
+                  estimatedUnitPrice: item.unitPrice,
+                  expectedAmountWithinRange: item.amount <= approvalAmountValue,
+                })),
+              },
+              receiptFiles,
+            }
+          : undefined,
+      ),
     onSuccess: () => {
       queryClient.removeQueries({ queryKey: queryKeys.requests.purchaseList() });
       router.push("/staff/finance-management");
@@ -1036,7 +1009,10 @@ export default function FinanceRequestCreatePage() {
                               >
                                 <option value="">세부 사업 선택</option>
                                 {detailBusinessOptions.map((option) => (
-                                  <option key={`${item.id}-detail-business-${option}`} value={option}>
+                                  <option
+                                    key={`${item.id}-detail-business-${option}`}
+                                    value={option}
+                                  >
                                     {option}
                                   </option>
                                 ))}
