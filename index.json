@@ -2508,6 +2508,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T01:01:11.343Z"
+        },
+        {
+          "id": "b0156e76af7ba2db9fcd3d58527afab6f8d0fc01",
+          "commit": "b0156e76af7ba2db9fcd3d58527afab6f8d0fc01",
+          "date": "2026-12-30T00:52:02Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/b0156e76af7ba2db9fcd3d58527afab6f8d0fc01.json",
+          "pr": 345,
+          "title": "[P3-23] 사용자 요청과 담당 교원 후보 판정을 사용자 Entity로 이동",
+          "originalTitle": "[P3-23] 사용자 요청과 담당 교원 후보 판정을 사용자 Entity로 이동",
+          "runId": "52649533331",
+          "measuredAt": "2026-12-30T01:01:05.529Z",
+          "parent": "873b3b6fdf48c4bcc45c2d6dc5c352a43d073f17",
+          "changes": {
+            "added": 8,
+            "modified": 7,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 15,
+            "measured": 11,
+            "prTotal": 15
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 15,
+          "metadataCheckedAt": "2026-12-30T01:04:56.697Z"
         }
       ],
       "status": "active",
@@ -2595,14 +2622,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "b0156e76af7ba2db9fcd3d58527afab6f8d0fc01",
-      "pr": 345,
-      "date": "2026-12-30T00:52:02Z",
-      "status": "pending",
-      "runId": "52649533331"
     },
     {
       "branch": "migration/fsd",
