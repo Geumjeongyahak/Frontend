@@ -360,7 +360,10 @@
         "src/entities/organization/classroom/lib/classroomScheduleDisplay.ts",
         "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx",
         "src/widgets/admin/user-management/index.ts",
-        "src/widgets/admin/user-management/model/useUserSelection.ts"
+        "src/widgets/admin/user-management/model/useUserSelection.ts",
+        "src/entities/organization/user/lib/permissionDescription.ts",
+        "src/widgets/admin/user-management/model/userFormTypes.ts",
+        "src/widgets/admin/user-management/ui/AdminUsersSection.tsx"
       ],
       "decisions": [
         {
@@ -374,6 +377,10 @@
         {
           "task": "P8-23",
           "reason": "대시보드별 Zustand 저장소에는 선택한 교원 ID, 편집 여부와 삭제 확인 여부만 둔다. 검색과 페이지는 대시보드에서 유지한다."
+        },
+        {
+          "task": "P8-35",
+          "reason": "교원 관리 화면과 폼 타입을 이관하고 공통 권한 설명을 User Entity에서 제공한다."
         }
       ],
       "legacy": [

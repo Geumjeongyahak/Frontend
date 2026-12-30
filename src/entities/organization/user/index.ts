@@ -52,3 +52,5 @@ export {
 export { isAssignableTeacherRole, filterAssignableTeachers } from "./model/teacherAssignmentRoles";
 export { userQueryKeys } from "./api/user.queryKeys";
 export { getAssignmentClassNames } from "./model/getAssignmentClassNames";
+
+export { getPermissionDescription } from "./lib/permissionDescription";
