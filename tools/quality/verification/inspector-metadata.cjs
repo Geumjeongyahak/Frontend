@@ -46,9 +46,9 @@ const screens = [
         label: "시간표 복사 모달",
         locator: 'role=dialog[name="시간표 복사"]',
         source: {
-          path: "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
-          layer: "legacy",
-          slice: "lesson-management",
+          path: "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+          layer: "widgets",
+          slice: "admin/timetable-management",
           segment: "ui",
         },
         anchor: 'aria-labelledby="schedule-copy-modal-title"',

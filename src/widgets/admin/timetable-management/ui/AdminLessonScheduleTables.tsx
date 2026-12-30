@@ -12,9 +12,10 @@ import {
   IconChevronRight,
   IconSettings,
 } from "@tabler/icons-react";
-import { getClassrooms } from "@/api/classroom/classroom.api";
-import type { ClassroomListItemDto } from "@/api/classroom/classroom.dto";
 import {
+  getClassrooms,
+  classroomQueryKeys,
+  type ClassroomListItemDto,
   getClassroomId,
   isClassroomType,
   sortClassrooms,
@@ -27,9 +28,21 @@ import {
   getSubjects,
   updateSubject,
   updateSubjectSchedule,
-} from "@/api/subject/subject.api";
-import { getUsers } from "@/api/user/user.api";
-import type { UserListItemDto } from "@/api/user/user.dto";
+  filterActiveSubjects,
+  formatSubjectTeacherName,
+  getPeriodSubject,
+  getSubjectsForCell,
+  subjectQueryKeys,
+  type SubjectDayOfWeek,
+  type SubjectDetailResponseDto,
+} from "@fsd/entities/learning/subject";
+import {
+  getUsers,
+  type UserListItemDto,
+  filterAssignableTeachers,
+  userQueryKeys,
+} from "@fsd/entities/organization/user";
+import { normalizeLessonTimeForApi } from "@fsd/entities/learning/lesson";
 import {
   ButtonRow,
   DataState,
@@ -40,28 +53,19 @@ import {
   SectionTitle,
   SmallButton,
   TextInput,
-} from "@/components/admin/AdminDashboardSectionParts";
-import { AdminLessonDeleteConfirmModal } from "@/components/admin/lesson-management/AdminLessonDeleteConfirmModal";
-import { normalizeLessonTimeForApi } from "@/components/admin/lesson-management/lessonCreateError";
+  DeleteConfirmDialog,
+} from "@fsd/shared/ui/admin-controls";
+import { extractApiErrorMessage } from "@fsd/shared/api";
+import { colors, layout, radii, spacing, typography } from "@fsd/shared/config";
 import {
   formatCellSaveError,
-  formatCopyFailure,
-  getCopySourceSubjectIds,
-  useCopyTimetable,
   getPeriodSaveSteps,
   resolveCommonFields,
-} from "@fsd/widgets/admin/timetable-management";
-import { getLessonMonthRange } from "@/components/admin/lesson-management/lessonMonthFilter";
-import { filterAssignableTeachers } from "@/components/admin/teacherAssignmentRoles";
-import {
-  filterActiveSubjects,
-  formatSubjectTeacherName,
-} from "@/components/admin/subjects/shared/subjectDisplay";
-import { getPeriodSubject, getSubjectsForCell } from "@fsd/entities/learning/subject";
-import type { SubjectDayOfWeek, SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
-import { queryKeys } from "@/lib/queryKeys";
-import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
-import { colors, layout, radii, spacing, typography } from "@/styles/tokens";
+} from "../model/lessonScheduleCellSave";
+import { formatCopyFailure } from "../lib/copyFailure";
+import { getCopySourceSubjectIds } from "../lib/selectCopySubjects";
+import { useCopyTimetable } from "../model/useCopyTimetable";
+import { getLessonMonthRange } from "../model/getLessonMonthRange";
 
 const WEEKDAY_COLUMNS: { value: SubjectDayOfWeek; label: string }[] = [
   { value: "MONDAY", label: "월" },
@@ -323,17 +327,17 @@ export function AdminLessonScheduleTables() {
   const [periodColors, setPeriodColors] = useState<PeriodColorMap>(() => readStoredPeriodColors());
   const [settingsModal, setSettingsModal] = useState<"settings" | "colors" | "copy" | null>(null);
   const classroomsQuery = useQuery({
-    queryKey: queryKeys.admin.classrooms(),
+    queryKey: classroomQueryKeys.admin.classrooms(),
     queryFn: () => getClassrooms({ page: 0, size: 100 }),
   });
 
   const subjectsQuery = useQuery({
-    queryKey: queryKeys.admin.subjects(),
+    queryKey: subjectQueryKeys.admin.subjects(),
     queryFn: () => getSubjects(),
   });
 
   const teachersQuery = useQuery({
-    queryKey: queryKeys.admin.activeAssignableTeachers(),
+    queryKey: userQueryKeys.admin.activeAssignableTeachers(),
     queryFn: () => getUsers({ page: 0, size: 100 }),
   });
 
@@ -425,11 +429,11 @@ export function AdminLessonScheduleTables() {
     },
     onSuccess: async () => {
       toast.success("시간표 항목을 초기화했습니다.");
-      await queryClient.invalidateQueries({ queryKey: queryKeys.admin.subjects() });
+      await queryClient.invalidateQueries({ queryKey: subjectQueryKeys.admin.subjects() });
       closeModal();
     },
     onError: async (error) => {
-      await queryClient.invalidateQueries({ queryKey: queryKeys.admin.subjects() });
+      await queryClient.invalidateQueries({ queryKey: subjectQueryKeys.admin.subjects() });
       setIsResetConfirmOpen(false);
       discardCellForm();
       setFormError(resolveScheduleMutationError(error));
@@ -538,11 +542,11 @@ export function AdminLessonScheduleTables() {
     },
     onSuccess: async () => {
       toast.success("시간표 항목을 저장했습니다.");
-      await queryClient.invalidateQueries({ queryKey: queryKeys.admin.subjects() });
+      await queryClient.invalidateQueries({ queryKey: subjectQueryKeys.admin.subjects() });
       closeModal();
     },
     onError: async (error) => {
-      await queryClient.invalidateQueries({ queryKey: queryKeys.admin.subjects() });
+      await queryClient.invalidateQueries({ queryKey: subjectQueryKeys.admin.subjects() });
       // 앞 교시에서 새로 만든 과목은 폼에 id를 채워 다시 저장할 때 중복 생성하지 않는다.
       // 수정된 교시는 다시 불러온 서버 값과 비교해 남은 변경만 보낸다.
       if (error instanceof CellSaveError && error.createdSubjectIds.size > 0) {
@@ -885,7 +889,8 @@ export function AdminLessonScheduleTables() {
         </ModalBackdrop>
       ) : null}
 
-      <AdminLessonDeleteConfirmModal
+      <DeleteConfirmDialog
+        titleId="lesson-delete-title"
         open={isResetConfirmOpen}
         title="시간표 칸 초기화"
         message={`${selectedCell?.classroom.name ?? "분반"} ${selectedCell?.dayLabel ?? ""}요일 과목 ${resettableSubjects.length}개(${resettableSubjects
