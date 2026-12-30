@@ -78,7 +78,14 @@
         "src/entities/organization/user/api/session.dto.ts",
         "src/features/auth/sign-out/index.ts",
         "src/features/auth/sign-out/api/auth.api.ts",
-        "src/features/auth/sign-out/api/auth.dto.ts"
+        "src/features/auth/sign-out/api/auth.dto.ts",
+        "src/features/auth/auth-by-email/api/auth.api.ts",
+        "src/features/auth/auth-by-email/api/auth.dto.ts",
+        "src/features/auth/auth-by-email/index.ts",
+        "src/features/auth/auth-by-google/api/auth.api.ts",
+        "src/features/auth/auth-by-google/api/auth.dto.ts",
+        "src/features/auth/auth-by-google/index.ts",
+        "src/features/auth/auth-by-google/model/googleOAuthState.ts"
       ],
       "decisions": [
         {
@@ -92,6 +99,10 @@
         {
           "task": "P3-13",
           "reason": "단일 로그아웃의 요청과 토큰 정리를 분리한다. 기존 세션 상태 판정과 요청 실패 시 정리 순서를 유지한다."
+        },
+        {
+          "task": "P8-16",
+          "reason": "이메일 로그인과 가입·인증, Google 인증·연결 및 로그아웃 요청을 해당 인증 Feature에서 제공한다."
         }
       ],
       "legacy": [
@@ -123,12 +134,20 @@
       "actual": [
         "src/features/auth/sign-out/index.ts",
         "src/features/auth/sign-out/api/auth.api.ts",
-        "src/features/auth/sign-out/api/auth.dto.ts"
+        "src/features/auth/sign-out/api/auth.dto.ts",
+        "src/features/auth/auth-by-google/api/auth.api.ts",
+        "src/features/auth/auth-by-google/api/auth.dto.ts",
+        "src/features/auth/auth-by-google/index.ts",
+        "src/features/auth/auth-by-google/model/googleOAuthState.ts"
       ],
       "decisions": [
         {
           "task": "P3-13",
           "reason": "단일 로그아웃의 요청과 토큰 정리를 분리한다. 기존 세션 상태 판정과 요청 실패 시 정리 순서를 유지한다."
+        },
+        {
+          "task": "P8-16",
+          "reason": "이메일 로그인과 가입·인증, Google 인증·연결 및 로그아웃 요청을 해당 인증 Feature에서 제공한다."
         }
       ],
       "legacy": [
@@ -1827,7 +1846,10 @@
         "src/entities/organization/user/model/canAccessAdmin.ts",
         "src/features/auth/sign-out/index.ts",
         "src/features/auth/sign-out/api/auth.api.ts",
-        "src/features/auth/sign-out/api/auth.dto.ts"
+        "src/features/auth/sign-out/api/auth.dto.ts",
+        "src/features/auth/auth-by-email/api/auth.api.ts",
+        "src/features/auth/auth-by-email/api/auth.dto.ts",
+        "src/features/auth/auth-by-email/index.ts"
       ],
       "decisions": [
         {
@@ -1837,6 +1859,10 @@
         {
           "task": "P3-13",
           "reason": "단일 로그아웃의 요청과 토큰 정리를 분리한다. 기존 세션 상태 판정과 요청 실패 시 정리 순서를 유지한다."
+        },
+        {
+          "task": "P8-16",
+          "reason": "이메일 로그인과 가입·인증, Google 인증·연결 및 로그아웃 요청을 해당 인증 Feature에서 제공한다."
         }
       ],
       "legacy": [
