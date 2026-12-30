@@ -299,3 +299,64 @@ it.each([204, 404])(
     await vi.waitFor(() => expect(dialog().textContent).toContain("010-1111-1111"));
   },
 );
+
+it("sends classroom create and edit requests and confirms deletion", async () => {
+  const calls: Array<[string, unknown]> = [];
+  const classroomUrl = API_BASE_URL + "/api/v1/classrooms";
+  server.use(
+    http.post(classroomUrl, async ({ request }) => {
+      calls.push(["create", await request.json()]);
+      return HttpResponse.json({ id: 2, name: "새 분반", type: "WEEKDAY" }, { status: 201 });
+    }),
+    http.patch(classroomUrl + "/1", async ({ request }) => {
+      calls.push(["update", await request.json()]);
+      return HttpResponse.json({ ...classroom, type: "WEEKDAY" });
+    }),
+    http.delete(classroomUrl + "/1", () => {
+      calls.push(["delete", null]);
+      return new HttpResponse(null, { status: 204 });
+    }),
+  );
+  await openClassroom();
+  container.querySelector<HTMLButtonElement>('[aria-label="분반 상세 닫기"]')!.click();
+  button("신규 개설").click();
+  const createDialog = await vi.waitFor(dialog);
+  fill(createDialog.querySelector("input")!, "새 분반");
+  button("생성", createDialog).click();
+  await vi.waitFor(() =>
+    expect(calls[0]).toEqual(["create", expect.objectContaining({ name: "새 분반" })]),
+  );
+  await vi.waitFor(() => expect(container.querySelector('[role="dialog"]')).toBeNull());
+  const row = Array.from(container.querySelectorAll("tr")).find((item) =>
+    item.textContent?.includes("Blue Room"),
+  )!;
+  row.click();
+  const panel = await vi.waitFor(() => {
+    const item = container.querySelector<HTMLElement>('[aria-label="분반 상세/수정"]');
+    if (!item?.querySelector("input")) throw new Error("Classroom panel missing");
+    return item;
+  });
+  const edits = Array.from(panel.querySelectorAll<HTMLButtonElement>("button")).filter(
+    (item) => item.textContent?.trim() === "수정",
+  );
+  edits.at(-1)!.click();
+  fill(panel.querySelector("input")!, "변경 분반");
+  button("저장", panel).click();
+  await vi.waitFor(() =>
+    expect(calls[1]).toEqual(["update", expect.objectContaining({ name: "변경 분반" })]),
+  );
+  await vi.waitFor(() =>
+    expect(
+      Array.from(panel.querySelectorAll("button")).some(
+        (item) => item.textContent?.trim() === "삭제",
+      ),
+    ).toBe(true),
+  );
+  button("삭제", panel).click();
+  button("취소", await vi.waitFor(dialog)).click();
+  await vi.waitFor(() => expect(container.querySelector('[role="dialog"]')).toBeNull());
+  expect(calls).toHaveLength(2);
+  button("삭제", panel).click();
+  button("확인", await vi.waitFor(dialog)).click();
+  await vi.waitFor(() => expect(calls[2]).toEqual(["delete", null]));
+});
