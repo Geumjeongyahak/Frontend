@@ -1,3 +1,4 @@
+import { teacherApplicationQueryKeys } from "@fsd/entities/organization/teacher-application";
 import { siteContentQueryKeys } from "@fsd/entities/content/site-content";
 import { channelQueryKeys } from "@fsd/entities/content/channel";
 import { postQueryKeys, commentQueryKeys } from "@fsd/entities/content/post";
@@ -34,14 +35,7 @@ export const queryKeys = {
   teachers: {
     contactList: () => ["teachers", "contact-list"] as const,
   },
-  teacherApplications: {
-    my: () => ["teacher-applications", "me"] as const,
-    availableSchedules: () => ["teacher-applications", "available-schedules"] as const,
-    adminList: (params?: { keyword?: string; status?: string; page?: number; size?: number }) =>
-      ["admin", "teacher-applications", "list", params ?? {}] as const,
-    adminDetail: (applicationId: number) =>
-      ["admin", "teacher-applications", "detail", applicationId] as const,
-  },
+  teacherApplications: teacherApplicationQueryKeys,
   meetingRecords: meetingRecordQueryKeys,
   requests: {
     lessonExchangeList: lessonExchangeQueryKeys.list,

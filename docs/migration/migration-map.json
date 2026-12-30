@@ -220,9 +220,20 @@
         "src/entities/organization/teacher-application",
         "src/entities/organization/user"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/organization/teacher-application/api/teacherApplication.api.ts",
+        "src/entities/organization/teacher-application/api/teacherApplication.dto.ts",
+        "src/entities/organization/teacher-application/api/teacherApplication.queryKeys.ts",
+        "src/entities/organization/teacher-application/index.ts",
+        "src/entities/organization/teacher-application/lib/teacherApplicationUtils.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P8-08",
+          "reason": "교원 지원 API와 DTO, 조회 키 및 표시 함수의 소유권을 교원 지원 Entity로 옮겼다."
+        }
+      ],
       "legacy": [
         "api/teacherApplication/teacherApplication.api.ts",
         "components/admin/AdminDashboardPage.tsx",
