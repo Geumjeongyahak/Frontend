@@ -4079,42 +4079,6 @@
     ],
     "src/features/auth/auth-by-email/api/auth.api.ts.login": [
       {
-        "file": "components/auth/LoginForm.tsx",
-        "line": 61,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 57,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 58,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 65,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 66,
-            "action": "router.replace"
-          },
-          {
-            "line": 67,
-            "action": "catch"
-          },
-          {
-            "line": 68,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 70,
-            "action": "setIsSubmitting"
-          }
-        ]
-      },
-      {
         "file": "components/home/LoginCard.tsx",
         "line": 56,
         "context": "handleLogin",
@@ -4177,85 +4141,39 @@
             "action": "setIsSubmitting"
           }
         ]
-      }
-    ],
-    "src/features/auth/auth-by-email/api/auth.api.ts.signup": [
-      {
-        "file": "components/auth/RegisterForm.tsx",
-        "line": 77,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 67,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 72,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 73,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 84,
-            "action": "setPendingEmailVerificationEmail"
-          },
-          {
-            "line": 85,
-            "action": "router.replace"
-          },
-          {
-            "line": 86,
-            "action": "catch"
-          },
-          {
-            "line": 87,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 89,
-            "action": "setIsSubmitting"
-          }
-        ]
       },
       {
-        "file": "pwa/components/MobileRegisterPage.tsx",
-        "line": 95,
+        "file": "src/_pages/auth/login/ui/LoginPage.tsx",
+        "line": 56,
         "context": "handleSubmit",
         "conditions": [],
         "effects": [
           {
-            "line": 85,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 90,
+            "line": 52,
             "action": "setIsSubmitting"
           },
           {
-            "line": 91,
+            "line": 53,
             "action": "setStatusMessage"
           },
           {
-            "line": 102,
-            "action": "setPendingEmailVerificationEmail"
+            "line": 60,
+            "action": "setStatusMessage"
           },
           {
-            "line": 103,
+            "line": 61,
             "action": "router.replace"
           },
           {
-            "line": 104,
+            "line": 62,
             "action": "catch"
           },
           {
-            "line": 105,
+            "line": 63,
             "action": "setStatusMessage"
           },
           {
-            "line": 107,
+            "line": 65,
             "action": "setIsSubmitting"
           }
         ]
@@ -4314,6 +4232,88 @@
         "context": "callback",
         "conditions": [],
         "effects": []
+      }
+    ],
+    "src/features/auth/auth-by-email/api/auth.api.ts.signup": [
+      {
+        "file": "pwa/components/MobileRegisterPage.tsx",
+        "line": 95,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 85,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 90,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 91,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 102,
+            "action": "setPendingEmailVerificationEmail"
+          },
+          {
+            "line": 103,
+            "action": "router.replace"
+          },
+          {
+            "line": 104,
+            "action": "catch"
+          },
+          {
+            "line": 105,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 107,
+            "action": "setIsSubmitting"
+          }
+        ]
+      },
+      {
+        "file": "src/_pages/auth/register/ui/RegisterPage.tsx",
+        "line": 78,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 68,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 73,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 74,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 85,
+            "action": "setPendingEmailVerificationEmail"
+          },
+          {
+            "line": 86,
+            "action": "router.replace"
+          },
+          {
+            "line": 87,
+            "action": "catch"
+          },
+          {
+            "line": 88,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 90,
+            "action": "setIsSubmitting"
+          }
+        ]
       }
     ],
     "push.getAdminPushConfig": [

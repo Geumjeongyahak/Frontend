@@ -112,7 +112,12 @@
         "src/features/auth/auth-by-email/model/authErrorMessages.ts",
         "src/features/auth/auth-by-email/model/emailVerificationSession.ts",
         "src/entities/organization/user/api/useCurrentUserQuery.ts",
-        "src/entities/organization/user/model/useAuthSession.ts"
+        "src/entities/organization/user/model/useAuthSession.ts",
+        "src/_pages/auth/login/index.ts",
+        "src/_pages/auth/login/ui/LoginPage.tsx",
+        "src/_pages/auth/register/index.ts",
+        "src/_pages/auth/register/ui/RegisterPage.tsx",
+        "src/features/auth/auth-by-google/ui/GoogleLoginButton.tsx"
       ],
       "decisions": [
         {
@@ -146,6 +151,10 @@
         {
           "task": "P8-32",
           "reason": "현재 사용자를 TanStack Query로 조회하고 세션별·호출별 요청과 상위 로그아웃 처리를 유지한다."
+        },
+        {
+          "task": "P8-29",
+          "reason": "로그인과 가입 Page가 이메일·Google 인증 공개 경로와 안전한 복귀 주소를 사용한다."
         }
       ],
       "legacy": [
