@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
-  "phase": 8,
-  "task": "P8-38",
+  "phase": 9,
+  "task": "P9-38",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P8-38",
+  "branch": "work/fsd-P9-38",
   "pr": null,
-  "lastVerifiedCommit": "89de1549dda1d0e9c717adc91ba1823e78e6b334",
+  "lastVerifiedCommit": "6000899e69ad6b404bd98a4ecc7dd013a41448aa",
   "blockedReason": null,
   "resume": "최신 PR과 원격 통합 브랜치를 대조한다. 단계별 미검증 항목은 해당 변경 전에 보완한다. 일지 재제출과 최신 일정 조회 실패 시 퇴근 요청은 P4-12의 결정에 따라 기존 동작을 유지한다. 선금 영수증 수정 시 품목 손실은 P6-20의 기존 오류로 기록하고 동작을 유지한다.",
-  "next": "Phase 9 홈·관리자·모바일 통합을 진행한다.",
+  "next": "Phase 10 임시 연결 제거와 전체 검증을 진행한다.",
   "completed": [
     {
       "task": "P0-00",
@@ -1970,21 +1970,205 @@
       "mergeCommit": "89de1549dda1d0e9c717adc91ba1823e78e6b334",
       "checks": "browser SUCCESS, verify SUCCESS",
       "review": "Cloud 무응답, 자체 검토"
-    }
-  ],
-  "parallel": [
+    },
     {
       "task": "P9-12",
-      "branch": "work/fsd-P9-12",
       "pr": 526,
-      "status": "review"
+      "mergeCommit": "6ad7d7fa8f4ce6838e7bd1bbf7ee2651f8df0f7d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     },
     {
       "task": "P9-14",
-      "branch": "work/fsd-P9-14",
       "pr": 527,
-      "status": "review"
+      "mergeCommit": "1ac5d8d652f4291c5368039a644854d51d9bcec9",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     },
+    {
+      "task": "P8-38",
+      "pr": 528,
+      "mergeCommit": "16886a20778b02ebd36add1aff79871b9928b99a",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-19",
+      "pr": 529,
+      "mergeCommit": "cf703d9078aa5162408c6cefd2c6acb4296d20df",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-18",
+      "pr": 530,
+      "mergeCommit": "20a2d5deefbeff07b42567eeb4640b7643831c1c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-27",
+      "pr": 531,
+      "mergeCommit": "d3d724f9efcb98f256954a587b8ed45451b93ce9",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-17",
+      "pr": 532,
+      "mergeCommit": "17951ea1d0e4b514daeec411c027d8441145966c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-25",
+      "pr": 533,
+      "mergeCommit": "7d82e4f357cea5145ef2820f8ae953f575872fa9",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-29",
+      "pr": 534,
+      "mergeCommit": "e3078411ae8503205c33fb8a68b8578612e5e076",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-22",
+      "pr": 535,
+      "mergeCommit": "4de191b3b53e89be55584109359ca08aa5f8db62",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-20",
+      "pr": 536,
+      "mergeCommit": "58cf08d1a6cb92f6d0639d563dbeb2cc7d1697d7",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-32",
+      "pr": 537,
+      "mergeCommit": "302d4e7f571d0ac3c255fb486262e4c238527a12",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-21",
+      "pr": 538,
+      "mergeCommit": "dc2eadef166e63dfc0d61869ad51d93ffc4dc773",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-34",
+      "pr": 539,
+      "mergeCommit": "df8a8e15b4d6027285a9ecd7920dbd200768ae4b",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-23",
+      "pr": 540,
+      "mergeCommit": "f32afbb2ee11f9ba5c5469a74e13a95d07e32a63",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-30",
+      "pr": 541,
+      "mergeCommit": "389e78266b6a15b2252d986b284c204ca0e26fd3",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-35",
+      "pr": 542,
+      "mergeCommit": "ebacbc1b69954f3438c797ce8b94ed3e6d328ba4",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-33",
+      "pr": 543,
+      "mergeCommit": "fbfbed12f6b486ec276a6e0102e4890df25c31cb",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-37",
+      "pr": 544,
+      "mergeCommit": "95c7b1793a8b57eda8cbdde7fc8106fae378c212",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-36",
+      "pr": 545,
+      "mergeCommit": "1cac5aa594c8ae7c55fa04b3f0aceb909d37e8e1",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-24",
+      "pr": 546,
+      "mergeCommit": "7bd9629512702f7788ad4f85d7f772d598d6e767",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-40",
+      "pr": 547,
+      "mergeCommit": "6000899e69ad6b404bd98a4ecc7dd013a41448aa",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-26",
+      "pr": 548,
+      "mergeCommit": "07dc8a36ece35bbd82e1b5f3c3655133ffb99250",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-41",
+      "pr": 549,
+      "mergeCommit": "103aae7e648baffa1c02da21336468a458c15d9c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-39",
+      "pr": 550,
+      "mergeCommit": "a55382243e5d3af8f7566b8d7958b86c48b2795d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-28",
+      "pr": 551,
+      "mergeCommit": "107958cb71956da368f4c4e963b8ecae0d0729ea",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-42",
+      "pr": 552,
+      "mergeCommit": "dce8dae0d27fcda0d65518ba452be4256090e59c",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P9-31",
+      "pr": 553,
+      "mergeCommit": "41abfa8147298be7db58495ef576c0ab85afa355",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    }
+  ],
+  "parallel": [
     {
       "task": "P0-05-notifications",
       "status": "local_only"
