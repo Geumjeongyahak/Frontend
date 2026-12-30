@@ -3779,6 +3779,33 @@
           "metadataCheckedAt": "2026-12-30T04:35:48.845Z"
         },
         {
+          "id": "a567ba8892471d6c6774224cffa019937b061283",
+          "commit": "a567ba8892471d6c6774224cffa019937b061283",
+          "date": "2026-12-30T04:42:01Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/a567ba8892471d6c6774224cffa019937b061283.json",
+          "pr": 391,
+          "title": "[P4-40] 모바일 일지 작성과 제출 순서 이관",
+          "originalTitle": "[P4-40] 모바일 일지 작성과 제출 순서 이관",
+          "runId": "52680943796",
+          "measuredAt": "2026-12-30T04:51:49.870Z",
+          "parent": "00ede5ca905d1adad7f80c01470e5e9b294eb650",
+          "changes": {
+            "added": 3,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 4,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T04:55:46.142Z"
+        },
+        {
           "id": "effb6cbbcaa074c065cb741779e5b8068ce52c34",
           "commit": "effb6cbbcaa074c065cb741779e5b8068ce52c34",
           "date": "2026-12-30T04:42:28Z",
@@ -3803,8 +3830,7 @@
           "issues": [],
           "metadataPartial": false,
           "prTotal": 6,
-          "metadataCheckedAt": "2026-12-30T04:54:37.770Z",
-          "gapBefore": true
+          "metadataCheckedAt": "2026-12-30T04:54:37.770Z"
         }
       ],
       "status": "active",
@@ -3892,14 +3918,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "a567ba8892471d6c6774224cffa019937b061283",
-      "pr": 391,
-      "date": "2026-12-30T04:42:01Z",
-      "status": "pending",
-      "runId": "52680943796"
     }
   ],
   "repository": {
