@@ -3046,11 +3046,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "모바일 결제 신청과 증빙 상태를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 결제 신청 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "모바일 선금 작성 제한과 실 결제 기본값을 확인한 후 구매 완료된 신청에서 구매 보고 내역과 영수증 링크를 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P6-29.md", "tools/quality/verification/prepaid.pw.ts"]
     },
     {
       "id": "R25-route",
@@ -3502,11 +3502,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "결제 상세에서 권한별 수정·증빙·문서를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 결제 신청 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "교원과 관리자로 구매 완료 건의 수정·제목 잠금·증빙·품의서 출력을 확인하고 결제 확인 후 수정 비활성화와 결의서 출력을 검증했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P6-29.md", "tools/quality/verification/prepaid.pw.ts"]
     },
     {
       "id": "R61-route",
