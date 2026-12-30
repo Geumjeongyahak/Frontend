@@ -8722,6 +8722,33 @@
           "metadataPartial": false,
           "prTotal": 13,
           "metadataCheckedAt": "2026-12-30T18:49:36.450Z"
+        },
+        {
+          "id": "1eaa7689329d7c5f83616f05ae3a41e711c446c9",
+          "commit": "1eaa7689329d7c5f83616f05ae3a41e711c446c9",
+          "date": "2026-12-30T18:36:45Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1eaa7689329d7c5f83616f05ae3a41e711c446c9.json",
+          "pr": 578,
+          "title": "[P10-22] 모바일 세션 연결과 신청 화면 경로 정리",
+          "originalTitle": "[P10-22] 모바일 세션 연결과 신청 화면 경로 정리",
+          "runId": "52814667068",
+          "measuredAt": "2026-12-30T18:50:05.235Z",
+          "parent": "17d18c710808edf34c96042ab2958ea564706b20",
+          "changes": {
+            "added": 1,
+            "modified": 15,
+            "deleted": 2,
+            "renamed": 7,
+            "total": 25,
+            "measured": 16,
+            "prTotal": 25
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 25,
+          "metadataCheckedAt": "2026-12-30T18:54:52.258Z"
         }
       ],
       "status": "active",
@@ -8836,14 +8863,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "1eaa7689329d7c5f83616f05ae3a41e711c446c9",
-      "pr": 578,
-      "date": "2026-12-30T18:36:45Z",
-      "status": "pending",
-      "runId": "52814667068"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "eb1e07eb8d40aa26bc3a028c8766d28e63aeb64c",
       "pr": 579,
       "date": "2026-12-30T18:38:46Z",
@@ -8869,5 +8888,6 @@
       "branch": "migration/fsd",
       "date": "2026-12-29T17:31:52Z"
     }
-  ]
+  ],
+  "metadataStale": true
 }
