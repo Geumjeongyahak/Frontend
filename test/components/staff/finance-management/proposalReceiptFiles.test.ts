@@ -4,7 +4,7 @@ import {
   getInvalidProposalReceiptImages,
   isProposalReceiptImage,
   proposalReceiptImageAccept,
-} from "@/components/staff/finance-management/proposalReceiptFiles";
+} from "@fsd/_pages/staff/purchase-request";
 
 describe("proposal receipt file validation", () => {
   it("allows the purchase item image types supported by the receipt upload endpoint", () => {

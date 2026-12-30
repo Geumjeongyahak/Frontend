@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getBackNavigationTarget, shouldConfirmExitOnBack } from "@/lib/navigation/backNavigation";
+import { getBackNavigationTarget, shouldConfirmExitOnBack } from "@fsd/shared/lib";
 
 describe("getBackNavigationTarget", () => {
   it("returns list path for detail pages", () => {

@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { setAccessToken } from "@/api/client/tokenStorage";
-import { AdminTeacherApplicationsSection } from "@/components/admin/teacher-applications/AdminTeacherApplicationsSection";
+import { AdminTeacherApplicationsSection } from "@fsd/widgets/admin/teacher-application-management";
 import TeacherApplyFormPage from "@/components/apply/TeacherApplyFormPage";
 import TeacherApplyStatusPage from "@/components/apply/TeacherApplyStatusPage";
 import { useAuthSession } from "@fsd/_app/session";

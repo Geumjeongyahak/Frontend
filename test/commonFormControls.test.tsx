@@ -1,8 +1,8 @@
 import { createRef } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { FieldInput, FieldTextarea } from "@/components/common/FormField";
-import { Button } from "@/components/common/VariantButton";
+import { FieldInput, FieldTextarea } from "@fsd/shared/ui";
+import { Button } from "@fsd/shared/ui";
 import {
   Button as SharedButton,
   FieldInput as SharedInput,

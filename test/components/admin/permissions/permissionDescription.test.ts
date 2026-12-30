@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getPermissionDescription } from "@/components/admin/permissions/permissionDescription";
+import { getPermissionDescription } from "@fsd/entities/organization/user";
 
 describe("getPermissionDescription", () => {
   it("uses a consistent global label for a known permission", () => {

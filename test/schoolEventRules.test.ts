@@ -2,10 +2,10 @@ import { expect, it } from "vitest";
 import {
   canManageEventPost,
   extractFirstImageUrl,
-  findEventChannel,
   sortEventPosts,
   EVENTS_PER_PAGE,
-} from "@/components/info/events/eventUtils";
+} from "@fsd/entities/content/post";
+import { findEventChannel } from "@fsd/entities/content/channel";
 
 it("prefers the default event channel and falls back to type then name", () => {
   const named = { id: 1, name: "행사 정보" },

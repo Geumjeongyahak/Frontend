@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import AbsenceRequestForm from "../../../../../components/staff/class-management/absence-request/AbsenceRequestForm";
+import { AbsenceRequestCreatePage as AbsenceRequestForm } from "@fsd/_pages/staff/absence-request";
 
 export default function Page() {
   return (

@@ -13,7 +13,7 @@ vi.mock("@/components/auth/AuthActionCard", () => ({
   InlineActionButton: "button",
 }));
 
-import { buildEmailVerificationTokenConfirmUrl } from "@/components/auth/EmailVerificationForm";
+import { buildEmailVerificationTokenConfirmUrl } from "@fsd/_pages/auth/email-verification";
 
 describe("EmailVerificationForm", () => {
   it("builds the backend token confirmation URL from the public API base URL", () => {

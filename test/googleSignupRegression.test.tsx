@@ -2,7 +2,7 @@ import "./setup";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
-import GoogleSignupForm from "@/components/auth/GoogleSignupForm";
+import { GoogleSignupForm } from "@fsd/_pages/auth/google-signup";
 import { setGoogleOAuthIntent, getGoogleOAuthIntent } from "@/api/auth/googleOAuthState";
 import { getAccessToken } from "@/api/client/tokenStorage";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";

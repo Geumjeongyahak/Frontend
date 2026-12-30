@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import MyPage from "@/components/auth/MyPage";
 import MobileMyPage from "@/pwa/components/MobileMyPage";
-import { layout } from "@/styles/tokens";
+import { layout } from "@fsd/shared/config";
 
 export default function Page() {
   return (
@@ -31,4 +31,3 @@ const MobileShell = styled.div`
     display: block;
   }
 `;
-

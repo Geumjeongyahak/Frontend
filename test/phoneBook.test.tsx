@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import PhoneBookPage from "@/components/staff/archive/phone-book/PhoneBookPage";
+import { PhoneBookPage } from "@fsd/_pages/archive/phone-book";
 
 const api = vi.hoisted(() => ({
   classrooms: vi.fn(),

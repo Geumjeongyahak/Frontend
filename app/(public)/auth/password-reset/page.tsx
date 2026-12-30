@@ -1,4 +1,4 @@
-import PasswordResetRequestForm from "@/components/auth/PasswordResetRequestForm";
+import { PasswordResetRequestPage as PasswordResetRequestForm } from "@fsd/_pages/auth/password-reset";
 
 type PageProps = {
   searchParams?: Promise<{ email?: string }>;

@@ -3088,12 +3088,12 @@
     "src/entities/content/channel/api/channel.api.ts.getChannels": [
       {
         "file": "app/(public)/info/events/page.tsx",
-        "line": 26,
+        "line": 23,
         "context": "Page",
         "conditions": [],
         "effects": [
           {
-            "line": 38,
+            "line": 35,
             "action": "catch"
           }
         ]
@@ -3172,12 +3172,12 @@
     "src/entities/content/post/api/post.api.ts.getPosts": [
       {
         "file": "app/(public)/info/events/page.tsx",
-        "line": 30,
+        "line": 27,
         "context": "Page",
         "conditions": ["typeof eventChannel?.id === \"number\""],
         "effects": [
           {
-            "line": 38,
+            "line": 35,
             "action": "catch"
           }
         ]

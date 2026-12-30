@@ -3,15 +3,10 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import styled, { ServerStyleSheet } from "styled-components";
 import { expect, it } from "vitest";
-import * as legacyTokens from "@/styles/tokens";
+
 import { colors, layout, radii, spacing, typography } from "@fsd/shared/config";
 
 it("preserves shared design values during styled-components server rendering", () => {
-  expect(legacyTokens.colors).toBe(colors);
-  expect(legacyTokens.layout).toBe(layout);
-  expect(legacyTokens.radii).toBe(radii);
-  expect(legacyTokens.spacing).toBe(spacing);
-  expect(legacyTokens.typography).toBe(typography);
   expect([
     colors.point,
     spacing.space16,

@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { AdminAbsenceRequestsDetailPanel } from "@/components/admin/absence-requests/AdminAbsenceRequestsDetailPanel";
-import { AdminLessonExchangeRequestsDetailPanel } from "@/components/admin/lesson-exchange/AdminLessonExchangeRequestsDetailPanel";
+import { AdminAbsenceRequestsDetailPanel } from "@fsd/widgets/admin/absence-management";
+import { AdminLessonExchangeRequestsDetailPanel } from "@fsd/widgets/admin/exchange-management";
 
 afterEach(cleanup);
 beforeEach(() => vi.clearAllMocks());

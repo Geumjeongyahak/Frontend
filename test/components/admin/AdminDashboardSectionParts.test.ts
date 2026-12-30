@@ -3,18 +3,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ServerStyleSheet } from "styled-components";
 import { expect, it } from "vitest";
-import LoadingSpinner from "@/components/common/LoadingSpinner";
-import {
-  DataState as SharedDataState,
-  SmallButton as SharedSmallButton,
-} from "@fsd/shared/ui/admin-controls";
-import { LoadingSpinner as SharedLoadingSpinner } from "@fsd/shared/ui/loading-spinner";
-import {
-  DataState,
-  SmallButton,
-  TablePaddingRows,
-  TextInput,
-} from "@/components/admin/AdminDashboardSectionParts";
+import { LoadingSpinner } from "@fsd/shared/ui/loading-spinner";
+
+import { DataState, SmallButton, TablePaddingRows, TextInput } from "@fsd/shared/ui/admin-controls";
 
 const state = {
   isLoading: false,
@@ -81,8 +72,9 @@ it("retains styled input focus and responsive state CSS on the server", () => {
   }
 });
 
-it("keeps legacy and shared exports identical", () => {
-  expect(DataState).toBe(SharedDataState);
-  expect(SmallButton).toBe(SharedSmallButton);
-  expect(LoadingSpinner).toBe(SharedLoadingSpinner);
+it("uses an accessible default label and accepts a loading label", () => {
+  expect(renderToStaticMarkup(createElement(LoadingSpinner))).toContain('aria-label="로딩 중"');
+  expect(renderToStaticMarkup(createElement(LoadingSpinner, { label: "조회 중" }))).toContain(
+    'aria-label="조회 중"',
+  );
 });

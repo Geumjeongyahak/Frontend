@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import ExchangeForm from "@/app/staff/class-management/exchange-request/new/page";
-import AbsenceForm from "@/components/staff/class-management/absence-request/AbsenceRequestForm";
+import { AbsenceRequestCreatePage as AbsenceForm } from "@fsd/_pages/staff/absence-request";
 import { queryKeys } from "@/lib/queryKeys";
 
 const mocks = vi.hoisted(() => ({

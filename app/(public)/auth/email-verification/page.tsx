@@ -1,4 +1,4 @@
-import EmailVerificationForm from "@/components/auth/EmailVerificationForm";
+import { EmailVerificationPage as EmailVerificationForm } from "@fsd/_pages/auth/email-verification";
 
 type PageProps = {
   searchParams?: Promise<{
@@ -11,7 +11,13 @@ type PageProps = {
 };
 
 export default async function Page({ searchParams }: PageProps) {
-  const { email = "", code = "", token = "", status = "", errorCode = "" } = (await searchParams) ?? {};
+  const {
+    email = "",
+    code = "",
+    token = "",
+    status = "",
+    errorCode = "",
+  } = (await searchParams) ?? {};
 
   return (
     <EmailVerificationForm
