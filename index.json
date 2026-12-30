@@ -6102,6 +6102,34 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-30T11:59:34.026Z"
+        },
+        {
+          "id": "f18a4f7f491adf2e28d113af057220c3dc638080",
+          "commit": "f18a4f7f491adf2e28d113af057220c3dc638080",
+          "date": "2026-12-30T11:46:27Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/f18a4f7f491adf2e28d113af057220c3dc638080.json",
+          "pr": 480,
+          "title": "[P8-05] 기관 연혁·부서·반 조회와 관리자 편집 화면 이관",
+          "originalTitle": "[P8-05] 기관 연혁·부서·반 조회와 관리자 편집 화면 이관",
+          "runId": "52743354730",
+          "measuredAt": "2026-12-30T11:56:31.882Z",
+          "gapBefore": true,
+          "parent": "5c0365c1dbadcdc2f5002f2c7bf5c157ef00e0a1",
+          "changes": {
+            "added": 7,
+            "modified": 10,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 17,
+            "measured": 12,
+            "prTotal": 17
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 17,
+          "metadataCheckedAt": "2026-12-30T12:01:30.659Z"
         }
       ],
       "status": "active",
@@ -6213,14 +6241,6 @@
       "date": "2026-12-30T11:42:25Z",
       "status": "pending",
       "runId": "52742719077"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "f18a4f7f491adf2e28d113af057220c3dc638080",
-      "pr": 480,
-      "date": "2026-12-30T11:46:27Z",
-      "status": "pending",
-      "runId": "52743354730"
     },
     {
       "branch": "migration/fsd",
