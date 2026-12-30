@@ -56,8 +56,12 @@ export function ArchitectureInspector({
               {screen.route} · {screen.state} · {screen.viewport.width} × {screen.viewport.height} ·
               스크롤 {screen.scroll.x}, {screen.scroll.y}
             </p>
+            <p>{data.kind === "historical" ? "과거 병합 자료" : "현재 빌드 자료"}</p>
             <p>
-              빌드 화면 측정 SHA <code>{data.revision}</code>
+              측정 SHA <code>{data.revision}</code>
+            </p>
+            <p>
+              뷰어 빌드 SHA <code>{data.buildRevision ?? data.revision}</code>
             </p>
             <p>
               PNG SHA-256 <code>{screen.imageSha256 || "미확인"}</code>

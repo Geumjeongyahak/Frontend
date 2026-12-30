@@ -5,7 +5,9 @@ test("selects a captured region and opens revision-pinned evidence", async ({ pa
   const fixture = {
     inspector: {
       status: "available",
+      kind: "historical",
       revision,
+      buildRevision: "b".repeat(40),
       screens: [
         {
           id: "admin",
@@ -64,6 +66,8 @@ test("selects a captured region and opens revision-pinned evidence", async ({ pa
   await page.goto("/");
   await page.getByRole("button", { name: "분석 정보", exact: true }).click();
   await page.getByRole("button", { name: "Architecture Inspector 보기" }).click();
+  await expect(page.getByText("과거 병합 자료")).toBeVisible();
+  await expect(page.getByText("b".repeat(40))).toBeVisible();
   await page.getByRole("button", { name: "복사 모달" }).click();
   await expect(page.getByRole("link", { name: /components\/Example.tsx/ })).toHaveAttribute(
     "href",
