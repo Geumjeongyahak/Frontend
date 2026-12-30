@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
 import {
   getPeriodSubject,
@@ -24,6 +24,14 @@ const BASE_SUBJECTS: SubjectDetailResponseDto[] = [
 ];
 
 describe("weeklyScheduleState", () => {
+  // Exercise the date boundary: a lesson one hour ago started yesterday.
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 30, 0, 15));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
   it("marks a period as exchanged when the lesson response says it was exchanged", () => {
     const lessons: LessonSummaryResponseDto[] = [
       {
@@ -130,14 +138,14 @@ describe("weeklyScheduleState", () => {
   });
 
   it("marks a period as absent when the assigned teacher has neither attended nor checked out", () => {
-    const now = dayjs();
+    const started = dayjs().subtract(1, "hour");
     const lessons: LessonSummaryResponseDto[] = [
       {
         lessonId: 500,
         classroomId: 10,
-        date: now.format("YYYY-MM-DD"),
+        date: started.format("YYYY-MM-DD"),
         period: 1,
-        startTime: now.subtract(1, "hour").format("HH:mm"),
+        startTime: started.format("HH:mm"),
         teacherName: "김교사",
         subjectName: "국어",
         teacherAttendance: {
@@ -147,7 +155,12 @@ describe("weeklyScheduleState", () => {
       },
     ];
 
-    const overrides = buildScheduleOverrides(BASE_SUBJECTS, lessons, 10, now.format("YYYY-MM-DD"));
+    const overrides = buildScheduleOverrides(
+      BASE_SUBJECTS,
+      lessons,
+      10,
+      started.format("YYYY-MM-DD"),
+    );
 
     expect(overrides.get(1)).toEqual({
       status: "ABSENT",
@@ -160,14 +173,14 @@ describe("weeklyScheduleState", () => {
   });
 
   it("marks a period as attended when the assigned teacher has attended", () => {
-    const now = dayjs();
+    const started = dayjs().subtract(1, "hour");
     const lessons: LessonSummaryResponseDto[] = [
       {
         lessonId: 600,
         classroomId: 10,
-        date: now.format("YYYY-MM-DD"),
+        date: started.format("YYYY-MM-DD"),
         period: 1,
-        startTime: now.subtract(1, "hour").format("HH:mm"),
+        startTime: started.format("HH:mm"),
         teacherName: "김교사",
         subjectName: "국어",
         teacherAttendance: {
@@ -177,7 +190,12 @@ describe("weeklyScheduleState", () => {
       },
     ];
 
-    const overrides = buildScheduleOverrides(BASE_SUBJECTS, lessons, 10, now.format("YYYY-MM-DD"));
+    const overrides = buildScheduleOverrides(
+      BASE_SUBJECTS,
+      lessons,
+      10,
+      started.format("YYYY-MM-DD"),
+    );
 
     expect(overrides.get(1)).toEqual({
       status: "ATTENDED",
@@ -190,14 +208,14 @@ describe("weeklyScheduleState", () => {
   });
 
   it("marks a period as checked out when the assigned teacher has checked out", () => {
-    const now = dayjs();
+    const started = dayjs().subtract(1, "hour");
     const lessons: LessonSummaryResponseDto[] = [
       {
         lessonId: 700,
         classroomId: 10,
-        date: now.format("YYYY-MM-DD"),
+        date: started.format("YYYY-MM-DD"),
         period: 1,
-        startTime: now.subtract(1, "hour").format("HH:mm"),
+        startTime: started.format("HH:mm"),
         teacherName: "김교사",
         subjectName: "국어",
         teacherAttendance: {
@@ -207,7 +225,12 @@ describe("weeklyScheduleState", () => {
       },
     ];
 
-    const overrides = buildScheduleOverrides(BASE_SUBJECTS, lessons, 10, now.format("YYYY-MM-DD"));
+    const overrides = buildScheduleOverrides(
+      BASE_SUBJECTS,
+      lessons,
+      10,
+      started.format("YYYY-MM-DD"),
+    );
 
     expect(overrides.get(1)).toEqual({
       status: "CHECKED_OUT",
@@ -314,8 +337,7 @@ describe("weeklyScheduleState", () => {
   });
 
   it("does not show attendance status before the lesson start time", () => {
-    const now = dayjs();
-    const date = now.add(1, "day").format("YYYY-MM-DD");
+    const date = dayjs().add(1, "day").format("YYYY-MM-DD");
     const futureTime = "09:00";
 
     const overrides = buildScheduleOverrides(
@@ -349,7 +371,7 @@ describe("weeklyScheduleState", () => {
 
   it("prioritizes attendance status over exchanged status after the lesson start time", () => {
     const today = new Date();
-    const date = today.toISOString().slice(0, 10);
+    const date = dayjs(today).format("YYYY-MM-DD");
     const startedHour = String(today.getHours()).padStart(2, "0");
 
     const overrides = buildScheduleOverrides(
