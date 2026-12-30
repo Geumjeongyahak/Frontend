@@ -14,64 +14,39 @@
         "api/meetingRecord/meetingRecord.api.ts",
         "api/dailySchedule/dailySchedule.api.ts"
       ],
-      "scenarioIds": [
-        "A01-normal",
-        "A01-boundary"
-      ]
+      "scenarioIds": ["A01-normal", "A01-boundary"]
     },
     {
       "id": "A02",
       "name": "인증",
       "role": "방문자·회원",
       "scope": "이메일·Google 로그인, 가입·연결, 이메일 확인·재발송, 비밀번호 재설정, 로그아웃",
-      "sourceRefs": [
-        "api/auth/auth.api.ts"
-      ],
-      "scenarioIds": [
-        "A02-normal",
-        "A02-boundary",
-        "SESSION-RETRY-001"
-      ]
+      "sourceRefs": ["api/auth/auth.api.ts"],
+      "scenarioIds": ["A02-normal", "A02-boundary", "SESSION-RETRY-001"]
     },
     {
       "id": "A03",
       "name": "내 정보",
       "role": "회원",
       "scope": "PC·모바일 내 정보 조회·수정, 계정 연결과 설정 이동",
-      "sourceRefs": [
-        "api/user/user.api.ts"
-      ],
-      "scenarioIds": [
-        "A03-normal",
-        "A03-boundary"
-      ]
+      "sourceRefs": ["api/user/user.api.ts"],
+      "scenarioIds": ["A03-normal", "A03-boundary"]
     },
     {
       "id": "A04",
       "name": "기관 정보",
       "role": "방문자·관리자",
       "scope": "연혁·부서·반 소개 조회·편집",
-      "sourceRefs": [
-        "api/siteContent/siteContent.api.ts"
-      ],
-      "scenarioIds": [
-        "A04-normal",
-        "A04-boundary"
-      ]
+      "sourceRefs": ["api/siteContent/siteContent.api.ts"],
+      "scenarioIds": ["A04-normal", "A04-boundary"]
     },
     {
       "id": "A05",
       "name": "행사 정보",
       "role": "방문자·작성 권한 회원",
       "scope": "행사 게시글 목록·상세·작성·수정·삭제, 사진과 첨부",
-      "sourceRefs": [
-        "api/post/post.api.ts",
-        "api/channel/channel.api.ts"
-      ],
-      "scenarioIds": [
-        "A05-normal",
-        "A05-boundary"
-      ]
+      "sourceRefs": ["api/post/post.api.ts", "api/channel/channel.api.ts"],
+      "scenarioIds": ["A05-normal", "A05-boundary"]
     },
     {
       "id": "A06",
@@ -82,261 +57,151 @@
         "api/teacherApplication/teacherApplication.api.ts",
         "components/admin/AdminDashboardPage.tsx"
       ],
-      "scenarioIds": [
-        "A06-normal",
-        "A06-boundary"
-      ]
+      "scenarioIds": ["A06-normal", "A06-boundary"]
     },
     {
       "id": "A07",
       "name": "교원 관리",
       "role": "관리자",
       "scope": "계정 등록·수정·삭제, 분반·부서 소속, 권한 부여·해제",
-      "sourceRefs": [
-        "api/user/user.api.ts",
-        "components/admin/AdminDashboardPage.tsx"
-      ],
-      "scenarioIds": [
-        "A07-normal",
-        "A07-boundary",
-        "ADMIN-MENU-001"
-      ]
+      "sourceRefs": ["api/user/user.api.ts", "components/admin/AdminDashboardPage.tsx"],
+      "scenarioIds": ["A07-normal", "A07-boundary", "ADMIN-MENU-001"]
     },
     {
       "id": "A08",
       "name": "학생 관리",
       "role": "관리자",
       "scope": "학생 등록·수정, 재학 상태·분반 소속 관리",
-      "sourceRefs": [
-        "api/student/student.api.ts",
-        "api/classroom/classroom.api.ts"
-      ],
-      "scenarioIds": [
-        "A08-normal",
-        "A08-boundary"
-      ]
+      "sourceRefs": ["api/student/student.api.ts", "api/classroom/classroom.api.ts"],
+      "scenarioIds": ["A08-normal", "A08-boundary"]
     },
     {
       "id": "A09",
       "name": "부서·분반",
       "role": "관리자",
       "scope": "부서·분반 CRUD, 구성원·부서 권한 관리",
-      "sourceRefs": [
-        "api/department/department.api.ts",
-        "api/classroom/classroom.api.ts"
-      ],
-      "scenarioIds": [
-        "A09-normal",
-        "A09-boundary"
-      ]
+      "sourceRefs": ["api/department/department.api.ts", "api/classroom/classroom.api.ts"],
+      "scenarioIds": ["A09-normal", "A09-boundary"]
     },
     {
       "id": "B01",
       "name": "과목·교원 배정",
       "role": "관리자",
       "scope": "과목 생성·변경·삭제, 담당 교원 배정 관리",
-      "sourceRefs": [
-        "api/subject/subject.api.ts",
-        "components/admin/AdminDashboardPage.tsx"
-      ],
-      "scenarioIds": [
-        "B01-normal",
-        "B01-boundary"
-      ]
+      "sourceRefs": ["api/subject/subject.api.ts", "components/admin/AdminDashboardPage.tsx"],
+      "scenarioIds": ["B01-normal", "B01-boundary"]
     },
     {
       "id": "B02",
       "name": "시간표",
       "role": "교원·관리자",
       "scope": "월·주 이동, 편성 조회·수정·복사, 교환·결강·출석 표시와 교시별 색상",
-      "sourceRefs": [
-        "api/lesson/lesson.api.ts",
-        "api/subject/subject.api.ts"
-      ],
-      "scenarioIds": [
-        "B02-normal",
-        "B02-boundary",
-        "SCHEDULE-COPY-003",
-        "SCHEDULE-COPY-004"
-      ]
+      "sourceRefs": ["api/lesson/lesson.api.ts", "api/subject/subject.api.ts"],
+      "scenarioIds": ["B02-normal", "B02-boundary", "SCHEDULE-COPY-003", "SCHEDULE-COPY-004"]
     },
     {
       "id": "B03",
       "name": "학사일정",
       "role": "교원·관리자",
       "scope": "월별 일정 조회와 기관 행사 등록·수정·삭제",
-      "sourceRefs": [
-        "api/event/event.api.ts"
-      ],
-      "scenarioIds": [
-        "B03-normal",
-        "B03-boundary"
-      ]
+      "sourceRefs": ["api/event/event.api.ts"],
+      "scenarioIds": ["B03-normal", "B03-boundary"]
     },
     {
       "id": "B04",
       "name": "교원 출석",
       "role": "교원",
       "scope": "홈에서 위치·시간 확인 후 출퇴근, 모바일 일지 제출 시 조건부 퇴근",
-      "sourceRefs": [
-        "api/dailySchedule/dailySchedule.api.ts"
-      ],
-      "scenarioIds": [
-        "B04-normal",
-        "B04-boundary",
-        "ATTENDANCE-CHECKOUT-001"
-      ]
+      "sourceRefs": ["api/dailySchedule/dailySchedule.api.ts"],
+      "scenarioIds": ["B04-normal", "B04-boundary", "ATTENDANCE-CHECKOUT-001"]
     },
     {
       "id": "B05",
       "name": "학생 출석",
       "role": "교원",
       "scope": "PC 작성·상세 수정, 모바일 목록 조회·작성 및 학생별 출석 저장",
-      "sourceRefs": [
-        "api/dailySchedule/dailySchedule.api.ts",
-        "api/student/student.api.ts"
-      ],
-      "scenarioIds": [
-        "B05-normal",
-        "B05-boundary"
-      ]
+      "sourceRefs": ["api/dailySchedule/dailySchedule.api.ts", "api/student/student.api.ts"],
+      "scenarioIds": ["B05-normal", "B05-boundary"]
     },
     {
       "id": "B06",
       "name": "수업일지",
       "role": "교원",
       "scope": "목록·상세·작성·수정·삭제, PC 목록의 시트 링크",
-      "sourceRefs": [
-        "api/dailySchedule/dailySchedule.api.ts"
-      ],
-      "scenarioIds": [
-        "B06-normal",
-        "B06-boundary",
-        "JOURNAL-PARTIAL-001"
-      ]
+      "sourceRefs": ["api/dailySchedule/dailySchedule.api.ts"],
+      "scenarioIds": ["B06-normal", "B06-boundary", "JOURNAL-PARTIAL-001"]
     },
     {
       "id": "B07",
       "name": "수업 교환",
       "role": "교원·관리자",
       "scope": "신청·조회·수정·취소, 제안·수정·철회·수락, 관리자 심사",
-      "sourceRefs": [
-        "api/request/request.api.ts",
-        "api/lessonExchange/lessonExchange.api.ts"
-      ],
-      "scenarioIds": [
-        "B07-normal",
-        "B07-boundary",
-        "EXCHANGE-ACCEPT-001"
-      ]
+      "sourceRefs": ["api/request/request.api.ts", "api/lessonExchange/lessonExchange.api.ts"],
+      "scenarioIds": ["B07-normal", "B07-boundary", "EXCHANGE-ACCEPT-001"]
     },
     {
       "id": "B08",
       "name": "수업 결강",
       "role": "교원·관리자",
       "scope": "신청·조회·수정·삭제, 승인·반려",
-      "sourceRefs": [
-        "api/request/request.api.ts"
-      ],
-      "scenarioIds": [
-        "B08-normal",
-        "B08-boundary"
-      ]
+      "sourceRefs": ["api/request/request.api.ts"],
+      "scenarioIds": ["B08-normal", "B08-boundary"]
     },
     {
       "id": "C01",
       "name": "결제 신청",
       "role": "교원",
       "scope": "신청서 작성·조회, 권한별 수정·삭제, 선결제·실결제 구분",
-      "sourceRefs": [
-        "api/request/request.api.ts"
-      ],
-      "scenarioIds": [
-        "C01-normal",
-        "C01-boundary"
-      ]
+      "sourceRefs": ["api/request/request.api.ts"],
+      "scenarioIds": ["C01-normal", "C01-boundary"]
     },
     {
       "id": "C02",
       "name": "결제 심사",
       "role": "관리자",
       "scope": "승인·반려·구매 확정, 선결제 잔액 확인",
-      "sourceRefs": [
-        "api/request/request.api.ts",
-        "api/vendor/vendor.api.ts"
-      ],
-      "scenarioIds": [
-        "C02-normal",
-        "C02-boundary",
-        "PURCHASE-RETRY-001"
-      ]
+      "sourceRefs": ["api/request/request.api.ts", "api/vendor/vendor.api.ts"],
+      "scenarioIds": ["C02-normal", "C02-boundary", "PURCHASE-RETRY-001"]
     },
     {
       "id": "C03",
       "name": "구매·증빙",
       "role": "교원",
       "scope": "구매 보고와 품목별 영수증 등록·수정",
-      "sourceRefs": [
-        "api/request/request.api.ts",
-        "api/file/file.api.ts"
-      ],
-      "scenarioIds": [
-        "C03-normal",
-        "C03-boundary"
-      ]
+      "sourceRefs": ["api/request/request.api.ts", "api/file/file.api.ts"],
+      "scenarioIds": ["C03-normal", "C03-boundary"]
     },
     {
       "id": "C04",
       "name": "재무 문서",
       "role": "교원·관리자",
       "scope": "기안서 작성·저장, 영수증 교체, 권한별 기안서·지출결의서 생성과 다운로드",
-      "sourceRefs": [
-        "api/request/request.api.ts"
-      ],
-      "scenarioIds": [
-        "C04-normal",
-        "C04-boundary",
-        "FINANCE-RECEIPT-001"
-      ]
+      "sourceRefs": ["api/request/request.api.ts"],
+      "scenarioIds": ["C04-normal", "C04-boundary", "FINANCE-RECEIPT-001"]
     },
     {
       "id": "C05",
       "name": "거래처",
       "role": "교원·관리자",
       "scope": "관리자 등록·충전과 잔액 조회, 신청 화면의 거래처 조회",
-      "sourceRefs": [
-        "api/vendor/vendor.api.ts"
-      ],
-      "scenarioIds": [
-        "C05-normal",
-        "C05-boundary"
-      ]
+      "sourceRefs": ["api/vendor/vendor.api.ts"],
+      "scenarioIds": ["C05-normal", "C05-boundary"]
     },
     {
       "id": "D01",
       "name": "교학회의록",
       "role": "교원",
       "scope": "홈 최근 5건, 목록·검색·상세·작성·수정·삭제, 안건·논의·건의사항, 회의 상태와 첨부",
-      "sourceRefs": [
-        "api/meetingRecord/meetingRecord.api.ts"
-      ],
-      "scenarioIds": [
-        "D01-normal",
-        "D01-boundary"
-      ]
+      "sourceRefs": ["api/meetingRecord/meetingRecord.api.ts"],
+      "scenarioIds": ["D01-normal", "D01-boundary"]
     },
     {
       "id": "D02",
       "name": "교학회의 불참 사유서",
       "role": "교원",
       "scope": "사유·의견 등록·수정·삭제",
-      "sourceRefs": [
-        "api/meetingRecord/meetingRecord.api.ts"
-      ],
-      "scenarioIds": [
-        "D02-normal",
-        "D02-boundary"
-      ]
+      "sourceRefs": ["api/meetingRecord/meetingRecord.api.ts"],
+      "scenarioIds": ["D02-normal", "D02-boundary"]
     },
     {
       "id": "D03",
@@ -348,10 +213,7 @@
         "api/comment/comment.api.ts",
         "config/archiveDocuments.ts"
       ],
-      "scenarioIds": [
-        "D03-normal",
-        "D03-boundary"
-      ]
+      "scenarioIds": ["D03-normal", "D03-boundary"]
     },
     {
       "id": "D04",
@@ -363,10 +225,7 @@
         "api/comment/comment.api.ts",
         "config/archiveDocuments.ts"
       ],
-      "scenarioIds": [
-        "D04-normal",
-        "D04-boundary"
-      ]
+      "scenarioIds": ["D04-normal", "D04-boundary"]
     },
     {
       "id": "D05",
@@ -378,37 +237,23 @@
         "api/comment/comment.api.ts",
         "config/archiveDocuments.ts"
       ],
-      "scenarioIds": [
-        "D05-normal",
-        "D05-boundary"
-      ]
+      "scenarioIds": ["D05-normal", "D05-boundary"]
     },
     {
       "id": "D06",
       "name": "교칙",
       "role": "교원·관리자",
       "scope": "교칙 조회, 관리자 작성·수정·삭제",
-      "sourceRefs": [
-        "api/post/post.api.ts"
-      ],
-      "scenarioIds": [
-        "D06-normal",
-        "D06-boundary"
-      ]
+      "sourceRefs": ["api/post/post.api.ts"],
+      "scenarioIds": ["D06-normal", "D06-boundary"]
     },
     {
       "id": "D07",
       "name": "연락망",
       "role": "교원",
       "scope": "분반별 교원·학생 연락처 조회",
-      "sourceRefs": [
-        "api/user/user.api.ts",
-        "api/student/student.api.ts"
-      ],
-      "scenarioIds": [
-        "D07-normal",
-        "D07-boundary"
-      ]
+      "sourceRefs": ["api/user/user.api.ts", "api/student/student.api.ts"],
+      "scenarioIds": ["D07-normal", "D07-boundary"]
     },
     {
       "id": "E01",
@@ -420,51 +265,31 @@
         "api/comment/comment.api.ts",
         "api/channel/channel.api.ts"
       ],
-      "scenarioIds": [
-        "E01-normal",
-        "E01-boundary",
-        "BOARD-ATTACHMENT-001"
-      ]
+      "scenarioIds": ["E01-normal", "E01-boundary", "BOARD-ATTACHMENT-001"]
     },
     {
       "id": "E02",
       "name": "채널 관리",
       "role": "관리자",
       "scope": "채널 등록·수정·삭제, 접근 범위·활성 상태",
-      "sourceRefs": [
-        "api/channel/channel.api.ts"
-      ],
-      "scenarioIds": [
-        "E02-normal",
-        "E02-boundary"
-      ]
+      "sourceRefs": ["api/channel/channel.api.ts"],
+      "scenarioIds": ["E02-normal", "E02-boundary"]
     },
     {
       "id": "E03",
       "name": "알림",
       "role": "회원",
       "scope": "앱 수신·홈 미확인 건수·목록 진입 시 전체 읽음·대상 이동·구독",
-      "sourceRefs": [
-        "api/push/push.api.ts"
-      ],
-      "scenarioIds": [
-        "E03-normal",
-        "E03-boundary",
-        "NOTIFICATION-ACCOUNT-001"
-      ]
+      "sourceRefs": ["api/push/push.api.ts"],
+      "scenarioIds": ["E03-normal", "E03-boundary", "NOTIFICATION-ACCOUNT-001"]
     },
     {
       "id": "E04",
       "name": "관리자 운영",
       "role": "관리자·일반 회원",
       "scope": "로그인 리다이렉트, 접근 거부, 운영 현황과 메뉴 전환",
-      "sourceRefs": [
-        "components/admin/AdminDashboardPage.tsx"
-      ],
-      "scenarioIds": [
-        "E04-normal",
-        "E04-boundary"
-      ]
+      "sourceRefs": ["components/admin/AdminDashboardPage.tsx"],
+      "scenarioIds": ["E04-normal", "E04-boundary"]
     },
     {
       "id": "F01",
@@ -476,10 +301,7 @@
         "app/staff/archive/layout.tsx",
         "app/staff/class-management/layout.tsx"
       ],
-      "scenarioIds": [
-        "F01-normal",
-        "F01-boundary"
-      ]
+      "scenarioIds": ["F01-normal", "F01-boundary"]
     },
     {
       "id": "F02",
@@ -492,10 +314,7 @@
         "app/layout.tsx",
         "src/_app/navigation/AppBackNavigationGuard.tsx"
       ],
-      "scenarioIds": [
-        "F02-normal",
-        "F02-boundary"
-      ]
+      "scenarioIds": ["F02-normal", "F02-boundary"]
     }
   ],
   "routes": [
@@ -503,33 +322,18 @@
       "id": "R00",
       "file": "app/(public)/apply/page.tsx",
       "url": "/apply",
-      "businessIds": [
-        "A06",
-        "F02"
-      ],
-      "sourceRefs": [
-        "app/(public)/apply/page.tsx",
-        "components/apply/TeacherApplyIntroPage.tsx"
-      ],
+      "businessIds": ["A06", "F02"],
+      "sourceRefs": ["app/(public)/apply/page.tsx", "components/apply/TeacherApplyIntroPage.tsx"],
       "params": [],
       "query": [],
       "redirect": null,
-      "scenarioIds": [
-        "R00-route",
-        "A06-boundary",
-        "F02-boundary",
-        "F02-normal",
-        "A06-normal"
-      ]
+      "scenarioIds": ["R00-route", "A06-boundary", "F02-boundary", "F02-normal", "A06-normal"]
     },
     {
       "id": "R01",
       "file": "app/(public)/apply/status/page.tsx",
       "url": "/apply/status",
-      "businessIds": [
-        "A06",
-        "F02"
-      ],
+      "businessIds": ["A06", "F02"],
       "sourceRefs": [
         "app/(public)/apply/status/page.tsx",
         "components/apply/TeacherApplyStatusPage.tsx"
@@ -537,22 +341,13 @@
       "params": [],
       "query": [],
       "redirect": null,
-      "scenarioIds": [
-        "R01-route",
-        "A06-boundary",
-        "F02-boundary",
-        "F02-normal",
-        "A06-normal"
-      ]
+      "scenarioIds": ["R01-route", "A06-boundary", "F02-boundary", "F02-normal", "A06-normal"]
     },
     {
       "id": "R02",
       "file": "app/(public)/apply/write/page.tsx",
       "url": "/apply/write",
-      "businessIds": [
-        "A06",
-        "F02"
-      ],
+      "businessIds": ["A06", "F02"],
       "sourceRefs": [
         "app/(public)/apply/write/page.tsx",
         "components/apply/TeacherApplyFormPage.tsx"
@@ -560,34 +355,19 @@
       "params": [],
       "query": [],
       "redirect": null,
-      "scenarioIds": [
-        "R02-route",
-        "A06-boundary",
-        "F02-boundary",
-        "F02-normal",
-        "A06-normal"
-      ]
+      "scenarioIds": ["R02-route", "A06-boundary", "F02-boundary", "F02-normal", "A06-normal"]
     },
     {
       "id": "R03",
       "file": "app/(public)/auth/email-verification/page.tsx",
       "url": "/auth/email-verification",
-      "businessIds": [
-        "A02",
-        "F02"
-      ],
+      "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/auth/email-verification/page.tsx",
         "components/auth/EmailVerificationForm.tsx"
       ],
       "params": [],
-      "query": [
-        "email",
-        "code",
-        "token",
-        "status",
-        "errorCode"
-      ],
+      "query": ["email", "code", "token", "status", "errorCode"],
       "redirect": null,
       "scenarioIds": [
         "R03-route",
@@ -602,10 +382,7 @@
       "id": "R04",
       "file": "app/(public)/auth/google/callback/page.tsx",
       "url": "/auth/google/callback",
-      "businessIds": [
-        "A02",
-        "F02"
-      ],
+      "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/auth/google/callback/page.tsx",
         "api/auth/auth.dto.ts",
@@ -636,10 +413,7 @@
       "id": "R05",
       "file": "app/(public)/auth/google/signup/page.tsx",
       "url": "/auth/google/signup",
-      "businessIds": [
-        "A02",
-        "F02"
-      ],
+      "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/auth/google/signup/page.tsx",
         "api/auth/auth.dto.ts",
@@ -670,18 +444,13 @@
       "id": "R06",
       "file": "app/(public)/auth/password-reset/page.tsx",
       "url": "/auth/password-reset",
-      "businessIds": [
-        "A02",
-        "F02"
-      ],
+      "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/auth/password-reset/page.tsx",
         "components/auth/PasswordResetRequestForm.tsx"
       ],
       "params": [],
-      "query": [
-        "email"
-      ],
+      "query": ["email"],
       "redirect": null,
       "scenarioIds": [
         "R06-route",
@@ -696,19 +465,13 @@
       "id": "R07",
       "file": "app/(public)/auth/reset-password/page.tsx",
       "url": "/auth/reset-password",
-      "businessIds": [
-        "A02",
-        "F02"
-      ],
+      "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/auth/reset-password/page.tsx",
         "components/auth/PasswordResetForm.tsx"
       ],
       "params": [],
-      "query": [
-        "email",
-        "code"
-      ],
+      "query": ["email", "code"],
       "redirect": null,
       "scenarioIds": [
         "R07-route",
@@ -723,10 +486,7 @@
       "id": "R08",
       "file": "app/(public)/info/classes/page.tsx",
       "url": "/info/classes",
-      "businessIds": [
-        "A04",
-        "F02"
-      ],
+      "businessIds": ["A04", "F02"],
       "sourceRefs": [
         "app/(public)/info/classes/page.tsx",
         "components/info/classes/ClassesPage.tsx"
@@ -734,22 +494,13 @@
       "params": [],
       "query": [],
       "redirect": null,
-      "scenarioIds": [
-        "R08-route",
-        "A04-boundary",
-        "F02-boundary",
-        "F02-normal",
-        "A04-normal"
-      ]
+      "scenarioIds": ["R08-route", "A04-boundary", "F02-boundary", "F02-normal", "A04-normal"]
     },
     {
       "id": "R09",
       "file": "app/(public)/info/departments/page.tsx",
       "url": "/info/departments",
-      "businessIds": [
-        "A04",
-        "F02"
-      ],
+      "businessIds": ["A04", "F02"],
       "sourceRefs": [
         "app/(public)/info/departments/page.tsx",
         "components/info/departments/DepartmentsPage.tsx"
@@ -757,32 +508,19 @@
       "params": [],
       "query": [],
       "redirect": null,
-      "scenarioIds": [
-        "R09-route",
-        "A04-boundary",
-        "F02-boundary",
-        "F02-normal",
-        "A04-normal"
-      ]
+      "scenarioIds": ["R09-route", "A04-boundary", "F02-boundary", "F02-normal", "A04-normal"]
     },
     {
       "id": "R10",
       "file": "app/(public)/info/events/[postId]/page.tsx",
       "url": "/info/events/[postId]",
-      "businessIds": [
-        "A05",
-        "F02"
-      ],
+      "businessIds": ["A05", "F02"],
       "sourceRefs": [
         "app/(public)/info/events/[postId]/page.tsx",
         "components/info/events/EventDetailPageClient.tsx"
       ],
-      "params": [
-        "postId"
-      ],
-      "query": [
-        "channelId"
-      ],
+      "params": ["postId"],
+      "query": ["channelId"],
       "redirect": null,
       "scenarioIds": [
         "R10-route",
@@ -797,36 +535,21 @@
       "id": "R11",
       "file": "app/(public)/info/events/new/page.tsx",
       "url": "/info/events/new",
-      "businessIds": [
-        "A05",
-        "F02"
-      ],
+      "businessIds": ["A05", "F02"],
       "sourceRefs": [
         "app/(public)/info/events/new/page.tsx",
         "components/info/events/EventFormPageClient.tsx"
       ],
       "params": [],
-      "query": [
-        "postId",
-        "channelId"
-      ],
+      "query": ["postId", "channelId"],
       "redirect": null,
-      "scenarioIds": [
-        "R11-route",
-        "A05-boundary",
-        "F02-boundary",
-        "F02-normal",
-        "A05-normal"
-      ]
+      "scenarioIds": ["R11-route", "A05-boundary", "F02-boundary", "F02-normal", "A05-normal"]
     },
     {
       "id": "R12",
       "file": "app/(public)/info/events/page.tsx",
       "url": "/info/events",
-      "businessIds": [
-        "A05",
-        "F02"
-      ],
+      "businessIds": ["A05", "F02"],
       "sourceRefs": [
         "app/(public)/info/events/page.tsx",
         "components/info/events/EventListPageClient.tsx",
@@ -837,26 +560,15 @@
         "components/info/events/eventUtils.ts"
       ],
       "params": [],
-      "query": [
-        "page"
-      ],
+      "query": ["page"],
       "redirect": null,
-      "scenarioIds": [
-        "R12-route",
-        "A05-boundary",
-        "F02-boundary",
-        "F02-normal",
-        "A05-normal"
-      ]
+      "scenarioIds": ["R12-route", "A05-boundary", "F02-boundary", "F02-normal", "A05-normal"]
     },
     {
       "id": "R13",
       "file": "app/(public)/info/history/page.tsx",
       "url": "/info/history",
-      "businessIds": [
-        "A04",
-        "F02"
-      ],
+      "businessIds": ["A04", "F02"],
       "sourceRefs": [
         "app/(public)/info/history/page.tsx",
         "components/info/history/HistoryPage.tsx"
@@ -864,42 +576,24 @@
       "params": [],
       "query": [],
       "redirect": null,
-      "scenarioIds": [
-        "R13-route",
-        "A04-boundary",
-        "F02-boundary",
-        "F02-normal",
-        "A04-normal"
-      ]
+      "scenarioIds": ["R13-route", "A04-boundary", "F02-boundary", "F02-normal", "A04-normal"]
     },
     {
       "id": "R14",
       "file": "app/(public)/info/page.tsx",
       "url": "/info",
-      "businessIds": [
-        "F02"
-      ],
-      "sourceRefs": [
-        "app/(public)/info/page.tsx"
-      ],
+      "businessIds": ["F02"],
+      "sourceRefs": ["app/(public)/info/page.tsx"],
       "params": [],
       "query": [],
       "redirect": "/info/history",
-      "scenarioIds": [
-        "R14-route",
-        "F02-boundary",
-        "F02-normal"
-      ]
+      "scenarioIds": ["R14-route", "F02-boundary", "F02-normal"]
     },
     {
       "id": "R15",
       "file": "app/(public)/journal/page.tsx",
       "url": "/journal",
-      "businessIds": [
-        "B05",
-        "B06",
-        "F02"
-      ],
+      "businessIds": ["B05", "B06", "F02"],
       "sourceRefs": [
         "app/(public)/journal/page.tsx",
         "pwa/components/MobileClassJournalListPage.tsx"
@@ -922,12 +616,7 @@
       "id": "R16",
       "file": "app/(public)/journal/write/page.tsx",
       "url": "/journal/write",
-      "businessIds": [
-        "B04",
-        "B05",
-        "B06",
-        "F02"
-      ],
+      "businessIds": ["B04", "B05", "B06", "F02"],
       "sourceRefs": [
         "app/(public)/journal/write/page.tsx",
         "pwa/components/MobileClassJournalWritePage.tsx"
@@ -953,10 +642,7 @@
       "id": "R17",
       "file": "app/(public)/login/page.tsx",
       "url": "/login",
-      "businessIds": [
-        "A02",
-        "F02"
-      ],
+      "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/login/page.tsx",
         "components/auth/LoginForm.tsx",
@@ -964,9 +650,7 @@
         "styles/tokens.ts"
       ],
       "params": [],
-      "query": [
-        "returnTo"
-      ],
+      "query": ["returnTo"],
       "redirect": null,
       "scenarioIds": [
         "R17-route",
@@ -981,11 +665,7 @@
       "id": "R18",
       "file": "app/(public)/mypage/page.tsx",
       "url": "/mypage",
-      "businessIds": [
-        "A03",
-        "A02",
-        "F02"
-      ],
+      "businessIds": ["A03", "A02", "F02"],
       "sourceRefs": [
         "app/(public)/mypage/page.tsx",
         "components/auth/MyPage.tsx",
@@ -1010,10 +690,7 @@
       "id": "R19",
       "file": "app/(public)/notifications/page.tsx",
       "url": "/notifications",
-      "businessIds": [
-        "E03",
-        "F02"
-      ],
+      "businessIds": ["E03", "F02"],
       "sourceRefs": [
         "app/(public)/notifications/page.tsx",
         "pwa/components/MobileNotificationPage.tsx"
@@ -1034,18 +711,8 @@
       "id": "R20",
       "file": "app/(public)/page.tsx",
       "url": "/",
-      "businessIds": [
-        "A01",
-        "A02",
-        "B04",
-        "D01",
-        "E03",
-        "F02"
-      ],
-      "sourceRefs": [
-        "app/(public)/page.tsx",
-        "components/home/HomePage.tsx"
-      ],
+      "businessIds": ["A01", "A02", "B04", "D01", "E03", "F02"],
+      "sourceRefs": ["app/(public)/page.tsx", "components/home/HomePage.tsx"],
       "params": [],
       "query": [],
       "redirect": null,
@@ -1072,10 +739,7 @@
       "id": "R21",
       "file": "app/(public)/register/page.tsx",
       "url": "/register",
-      "businessIds": [
-        "A02",
-        "F02"
-      ],
+      "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/register/page.tsx",
         "components/auth/RegisterForm.tsx",
@@ -1098,17 +762,12 @@
       "id": "R22",
       "file": "app/(public)/requests/class/[requestId]/proposals/page.tsx",
       "url": "/requests/class/[requestId]/proposals",
-      "businessIds": [
-        "B07",
-        "F02"
-      ],
+      "businessIds": ["B07", "F02"],
       "sourceRefs": [
         "app/(public)/requests/class/[requestId]/proposals/page.tsx",
         "pwa/components/MobileExchangeProposalsPage.tsx"
       ],
-      "params": [
-        "requestId"
-      ],
+      "params": ["requestId"],
       "query": [],
       "redirect": null,
       "scenarioIds": [
@@ -1125,11 +784,7 @@
       "id": "R23",
       "file": "app/(public)/requests/class/page.tsx",
       "url": "/requests/class",
-      "businessIds": [
-        "B07",
-        "B08",
-        "F02"
-      ],
+      "businessIds": ["B07", "B08", "F02"],
       "sourceRefs": [
         "app/(public)/requests/class/page.tsx",
         "pwa/components/MobileClassRequestsPage.tsx"
@@ -1152,12 +807,7 @@
       "id": "R24",
       "file": "app/(public)/requests/payment/page.tsx",
       "url": "/requests/payment",
-      "businessIds": [
-        "C01",
-        "C03",
-        "C05",
-        "F02"
-      ],
+      "businessIds": ["C01", "C03", "C05", "F02"],
       "sourceRefs": [
         "app/(public)/requests/payment/page.tsx",
         "pwa/components/MobilePaymentRequestsPage.tsx"
@@ -1181,10 +831,7 @@
       "id": "R25",
       "file": "app/(public)/schedule/page.tsx",
       "url": "/schedule",
-      "businessIds": [
-        "B02",
-        "F02"
-      ],
+      "businessIds": ["B02", "F02"],
       "sourceRefs": [
         "app/(public)/schedule/page.tsx",
         "pwa/components/MobileWeeklySchedulePage.tsx"
@@ -1206,15 +853,8 @@
       "id": "R26",
       "file": "app/(public)/settings/page.tsx",
       "url": "/settings",
-      "businessIds": [
-        "A03",
-        "E03",
-        "F02"
-      ],
-      "sourceRefs": [
-        "app/(public)/settings/page.tsx",
-        "pwa/components/MobileSettingsPage.tsx"
-      ],
+      "businessIds": ["A03", "E03", "F02"],
+      "sourceRefs": ["app/(public)/settings/page.tsx", "pwa/components/MobileSettingsPage.tsx"],
       "params": [],
       "query": [],
       "redirect": null,
@@ -1233,10 +873,7 @@
       "id": "R27",
       "file": "app/admin/access-denied/page.tsx",
       "url": "/admin/access-denied",
-      "businessIds": [
-        "E04",
-        "F02"
-      ],
+      "businessIds": ["E04", "F02"],
       "sourceRefs": [
         "app/admin/access-denied/page.tsx",
         "components/admin/AdminAccessDeniedPage.tsx"
@@ -1244,35 +881,18 @@
       "params": [],
       "query": [],
       "redirect": null,
-      "scenarioIds": [
-        "R27-route",
-        "E04-boundary",
-        "F02-boundary",
-        "F02-normal",
-        "E04-normal"
-      ]
+      "scenarioIds": ["R27-route", "E04-boundary", "F02-boundary", "F02-normal", "E04-normal"]
     },
     {
       "id": "R28",
       "file": "app/admin/login/page.tsx",
       "url": "/admin/login",
-      "businessIds": [
-        "E04",
-        "F02"
-      ],
-      "sourceRefs": [
-        "app/admin/login/page.tsx"
-      ],
+      "businessIds": ["E04", "F02"],
+      "sourceRefs": ["app/admin/login/page.tsx"],
       "params": [],
       "query": [],
       "redirect": "/login?returnTo=/admin",
-      "scenarioIds": [
-        "R28-route",
-        "E04-boundary",
-        "F02-boundary",
-        "F02-normal",
-        "E04-normal"
-      ]
+      "scenarioIds": ["R28-route", "E04-boundary", "F02-boundary", "F02-normal", "E04-normal"]
     },
     {
       "id": "R29",
@@ -1294,10 +914,7 @@
         "E04",
         "F02"
       ],
-      "sourceRefs": [
-        "app/admin/page.tsx",
-        "components/admin/AdminDashboardPage.tsx"
-      ],
+      "sourceRefs": ["app/admin/page.tsx", "components/admin/AdminDashboardPage.tsx"],
       "params": [],
       "query": [],
       "redirect": null,
@@ -1343,22 +960,14 @@
       "id": "R30",
       "file": "app/staff/archive/document-forms/[postId]/page.tsx",
       "url": "/staff/archive/document-forms/[postId]",
-      "businessIds": [
-        "D05",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D05", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/document-forms/[postId]/page.tsx",
         "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
         "config/archiveDocuments.ts"
       ],
-      "params": [
-        "postId"
-      ],
-      "query": [
-        "channelId"
-      ],
+      "params": ["postId"],
+      "query": ["channelId"],
       "redirect": null,
       "scenarioIds": [
         "R30-route",
@@ -1375,21 +984,14 @@
       "id": "R31",
       "file": "app/staff/archive/document-forms/new/page.tsx",
       "url": "/staff/archive/document-forms/new",
-      "businessIds": [
-        "D05",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D05", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/document-forms/new/page.tsx",
         "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": [],
-      "query": [
-        "postId",
-        "channelId"
-      ],
+      "query": ["postId", "channelId"],
       "redirect": null,
       "scenarioIds": [
         "R31-route",
@@ -1405,20 +1007,14 @@
       "id": "R32",
       "file": "app/staff/archive/document-forms/page.tsx",
       "url": "/staff/archive/document-forms",
-      "businessIds": [
-        "D05",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D05", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/document-forms/page.tsx",
         "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": [],
-      "query": [
-        "page"
-      ],
+      "query": ["page"],
       "redirect": null,
       "scenarioIds": [
         "R32-route",
@@ -1439,22 +1035,14 @@
       "id": "R33",
       "file": "app/staff/archive/exam-materials/[postId]/page.tsx",
       "url": "/staff/archive/exam-materials/[postId]",
-      "businessIds": [
-        "D04",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D04", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/exam-materials/[postId]/page.tsx",
         "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
         "config/archiveDocuments.ts"
       ],
-      "params": [
-        "postId"
-      ],
-      "query": [
-        "channelId"
-      ],
+      "params": ["postId"],
+      "query": ["channelId"],
       "redirect": null,
       "scenarioIds": [
         "R33-route",
@@ -1471,21 +1059,14 @@
       "id": "R34",
       "file": "app/staff/archive/exam-materials/new/page.tsx",
       "url": "/staff/archive/exam-materials/new",
-      "businessIds": [
-        "D04",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D04", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/exam-materials/new/page.tsx",
         "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": [],
-      "query": [
-        "postId",
-        "channelId"
-      ],
+      "query": ["postId", "channelId"],
       "redirect": null,
       "scenarioIds": [
         "R34-route",
@@ -1501,20 +1082,14 @@
       "id": "R35",
       "file": "app/staff/archive/exam-materials/page.tsx",
       "url": "/staff/archive/exam-materials",
-      "businessIds": [
-        "D04",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D04", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/exam-materials/page.tsx",
         "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": [],
-      "query": [
-        "page"
-      ],
+      "query": ["page"],
       "redirect": null,
       "scenarioIds": [
         "R35-route",
@@ -1535,22 +1110,14 @@
       "id": "R36",
       "file": "app/staff/archive/handover-documents/[postId]/page.tsx",
       "url": "/staff/archive/handover-documents/[postId]",
-      "businessIds": [
-        "D03",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D03", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/handover-documents/[postId]/page.tsx",
         "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
         "config/archiveDocuments.ts"
       ],
-      "params": [
-        "postId"
-      ],
-      "query": [
-        "channelId"
-      ],
+      "params": ["postId"],
+      "query": ["channelId"],
       "redirect": null,
       "scenarioIds": [
         "R36-route",
@@ -1567,21 +1134,14 @@
       "id": "R37",
       "file": "app/staff/archive/handover-documents/new/page.tsx",
       "url": "/staff/archive/handover-documents/new",
-      "businessIds": [
-        "D03",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D03", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/handover-documents/new/page.tsx",
         "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": [],
-      "query": [
-        "postId",
-        "channelId"
-      ],
+      "query": ["postId", "channelId"],
       "redirect": null,
       "scenarioIds": [
         "R37-route",
@@ -1597,20 +1157,14 @@
       "id": "R38",
       "file": "app/staff/archive/handover-documents/page.tsx",
       "url": "/staff/archive/handover-documents",
-      "businessIds": [
-        "D03",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D03", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/handover-documents/page.tsx",
         "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": [],
-      "query": [
-        "page"
-      ],
+      "query": ["page"],
       "redirect": null,
       "scenarioIds": [
         "R38-route",
@@ -1631,19 +1185,12 @@
       "id": "R39",
       "file": "app/staff/archive/meeting-records/[postId]/page.tsx",
       "url": "/staff/archive/meeting-records/[postId]",
-      "businessIds": [
-        "D01",
-        "D02",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D01", "D02", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/meeting-records/[postId]/page.tsx",
         "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx"
       ],
-      "params": [
-        "postId"
-      ],
+      "params": ["postId"],
       "query": [],
       "redirect": null,
       "scenarioIds": [
@@ -1663,11 +1210,7 @@
       "id": "R40",
       "file": "app/staff/archive/meeting-records/new/page.tsx",
       "url": "/staff/archive/meeting-records/new",
-      "businessIds": [
-        "D01",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D01", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/meeting-records/new/page.tsx",
         "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx"
@@ -1689,21 +1232,13 @@
       "id": "R41",
       "file": "app/staff/archive/meeting-records/page.tsx",
       "url": "/staff/archive/meeting-records",
-      "businessIds": [
-        "D01",
-        "D02",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D01", "D02", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/meeting-records/page.tsx",
         "components/staff/archive/meeting-records/MeetingRecordsPage.tsx"
       ],
       "params": [],
-      "query": [
-        "page",
-        "mineOnly"
-      ],
+      "query": ["page", "mineOnly"],
       "redirect": null,
       "scenarioIds": [
         "R41-route",
@@ -1721,11 +1256,7 @@
       "id": "R42",
       "file": "app/staff/archive/phone-book/page.tsx",
       "url": "/staff/archive/phone-book",
-      "businessIds": [
-        "D07",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D07", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/phone-book/page.tsx",
         "components/staff/archive/phone-book/PhoneBookPage.tsx"
@@ -1747,11 +1278,7 @@
       "id": "R43",
       "file": "app/staff/archive/school-rules/page.tsx",
       "url": "/staff/archive/school-rules",
-      "businessIds": [
-        "D06",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["D06", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/school-rules/page.tsx",
         "components/staff/archive/school-rules/SchoolRulesPage.tsx"
@@ -1773,22 +1300,13 @@
       "id": "R44",
       "file": "app/staff/board/[postId]/page.tsx",
       "url": "/staff/board/[postId]",
-      "businessIds": [
-        "E01",
-        "F02",
-        "F01"
-      ],
+      "businessIds": ["E01", "F02", "F01"],
       "sourceRefs": [
         "app/staff/board/[postId]/page.tsx",
         "components/staff/board/BoardDetailPageClient.tsx"
       ],
-      "params": [
-        "postId"
-      ],
-      "query": [
-        "channelId",
-        "public"
-      ],
+      "params": ["postId"],
+      "query": ["channelId", "public"],
       "redirect": null,
       "scenarioIds": [
         "R44-route",
@@ -1806,20 +1324,13 @@
       "id": "R45",
       "file": "app/staff/board/new/page.tsx",
       "url": "/staff/board/new",
-      "businessIds": [
-        "E01",
-        "F02",
-        "F01"
-      ],
+      "businessIds": ["E01", "F02", "F01"],
       "sourceRefs": [
         "app/staff/board/new/page.tsx",
         "components/staff/board/BoardCreatePageClient.tsx"
       ],
       "params": [],
-      "query": [
-        "postId",
-        "channelId"
-      ],
+      "query": ["postId", "channelId"],
       "redirect": null,
       "scenarioIds": [
         "R45-route",
@@ -1836,21 +1347,14 @@
       "id": "R46",
       "file": "app/staff/board/page.tsx",
       "url": "/staff/board",
-      "businessIds": [
-        "E01",
-        "F02",
-        "F01"
-      ],
+      "businessIds": ["E01", "F02", "F01"],
       "sourceRefs": [
         "app/staff/board/page.tsx",
         "components/staff/board/BoardListPageClient.tsx",
         "components/staff/board/boardOptions.ts"
       ],
       "params": [],
-      "query": [
-        "page",
-        "type"
-      ],
+      "query": ["page", "type"],
       "redirect": null,
       "scenarioIds": [
         "R46-route",
@@ -1867,19 +1371,13 @@
       "id": "R47",
       "file": "app/staff/calendar/page.tsx",
       "url": "/staff/calendar",
-      "businessIds": [
-        "B03",
-        "F02",
-        "F01"
-      ],
+      "businessIds": ["B03", "F02", "F01"],
       "sourceRefs": [
         "app/staff/calendar/page.tsx",
         "components/staff/calendar/StaffCalendarPage.tsx"
       ],
       "params": [],
-      "query": [
-        "date"
-      ],
+      "query": ["date"],
       "redirect": null,
       "scenarioIds": [
         "R47-route",
@@ -1895,11 +1393,7 @@
       "id": "R48",
       "file": "app/staff/class-management/absence-request/[postId]/page.tsx",
       "url": "/staff/class-management/absence-request/[postId]",
-      "businessIds": [
-        "B08",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["B08", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/absence-request/[postId]/page.tsx",
         "api/request/request.api.ts",
@@ -1913,9 +1407,7 @@
         "utils/formatRequestStatus.ts",
         "utils/formatUtcToKstShortDate.ts"
       ],
-      "params": [
-        "postId"
-      ],
+      "params": ["postId"],
       "query": [],
       "redirect": null,
       "scenarioIds": [
@@ -1933,11 +1425,7 @@
       "id": "R49",
       "file": "app/staff/class-management/absence-request/new/page.tsx",
       "url": "/staff/class-management/absence-request/new",
-      "businessIds": [
-        "B08",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["B08", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/absence-request/new/page.tsx",
         "components/staff/class-management/absence-request/AbsenceRequestForm.tsx"
@@ -1959,11 +1447,7 @@
       "id": "R50",
       "file": "app/staff/class-management/absence-request/page.tsx",
       "url": "/staff/class-management/absence-request",
-      "businessIds": [
-        "B08",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["B08", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/absence-request/page.tsx",
         "components/staff/class-management/absence-request/AbsenceListPageClient.tsx"
@@ -1985,19 +1469,12 @@
       "id": "R51",
       "file": "app/staff/class-management/class-journal/[postId]/page.tsx",
       "url": "/staff/class-management/class-journal/[postId]",
-      "businessIds": [
-        "B05",
-        "B06",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["B05", "B06", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/class-journal/[postId]/page.tsx",
         "components/staff/class-management/class-journal/ClassJournalDetailPageClient.tsx"
       ],
-      "params": [
-        "postId"
-      ],
+      "params": ["postId"],
       "query": [],
       "redirect": null,
       "scenarioIds": [
@@ -2018,13 +1495,7 @@
       "id": "R52",
       "file": "app/staff/class-management/class-journal/new/page.tsx",
       "url": "/staff/class-management/class-journal/new",
-      "businessIds": [
-        "B04",
-        "B05",
-        "B06",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["B04", "B05", "B06", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/class-journal/new/page.tsx",
         "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx"
@@ -2052,12 +1523,7 @@
       "id": "R53",
       "file": "app/staff/class-management/class-journal/page.tsx",
       "url": "/staff/class-management/class-journal",
-      "businessIds": [
-        "B05",
-        "B06",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["B05", "B06", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/class-journal/page.tsx",
         "components/staff/class-management/class-journal/ClassJournalListPageClient.tsx"
@@ -2082,11 +1548,7 @@
       "id": "R54",
       "file": "app/staff/class-management/exchange-request/[postId]/accepted/page.tsx",
       "url": "/staff/class-management/exchange-request/[postId]/accepted",
-      "businessIds": [
-        "B07",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["B07", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/exchange-request/[postId]/accepted/page.tsx",
         "styles/tokens.ts",
@@ -2095,12 +1557,8 @@
         "src/_pages/staff/exchange-request/ui/ExchangeRequestDetail.tsx",
         "src/_pages/staff/exchange-request/model/useExchangePostPage.ts"
       ],
-      "params": [
-        "postId"
-      ],
-      "query": [
-        "proposalId"
-      ],
+      "params": ["postId"],
+      "query": ["proposalId"],
       "redirect": null,
       "scenarioIds": [
         "R54-route",
@@ -2118,19 +1576,13 @@
       "id": "R55",
       "file": "app/staff/class-management/exchange-request/[postId]/page.tsx",
       "url": "/staff/class-management/exchange-request/[postId]",
-      "businessIds": [
-        "B07",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["B07", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/exchange-request/[postId]/page.tsx",
         "src/_pages/staff/exchange-request/ui/ExchangeRequestPage.tsx",
         "src/_pages/staff/exchange-request/model/useExchangePostPage.ts"
       ],
-      "params": [
-        "postId"
-      ],
+      "params": ["postId"],
       "query": [],
       "redirect": null,
       "scenarioIds": [
@@ -2149,11 +1601,7 @@
       "id": "R56",
       "file": "app/staff/class-management/exchange-request/new/page.tsx",
       "url": "/staff/class-management/exchange-request/new",
-      "businessIds": [
-        "B07",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["B07", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/exchange-request/new/page.tsx",
         "api/lessonExchange/lessonExchange.api.ts",
@@ -2182,11 +1630,7 @@
       "id": "R57",
       "file": "app/staff/class-management/exchange-request/page.tsx",
       "url": "/staff/class-management/exchange-request",
-      "businessIds": [
-        "B07",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["B07", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/exchange-request/page.tsx",
         "app/staff/class-management/exchange-request/ExchangeListPageClient.tsx"
@@ -2209,33 +1653,18 @@
       "id": "R58",
       "file": "app/staff/class-management/page.tsx",
       "url": "/staff/class-management",
-      "businessIds": [
-        "F02",
-        "F01"
-      ],
-      "sourceRefs": [
-        "app/staff/class-management/page.tsx"
-      ],
+      "businessIds": ["F02", "F01"],
+      "sourceRefs": ["app/staff/class-management/page.tsx"],
       "params": [],
       "query": [],
       "redirect": "/staff/class-management/weekly-schedule",
-      "scenarioIds": [
-        "R58-route",
-        "F02-boundary",
-        "F01-boundary",
-        "F02-normal",
-        "F01-normal"
-      ]
+      "scenarioIds": ["R58-route", "F02-boundary", "F01-boundary", "F02-normal", "F01-normal"]
     },
     {
       "id": "R59",
       "file": "app/staff/class-management/weekly-schedule/page.tsx",
       "url": "/staff/class-management/weekly-schedule",
-      "businessIds": [
-        "B02",
-        "F01",
-        "F02"
-      ],
+      "businessIds": ["B02", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/weekly-schedule/page.tsx",
         "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx"
@@ -2259,21 +1688,12 @@
       "id": "R60",
       "file": "app/staff/finance-management/[requestId]/page.tsx",
       "url": "/staff/finance-management/[requestId]",
-      "businessIds": [
-        "C01",
-        "C03",
-        "C04",
-        "C05",
-        "F02",
-        "F01"
-      ],
+      "businessIds": ["C01", "C03", "C04", "C05", "F02", "F01"],
       "sourceRefs": [
         "app/staff/finance-management/[requestId]/page.tsx",
         "components/staff/finance-management/FinanceRequestDetailPage.tsx"
       ],
-      "params": [
-        "requestId"
-      ],
+      "params": ["requestId"],
       "query": [],
       "redirect": null,
       "scenarioIds": [
@@ -2298,13 +1718,7 @@
       "id": "R61",
       "file": "app/staff/finance-management/new/page.tsx",
       "url": "/staff/finance-management/new",
-      "businessIds": [
-        "C01",
-        "C04",
-        "C05",
-        "F02",
-        "F01"
-      ],
+      "businessIds": ["C01", "C04", "C05", "F02", "F01"],
       "sourceRefs": [
         "app/staff/finance-management/new/page.tsx",
         "components/staff/finance-management/FinanceRequestCreatePage.tsx"
@@ -2331,25 +1745,14 @@
       "id": "R62",
       "file": "app/staff/finance-management/page.tsx",
       "url": "/staff/finance-management",
-      "businessIds": [
-        "C01",
-        "C03",
-        "C04",
-        "C05",
-        "F02",
-        "F01"
-      ],
+      "businessIds": ["C01", "C03", "C04", "C05", "F02", "F01"],
       "sourceRefs": [
         "app/staff/finance-management/page.tsx",
         "components/staff/finance-management/FinanceRequestListPage.tsx",
         "api/request/request.dto.ts"
       ],
       "params": [],
-      "query": [
-        "page",
-        "keyword",
-        "paymentType"
-      ],
+      "query": ["page", "keyword", "paymentType"],
       "redirect": null,
       "scenarioIds": [
         "R62-route",
@@ -2372,28 +1775,18 @@
       "id": "R63",
       "file": "app/staff/page.tsx",
       "url": "/staff",
-      "businessIds": [
-        "F02"
-      ],
-      "sourceRefs": [
-        "app/staff/page.tsx"
-      ],
+      "businessIds": ["F02"],
+      "sourceRefs": ["app/staff/page.tsx"],
       "params": [],
       "query": [],
       "redirect": "/staff/class-management/weekly-schedule",
-      "scenarioIds": [
-        "R63-route",
-        "F02-boundary",
-        "F02-normal"
-      ]
+      "scenarioIds": ["R63-route", "F02-boundary", "F02-normal"]
     }
   ],
   "adminMenus": [
     {
       "key": "dashboard",
-      "businessIds": [
-        "E04"
-      ],
+      "businessIds": ["E04"],
       "scenarioId": "MENU-dashboard",
       "sourceRefs": [
         "components/admin/AdminDashboardTypes.ts",
@@ -2402,9 +1795,7 @@
     },
     {
       "key": "users",
-      "businessIds": [
-        "A07"
-      ],
+      "businessIds": ["A07"],
       "scenarioId": "MENU-users",
       "sourceRefs": [
         "components/admin/AdminDashboardTypes.ts",
@@ -2413,9 +1804,7 @@
     },
     {
       "key": "channels",
-      "businessIds": [
-        "E02"
-      ],
+      "businessIds": ["E02"],
       "scenarioId": "MENU-channels",
       "sourceRefs": [
         "components/admin/AdminDashboardTypes.ts",
@@ -2424,9 +1813,7 @@
     },
     {
       "key": "posts",
-      "businessIds": [
-        "E01"
-      ],
+      "businessIds": ["E01"],
       "scenarioId": "MENU-posts",
       "sourceRefs": [
         "components/admin/AdminDashboardTypes.ts",
@@ -2435,9 +1822,7 @@
     },
     {
       "key": "departments",
-      "businessIds": [
-        "A09"
-      ],
+      "businessIds": ["A09"],
       "scenarioId": "MENU-departments",
       "sourceRefs": [
         "components/admin/AdminDashboardTypes.ts",
@@ -2446,10 +1831,7 @@
     },
     {
       "key": "classrooms",
-      "businessIds": [
-        "A08",
-        "A09"
-      ],
+      "businessIds": ["A08", "A09"],
       "scenarioId": "MENU-classrooms",
       "sourceRefs": [
         "components/admin/AdminDashboardTypes.ts",
@@ -2458,10 +1840,7 @@
     },
     {
       "key": "lessons",
-      "businessIds": [
-        "B01",
-        "B02"
-      ],
+      "businessIds": ["B01", "B02"],
       "scenarioId": "MENU-lessons",
       "sourceRefs": [
         "components/admin/AdminDashboardTypes.ts",
@@ -2470,10 +1849,7 @@
     },
     {
       "key": "purchases",
-      "businessIds": [
-        "C02",
-        "C05"
-      ],
+      "businessIds": ["C02", "C05"],
       "scenarioId": "MENU-purchases",
       "sourceRefs": [
         "components/admin/AdminDashboardTypes.ts",
@@ -2482,9 +1858,7 @@
     },
     {
       "key": "teacherApplications",
-      "businessIds": [
-        "A06"
-      ],
+      "businessIds": ["A06"],
       "scenarioId": "MENU-teacherApplications",
       "sourceRefs": [
         "components/admin/AdminDashboardTypes.ts",
@@ -2493,9 +1867,7 @@
     },
     {
       "key": "absenceRequests",
-      "businessIds": [
-        "B08"
-      ],
+      "businessIds": ["B08"],
       "scenarioId": "MENU-absenceRequests",
       "sourceRefs": [
         "components/admin/AdminDashboardTypes.ts",
@@ -2504,9 +1876,7 @@
     },
     {
       "key": "lessonExchange",
-      "businessIds": [
-        "B07"
-      ],
+      "businessIds": ["B07"],
       "scenarioId": "MENU-lessonExchange",
       "sourceRefs": [
         "components/admin/AdminDashboardTypes.ts",
@@ -2525,10 +1895,7 @@
       "initialState": "격리 환경의 합성 계정과 홈 데이터",
       "input": "방문자 공지와 보호 이동, 교원 회의록과 주간 일정·모바일 시간표 및 신청 바로가기 확인",
       "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
-      "evidence": [
-        "docs/migration/tasks/P9-25.md",
-        "tools/quality/verification/home-access.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P9-25.md", "tools/quality/verification/home-access.pw.ts"]
     },
     {
       "id": "A01-boundary",
@@ -2540,10 +1907,7 @@
       "initialState": "격리 환경의 합성 계정과 홈 데이터",
       "input": "합성 빈 응답에서 공지·사진·회의록·7일 일정 빈 표시와 각 카드 이동 확인",
       "commit": "e1a065679285054dd90052f453013cb0b32c9782",
-      "evidence": [
-        "docs/migration/tasks/P9-37.md",
-        "test/homeEmptyCards.test.tsx"
-      ]
+      "evidence": ["docs/migration/tasks/P9-37.md", "test/homeEmptyCards.test.tsx"]
     },
     {
       "id": "A02-normal",
@@ -2555,9 +1919,7 @@
       "initialState": "격리 환경의 합성 계정과 인증 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
       "commit": "dfca925aaadefbc73f4810b82cf8b8c64ae7cadc",
-      "evidence": [
-        "docs/migration/reports/P0-01-browser.md"
-      ]
+      "evidence": ["docs/migration/reports/P0-01-browser.md"]
     },
     {
       "id": "A02-boundary",
@@ -2569,9 +1931,7 @@
       "initialState": "격리 환경의 합성 계정과 인증 데이터",
       "input": "기대 결과에 해당하는 실패 또는 경계 조건",
       "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
-      "evidence": [
-        "docs/migration/tasks/P0-05-entry.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "A03-normal",
@@ -2583,10 +1943,7 @@
       "initialState": "격리 환경의 합성 계정과 내 정보 데이터",
       "input": "합성 계정의 내 정보 취소·중복 이메일 409·수정 저장 후 새로고침과 로그아웃 확인",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-12.md",
-        "tools/quality/verification/account.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-12.md", "tools/quality/verification/account.pw.ts"]
     },
     {
       "id": "A03-boundary",
@@ -2610,10 +1967,7 @@
       "initialState": "격리 환경의 합성 계정과 기관 정보 데이터",
       "input": "공개 연혁·부서·반 조회 및 관리자 합성 항목 생성·수정·삭제 후 API 재조회",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-09.md",
-        "tools/quality/verification/institution.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-09.md", "tools/quality/verification/institution.pw.ts"]
     },
     {
       "id": "A04-boundary",
@@ -2625,10 +1979,7 @@
       "initialState": "격리 환경의 합성 계정과 기관 정보 데이터",
       "input": "비로그인 공개 화면 3곳에서 관리자 수정 조작 미노출",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-09.md",
-        "tools/quality/verification/institution.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-09.md", "tools/quality/verification/institution.pw.ts"]
     },
     {
       "id": "A05-normal",
@@ -2655,9 +2006,7 @@
       "initialState": "격리 환경의 합성 계정과 행사 정보 데이터",
       "input": "기대 결과에 해당하는 실패 또는 경계 조건",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "A06-normal",
@@ -2669,10 +2018,7 @@
       "initialState": "격리 환경의 합성 계정과 교원 모집 데이터",
       "input": "합성 계정 신청·취소·재신청·반려 사유 확인·재신청·승인 후 역할 재조회",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-09.md",
-        "tools/quality/verification/institution.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-09.md", "tools/quality/verification/institution.pw.ts"]
     },
     {
       "id": "A06-boundary",
@@ -2684,9 +2030,7 @@
       "initialState": "합성 지원자와 모집 과목, jsdom·MSW",
       "input": "필수 답변 한 개를 비워 제출 차단 후 해당 답변만 보충. 기존 입력 전체가 유지된 요청 본문과 1회 전송 대조",
       "commit": "bc8e908d9076434e05b06a8ccfd7a60809107b2b",
-      "evidence": [
-        "docs/migration/tasks/P0-05-testing-library.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-testing-library.md"]
     },
     {
       "id": "A07-normal",
@@ -2698,10 +2042,7 @@
       "initialState": "격리 환경의 합성 계정과 교원 관리 데이터",
       "input": "관리자 교원 등록·부서 변경과 권한 부여·회수 후 재조회",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-10.md",
-        "tools/quality/verification/organization.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "A07-boundary",
@@ -2713,10 +2054,7 @@
       "initialState": "격리 환경의 합성 계정과 교원 관리 데이터",
       "input": "권한 추가 503 한 번 합성, 실패 안내와 미저장 확인 후 실제 API 재시도",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-10.md",
-        "tools/quality/verification/organization.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "A08-normal",
@@ -2728,10 +2066,7 @@
       "initialState": "격리 환경의 합성 계정과 학생 관리 데이터",
       "input": "합성 분반 생성 후 신규 학생 등록과 학생 상세 소속 확인",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-10.md",
-        "tools/quality/verification/organization.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "A08-boundary",
@@ -2755,10 +2090,7 @@
       "initialState": "격리 환경의 합성 계정과 부서·분반 데이터",
       "input": "합성 부서와 분반 생성 및 교원 부서 변경, 학생 분반 재조회",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-10.md",
-        "tools/quality/verification/organization.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "A09-boundary",
@@ -2782,9 +2114,7 @@
       "initialState": "격리 환경의 합성 계정과 과목·교원 배정 데이터",
       "input": "합성 교원 ID로 월초·월말 과목을 각각 배정하고 상세 API 재조회와 관리자 월간 표의 담당자를 확인한다.",
       "commit": "e385ed4a6fbeacd6e64728ec154851e8828330f1",
-      "evidence": [
-        "docs/migration/tasks/P3-02.md"
-      ]
+      "evidence": ["docs/migration/tasks/P3-02.md"]
     },
     {
       "id": "B01-boundary",
@@ -2796,9 +2126,7 @@
       "initialState": "격리 환경의 합성 계정과 과목·교원 배정 데이터",
       "input": "존재하지 않는 교원 ID로 배정을 요청하고 거절 후 과목 전체를 다시 조회해 직전 응답과 비교한다.",
       "commit": "e385ed4a6fbeacd6e64728ec154851e8828330f1",
-      "evidence": [
-        "docs/migration/tasks/P3-02.md"
-      ]
+      "evidence": ["docs/migration/tasks/P3-02.md"]
     },
     {
       "id": "B02-normal",
@@ -2810,9 +2138,7 @@
       "initialState": "격리 환경의 합성 계정과 시간표 데이터",
       "input": "주중 테스트분반의 2099-06-08과 06-15에 교원·모바일 주간 과목과 6월 관리자 표시 과목을 대조한다.",
       "commit": "e385ed4a6fbeacd6e64728ec154851e8828330f1",
-      "evidence": [
-        "docs/migration/tasks/P3-02.md"
-      ]
+      "evidence": ["docs/migration/tasks/P3-02.md"]
     },
     {
       "id": "B02-boundary",
@@ -2824,9 +2150,7 @@
       "initialState": "격리 환경의 합성 계정과 시간표 데이터",
       "input": "기대 결과에 해당하는 실패 또는 경계 조건",
       "commit": "a04a228b0242245e24c14ead45befd36baf32642",
-      "evidence": [
-        "docs/migration/tasks/P0-05-copy-api.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-copy-api.md"]
     },
     {
       "id": "B03-normal",
@@ -2838,10 +2162,7 @@
       "initialState": "격리 환경의 합성 계정과 학사일정 데이터",
       "input": "합성 기관 행사 월 이동과 관리자 등록·수정·삭제, 교원의 상세 확인과 변경 403 및 공개 API 재조회",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-15.md",
-        "tools/quality/verification/calendar.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-15.md", "tools/quality/verification/calendar.pw.ts"]
     },
     {
       "id": "B03-boundary",
@@ -2865,10 +2186,7 @@
       "initialState": "격리 환경의 합성 계정과 교원 출석 데이터",
       "input": "교원 홈의 수업 시작 30분 경계와 가상 위치를 적용하고 정상 재조회 후 퇴근을 확인한다.",
       "commit": "9e754d6a913dc10f96818414843e666e121a2a07",
-      "evidence": [
-        "docs/migration/tasks/P4-01.md",
-        "docs/migration/tasks/P4-12.md"
-      ]
+      "evidence": ["docs/migration/tasks/P4-01.md", "docs/migration/tasks/P4-12.md"]
     },
     {
       "id": "B04-boundary",
@@ -2880,10 +2198,7 @@
       "initialState": "격리 환경의 합성 계정과 교원 출석 데이터",
       "input": "권한 거부와 범위 밖에서 출근하지 않는지 확인하고 다시 시도한다.",
       "commit": "9e754d6a913dc10f96818414843e666e121a2a07",
-      "evidence": [
-        "docs/migration/tasks/P4-01.md",
-        "docs/migration/tasks/P4-12.md"
-      ]
+      "evidence": ["docs/migration/tasks/P4-01.md", "docs/migration/tasks/P4-12.md"]
     },
     {
       "id": "B05-normal",
@@ -2895,9 +2210,7 @@
       "initialState": "격리 환경의 합성 계정과 학생 출석 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
       "commit": "92900564bd4925baa57545d8e0b968ea97fbd1d3",
-      "evidence": [
-        "docs/migration/tasks/P0-05-mobile.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-mobile.md"]
     },
     {
       "id": "B05-boundary",
@@ -2909,10 +2222,7 @@
       "initialState": "격리 환경의 합성 계정과 학생 출석 데이터",
       "input": "일지 생성 후 학생 출석에만 500을 주입하고 오류 표시와 입력 유지를 확인한다.",
       "commit": "885d1c252b26185909ccdd0727be1bee8c434aa8",
-      "evidence": [
-        "docs/migration/tasks/P4-04.md",
-        "docs/migration/tasks/P4-12.md"
-      ]
+      "evidence": ["docs/migration/tasks/P4-04.md", "docs/migration/tasks/P4-12.md"]
     },
     {
       "id": "B06-normal",
@@ -2924,9 +2234,7 @@
       "initialState": "격리 환경의 합성 계정과 수업일지 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
       "commit": "92900564bd4925baa57545d8e0b968ea97fbd1d3",
-      "evidence": [
-        "docs/migration/tasks/P0-05-mobile.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-mobile.md"]
     },
     {
       "id": "B06-boundary",
@@ -2938,10 +2246,7 @@
       "initialState": "격리 환경의 합성 계정과 수업일지 데이터",
       "input": "모바일에서 빈 교시 내용으로 제출해 일지와 출석 저장이 시작되지 않는지 확인한다.",
       "commit": "5156c3756e096c3f639394bd9860d54acac99063",
-      "evidence": [
-        "docs/migration/tasks/P4-02.md",
-        "docs/migration/tasks/P4-12.md"
-      ]
+      "evidence": ["docs/migration/tasks/P4-02.md", "docs/migration/tasks/P4-12.md"]
     },
     {
       "id": "B07-normal",
@@ -2969,9 +2274,7 @@
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
       "input": "기대 결과에 해당하는 실패 또는 경계 조건",
       "commit": "19e69d71887cd81286ab4ae6e01a3161f7cf8983",
-      "evidence": [
-        "docs/migration/tasks/P0-05-exchange.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-exchange.md"]
     },
     {
       "id": "B08-normal",
@@ -3043,10 +2346,7 @@
       "initialState": "격리 환경의 합성 계정과 결제 심사 데이터",
       "input": "관리자 메뉴에서 반려·승인·구매 완료와 결제 확인을 대조했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P6-12.md",
-        "tools/quality/verification/purchases.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P6-12.md", "tools/quality/verification/purchases.pw.ts"]
     },
     {
       "id": "C02-boundary",
@@ -3058,10 +2358,7 @@
       "initialState": "격리 환경의 합성 계정과 결제 심사 데이터",
       "input": "잔액 0에서 30 결제 확인이 409로 거절되고 구매 완료가 유지됐다. 성공 문구가 보이지 않았다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P6-12.md",
-        "tools/quality/verification/purchases.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P6-12.md", "tools/quality/verification/purchases.pw.ts"]
     },
     {
       "id": "C03-normal",
@@ -3139,10 +2436,7 @@
       "initialState": "격리 환경의 합성 계정과 거래처 데이터",
       "input": "두 거래처를 모달에서 구분하고 100 충전 뒤 30 차감 이력과 양쪽 잔액을 재조회했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P6-12.md",
-        "tools/quality/verification/purchases.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P6-12.md", "tools/quality/verification/purchases.pw.ts"]
     },
     {
       "id": "C05-boundary",
@@ -3154,10 +2448,7 @@
       "initialState": "격리 환경의 합성 계정과 거래처 데이터",
       "input": "0원 충전 거절 후 서버 잔액을 재조회하고 관리자 메뉴를 다시 열어 거래처별 0원·50원 표시를 확인했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P6-28.md",
-        "tools/quality/verification/purchases.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P6-28.md", "tools/quality/verification/purchases.pw.ts"]
     },
     {
       "id": "D01-normal",
@@ -3169,10 +2460,7 @@
       "initialState": "격리 환경의 합성 계정과 교학회의록 데이터",
       "input": "교원 화면에서 안건을 작성하고 상세·서버 응답과 목록을 대조했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P7-05.md",
-        "tools/quality/verification/meetings.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "D01-boundary",
@@ -3184,10 +2472,7 @@
       "initialState": "격리 환경의 합성 계정과 교학회의록 데이터",
       "input": "다른 작성자의 회의록이 내 글 필터에서 제외되는지 확인했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P7-05.md",
-        "tools/quality/verification/meetings.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "D02-normal",
@@ -3199,10 +2484,7 @@
       "initialState": "격리 환경의 합성 계정과 교학회의 불참 사유서 데이터",
       "input": "불참 사유와 의견을 저장하고 수정 후 서버 상세를 재조회했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P7-05.md",
-        "tools/quality/verification/meetings.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "D02-boundary",
@@ -3214,10 +2496,7 @@
       "initialState": "격리 환경의 합성 계정과 교학회의 불참 사유서 데이터",
       "input": "불참 사유 수정에 503을 주입해 오류와 입력 유지, 서버 원문 보존 및 재시도 결과를 확인했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P7-05.md",
-        "tools/quality/verification/meetings.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "D03-normal",
@@ -3244,9 +2523,7 @@
       "initialState": "격리 환경의 합성 계정과 인수인계서 데이터",
       "input": "로그인 전 상세 주소에 0과 abc를 각각 입력. 404와 변경 요청 부재 확인",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "D04-normal",
@@ -3273,9 +2550,7 @@
       "initialState": "격리 환경의 합성 계정과 시험 문제 자료 데이터",
       "input": "로그인 전 상세 주소에 0과 abc를 각각 입력. 404와 변경 요청 부재 확인",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "D05-normal",
@@ -3302,9 +2577,7 @@
       "initialState": "격리 환경의 합성 계정과 서류 양식 데이터",
       "input": "로그인 전 상세 주소에 0과 abc를 각각 입력. 404와 변경 요청 부재 확인",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "D06-normal",
@@ -3373,10 +2646,7 @@
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
       "input": "관리자 고정 공지와 교원 첨부 게시글을 작성하고 상세·댓글·편집·삭제 결과를 화면과 서버에서 대조했다.",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P7-12.md",
-        "tools/quality/verification/board.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P7-12.md", "tools/quality/verification/board.pw.ts"]
     },
     {
       "id": "E01-boundary",
@@ -3388,9 +2658,7 @@
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
       "input": "로그인 전 상세 주소에 0과 abc를 각각 입력. 404와 변경 요청 부재 확인",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "E02-normal",
@@ -3432,10 +2700,7 @@
       "initialState": "격리 환경의 합성 계정과 알림 데이터",
       "input": "합성 알림 한 건으로 배지와 전체 읽음, 연혁 화면 이동 확인",
       "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
-      "evidence": [
-        "docs/migration/tasks/P9-25.md",
-        "tools/quality/verification/home-access.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P9-25.md", "tools/quality/verification/home-access.pw.ts"]
     },
     {
       "id": "E03-boundary",
@@ -3459,10 +2724,7 @@
       "initialState": "격리 환경의 합성 계정과 관리자 운영 데이터",
       "input": "관리자 대시보드 대기 요청 요약과 사용자 관리 왕복 및 일반 교원 접근 거절 확인",
       "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
-      "evidence": [
-        "docs/migration/tasks/P9-25.md",
-        "tools/quality/verification/home-access.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P9-25.md", "tools/quality/verification/home-access.pw.ts"]
     },
     {
       "id": "E04-boundary",
@@ -3474,9 +2736,7 @@
       "initialState": "격리 환경의 합성 계정과 관리자 운영 데이터",
       "input": "기대 결과에 해당하는 실패 또는 경계 조건",
       "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
-      "evidence": [
-        "docs/migration/tasks/P0-05-entry.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "F01-normal",
@@ -3715,9 +2975,7 @@
       "initialState": "격리 환경의 합성 계정과 공통 헤더와 이동 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
       "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
-      "evidence": [
-        "docs/migration/tasks/P0-05-entry.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "R15-route",
@@ -3729,9 +2987,7 @@
       "initialState": "격리 환경의 합성 계정과 학생 출석 데이터",
       "input": "모바일 목록에서 PC로 수정한 일지를 열어 학생 이름과 결석 상태를 확인한다.",
       "commit": "1eb533193c51eb2f40f75f6e7e6c06ff196a29a4",
-      "evidence": [
-        "docs/migration/tasks/P4-09.md"
-      ]
+      "evidence": ["docs/migration/tasks/P4-09.md"]
     },
     {
       "id": "R16-route",
@@ -3743,9 +2999,7 @@
       "initialState": "격리 환경의 합성 계정과 교원 출석 데이터",
       "input": "미퇴근·기퇴근 교원 각각 일지와 지각을 저장하고 퇴근 요청 수와 홈 이동 및 서버 상태를 비교한다.",
       "commit": "f93e11d59b80f27397d80500fa06e3d084853869",
-      "evidence": [
-        "docs/migration/tasks/P4-39.md"
-      ]
+      "evidence": ["docs/migration/tasks/P4-39.md"]
     },
     {
       "id": "R17-route",
@@ -3757,9 +3011,7 @@
       "initialState": "격리 환경의 합성 계정과 인증 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
       "commit": "dfca925aaadefbc73f4810b82cf8b8c64ae7cadc",
-      "evidence": [
-        "docs/migration/reports/P0-01-browser.md"
-      ]
+      "evidence": ["docs/migration/reports/P0-01-browser.md"]
     },
     {
       "id": "R18-route",
@@ -3783,10 +3035,7 @@
       "initialState": "격리 환경의 합성 계정과 알림 데이터",
       "input": "합성 알림 한 건으로 배지와 전체 읽음, 연혁 화면 이동 확인",
       "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
-      "evidence": [
-        "docs/migration/tasks/P9-25.md",
-        "tools/quality/verification/home-access.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P9-25.md", "tools/quality/verification/home-access.pw.ts"]
     },
     {
       "id": "R20-route",
@@ -3854,10 +3103,7 @@
       "initialState": "격리 환경의 합성 계정과 결제 신청 데이터",
       "input": "모바일 선금 작성 제한과 실 결제 기본값을 확인한 후 구매 완료된 신청에서 구매 보고 내역과 영수증 링크를 확인했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P6-29.md",
-        "tools/quality/verification/prepaid.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P6-29.md", "tools/quality/verification/prepaid.pw.ts"]
     },
     {
       "id": "R25-route",
@@ -3869,9 +3115,7 @@
       "initialState": "격리 환경의 합성 계정과 시간표 데이터",
       "input": "주간 과목은 격리 API로 조회하고 교환 표시만 가상 수업 목록 응답으로 확인한다.",
       "commit": "e385ed4a6fbeacd6e64728ec154851e8828330f1",
-      "evidence": [
-        "docs/migration/tasks/P3-02.md"
-      ]
+      "evidence": ["docs/migration/tasks/P3-02.md"]
     },
     {
       "id": "R26-route",
@@ -3895,9 +3139,7 @@
       "initialState": "격리 환경의 합성 계정과 관리자 운영 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
       "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
-      "evidence": [
-        "docs/migration/tasks/P0-05-entry.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "R28-route",
@@ -3909,9 +3151,7 @@
       "initialState": "격리 환경의 합성 계정과 관리자 운영 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
       "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
-      "evidence": [
-        "docs/migration/tasks/P0-05-entry.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "R29-route",
@@ -4070,10 +3310,7 @@
       "initialState": "격리 환경의 합성 계정과 교학회의록 데이터",
       "input": "회의록 상세의 불참 사유와 회의 후 편집 차단을 확인했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P7-05.md",
-        "tools/quality/verification/meetings.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "R40-route",
@@ -4085,10 +3322,7 @@
       "initialState": "격리 환경의 합성 계정과 교학회의록 데이터",
       "input": "회의 전 안건과 회의 후 논의·결정 사항을 입력하고 저장값을 확인했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P7-05.md",
-        "tools/quality/verification/meetings.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "R41-route",
@@ -4100,10 +3334,7 @@
       "initialState": "격리 환경의 합성 계정과 교학회의록 데이터",
       "input": "내 글 조건으로 교원 본인 글 11건 중 두 번째 페이지의 한 건과 조회 조건을 대조했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P7-05.md",
-        "tools/quality/verification/meetings.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "R42-route",
@@ -4145,10 +3376,7 @@
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
       "input": "비로그인 공지의 channelId와 public=1 링크를 열어 본문 제목과 편집·댓글 입력 제한을 확인했다.",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P7-12.md",
-        "tools/quality/verification/board.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P7-12.md", "tools/quality/verification/board.pw.ts"]
     },
     {
       "id": "R45-route",
@@ -4160,10 +3388,7 @@
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
       "input": "새 글과 postId 수정 화면을 구분하고 제목 변경과 첨부 해제를 저장한 뒤 서버에서 확인했다.",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P7-12.md",
-        "tools/quality/verification/board.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P7-12.md", "tools/quality/verification/board.pw.ts"]
     },
     {
       "id": "R46-route",
@@ -4175,10 +3400,7 @@
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
       "input": "비로그인 공지 목록의 type=NOTICE 및 page=2에 대응하는 서버 1페이지·크기 9와 첫 번째 제목을 확인했다.",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P7-12.md",
-        "tools/quality/verification/board.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P7-12.md", "tools/quality/verification/board.pw.ts"]
     },
     {
       "id": "R47-route",
@@ -4190,9 +3412,7 @@
       "initialState": "격리 환경의 합성 계정과 학사일정 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
       "commit": "e35705d1da2b64e297cc6f74ce5879d62584851a",
-      "evidence": [
-        "docs/migration/tasks/P0-05-staff-routes.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-staff-routes.md"]
     },
     {
       "id": "R48-route",
@@ -4252,9 +3472,7 @@
       "initialState": "격리 환경의 합성 계정과 학생 출석 데이터",
       "input": "작성 후 상세에서 일지와 학생 상태를 수정하고 서버와 모바일 조회 결과를 비교한다.",
       "commit": "1eb533193c51eb2f40f75f6e7e6c06ff196a29a4",
-      "evidence": [
-        "docs/migration/tasks/P4-09.md"
-      ]
+      "evidence": ["docs/migration/tasks/P4-09.md"]
     },
     {
       "id": "R52-route",
@@ -4266,9 +3484,7 @@
       "initialState": "격리 환경의 합성 계정과 교원 출석 데이터",
       "input": "PC에서 빈 입력을 거부한 뒤 일지와 학생 지각을 함께 저장한다.",
       "commit": "1eb533193c51eb2f40f75f6e7e6c06ff196a29a4",
-      "evidence": [
-        "docs/migration/tasks/P4-09.md"
-      ]
+      "evidence": ["docs/migration/tasks/P4-09.md"]
     },
     {
       "id": "R53-route",
@@ -4280,9 +3496,7 @@
       "initialState": "격리 환경의 합성 계정과 학생 출석 데이터",
       "input": "교원으로 목록과 작성 링크를 확인하고 출력 버튼이 노출되지 않는지 확인한다. 관리자와 매니저의 출력은 컴포넌트에서 검사한다.",
       "commit": "f93e11d59b80f27397d80500fa06e3d084853869",
-      "evidence": [
-        "docs/migration/tasks/P4-38.md"
-      ]
+      "evidence": ["docs/migration/tasks/P4-38.md"]
     },
     {
       "id": "R54-route",
@@ -4354,9 +3568,7 @@
       "initialState": "격리 환경의 합성 계정과 공통 헤더와 이동 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
       "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
-      "evidence": [
-        "docs/migration/tasks/P0-05-entry.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "R59-route",
@@ -4368,9 +3580,7 @@
       "initialState": "격리 환경의 합성 계정과 시간표 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
       "commit": "e35705d1da2b64e297cc6f74ce5879d62584851a",
-      "evidence": [
-        "docs/migration/tasks/P0-05-staff-routes.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-staff-routes.md"]
     },
     {
       "id": "R60-route",
@@ -4382,10 +3592,7 @@
       "initialState": "격리 환경의 합성 계정과 결제 신청 데이터",
       "input": "교원과 관리자로 구매 완료 건의 수정·제목 잠금·증빙·품의서 출력을 확인하고 결제 확인 후 수정 비활성화와 결의서 출력을 검증했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P6-29.md",
-        "tools/quality/verification/prepaid.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P6-29.md", "tools/quality/verification/prepaid.pw.ts"]
     },
     {
       "id": "R61-route",
@@ -4427,9 +3634,7 @@
       "initialState": "격리 환경의 합성 계정과 공통 헤더와 이동 데이터",
       "input": "해당 업무의 정상 입력과 화면 이동",
       "commit": "c01936dbee91ac2f91b26e6438a47c4d78c3248d",
-      "evidence": [
-        "docs/migration/tasks/P0-05-entry.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-entry.md"]
     },
     {
       "id": "MENU-dashboard",
@@ -4441,10 +3646,7 @@
       "initialState": "격리 환경의 합성 계정과 관리자 운영 데이터",
       "input": "관리자 대시보드 대기 요청 요약과 사용자 관리 왕복 및 일반 교원 접근 거절 확인",
       "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
-      "evidence": [
-        "docs/migration/tasks/P9-25.md",
-        "tools/quality/verification/home-access.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P9-25.md", "tools/quality/verification/home-access.pw.ts"]
     },
     {
       "id": "MENU-users",
@@ -4456,10 +3658,7 @@
       "initialState": "격리 환경의 합성 계정과 교원 관리 데이터",
       "input": "교원 추가·소속 변경 및 권한 부여와 회수",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-10.md",
-        "tools/quality/verification/organization.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "MENU-channels",
@@ -4498,10 +3697,7 @@
       "initialState": "격리 환경의 합성 계정과 부서·분반 데이터",
       "input": "부서 생성 후 상세 재조회 및 교원 부서 선택 결과 대조",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-10.md",
-        "tools/quality/verification/organization.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "MENU-classrooms",
@@ -4513,10 +3709,7 @@
       "initialState": "격리 환경의 합성 계정과 학생 관리 데이터",
       "input": "생성한 분반의 학생 목록과 학생 상세 분반 대조",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-10.md",
-        "tools/quality/verification/organization.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "MENU-lessons",
@@ -4528,9 +3721,7 @@
       "initialState": "격리 환경의 합성 계정과 과목·교원 배정 데이터",
       "input": "수업 관리 메뉴에서 교원 이름과 월 후반 과목을 확인하고 같은 분반의 주간 표시와 대조한다.",
       "commit": "e385ed4a6fbeacd6e64728ec154851e8828330f1",
-      "evidence": [
-        "docs/migration/tasks/P3-02.md"
-      ]
+      "evidence": ["docs/migration/tasks/P3-02.md"]
     },
     {
       "id": "MENU-purchases",
@@ -4542,10 +3733,7 @@
       "initialState": "격리 환경의 합성 계정과 결제 심사 데이터",
       "input": "결제 요청 관리에서 승인·반려, 거래처 잔액 표시와 충전 후 재진입을 확인하고 확정 뒤 잔액을 재조회했다.",
       "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
-      "evidence": [
-        "docs/migration/tasks/P6-12.md",
-        "tools/quality/verification/purchases.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P6-12.md", "tools/quality/verification/purchases.pw.ts"]
     },
     {
       "id": "MENU-teacherApplications",
@@ -4557,10 +3745,7 @@
       "initialState": "격리 환경의 합성 계정과 교원 모집 데이터",
       "input": "관리자 대기 목록과 상세, 반려·승인 후 API 재조회",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P8-09.md",
-        "tools/quality/verification/institution.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P8-09.md", "tools/quality/verification/institution.pw.ts"]
     },
     {
       "id": "MENU-absenceRequests",
@@ -4600,9 +3785,7 @@
       "initialState": "격리 환경의 합성 계정과 행사 정보 데이터",
       "input": "잘못된 경로 또는 검색 조건",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R22-invalid-id",
@@ -4614,9 +3797,7 @@
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
       "input": "잘못된 경로 또는 검색 조건",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R30-invalid-id",
@@ -4628,9 +3809,7 @@
       "initialState": "격리 환경의 합성 계정과 서류 양식 데이터",
       "input": "잘못된 경로 또는 검색 조건",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R32-invalid-page",
@@ -4642,9 +3821,7 @@
       "initialState": "격리 환경의 합성 계정과 서류 양식 데이터",
       "input": "잘못된 경로 또는 검색 조건",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R33-invalid-id",
@@ -4656,9 +3833,7 @@
       "initialState": "격리 환경의 합성 계정과 시험 문제 자료 데이터",
       "input": "잘못된 경로 또는 검색 조건",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R35-invalid-page",
@@ -4670,9 +3845,7 @@
       "initialState": "격리 환경의 합성 계정과 시험 문제 자료 데이터",
       "input": "잘못된 경로 또는 검색 조건",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R36-invalid-id",
@@ -4684,9 +3857,7 @@
       "initialState": "격리 환경의 합성 계정과 인수인계서 데이터",
       "input": "잘못된 경로 또는 검색 조건",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R38-invalid-page",
@@ -4698,9 +3869,7 @@
       "initialState": "격리 환경의 합성 계정과 인수인계서 데이터",
       "input": "잘못된 경로 또는 검색 조건",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R39-invalid-id",
@@ -4712,9 +3881,7 @@
       "initialState": "격리 환경의 합성 계정과 교학회의록 데이터",
       "input": "격리 관리자 로그인 후 abc 입력. NaN 경로 400과 조회 실패 문구 및 변경 요청 부재 확인",
       "commit": "e35705d1da2b64e297cc6f74ce5879d62584851a",
-      "evidence": [
-        "docs/migration/tasks/P0-05-staff-routes.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-staff-routes.md"]
     },
     {
       "id": "R44-invalid-id",
@@ -4726,9 +3893,7 @@
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
       "input": "잘못된 경로 또는 검색 조건",
       "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-boundaries.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
     },
     {
       "id": "R48-invalid-id",
@@ -4756,9 +3921,7 @@
       "initialState": "격리 환경의 합성 계정과 학생 출석 데이터",
       "input": "실제 상세 표시 후 문자와 0으로 접근해 잘못된 상세 표시와 인증 외 변경 요청이 없는지 검사한다.",
       "commit": "f93e11d59b80f27397d80500fa06e3d084853869",
-      "evidence": [
-        "docs/migration/tasks/P4-38.md"
-      ]
+      "evidence": ["docs/migration/tasks/P4-38.md"]
     },
     {
       "id": "R54-invalid-id",
@@ -4770,9 +3933,7 @@
       "initialState": "격리 환경의 합성 계정과 수업 교환 데이터",
       "input": "격리 관리자 로그인 후 abc 입력. 기본 날짜와 제안 없음 문구 및 변경 요청 부재 확인",
       "commit": "e35705d1da2b64e297cc6f74ce5879d62584851a",
-      "evidence": [
-        "docs/migration/tasks/P0-05-staff-routes.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-staff-routes.md"]
     },
     {
       "id": "R55-invalid-id",
@@ -4816,9 +3977,7 @@
       "expected": "409 충돌 내역을 표시하고 원본 유지 및 대상 추가 0건을 재조회한다.",
       "status": "PASS",
       "commit": "a04a228b0242245e24c14ead45befd36baf32642",
-      "evidence": [
-        "docs/migration/tasks/P0-05-copy-api.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-copy-api.md"]
     },
     {
       "id": "SCHEDULE-COPY-004",
@@ -4830,9 +3989,7 @@
       "expected": "200개는 선택한 기간과 과목 ID를 한 번 전송한다. 201개는 요청 없이 한도와 대상 수를 표시하고 복사 창을 유지한다.",
       "status": "PASS",
       "commit": "6e060380bc1e2e8e53fd86a06568a897e3aa73d0",
-      "evidence": [
-        "docs/migration/tasks/P0-05-copy-limit.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-copy-limit.md"]
     },
     {
       "id": "JOURNAL-PARTIAL-001",
@@ -4861,9 +4018,7 @@
       "expected": "추가 퇴근 요청이 0건인지 확인한다.",
       "status": "PASS",
       "commit": "92900564bd4925baa57545d8e0b968ea97fbd1d3",
-      "evidence": [
-        "docs/migration/tasks/P0-05-mobile.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-mobile.md"]
     },
     {
       "id": "FINANCE-RECEIPT-001",
@@ -4907,9 +4062,7 @@
       "expected": "검색어와 페이지는 유지되고 선택 교원·편집·삭제 확인은 초기화되는지 확인한다.",
       "status": "PASS",
       "commit": "416a15275a2f9c9a147e38ab8f2cf5270b10a35d",
-      "evidence": [
-        "docs/migration/tasks/P0-05-admin-browser.md"
-      ]
+      "evidence": ["docs/migration/tasks/P0-05-admin-browser.md"]
     },
     {
       "id": "EXCHANGE-ACCEPT-001",
@@ -4961,10 +4114,7 @@
       "expected": "취소 시 기존 첨부가 남고 타인 글의 변경 요청이 없는지 확인한다.",
       "status": "PASS",
       "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
-      "evidence": [
-        "docs/migration/tasks/P7-12.md",
-        "tools/quality/verification/board.pw.ts"
-      ]
+      "evidence": ["docs/migration/tasks/P7-12.md", "tools/quality/verification/board.pw.ts"]
     }
   ],
   "usageToConfirm": [
