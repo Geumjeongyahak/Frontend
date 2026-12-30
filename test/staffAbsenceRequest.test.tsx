@@ -14,18 +14,22 @@ const mocks = vi.hoisted(() => ({
   refresh: vi.fn(),
   params: { postId: "12" },
   user: { id: 7, role: "TEACHER" },
+  status: "authenticated",
 }));
 
 vi.mock("@fsd/entities/requests/absence-request", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@fsd/entities/requests/absence-request")>()),
   createAbsenceRequest: mocks.create,
+  getAbsenceRequestDetail: mocks.detail,
+  updateAbsenceRequest: mocks.update,
+  deleteAbsenceRequest: mocks.remove,
 }));
 vi.mock("next/navigation", () => ({
   useParams: () => mocks.params,
   useRouter: () => ({ push: mocks.push, refresh: mocks.refresh }),
 }));
 vi.mock("@/hooks/useAuthSession", () => ({
-  useAuthSession: () => ({ status: "authenticated", user: mocks.user }),
+  useAuthSession: () => ({ status: mocks.status, user: mocks.user }),
 }));
 vi.mock("@/api/request/request.api", () => ({
   createAbsenceRequest: mocks.create,
@@ -46,6 +50,7 @@ let client: QueryClient;
 beforeEach(() => {
   vi.resetAllMocks();
   mocks.params = { postId: "12" };
+  mocks.status = "authenticated";
   mocks.user = { id: 7, role: "TEACHER" };
   mocks.detail.mockResolvedValue({
     id: 12,
@@ -168,4 +173,56 @@ it("allows an admin to confirm deletion of a pending request", async () => {
   );
   expect(mocks.remove.mock.calls[0][0]).toEqual({ requestId: 12 });
   expect(mocks.refresh).toHaveBeenCalled();
+});
+
+it.each(["0", "-1", "1.5"])(
+  "does not fetch a non-positive or fractional ID: %s",
+  async (postId) => {
+    mocks.params = { postId };
+    openDetail();
+    await waitFor(() => expect(screen.getByRole("button", { name: "목록" })).toBeTruthy());
+    expect(mocks.detail).not.toHaveBeenCalled();
+  },
+);
+
+it("refreshes the detail and list after a successful edit", async () => {
+  mocks.update.mockResolvedValueOnce({});
+  const invalidate = vi.spyOn(client, "invalidateQueries");
+  openDetail();
+  await screen.findByText("원래 제목");
+  fireEvent.click(screen.getByRole("button", { name: "수정" }));
+  const [title, reason] = screen.getAllByRole("textbox");
+  fireEvent.change(title, { target: { value: " 수정 제목 " } });
+  fireEvent.change(reason, { target: { value: " 수정 사유 " } });
+  fireEvent.click(screen.getByRole("button", { name: "저장" }));
+  await waitFor(() => expect(window.alert).toHaveBeenCalledWith("결강 신청서가 수정되었습니다."));
+  expect(mocks.update.mock.calls[0].slice(0, 2)).toEqual([
+    { requestId: 12 },
+    { title: "수정 제목", reason: "수정 사유" },
+  ]);
+  expect(invalidate.mock.calls.map(([filters]) => filters?.queryKey)).toEqual([
+    ["absence-request", 12],
+    ["absence-requests"],
+  ]);
+  expect(screen.queryByRole("button", { name: "저장" })).toBeNull();
+});
+
+it("does not fetch or offer management without an authenticated session", () => {
+  mocks.status = "unauthenticated";
+  openDetail();
+  expect(mocks.detail).not.toHaveBeenCalled();
+  expect(screen.queryByRole("button", { name: "수정" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "삭제" })).toBeNull();
+});
+
+it("keeps the detail open when deletion fails", async () => {
+  mocks.remove.mockRejectedValueOnce(new Error("삭제 실패"));
+  vi.mocked(window.confirm).mockReturnValue(true);
+  openDetail();
+  await screen.findByText("원래 제목");
+  fireEvent.click(screen.getByRole("button", { name: "삭제" }));
+  await waitFor(() => expect(mocks.toastError).toHaveBeenCalled());
+  expect(mocks.remove.mock.calls[0][0]).toEqual({ requestId: 12 });
+  expect(mocks.push).not.toHaveBeenCalled();
+  expect(screen.getByText("원래 제목")).toBeTruthy();
 });
