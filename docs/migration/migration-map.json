@@ -314,7 +314,9 @@
         "src/entities/organization/classroom/index.ts",
         "src/entities/organization/classroom/lib/classroomAppearance.ts",
         "src/entities/organization/classroom/lib/classroomScheduleDisplay.ts",
-        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx"
+        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx",
+        "src/widgets/admin/user-management/index.ts",
+        "src/widgets/admin/user-management/model/useUserSelection.ts"
       ],
       "decisions": [
         {
@@ -324,6 +326,10 @@
         {
           "task": "P8-20",
           "reason": "분반과 학생의 남은 관리 요청 및 DTO를 기존 Entity로 통합하고 기존 인증 초기화와 조회 키를 유지한다."
+        },
+        {
+          "task": "P8-23",
+          "reason": "대시보드별 Zustand 저장소에는 선택한 교원 ID, 편집 여부와 삭제 확인 여부만 둔다. 검색과 페이지는 대시보드에서 유지한다."
         }
       ],
       "legacy": [
