@@ -5293,6 +5293,33 @@
           "metadataCheckedAt": "2026-12-30T09:38:57.757Z"
         },
         {
+          "id": "b9ea73cd4927c76ad986444fdb8ed37a6d406f5a",
+          "commit": "b9ea73cd4927c76ad986444fdb8ed37a6d406f5a",
+          "date": "2026-12-30T09:26:16Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/b9ea73cd4927c76ad986444fdb8ed37a6d406f5a.json",
+          "pr": 440,
+          "title": "[P6-21] 교원 구매 신청 생성과 목록을 이관",
+          "originalTitle": "[P6-21] 교원 구매 신청 생성과 목록을 이관",
+          "runId": "52720976318",
+          "measuredAt": "2026-12-30T20:39:18.381Z",
+          "parent": "6f83a58049f73fa49fd7c18e9095704dd97679cf",
+          "changes": {
+            "added": 7,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 13,
+            "measured": 8,
+            "prTotal": 13
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 13,
+          "metadataCheckedAt": "2026-12-30T20:49:08.417Z"
+        },
+        {
           "id": "cc907031c38fb19fb7bb347bb93c06ba50eb72ff",
           "commit": "cc907031c38fb19fb7bb347bb93c06ba50eb72ff",
           "date": "2026-12-30T09:28:23Z",
@@ -5302,7 +5329,6 @@
           "originalTitle": "[P7-03] 자료실 채널 선택과 첨부·댓글 회귀 검증",
           "runId": "52721305043",
           "measuredAt": "2026-12-30T09:38:42.235Z",
-          "gapBefore": true,
           "parent": "b9ea73cd4927c76ad986444fdb8ed37a6d406f5a",
           "changes": {
             "added": 3,
@@ -9526,14 +9552,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "b9ea73cd4927c76ad986444fdb8ed37a6d406f5a",
-      "pr": 440,
-      "date": "2026-12-30T09:26:16Z",
-      "status": "failed",
-      "runId": "52720976318"
     },
     {
       "branch": "migration/fsd",
