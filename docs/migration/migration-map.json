@@ -741,7 +741,11 @@
         "src/entities/organization/user/model/getAssignmentClassNames.ts",
         "src/entities/organization/user/index.ts",
         "src/features/lesson-requests/manage-exchange-proposal/index.ts",
-        "src/features/lesson-requests/manage-exchange-proposal/model/manageExchangeProposal.ts"
+        "src/features/lesson-requests/manage-exchange-proposal/model/manageExchangeProposal.ts",
+        "src/_pages/mobile/class-requests/index.ts",
+        "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "src/_pages/mobile/exchange-proposals/index.ts",
+        "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx"
       ],
       "decisions": [
         {
@@ -767,6 +771,10 @@
         {
           "task": "P5-15",
           "reason": "제안 관리 권한과 상세·제안·목록의 갱신 순서를 PC 및 모바일에서 공유한다."
+        },
+        {
+          "task": "P5-21",
+          "reason": "모바일 신청과 관련 제안 화면에서 기존 세션 및 토큰 확인 시점과 조회 조건을 유지한다."
         }
       ],
       "legacy": [
@@ -815,7 +823,9 @@
         "src/entities/requests/absence-request/api/request.api.ts",
         "src/entities/requests/absence-request/index.ts",
         "src/entities/organization/user/model/getAssignmentClassNames.ts",
-        "src/entities/organization/user/index.ts"
+        "src/entities/organization/user/index.ts",
+        "src/_pages/mobile/class-requests/index.ts",
+        "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx"
       ],
       "decisions": [
         {
@@ -837,6 +847,10 @@
         {
           "task": "P5-10",
           "reason": "모바일 신청에 필요한 담당 분반명 규칙을 사용자 Entity로 이동한다."
+        },
+        {
+          "task": "P5-21",
+          "reason": "모바일 신청과 관련 제안 화면에서 기존 세션 및 토큰 확인 시점과 조회 조건을 유지한다."
         }
       ],
       "legacy": [
