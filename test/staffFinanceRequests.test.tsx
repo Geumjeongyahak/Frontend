@@ -28,6 +28,7 @@ vi.mock("@/api/client/tokenStorage", () => ({
   getRefreshToken: () => null,
 }));
 vi.mock("@/components/staff/common/StaffSidebar", () => ({ default: () => null }));
+vi.mock("@fsd/widgets/navigation/staff-sidebar", () => ({ StaffSidebar: () => null }));
 vi.mock("@/api/classroom/classroom.api", () => ({
   getClassrooms: async () => ({ content: [{ id: 1, name: "1반" }] }),
 }));
@@ -48,8 +49,6 @@ vi.mock("@fsd/entities/requests/purchase-request", async (importOriginal) => ({
   uploadPurchaseItemImage: mocks.upload,
   attachPurchaseRequestProposalReceipt: mocks.attach,
   deletePurchaseRequest: mocks.remove,
-}));
-vi.mock("@/api/request/request.api", () => ({
   getPurchaseRequests: mocks.list,
 }));
 vi.mock("react-toastify", () => ({ toast: { error: mocks.error } }));
