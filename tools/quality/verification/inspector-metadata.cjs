@@ -96,9 +96,9 @@ const screens = [
         label: "다음 주 버튼",
         locator: 'role=button[name="다음 주"]',
         source: {
-          path: "pwa/components/MobileWeeklySchedulePage.tsx",
-          layer: "legacy",
-          slice: "mobile-weekly-schedule",
+          path: "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
+          layer: "pages",
+          slice: "mobile/weekly-schedule",
           segment: "ui",
         },
         anchor: 'aria-label="다음 주"',
