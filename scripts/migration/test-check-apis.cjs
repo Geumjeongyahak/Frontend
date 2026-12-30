@@ -28,7 +28,9 @@ test("all business API and state references match the source", () => {
 
 test("missing API endpoints and state records are detected", () => {
   const broken = structuredClone(actual);
-  delete broken.modules.auth.functions.login;
+  const email = broken.modules["src/features/auth/auth-by-email/api/auth.api.ts"];
+  assert.ok(email.functions.login);
+  delete email.functions.login;
   const missing = structuredClone(states);
   delete missing.businesses.B07;
   const errors = validateMaps(root, broken, missing, expected);
