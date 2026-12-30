@@ -940,6 +940,34 @@
           "metadataCheckedAt": "2026-12-30T20:45:36.964Z"
         },
         {
+          "id": "b9e13e551bcde48c7ef0d93f17b8be64df1e7f00",
+          "commit": "b9e13e551bcde48c7ef0d93f17b8be64df1e7f00",
+          "date": "2026-12-29T19:31:22Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/b9e13e551bcde48c7ef0d93f17b8be64df1e7f00.json",
+          "pr": 278,
+          "title": "[P0-06-compare] 공개 화면의 전후 이미지와 성능 및 누락 비교 보고서",
+          "originalTitle": "[P0-06-compare] 공개 화면의 전후 이미지와 성능 및 누락 비교 보고서",
+          "runId": "52597162441",
+          "measuredAt": "2026-12-30T20:39:49.060Z",
+          "gapBefore": true,
+          "parent": "79b618fcf7f822785e7dd9961968246a2b84eca1",
+          "changes": {
+            "added": 4,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T20:50:49.243Z"
+        },
+        {
           "id": "673b02b604655a7c550401f83ef65abbcb2e89d3",
           "commit": "673b02b604655a7c550401f83ef65abbcb2e89d3",
           "date": "2026-12-29T19:39:01Z",
@@ -949,7 +977,6 @@
           "originalTitle": "[P0-07-fsd-check] 격리 예제로 FSD 의존 방향과 공개 경로 검사",
           "runId": "52598506295",
           "measuredAt": "2026-12-29T19:46:45.559Z",
-          "gapBefore": true,
           "parent": "b9e13e551bcde48c7ef0d93f17b8be64df1e7f00",
           "changes": {
             "added": 3,
@@ -9528,14 +9555,6 @@
       "date": "2026-12-29T19:30:54Z",
       "status": "failed",
       "runId": "52597078224"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "b9e13e551bcde48c7ef0d93f17b8be64df1e7f00",
-      "pr": 278,
-      "date": "2026-12-29T19:31:22Z",
-      "status": "failed",
-      "runId": "52597162441"
     },
     {
       "branch": "migration/fsd",
