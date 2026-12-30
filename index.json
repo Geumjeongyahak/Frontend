@@ -5588,6 +5588,33 @@
           "metadataPartial": false,
           "prTotal": 10,
           "metadataCheckedAt": "2026-12-30T10:50:18.854Z"
+        },
+        {
+          "id": "aa9e683e87e48cbaf569e3b16215fc07809e4b49",
+          "commit": "aa9e683e87e48cbaf569e3b16215fc07809e4b49",
+          "date": "2026-12-30T10:45:03Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/aa9e683e87e48cbaf569e3b16215fc07809e4b49.json",
+          "pr": 460,
+          "title": "[P8-02] 연혁·부서·반 정보 API와 조회 키 이관",
+          "originalTitle": "[P8-02] 연혁·부서·반 정보 API와 조회 키 이관",
+          "runId": "52733605096",
+          "measuredAt": "2026-12-30T10:54:20.526Z",
+          "parent": "d825677ba39da6330af1513ae1f524ac927385d0",
+          "changes": {
+            "added": 5,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 11,
+            "measured": 7,
+            "prTotal": 11
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 11,
+          "metadataCheckedAt": "2026-12-30T10:58:17.239Z"
         }
       ],
       "status": "active",
@@ -5694,14 +5721,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "aa9e683e87e48cbaf569e3b16215fc07809e4b49",
-      "pr": 460,
-      "date": "2026-12-30T10:45:03Z",
-      "status": "pending",
-      "runId": "52733605096"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "ec485613171d0c4268050c9cc1a3fa920ab2ba55",
       "pr": 461,
       "date": "2026-12-30T10:47:47Z",
@@ -5715,6 +5734,14 @@
       "date": "2026-12-30T10:49:51Z",
       "status": "pending",
       "runId": "52734363912"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "e05ed9300e56c4ad47322050a0e8502d675a488d",
+      "pr": 463,
+      "date": "2026-12-30T10:51:10Z",
+      "status": "pending",
+      "runId": "52734579261"
     }
   ],
   "repository": {
