@@ -64,7 +64,11 @@
         "src/_pages/public/home/ui/mobile/RequestShortcutSection.tsx",
         "src/_pages/public/home/ui/mobile/ScheduleDetailModal.tsx",
         "src/_pages/public/home/ui/mobile/TimetableShortcutSection.tsx",
-        "src/_pages/public/home/ui/mobile/WeeklyScheduleSection.tsx"
+        "src/_pages/public/home/ui/mobile/WeeklyScheduleSection.tsx",
+        "src/_pages/public/home/model/mobile/useMobileHomePageScreen.ts",
+        "src/_pages/public/home/ui/DeployTargetLogger.tsx",
+        "src/_pages/public/home/ui/HomePage.tsx",
+        "src/_pages/public/home/ui/mobile/MobileHomeScreen.tsx"
       ],
       "decisions": [
         {
@@ -110,6 +114,10 @@
         {
           "task": "P9-28",
           "reason": "모바일 홈의 헤더·주간 일정·상세·바로가기를 Page 내부에 둔다."
+        },
+        {
+          "task": "P9-31",
+          "reason": "홈에서 PC와 모바일 화면을 함께 마운트하고 각 보호 이동과 알림을 연결한다."
         }
       ],
       "legacy": [
