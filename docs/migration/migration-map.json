@@ -296,7 +296,10 @@
         "src/entities/organization/classroom/api/classroom.dto.ts",
         "src/entities/organization/classroom/api/classroom.queryKeys.ts",
         "src/entities/learning/subject/api/subject.api.ts",
-        "src/entities/learning/subject/api/query-keys.ts"
+        "src/entities/learning/subject/api/query-keys.ts",
+        "src/widgets/learning/weekly-schedule/index.ts",
+        "src/widgets/learning/weekly-schedule/model/weeklyDisplay.ts",
+        "src/widgets/learning/weekly-schedule/model/weeklyScheduleState.ts"
       ],
       "decisions": [
         {
@@ -314,6 +317,10 @@
         {
           "task": "P3-12",
           "reason": "과목 요청과 기존 관리자 과목 키를 주간·월간 화면이 같은 공개 경로로 참조하도록 제공한다."
+        },
+        {
+          "task": "P3-15",
+          "reason": "교원과 모바일 주간 화면이 하나의 상태 계산·표시 모듈을 사용한다. 두 화면의 렌더링과 재시도 설정은 별도로 유지한다."
         }
       ],
       "legacy": [
