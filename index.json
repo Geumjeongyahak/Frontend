@@ -3291,6 +3291,33 @@
           "metadataPartial": false,
           "prTotal": 16,
           "metadataCheckedAt": "2026-12-30T03:18:14.164Z"
+        },
+        {
+          "id": "e0bd8dfe1b153bfcd94ffd00c60d502b87179831",
+          "commit": "e0bd8dfe1b153bfcd94ffd00c60d502b87179831",
+          "date": "2026-12-30T03:07:00Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/e0bd8dfe1b153bfcd94ffd00c60d502b87179831.json",
+          "pr": 373,
+          "title": "[P4-20] 교원 출퇴근과 일지 저장 흐름 및 중간 검증 기록",
+          "originalTitle": "[P4-20] 교원 출퇴근과 일지 저장 흐름 및 중간 검증 기록",
+          "runId": "52668289061",
+          "measuredAt": "2026-12-30T03:15:25.217Z",
+          "parent": "83ccd6dd6839b7e021a0930322c109a32c1945b7",
+          "changes": {
+            "added": 2,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T03:18:55.620Z"
         }
       ],
       "status": "active",
@@ -3378,14 +3405,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "e0bd8dfe1b153bfcd94ffd00c60d502b87179831",
-      "pr": 373,
-      "date": "2026-12-30T03:07:00Z",
-      "status": "pending",
-      "runId": "52668289061"
     },
     {
       "branch": "migration/fsd",
