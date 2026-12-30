@@ -5372,6 +5372,34 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-30T10:09:51.036Z"
+        },
+        {
+          "id": "0893432004dd8bf05747ecddd235e0f5e9273990",
+          "commit": "0893432004dd8bf05747ecddd235e0f5e9273990",
+          "date": "2026-12-30T09:57:43Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/0893432004dd8bf05747ecddd235e0f5e9273990.json",
+          "pr": 452,
+          "title": "[P6-38] 재무 이관과 자료실 병행 작업의 진행 기록 갱신",
+          "originalTitle": "[P6-38] 재무 이관과 자료실 병행 작업의 진행 기록 갱신",
+          "runId": "52725985232",
+          "measuredAt": "2026-12-30T10:08:35.103Z",
+          "gapBefore": true,
+          "parent": "e28cecb19b61ca0869514dba4c84b8ce8c6bc88b",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T10:12:47.162Z"
         }
       ],
       "status": "active",
@@ -5486,14 +5514,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "0893432004dd8bf05747ecddd235e0f5e9273990",
-      "pr": 452,
-      "date": "2026-12-30T09:57:43Z",
-      "status": "pending",
-      "runId": "52725985232"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "b09e70d019e3bc4e889d275cae7142fae88f9e7c",
       "pr": 455,
       "date": "2026-12-30T10:07:35Z",
@@ -5505,7 +5525,8 @@
       "commit": "f4123d2139ca096f79820b5b3f521b6eb7b4eec7",
       "pr": 456,
       "date": "2026-12-30T10:09:49Z",
-      "status": "missing"
+      "status": "pending",
+      "runId": "52727950659"
     }
   ],
   "repository": {
