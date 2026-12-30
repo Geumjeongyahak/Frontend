@@ -745,7 +745,8 @@
         "src/_pages/mobile/class-requests/index.ts",
         "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
         "src/_pages/mobile/exchange-proposals/index.ts",
-        "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx"
+        "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
+        "src/_pages/staff/exchange-request/ui/ExchangeRequestCreatePage.tsx"
       ],
       "decisions": [
         {
@@ -775,6 +776,10 @@
         {
           "task": "P5-21",
           "reason": "모바일 신청과 관련 제안 화면에서 기존 세션 및 토큰 확인 시점과 조회 조건을 유지한다."
+        },
+        {
+          "task": "P5-24",
+          "reason": "교환 신청 작성 화면을 목록과 같은 Page로 옮기고 별도 만료일 검증을 유지한다."
         }
       ],
       "legacy": [
@@ -825,7 +830,8 @@
         "src/entities/organization/user/model/getAssignmentClassNames.ts",
         "src/entities/organization/user/index.ts",
         "src/_pages/mobile/class-requests/index.ts",
-        "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx"
+        "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "src/_pages/staff/absence-request/ui/AbsenceRequestCreatePage.tsx"
       ],
       "decisions": [
         {
@@ -851,6 +857,10 @@
         {
           "task": "P5-21",
           "reason": "모바일 신청과 관련 제안 화면에서 기존 세션 및 토큰 확인 시점과 조회 조건을 유지한다."
+        },
+        {
+          "task": "P5-24",
+          "reason": "결강 작성 화면을 목록과 같은 Page로 옮기고 날짜와 사유 검증을 유지한다."
         }
       ],
       "legacy": [

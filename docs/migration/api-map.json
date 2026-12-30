@@ -3464,72 +3464,6 @@
         "effects": []
       }
     ],
-    "src/entities/organization/user/api/user.api.ts.getCurrentUser": [
-      {
-        "file": "app/staff/class-management/exchange-request/new/page.tsx",
-        "line": 40,
-        "context": "Page",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      },
-      {
-        "file": "components/staff/class-management/absence-request/AbsenceRequestForm.tsx",
-        "line": 31,
-        "context": "AbsenceRequestForm",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      },
-      {
-        "file": "hooks/useAuthSession.ts",
-        "line": 44,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 34,
-            "action": "setState"
-          },
-          {
-            "line": 38,
-            "action": "setState"
-          },
-          {
-            "line": 45,
-            "action": "setState"
-          },
-          {
-            "line": 46,
-            "action": "catch"
-          },
-          {
-            "line": 47,
-            "action": "setState"
-          }
-        ]
-      },
-      {
-        "file": "pwa/components/MobileClassRequestsPage.tsx",
-        "line": 196,
-        "context": "MobileClassRequestsPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobileExchangeProposalsPage.tsx",
-        "line": 133,
-        "context": "MobileExchangeProposalsPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      }
-    ],
     "src/entities/organization/user/api/user.api.ts.getUsers": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
@@ -6278,6 +6212,72 @@
         "line": 243,
         "context": "callback",
         "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/user/api/user.api.ts.getCurrentUser": [
+      {
+        "file": "hooks/useAuthSession.ts",
+        "line": 44,
+        "context": "callback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 34,
+            "action": "setState"
+          },
+          {
+            "line": 38,
+            "action": "setState"
+          },
+          {
+            "line": 45,
+            "action": "setState"
+          },
+          {
+            "line": 46,
+            "action": "catch"
+          },
+          {
+            "line": 47,
+            "action": "setState"
+          }
+        ]
+      },
+      {
+        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "line": 216,
+        "context": "MobileClassRequestsPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
+        "line": 146,
+        "context": "MobileExchangeProposalsPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/absence-request/ui/AbsenceRequestCreatePage.tsx",
+        "line": 34,
+        "context": "AbsenceRequestCreatePage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/exchange-request/ui/ExchangeRequestCreatePage.tsx",
+        "line": 44,
+        "context": "ExchangeRequestCreatePage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
         "effects": []
       }
     ],
