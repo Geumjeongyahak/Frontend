@@ -46,3 +46,21 @@ describe("requestFormUtils", () => {
     expect(formatCompactDateTime("2026-06-21T23:59:00Z")).toBe("2026-06-21 23:59");
   });
 });
+
+it("keeps first-seen names after trimming without modifying assignments", () => {
+  const assignments = [
+    { classroomName: "  목련반 " },
+    {},
+    { classroomName: "  " },
+    { classroomName: "장미반" },
+    { classroomName: "목련반" },
+    { classroomName: " 장미반 " },
+    { classroomName: "A반" },
+    { classroomName: "a반" },
+  ];
+  const original = structuredClone(assignments);
+  expect(getAssignmentClassNames()).toEqual([]);
+  expect(getAssignmentClassNames([])).toEqual([]);
+  expect(getAssignmentClassNames(assignments)).toEqual(["목련반", "장미반", "A반", "a반"]);
+  expect(assignments).toEqual(original);
+});
