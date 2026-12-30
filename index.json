@@ -7534,6 +7534,34 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T15:09:30.034Z"
+        },
+        {
+          "id": "e3078411ae8503205c33fb8a68b8578612e5e076",
+          "commit": "e3078411ae8503205c33fb8a68b8578612e5e076",
+          "date": "2026-12-30T14:59:27Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/e3078411ae8503205c33fb8a68b8578612e5e076.json",
+          "pr": 534,
+          "title": "[P9-29] 공통 헤더의 세션 연결을 App으로 이관",
+          "originalTitle": "[P9-29] 공통 헤더의 세션 연결을 App으로 이관",
+          "runId": "52775597940",
+          "measuredAt": "2026-12-30T15:10:03.240Z",
+          "gapBefore": true,
+          "parent": "7d82e4f357cea5145ef2820f8ae953f575872fa9",
+          "changes": {
+            "added": 2,
+            "modified": 4,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 4,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T15:14:13.499Z"
         }
       ],
       "status": "active",
@@ -7656,19 +7684,27 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "e3078411ae8503205c33fb8a68b8578612e5e076",
-      "pr": 534,
-      "date": "2026-12-30T14:59:27Z",
-      "status": "pending",
-      "runId": "52775597940"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "302d4e7f571d0ac3c255fb486262e4c238527a12",
       "pr": 537,
       "date": "2026-12-30T15:09:11Z",
       "status": "pending",
       "runId": "52777398523"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "4de191b3b53e89be55584109359ca08aa5f8db62",
+      "pr": 535,
+      "date": "2026-12-30T15:09:40Z",
+      "status": "pending",
+      "runId": "52777481127"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "58cf08d1a6cb92f6d0639d563dbeb2cc7d1697d7",
+      "pr": 536,
+      "date": "2026-12-30T15:10:30Z",
+      "status": "pending",
+      "runId": "52777640114"
     }
   ],
   "repository": {
