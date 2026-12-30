@@ -1,1 +1,1 @@
-export { contentType, default, size } from "@/pwa/metadata/icon";
+export { contentType, default, size } from "@fsd/_app/metadata/icon";

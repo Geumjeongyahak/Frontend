@@ -1,1 +1,1 @@
-export { default } from "@/pwa/metadata/manifest";
+export { default } from "@fsd/_app/metadata/manifest";

@@ -15,28 +15,26 @@ const logoDataUri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(logoS
 
 export default function Icon() {
   return new ImageResponse(
-    (
-      <div
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "#FFFFFF",
+        borderRadius: 120,
+      }}
+    >
+      <img
+        src={logoDataUri}
+        alt="금정열린배움터 로고"
         style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#FFFFFF",
-          borderRadius: 120,
+          width: "84%",
+          height: "84%",
         }}
-      >
-        <img
-          src={logoDataUri}
-          alt="금정열린배움터 로고"
-          style={{
-            width: "84%",
-            height: "84%",
-          }}
-        />
-      </div>
-    ),
+      />
+    </div>,
     size,
   );
 }
