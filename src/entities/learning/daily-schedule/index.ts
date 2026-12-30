@@ -52,3 +52,6 @@ export {
   getDailyStudentAttendanceLabel,
   getDailyStudentAttendanceStatusOrDefault,
 } from "./model/dailyStudentAttendance";
+export { orderDailyScheduleLessons } from "./model/orderDailyScheduleLessons";
+export { mapClassJournalListItem } from "./model/mapClassJournalListItem";
+export type { ClassJournalListItem } from "./model/mapClassJournalListItem";
