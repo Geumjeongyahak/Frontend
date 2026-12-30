@@ -107,9 +107,15 @@ test("the checked-in map retains every recorded business and path", () => {
   }
 });
 
-test("preserves only the approved Entity cross-reference in actual paths", () => {
-  const approved = "src/entities/content/channel/@x/content/post.ts";
+test("preserves only the approved Entity cross-references in actual paths", () => {
+  const approved = [
+    "src/entities/content/channel/@x/content/post.ts",
+    "src/entities/organization/classroom/@x/organization/user.ts",
+    "src/entities/learning/subject/@x/organization/user.ts",
+  ];
   const invalid = [
+    "src/entities/organization/classroom/@x/organization/other.ts",
+    "src/entities/learning/subject/@x/organization/user.ts?extra",
     "src/entities/content/channel/@x/content/../post.ts",
     "src/entities/content/channel/@x//content/post.ts",
     "src/entities/content/channel/@x/content/post.ts/extra",
@@ -123,13 +129,13 @@ test("preserves only the approved Entity cross-reference in actual paths", () =>
     businesses: {
       C01: {
         status: "migrated",
-        legacy: [approved, ...invalid],
-        targets: [approved, ...invalid],
-        actual: [approved, ...invalid],
+        legacy: [...approved, ...invalid],
+        targets: [...approved, ...invalid],
+        actual: [...approved, ...invalid],
       },
     },
   }).businesses;
   assert.deepEqual(business.legacy, []);
   assert.deepEqual(business.targets, []);
-  assert.deepEqual(business.actual, [approved]);
+  assert.deepEqual(business.actual, approved);
 });
