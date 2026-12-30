@@ -9690,6 +9690,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T21:05:28.586Z"
+        },
+        {
+          "id": "d31cc47262d1bfc3f87a2863c7c2df8541d204d8",
+          "commit": "d31cc47262d1bfc3f87a2863c7c2df8541d204d8",
+          "date": "2026-12-30T21:10:42Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/d31cc47262d1bfc3f87a2863c7c2df8541d204d8.json",
+          "pr": 601,
+          "title": "[P11-01] 개발 지침과 업무별 흐름·검증 보고서 연결",
+          "originalTitle": "[P11-01] 개발 지침과 업무별 흐름·검증 보고서 연결",
+          "runId": "52840692034",
+          "measuredAt": "2026-12-30T21:26:47.292Z",
+          "parent": "96c5fc435710fbb3780519bd64bec382650f795b",
+          "changes": {
+            "added": 3,
+            "modified": 10,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 13,
+            "measured": 0,
+            "prTotal": 13
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 13,
+          "metadataCheckedAt": "2026-12-30T21:33:04.950Z"
         }
       ],
       "status": "active",
