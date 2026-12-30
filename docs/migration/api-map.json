@@ -54,7 +54,7 @@
     ],
     "A03": [
       {
-        "module": "user",
+        "module": "src/entities/organization/user/api/user.api.ts",
         "functions": ["getCurrentUser", "updateCurrentUser"]
       },
       {
@@ -147,7 +147,7 @@
     ],
     "A07": [
       {
-        "module": "user",
+        "module": "src/entities/organization/user/api/user.api.ts",
         "functions": [
           "getUsers",
           "createUser",
@@ -222,7 +222,7 @@
         "functions": ["getClassrooms"]
       },
       {
-        "module": "user",
+        "module": "src/entities/organization/user/api/user.api.ts",
         "functions": ["getUsers"]
       }
     ],
@@ -253,7 +253,7 @@
         "functions": ["getLessons"]
       },
       {
-        "module": "user",
+        "module": "src/entities/organization/user/api/user.api.ts",
         "functions": ["getTeacherContacts"]
       }
     ],
@@ -443,7 +443,7 @@
         ]
       },
       {
-        "module": "user",
+        "module": "src/entities/organization/user/api/user.api.ts",
         "functions": [
           "getUsers",
           "getUserDetail",
@@ -468,7 +468,7 @@
         ]
       },
       {
-        "module": "user",
+        "module": "src/entities/organization/user/api/user.api.ts",
         "functions": [
           "getUsers",
           "getUserDetail",
@@ -842,7 +842,7 @@
     ],
     "D07": [
       {
-        "module": "user",
+        "module": "src/entities/organization/user/api/user.api.ts",
         "functions": ["getTeacherContacts"]
       },
       {
@@ -943,7 +943,7 @@
         "functions": ["logout"]
       },
       {
-        "module": "user",
+        "module": "src/entities/organization/user/api/user.api.ts",
         "functions": ["getCurrentUser"]
       }
     ],
@@ -958,7 +958,7 @@
         "functions": ["logout"]
       },
       {
-        "module": "user",
+        "module": "src/entities/organization/user/api/user.api.ts",
         "functions": ["getCurrentUser"]
       }
     ]
@@ -2795,146 +2795,6 @@
         }
       }
     },
-    "user": {
-      "file": "api/user/user.api.ts",
-      "functions": {
-        "getUsers": {
-          "line": 32,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/users\""
-            }
-          ]
-        },
-        "createUser": {
-          "line": 43,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/users\""
-            }
-          ]
-        },
-        "getUserDetail": {
-          "line": 49,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/users/${pathParams.userId}`"
-            }
-          ]
-        },
-        "updateUser": {
-          "line": 55,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/users/${pathParams.userId}`"
-            }
-          ]
-        },
-        "assignUserClassroom": {
-          "line": 64,
-          "requests": [
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/users/${pathParams.userId}/classroom`"
-            }
-          ]
-        },
-        "releaseUserClassroom": {
-          "line": 76,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/users/${pathParams.userId}/classroom`"
-            }
-          ]
-        },
-        "releaseUserDepartment": {
-          "line": 81,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/users/${pathParams.userId}/department`"
-            }
-          ]
-        },
-        "deleteUser": {
-          "line": 86,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/users/${pathParams.userId}`"
-            }
-          ]
-        },
-        "getCurrentUser": {
-          "line": 91,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/users/me\""
-            }
-          ]
-        },
-        "updateCurrentUser": {
-          "line": 97,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "\"/api/v1/users/me\""
-            }
-          ]
-        },
-        "getUserPermissions": {
-          "line": 103,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/users/${pathParams.userId}/permissions`"
-            }
-          ]
-        },
-        "addUserPermission": {
-          "line": 111,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/users/${pathParams.userId}/permissions`"
-            }
-          ]
-        },
-        "removeUserPermission": {
-          "line": 123,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/users/${pathParams.userId}/permissions`"
-            }
-          ]
-        },
-        "getAssignablePermissions": {
-          "line": 137,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/permission-registry\""
-            }
-          ]
-        },
-        "getTeacherContacts": {
-          "line": 145,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/teachers/contact-list\""
-            }
-          ]
-        }
-      }
-    },
     "vendor": {
       "file": "api/vendor/vendor.api.ts",
       "functions": {
@@ -3153,6 +3013,146 @@
             {
               "method": "POST",
               "endpoint": "\"/api/v1/auth/refresh\""
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/organization/user/api/user.api.ts": {
+      "file": "src/entities/organization/user/api/user.api.ts",
+      "functions": {
+        "getUsers": {
+          "line": 32,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/users\""
+            }
+          ]
+        },
+        "createUser": {
+          "line": 43,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/users\""
+            }
+          ]
+        },
+        "getUserDetail": {
+          "line": 49,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/users/${pathParams.userId}`"
+            }
+          ]
+        },
+        "updateUser": {
+          "line": 55,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/users/${pathParams.userId}`"
+            }
+          ]
+        },
+        "assignUserClassroom": {
+          "line": 64,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/users/${pathParams.userId}/classroom`"
+            }
+          ]
+        },
+        "releaseUserClassroom": {
+          "line": 76,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/users/${pathParams.userId}/classroom`"
+            }
+          ]
+        },
+        "releaseUserDepartment": {
+          "line": 81,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/users/${pathParams.userId}/department`"
+            }
+          ]
+        },
+        "deleteUser": {
+          "line": 86,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/users/${pathParams.userId}`"
+            }
+          ]
+        },
+        "getCurrentUser": {
+          "line": 91,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/users/me\""
+            }
+          ]
+        },
+        "updateCurrentUser": {
+          "line": 97,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "\"/api/v1/users/me\""
+            }
+          ]
+        },
+        "getUserPermissions": {
+          "line": 103,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/users/${pathParams.userId}/permissions`"
+            }
+          ]
+        },
+        "addUserPermission": {
+          "line": 111,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/users/${pathParams.userId}/permissions`"
+            }
+          ]
+        },
+        "removeUserPermission": {
+          "line": 123,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/users/${pathParams.userId}/permissions`"
+            }
+          ]
+        },
+        "getAssignablePermissions": {
+          "line": 137,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/permission-registry\""
+            }
+          ]
+        },
+        "getTeacherContacts": {
+          "line": 143,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/teachers/contact-list\""
             }
           ]
         }
@@ -3518,7 +3518,7 @@
         "effects": []
       }
     ],
-    "user.getUsers": [
+    "src/entities/organization/user/api/user.api.ts.getUsers": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 600,
@@ -3786,7 +3786,7 @@
         "effects": []
       }
     ],
-    "user.getUserDetail": [
+    "src/entities/organization/user/api/user.api.ts.getUserDetail": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 763,
@@ -3809,7 +3809,7 @@
         "effects": []
       }
     ],
-    "user.getUserPermissions": [
+    "src/entities/organization/user/api/user.api.ts.getUserPermissions": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 770,
@@ -3949,7 +3949,7 @@
         "effects": []
       }
     ],
-    "user.createUser": [
+    "src/entities/organization/user/api/user.api.ts.createUser": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1076,
@@ -3958,7 +3958,7 @@
         "effects": []
       }
     ],
-    "user.updateUser": [
+    "src/entities/organization/user/api/user.api.ts.updateUser": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1106,
@@ -3974,7 +3974,7 @@
         "effects": []
       }
     ],
-    "user.releaseUserDepartment": [
+    "src/entities/organization/user/api/user.api.ts.releaseUserDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1109,
@@ -3983,7 +3983,7 @@
         "effects": []
       }
     ],
-    "user.deleteUser": [
+    "src/entities/organization/user/api/user.api.ts.deleteUser": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1150,
@@ -3992,7 +3992,7 @@
         "effects": []
       }
     ],
-    "user.addUserPermission": [
+    "src/entities/organization/user/api/user.api.ts.addUserPermission": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1164,
@@ -4001,7 +4001,7 @@
         "effects": []
       }
     ],
-    "user.removeUserPermission": [
+    "src/entities/organization/user/api/user.api.ts.removeUserPermission": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1180,
@@ -5065,7 +5065,7 @@
         ]
       }
     ],
-    "user.updateCurrentUser": [
+    "src/entities/organization/user/api/user.api.ts.updateCurrentUser": [
       {
         "file": "components/auth/MyPage.tsx",
         "line": 127,
@@ -6160,7 +6160,7 @@
         "effects": []
       }
     ],
-    "user.getCurrentUser": [
+    "src/entities/organization/user/api/user.api.ts.getCurrentUser": [
       {
         "file": "hooks/useAuthSession.ts",
         "line": 44,

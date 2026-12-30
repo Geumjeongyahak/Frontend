@@ -8,3 +8,46 @@ export {
   toBirthDateInputValue,
   toResidentRegistrationNumberPrefix,
 } from "./lib/birthDate";
+
+export type {
+  UserRole,
+  PermissionResponseDto,
+  PermissionDefinitionDto,
+  UserClassroomResponseDto,
+  UserTeacherAssignmentResponseDto,
+  UserResponseDto,
+  TeacherContactResponseDto,
+  UserListItemDto,
+  UserListResponseDto,
+  DepartmentResponseDto,
+  DepartmentListResponseDto,
+  UserListQueryParamsDto,
+  CreateUserRequestDto,
+  UpdateUserRequestDto,
+  AssignUserClassroomRequestDto,
+  UpdateSelfRequestDto,
+  UserPermissionRequestDto,
+  UserPathParamsDto,
+  RoleResponseDto,
+} from "./api/user.dto";
+
+export {
+  getUsers,
+  createUser,
+  getUserDetail,
+  updateUser,
+  assignUserClassroom,
+  releaseUserClassroom,
+  releaseUserDepartment,
+  deleteUser,
+  getCurrentUser,
+  updateCurrentUser,
+  getUserPermissions,
+  addUserPermission,
+  removeUserPermission,
+  getAssignablePermissions,
+  getTeacherContacts,
+} from "./api/user.api";
+
+export { isAssignableTeacherRole, filterAssignableTeachers } from "./model/teacherAssignmentRoles";
+export { userQueryKeys } from "./api/user.queryKeys";
