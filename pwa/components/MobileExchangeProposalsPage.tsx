@@ -161,7 +161,9 @@ export default function MobileExchangeProposalsPage({
   useEffect(() => {
     if (!proposalClassName && assignmentClassNames.length === 0) {
       const fallbackClassName =
-        currentUser?.classroom?.name?.trim() || requestDetailQuery.data?.classroomName?.trim() || "";
+        currentUser?.classroom?.name?.trim() ||
+        requestDetailQuery.data?.classroomName?.trim() ||
+        "";
 
       if (fallbackClassName) {
         setProposalClassName(fallbackClassName);
@@ -203,8 +205,7 @@ export default function MobileExchangeProposalsPage({
   });
 
   const acceptProposalMutation = useMutation({
-    mutationFn: (proposalId: number) =>
-      acceptLessonExchangeProposal({ requestId, proposalId }),
+    mutationFn: (proposalId: number) => acceptLessonExchangeProposal({ requestId, proposalId }),
     onSuccess: async () => {
       await invalidateAcceptedExchangeProposal(queryClient, requestId);
       toast.success("교환 제안을 수락했습니다.");
@@ -245,8 +246,7 @@ export default function MobileExchangeProposalsPage({
   });
 
   const deleteProposalMutation = useMutation({
-    mutationFn: (proposalId: number) =>
-      withdrawLessonExchangeProposal({ requestId, proposalId }),
+    mutationFn: (proposalId: number) => withdrawLessonExchangeProposal({ requestId, proposalId }),
     onSuccess: async () => {
       await invalidateExchangeProposals(queryClient, requestId);
       setEditingProposalId(null);
@@ -273,17 +273,11 @@ export default function MobileExchangeProposalsPage({
     request?.classroomName?.trim() ||
     "담당 반 정보 없음";
   const proposals = proposalsQuery.data ?? [];
-  const canShowProposalForm =
-    !isRequester && request?.status === "APPROVED";
+  const canShowProposalForm = !isRequester && request?.status === "APPROVED";
   const canSubmitProposal =
-    canShowProposalForm &&
-    proposalContent.trim().length > 0 &&
-    !createProposalMutation.isPending;
+    canShowProposalForm && proposalContent.trim().length > 0 && !createProposalMutation.isPending;
 
-  function canManageProposal(proposal: {
-    proposedById?: number;
-    status?: string | null;
-  }) {
+  function canManageProposal(proposal: { proposedById?: number; status?: string | null }) {
     return canManageExchangeProposal(isAuthenticated, currentUser?.id, proposal);
   }
 
@@ -291,7 +285,6 @@ export default function MobileExchangeProposalsPage({
     setProposalLessonDate(value);
     setProposalLessonDateText(formatIsoDateToShort(value));
   }
-
 
   function startProposalEdit(proposal: {
     id?: number;
@@ -378,7 +371,9 @@ export default function MobileExchangeProposalsPage({
       {!isAuthPending && !isAuthenticated ? (
         <StatePanel>
           <StateTitle>로그인이 필요한 메뉴입니다.</StateTitle>
-          <StateDescription>교원 계정으로 로그인하면 교환 제안을 확인할 수 있습니다.</StateDescription>
+          <StateDescription>
+            교원 계정으로 로그인하면 교환 제안을 확인할 수 있습니다.
+          </StateDescription>
         </StatePanel>
       ) : null}
 
@@ -450,10 +445,7 @@ export default function MobileExchangeProposalsPage({
                       ))}
                     </Select>
                   ) : (
-                    <ReadOnlyInput
-                      value={proposalClassNameFallback}
-                      readOnly
-                    />
+                    <ReadOnlyInput value={proposalClassNameFallback} readOnly />
                   )}
                 </FieldGroup>
                 <FieldGroup>
@@ -543,7 +535,9 @@ export default function MobileExchangeProposalsPage({
                               placeholder="선택 안 함"
                               value={editingProposalLessonDateText}
                               readOnly
-                              onClick={() => openDatePicker(editingProposalLessonDateInputRef.current)}
+                              onClick={() =>
+                                openDatePicker(editingProposalLessonDateInputRef.current)
+                              }
                             />
                             <HiddenNativeDateInput
                               id={`mobile-edit-proposal-date-${proposal.id}`}
@@ -559,7 +553,9 @@ export default function MobileExchangeProposalsPage({
                             <CalendarButton
                               type="button"
                               aria-label="수업 일자 달력 열기"
-                              onClick={() => openDatePicker(editingProposalLessonDateInputRef.current)}
+                              onClick={() =>
+                                openDatePicker(editingProposalLessonDateInputRef.current)
+                              }
                             >
                               <IconCalendarMonth size={18} stroke={2} />
                             </CalendarButton>
@@ -576,10 +572,7 @@ export default function MobileExchangeProposalsPage({
                           />
                         </FieldGroup>
                         <ProposalActionRow>
-                          <PrimaryButton
-                            type="submit"
-                            disabled={updateProposalMutation.isPending}
-                          >
+                          <PrimaryButton type="submit" disabled={updateProposalMutation.isPending}>
                             {updateProposalMutation.isPending ? "수정 중..." : "수정"}
                           </PrimaryButton>
                           <SecondaryButton

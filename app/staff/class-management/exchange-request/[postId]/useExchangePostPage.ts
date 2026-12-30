@@ -395,9 +395,9 @@ export function useExchangePostPage() {
     user.id === request.requestedById;
   const matchesApplicantName = Boolean(
     request?.requestedByName &&
-      [user?.name, user?.nickname, user?.email].some(
-        (candidate) => candidate != null && candidate === request.requestedByName,
-      ),
+    [user?.name, user?.nickname, user?.email].some(
+      (candidate) => candidate != null && candidate === request.requestedByName,
+    ),
   );
   const isApplicant =
     (matchesApplicantId && (!request?.requestedByName || matchesApplicantName)) ||
@@ -430,9 +430,16 @@ export function useExchangePostPage() {
   }, [proposalsQuery.data, uiStatus]);
 
   const canDelete =
-    isAuthenticated && isValidPostId && isApplicant && (uiStatus === "PENDING" || uiStatus === "CANCELLED");
+    isAuthenticated &&
+    isValidPostId &&
+    isApplicant &&
+    (uiStatus === "PENDING" || uiStatus === "CANCELLED");
   const canEdit =
-    isAuthenticated && isValidPostId && !requestQuery.isError && isApplicant && uiStatus === "PENDING";
+    isAuthenticated &&
+    isValidPostId &&
+    !requestQuery.isError &&
+    isApplicant &&
+    uiStatus === "PENDING";
   const canAcceptProposal = isApplicant && uiStatus === "APPROVED";
   const canChangeExchangeTarget = isApplicant && uiStatus === "COMPLETED";
   const proposalListTitle = uiStatus === "COMPLETED" ? "교환 대상" : "교환 제안서";
