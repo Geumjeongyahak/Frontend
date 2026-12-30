@@ -134,7 +134,7 @@
     ],
     "A06": [
       {
-        "module": "teacherApplication",
+        "module": "src/entities/organization/teacher-application/api/teacherApplication.api.ts",
         "functions": [
           "createTeacherApplication",
           "getMyTeacherApplication",
@@ -1404,92 +1404,6 @@
         }
       }
     },
-    "teacherApplication": {
-      "file": "api/teacherApplication/teacherApplication.api.ts",
-      "functions": {
-        "createTeacherApplication": {
-          "line": 16,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/teacher-applications\""
-            }
-          ]
-        },
-        "getMyTeacherApplication": {
-          "line": 25,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/teacher-applications/me\""
-            }
-          ]
-        },
-        "getAvailableTeacherSchedules": {
-          "line": 33,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/teacher-applications/available-schedules\""
-            }
-          ]
-        },
-        "updateTeacherApplication": {
-          "line": 41,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/teacher-applications/${pathParams.applicationId}`"
-            }
-          ]
-        },
-        "cancelTeacherApplication": {
-          "line": 53,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/teacher-applications/${pathParams.applicationId}`"
-            }
-          ]
-        },
-        "getTeacherApplications": {
-          "line": 58,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/admin/teacher-applications\""
-            }
-          ]
-        },
-        "getTeacherApplication": {
-          "line": 67,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/admin/teacher-applications/${pathParams.applicationId}`"
-            }
-          ]
-        },
-        "approveTeacherApplication": {
-          "line": 75,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/admin/teacher-applications/${pathParams.applicationId}/approve`"
-            }
-          ]
-        },
-        "rejectTeacherApplication": {
-          "line": 87,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/admin/teacher-applications/${pathParams.applicationId}/reject`"
-            }
-          ]
-        }
-      }
-    },
     "src/entities/content/channel/api/channel.api.ts": {
       "file": "src/entities/content/channel/api/channel.api.ts",
       "functions": {
@@ -2352,6 +2266,92 @@
             {
               "method": "GET",
               "endpoint": "\"/api/v1/students\""
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts": {
+      "file": "src/entities/organization/teacher-application/api/teacherApplication.api.ts",
+      "functions": {
+        "createTeacherApplication": {
+          "line": 16,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/teacher-applications\""
+            }
+          ]
+        },
+        "getMyTeacherApplication": {
+          "line": 25,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/teacher-applications/me\""
+            }
+          ]
+        },
+        "getAvailableTeacherSchedules": {
+          "line": 33,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/teacher-applications/available-schedules\""
+            }
+          ]
+        },
+        "updateTeacherApplication": {
+          "line": 41,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/teacher-applications/${pathParams.applicationId}`"
+            }
+          ]
+        },
+        "cancelTeacherApplication": {
+          "line": 53,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/teacher-applications/${pathParams.applicationId}`"
+            }
+          ]
+        },
+        "getTeacherApplications": {
+          "line": 58,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/admin/teacher-applications\""
+            }
+          ]
+        },
+        "getTeacherApplication": {
+          "line": 67,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/admin/teacher-applications/${pathParams.applicationId}`"
+            }
+          ]
+        },
+        "approveTeacherApplication": {
+          "line": 75,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/teacher-applications/${pathParams.applicationId}/approve`"
+            }
+          ]
+        },
+        "rejectTeacherApplication": {
+          "line": 87,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/teacher-applications/${pathParams.applicationId}/reject`"
             }
           ]
         }
@@ -3573,7 +3573,7 @@
         "effects": []
       }
     ],
-    "teacherApplication.getTeacherApplications": [
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getTeacherApplications": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 581,
@@ -4369,7 +4369,7 @@
         ]
       }
     ],
-    "teacherApplication.getTeacherApplication": [
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getTeacherApplication": [
       {
         "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
         "line": 86,
@@ -4378,7 +4378,7 @@
         "effects": []
       }
     ],
-    "teacherApplication.approveTeacherApplication": [
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.approveTeacherApplication": [
       {
         "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
         "line": 112,
@@ -4387,7 +4387,7 @@
         "effects": []
       }
     ],
-    "teacherApplication.rejectTeacherApplication": [
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.rejectTeacherApplication": [
       {
         "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
         "line": 140,
@@ -4396,7 +4396,7 @@
         "effects": []
       }
     ],
-    "teacherApplication.getMyTeacherApplication": [
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getMyTeacherApplication": [
       {
         "file": "components/apply/TeacherApplyFormPage.tsx",
         "line": 77,
@@ -4416,7 +4416,7 @@
         "effects": []
       }
     ],
-    "teacherApplication.getAvailableTeacherSchedules": [
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getAvailableTeacherSchedules": [
       {
         "file": "components/apply/TeacherApplyFormPage.tsx",
         "line": 83,
@@ -4427,7 +4427,7 @@
         "effects": []
       }
     ],
-    "teacherApplication.createTeacherApplication": [
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.createTeacherApplication": [
       {
         "file": "components/apply/TeacherApplyFormPage.tsx",
         "line": 127,
@@ -4436,7 +4436,7 @@
         "effects": []
       }
     ],
-    "teacherApplication.cancelTeacherApplication": [
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.cancelTeacherApplication": [
       {
         "file": "components/apply/TeacherApplyStatusPage.tsx",
         "line": 43,
