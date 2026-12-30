@@ -1,7 +1,10 @@
 import "./setup";
 import { HttpResponse, http } from "msw";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+import { authClient } from "@fsd/shared/api";
 import { setAccessToken } from "@/api/client/tokenStorage";
+import { meetingRecordQueryKeys } from "@fsd/entities/meeting-record";
+import { queryKeys } from "@/lib/queryKeys";
 import {
   attachMeetingRecordFile,
   deleteAbsenceReport,
@@ -15,6 +18,39 @@ import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers
 import { server } from "@/mocks/server";
 
 const base = API_BASE_URL + "/api/v1/meeting-records";
+
+it("회의록 조회 키는 기존 목록·상세 캐시 형식을 유지한다", () => {
+  const params = { page: 0, size: 10, keyword: "교학", mineOnly: true };
+  expect(meetingRecordQueryKeys.list(params)).toEqual(["meeting-records", "list", params]);
+  expect(meetingRecordQueryKeys.detail(7)).toEqual(["meeting-records", "detail", 7]);
+  expect(queryKeys.meetingRecords).toBe(meetingRecordQueryKeys);
+});
+
+it("회의록 첨부 multipart는 지정한 파일 이름과 내용을 전달한다", async () => {
+  const post = vi.spyOn(authClient, "post").mockResolvedValueOnce({ data: { fileId: "file-1" } });
+  try {
+    await attachMeetingRecordFile(
+      { recordId: 7 },
+      new File(["synthetic contents"], "original.pdf", { type: "application/pdf" }),
+      "renamed.pdf",
+    );
+    const [url, body, options] = post.mock.calls[0];
+    expect(url).toBe("/api/v1/meeting-records/7/attachments");
+    expect(options).toEqual({ headers: { "Content-Type": "multipart/form-data" } });
+    const file = (body as FormData).get("file");
+    expect(file).toBeInstanceOf(File);
+    expect((file as File).name).toBe("renamed.pdf");
+    const content = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = reject;
+      reader.readAsText(file as File);
+    });
+    expect(content).toBe("synthetic contents");
+  } finally {
+    post.mockRestore();
+  }
+});
 
 it("회의록 조회는 인증과 mineOnly 양쪽 값을 전달한다", async () => {
   setAccessToken(VALID_ACCESS_TOKEN);

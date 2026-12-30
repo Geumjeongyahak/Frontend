@@ -1,5 +1,6 @@
 import { channelQueryKeys } from "@fsd/entities/content/channel";
 import { postQueryKeys, commentQueryKeys } from "@fsd/entities/content/post";
+import { meetingRecordQueryKeys } from "@fsd/entities/meeting-record";
 import { purchaseRequestQueryKeys } from "@fsd/entities/requests/purchase-request";
 import { vendorQueryKeys } from "@fsd/entities/vendor";
 import { lessonExchangeQueryKeys } from "@fsd/entities/requests/lesson-exchange";
@@ -40,11 +41,7 @@ export const queryKeys = {
     adminDetail: (applicationId: number) =>
       ["admin", "teacher-applications", "detail", applicationId] as const,
   },
-  meetingRecords: {
-    list: (params: { page: number; size: number; keyword?: string; mineOnly?: boolean }) =>
-      ["meeting-records", "list", params] as const,
-    detail: (recordId: number) => ["meeting-records", "detail", recordId] as const,
-  },
+  meetingRecords: meetingRecordQueryKeys,
   requests: {
     lessonExchangeList: lessonExchangeQueryKeys.list,
     lessonExchangeDetail: lessonExchangeQueryKeys.detail,
