@@ -3102,6 +3102,34 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T02:58:26.561Z"
+        },
+        {
+          "id": "667867de023cb2fb68651096d25915fbbe451f9a",
+          "commit": "667867de023cb2fb68651096d25915fbbe451f9a",
+          "date": "2026-12-30T02:46:12Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/667867de023cb2fb68651096d25915fbbe451f9a.json",
+          "pr": 367,
+          "title": "[P4-10] 일지 작성과 출결의 공통 날짜·전화 표시 함수 이관",
+          "originalTitle": "[P4-10] 일지 작성과 출결의 공통 날짜·전화 표시 함수 이관",
+          "runId": "52665508012",
+          "measuredAt": "2026-12-30T02:55:26.720Z",
+          "gapBefore": true,
+          "parent": "76b7c841aec373d363c10ca1b0efb4f7e11f0d72",
+          "changes": {
+            "added": 6,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 11,
+            "measured": 7,
+            "prTotal": 11
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 11,
+          "metadataCheckedAt": "2026-12-30T02:59:22.170Z"
         }
       ],
       "status": "active",
@@ -3197,14 +3225,6 @@
       "date": "2026-12-30T02:45:47Z",
       "status": "pending",
       "runId": "52665448189"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "667867de023cb2fb68651096d25915fbbe451f9a",
-      "pr": 367,
-      "date": "2026-12-30T02:46:12Z",
-      "status": "pending",
-      "runId": "52665508012"
     },
     {
       "branch": "migration/fsd",
