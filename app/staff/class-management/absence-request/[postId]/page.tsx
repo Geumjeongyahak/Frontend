@@ -12,7 +12,7 @@ import {
 } from "@/api/request/request.api";
 import type { AbsenceRequestStatus } from "@/api/request/request.dto";
 import { Button } from "@/components/common/VariantButton";
-import { StatusBadge, type ExchangeStatus } from "@/components/staff/class-management/exchange-request/ExchangeRequestDetail";
+import { DesktopRequestStatusBadge, type RequestStatusTone } from "@fsd/shared/ui/request-status";
 import { colors, layout, spacing, typography } from "@/styles/tokens";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
@@ -27,7 +27,7 @@ function autoResizeTextarea(element: HTMLTextAreaElement | null) {
   element.style.height = `${element.scrollHeight}px`;
 }
 
-function normalizeStatusTone(status?: AbsenceRequestStatus): ExchangeStatus {
+function normalizeStatusTone(status?: AbsenceRequestStatus): RequestStatusTone {
   if (status === "APPROVED") return "APPROVED";
   if (status === "REJECTED" || status === "CANCELLED" || status === "EXPIRED") return "REJECTED";
   return "PENDING";
@@ -85,9 +85,11 @@ export default function AbsencePostPage() {
   const detailLessonDate = formatUtcToKstShortDate(data?.lessonDate);
   const detailClassroomName = data?.classroomName ?? "-";
   const detailWriter = data?.requestedByName ?? "-";
-  const detailReason = isError ? "결강 신청 사유를 불러오지 못했습니다." : data?.reason ?? "결강 신청 사유";
+  const detailReason = isError
+    ? "결강 신청 사유를 불러오지 못했습니다."
+    : (data?.reason ?? "결강 신청 사유");
   const detailStatus = isError ? "확인 불가" : formatRequestStatus(data?.status);
-  const detailTitle = isLoading ? "불러오는 중..." : data?.title ?? "-";
+  const detailTitle = isLoading ? "불러오는 중..." : (data?.title ?? "-");
   const isPendingRequest = data?.status === "PENDING";
   const detailStatusTone = normalizeStatusTone(data?.status);
   const isAdmin = isAuthenticated && user?.role === "ADMIN";
@@ -174,7 +176,11 @@ export default function AbsencePostPage() {
             )}
           </>
         ) : null}
-        <Button type="button" $variant="neutral" onClick={() => router.push("/staff/class-management/absence-request")}>
+        <Button
+          type="button"
+          $variant="neutral"
+          onClick={() => router.push("/staff/class-management/absence-request")}
+        >
           목록
         </Button>
       </TopButtonRow>
@@ -213,7 +219,9 @@ export default function AbsencePostPage() {
           )}
 
           <Label>신청 현황</Label>
-          <StatusBadge $tone={detailStatusTone}>{detailStatus}</StatusBadge>
+          <DesktopRequestStatusBadge $tone={detailStatusTone}>
+            {detailStatus}
+          </DesktopRequestStatusBadge>
         </PostSection>
       </ContentColumn>
     </PageWrapper>
