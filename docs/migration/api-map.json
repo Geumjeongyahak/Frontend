@@ -12,7 +12,7 @@
         "functions": ["getMeetingRecords"]
       },
       {
-        "module": "dailySchedule",
+        "module": "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
         "functions": [
           "getDailySchedules",
           "getDailySchedule",
@@ -291,7 +291,7 @@
         "functions": ["getLessons"]
       },
       {
-        "module": "dailySchedule",
+        "module": "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
         "functions": [
           "getDailySchedules",
           "getDailySchedule",
@@ -344,7 +344,7 @@
     ],
     "B04": [
       {
-        "module": "dailySchedule",
+        "module": "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
         "functions": [
           "getDailySchedules",
           "getDailySchedule",
@@ -366,7 +366,7 @@
     ],
     "B05": [
       {
-        "module": "dailySchedule",
+        "module": "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
         "functions": [
           "getDailySchedules",
           "getDailySchedule",
@@ -383,7 +383,7 @@
     ],
     "B06": [
       {
-        "module": "dailySchedule",
+        "module": "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
         "functions": [
           "getDailySchedules",
           "getDailySchedule",
@@ -1204,147 +1204,6 @@
             {
               "method": "DELETE",
               "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments/${pathParams.commentId}`"
-            }
-          ]
-        }
-      }
-    },
-    "dailySchedule": {
-      "file": "api/dailySchedule/dailySchedule.api.ts",
-      "functions": {
-        "getDailySchedules": {
-          "line": 23,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/daily-schedules\""
-            }
-          ]
-        },
-        "getDailySchedule": {
-          "line": 32,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}`"
-            }
-          ]
-        },
-        "getDailyScheduleDetail": {
-          "line": 41,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/daily-schedules/detail\""
-            }
-          ]
-        },
-        "getDailyScheduleDetailIfExists": {
-          "line": 51,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/daily-schedules/detail\"",
-              "via": "getDailyScheduleDetail"
-            }
-          ]
-        },
-        "getVolunteerHours": {
-          "line": 63,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/daily-schedules/volunteer-hours\""
-            }
-          ]
-        },
-        "getJournalSheetLink": {
-          "line": 75,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/daily-schedules/journal-sheet-link\""
-            }
-          ]
-        },
-        "getStudentAttendanceSheet": {
-          "line": 84,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/attendance-sheets\""
-            }
-          ]
-        },
-        "createJournal": {
-          "line": 96,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/daily-schedules/journal\""
-            }
-          ]
-        },
-        "updateJournal": {
-          "line": 106,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/journal`"
-            }
-          ]
-        },
-        "deleteJournal": {
-          "line": 119,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/journal`"
-            }
-          ]
-        },
-        "updateStatus": {
-          "line": 124,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/status`"
-            }
-          ]
-        },
-        "updateTeacherAttendance": {
-          "line": 137,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/teacher-attendance`"
-            }
-          ]
-        },
-        "checkOutTeacherAttendance": {
-          "line": 150,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/teacher-attendance/check-out`"
-            }
-          ]
-        },
-        "correctTeacherAttendance": {
-          "line": 159,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/teacher-attendance/adjustment`"
-            }
-          ]
-        },
-        "updateStudentAttendances": {
-          "line": 172,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/student-attendances`"
             }
           ]
         }
@@ -2858,6 +2717,147 @@
             {
               "method": "GET",
               "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}/histories`"
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts": {
+      "file": "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
+      "functions": {
+        "getDailySchedules": {
+          "line": 23,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/daily-schedules\""
+            }
+          ]
+        },
+        "getDailySchedule": {
+          "line": 32,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}`"
+            }
+          ]
+        },
+        "getDailyScheduleDetail": {
+          "line": 41,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/daily-schedules/detail\""
+            }
+          ]
+        },
+        "getDailyScheduleDetailIfExists": {
+          "line": 51,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/daily-schedules/detail\"",
+              "via": "getDailyScheduleDetail"
+            }
+          ]
+        },
+        "getVolunteerHours": {
+          "line": 63,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/daily-schedules/volunteer-hours\""
+            }
+          ]
+        },
+        "getJournalSheetLink": {
+          "line": 75,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/daily-schedules/journal-sheet-link\""
+            }
+          ]
+        },
+        "getStudentAttendanceSheet": {
+          "line": 84,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/attendance-sheets\""
+            }
+          ]
+        },
+        "createJournal": {
+          "line": 96,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/daily-schedules/journal\""
+            }
+          ]
+        },
+        "updateJournal": {
+          "line": 106,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/journal`"
+            }
+          ]
+        },
+        "deleteJournal": {
+          "line": 119,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/journal`"
+            }
+          ]
+        },
+        "updateStatus": {
+          "line": 124,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/status`"
+            }
+          ]
+        },
+        "updateTeacherAttendance": {
+          "line": 137,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/teacher-attendance`"
+            }
+          ]
+        },
+        "checkOutTeacherAttendance": {
+          "line": 150,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/teacher-attendance/check-out`"
+            }
+          ]
+        },
+        "correctTeacherAttendance": {
+          "line": 159,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/teacher-attendance/adjustment`"
+            }
+          ]
+        },
+        "updateStudentAttendances": {
+          "line": 172,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/student-attendances`"
             }
           ]
         }
@@ -5746,7 +5746,7 @@
         "effects": []
       }
     ],
-    "dailySchedule.getDailyScheduleDetailIfExists": [
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailyScheduleDetailIfExists": [
       {
         "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
         "line": 189,
@@ -5769,7 +5769,7 @@
         "effects": []
       }
     ],
-    "dailySchedule.createJournal": [
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.createJournal": [
       {
         "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
         "line": 205,
@@ -5785,7 +5785,7 @@
         "effects": []
       }
     ],
-    "dailySchedule.updateStudentAttendances": [
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.updateStudentAttendances": [
       {
         "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
         "line": 209,
@@ -5808,7 +5808,7 @@
         "effects": []
       }
     ],
-    "dailySchedule.getDailySchedule": [
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailySchedule": [
       {
         "file": "components/staff/class-management/class-journal/ClassJournalDetailPageClient.tsx",
         "line": 108,
@@ -5824,7 +5824,7 @@
         "effects": []
       }
     ],
-    "dailySchedule.deleteJournal": [
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.deleteJournal": [
       {
         "file": "components/staff/class-management/class-journal/ClassJournalDetailPageClient.tsx",
         "line": 114,
@@ -5833,7 +5833,7 @@
         "effects": []
       }
     ],
-    "dailySchedule.updateJournal": [
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.updateJournal": [
       {
         "file": "components/staff/class-management/class-journal/ClassJournalDetailPageClient.tsx",
         "line": 130,
@@ -5849,7 +5849,7 @@
         "effects": []
       }
     ],
-    "dailySchedule.getDailySchedules": [
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailySchedules": [
       {
         "file": "components/staff/class-management/class-journal/ClassJournalListPageClient.tsx",
         "line": 60,
@@ -6169,7 +6169,7 @@
         ]
       }
     ],
-    "dailySchedule.checkOutTeacherAttendance": [
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.checkOutTeacherAttendance": [
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
         "line": 273,
@@ -6205,7 +6205,7 @@
         "effects": []
       }
     ],
-    "dailySchedule.updateTeacherAttendance": [
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.updateTeacherAttendance": [
       {
         "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
         "line": 165,

@@ -304,7 +304,8 @@
         "src/entities/learning/subject",
         "src/entities/learning/lesson",
         "src/entities/organization/classroom",
-        "src/entities/organization/user"
+        "src/entities/organization/user",
+        "src/entities/learning/daily-schedule"
       ],
       "status": "in_progress",
       "actual": [
@@ -336,7 +337,10 @@
         "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
         "src/widgets/admin/timetable-management/index.ts",
         "src/widgets/admin/timetable-management/model/getLessonMonthRange.ts",
-        "src/widgets/admin/timetable-management/model/lessonScheduleCellSave.ts"
+        "src/widgets/admin/timetable-management/model/lessonScheduleCellSave.ts",
+        "src/entities/learning/daily-schedule/index.ts",
+        "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
+        "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts"
       ],
       "decisions": [
         {
@@ -378,6 +382,10 @@
         {
           "task": "P3-35",
           "reason": "관리자 표는 시간표 Widget이 제공한다. 편집과 복사 상태는 이 영역이 소유하고 관리자 대시보드는 공개 경로를 사용한다."
+        },
+        {
+          "task": "P4-03",
+          "reason": "일일 일정 DTO와 요청을 공통 Entity에 연결하고 기존 경로를 유지한다. 화면과 출결·일지 흐름은 후속 작업에서 이관한다."
         }
       ],
       "legacy": [
@@ -411,9 +419,18 @@
         "src/entities/learning/daily-schedule",
         "src/entities/learning/lesson"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/learning/daily-schedule/index.ts",
+        "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
+        "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P4-03",
+          "reason": "일일 일정 DTO와 요청을 공통 Entity에 연결하고 기존 경로를 유지한다. 화면과 출결·일지 흐름은 후속 작업에서 이관한다."
+        }
+      ],
       "legacy": [
         "api/dailySchedule/dailySchedule.api.ts",
         "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
@@ -428,9 +445,18 @@
         "src/entities/learning/daily-schedule",
         "src/entities/organization/student"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/learning/daily-schedule/index.ts",
+        "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
+        "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P4-03",
+          "reason": "일일 일정 DTO와 요청을 공통 Entity에 연결하고 기존 경로를 유지한다. 화면과 출결·일지 흐름은 후속 작업에서 이관한다."
+        }
+      ],
       "legacy": [
         "api/dailySchedule/dailySchedule.api.ts",
         "api/student/student.api.ts",
@@ -451,9 +477,18 @@
         "src/entities/learning/subject",
         "src/entities/organization/student"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/learning/daily-schedule/index.ts",
+        "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
+        "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P4-03",
+          "reason": "일일 일정 DTO와 요청을 공통 Entity에 연결하고 기존 경로를 유지한다. 화면과 출결·일지 흐름은 후속 작업에서 이관한다."
+        }
+      ],
       "legacy": [
         "api/dailySchedule/dailySchedule.api.ts",
         "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",

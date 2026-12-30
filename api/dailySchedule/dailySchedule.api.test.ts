@@ -9,6 +9,11 @@ import { setAccessToken } from "../client/tokenStorage";
 
 import {
   checkOutTeacherAttendance,
+  correctTeacherAttendance,
+  deleteJournal,
+  getDailySchedule,
+  updateJournal,
+  updateStatus,
   createJournal,
   getDailyScheduleDetail,
   getDailyScheduleDetailIfExists,
@@ -272,5 +277,78 @@ describe("dailySchedule.api", () => {
 
     expect(observedPathname).toBe("/api/v1/daily-schedules/1/teacher-attendance/check-out");
     expect(response.teacherAttendance).toMatchObject({ isCheckedOut: true });
+  });
+});
+
+describe("remaining daily schedule contracts", () => {
+  it("propagates non-404 detail errors", async () => {
+    setAccessToken(VALID_ACCESS_TOKEN);
+    server.use(
+      http.get(`${API_BASE_URL}/api/v1/daily-schedules/detail`, () =>
+        HttpResponse.json({ message: "실패" }, { status: 500 }),
+      ),
+    );
+    await expect(
+      getDailyScheduleDetailIfExists({ classroomId: 2, lessonDate: "2026-06-01" }),
+    ).rejects.toMatchObject({ response: { status: 500 } });
+  });
+
+  it("uses the schedule ID and payload for journal and attendance corrections", async () => {
+    setAccessToken(VALID_ACCESS_TOKEN);
+    const calls: { method: string; path: string; body?: unknown }[] = [];
+    const base = `${API_BASE_URL}/api/v1/daily-schedules/1`;
+    server.use(
+      http.get(base, () => HttpResponse.json(DAILY_SCHEDULE_DETAIL)),
+      http.patch(base + "/journal", async ({ request }) => {
+        calls.push({
+          method: request.method,
+          path: new URL(request.url).pathname,
+          body: await request.json(),
+        });
+        return HttpResponse.json(DAILY_SCHEDULE_DETAIL);
+      }),
+      http.delete(base + "/journal", ({ request }) => {
+        calls.push({ method: request.method, path: new URL(request.url).pathname });
+        return new HttpResponse(null, { status: 204 });
+      }),
+      http.patch(base + "/status", async ({ request }) => {
+        calls.push({
+          method: request.method,
+          path: new URL(request.url).pathname,
+          body: await request.json(),
+        });
+        return HttpResponse.json(DAILY_SCHEDULE_DETAIL);
+      }),
+      http.patch(base + "/teacher-attendance/adjustment", async ({ request }) => {
+        calls.push({
+          method: request.method,
+          path: new URL(request.url).pathname,
+          body: await request.json(),
+        });
+        return HttpResponse.json(DAILY_SCHEDULE_DETAIL);
+      }),
+    );
+    await expect(getDailySchedule({ dailyScheduleId: 1 })).resolves.toMatchObject({
+      dailyScheduleId: 1,
+    });
+    const journal = {
+      personalInfoConsent: false,
+      lessonJournals: [{ lessonId: 10, note: "수정" }],
+    };
+    const correction = { status: "PRESENT" as const, attendedAt: "2026-06-01T19:00:00" };
+    await updateJournal({ dailyScheduleId: 1 }, journal);
+    await deleteJournal({ dailyScheduleId: 1 });
+    await updateStatus({ dailyScheduleId: 1 }, { status: "COMPLETED" });
+    await correctTeacherAttendance({ dailyScheduleId: 1 }, correction);
+    expect(calls).toEqual([
+      { method: "PATCH", path: "/api/v1/daily-schedules/1/journal", body: journal },
+      { method: "DELETE", path: "/api/v1/daily-schedules/1/journal" },
+      { method: "PATCH", path: "/api/v1/daily-schedules/1/status", body: { status: "COMPLETED" } },
+      {
+        method: "PATCH",
+        path: "/api/v1/daily-schedules/1/teacher-attendance/adjustment",
+        body: correction,
+      },
+    ]);
   });
 });
