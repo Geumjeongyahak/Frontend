@@ -1411,12 +1411,20 @@
         "src/entities/content/post/api/post.api.ts",
         "src/entities/content/post/api/post.dto.ts",
         "src/entities/content/post/api/post.queryKeys.ts",
-        "src/entities/content/post/index.ts"
+        "src/entities/content/post/index.ts",
+        "src/_pages/archive/school-rules/index.ts",
+        "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
+        "src/_pages/archive/school-rules/ui/SchoolRulesPage.styles.ts",
+        "src/_pages/archive/school-rules/ui/SchoolRulesPage.tsx"
       ],
       "decisions": [
         {
           "task": "P7-08",
           "reason": "채널 요청과 조회 키를 모은다. 게시글 DTO만 채널 유형을 참조하고 응답에서 채널 유형이 사라지면 전용 타입 경로를 제거한다."
+        },
+        {
+          "task": "P7-15",
+          "reason": "교칙 공개 범위와 관리자 편집·저장, 화면 표시를 교칙 Page에서 관리한다."
         }
       ],
       "legacy": [

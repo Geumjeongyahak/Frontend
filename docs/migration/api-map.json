@@ -3211,13 +3211,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
-        "line": 74,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "components/staff/board/BoardCreatePageClient.tsx",
         "line": 86,
         "context": "callback",
@@ -3227,6 +3220,13 @@
       {
         "file": "components/staff/board/BoardListPageClient.tsx",
         "line": 152,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
+        "line": 91,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3678,13 +3678,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
-        "line": 105,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "components/staff/board/BoardCreatePageClient.tsx",
         "line": 101,
         "context": "callback",
@@ -3694,6 +3687,13 @@
       {
         "file": "components/staff/board/BoardDetailPageClient.tsx",
         "line": 77,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
+        "line": 119,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3881,13 +3881,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
-        "line": 135,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "components/staff/board/BoardCreatePageClient.tsx",
         "line": 272,
         "context": "callback",
@@ -3899,6 +3892,13 @@
       {
         "file": "components/staff/board/BoardCreatePageClient.tsx",
         "line": 313,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
+        "line": 149,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3955,13 +3955,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
-        "line": 124,
-        "context": "callback",
-        "conditions": ["typeof postId === \"number\""],
-        "effects": []
-      },
-      {
         "file": "components/staff/board/BoardCreatePageClient.tsx",
         "line": 268,
         "context": "callback",
@@ -3975,6 +3968,13 @@
         "line": 301,
         "context": "callback",
         "conditions": ["isEditMode"],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
+        "line": 138,
+        "context": "callback",
+        "conditions": ["typeof postId === \"number\""],
         "effects": []
       }
     ],
@@ -4063,15 +4063,15 @@
         "effects": []
       },
       {
-        "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
-        "line": 173,
+        "file": "components/staff/board/BoardDetailPageClient.tsx",
+        "line": 50,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
-        "file": "components/staff/board/BoardDetailPageClient.tsx",
-        "line": 50,
+        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
+        "line": 187,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5536,15 +5536,6 @@
         "effects": []
       }
     ],
-    "src/entities/content/post/api/post.api.ts.getChannelPosts": [
-      {
-        "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
-        "line": 92,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/entities/content/post/api/comment.api.ts.getComments": [
       {
         "file": "components/staff/board/BoardCommentSection.tsx",
@@ -5946,6 +5937,15 @@
       {
         "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
         "line": 64,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/post.api.ts.getChannelPosts": [
+      {
+        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
+        "line": 109,
         "context": "callback",
         "conditions": [],
         "effects": []
