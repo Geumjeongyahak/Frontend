@@ -225,10 +225,10 @@ type AdminUsersSectionProps = {
   deleteUserMutation: VoidMutationAction;
   addPermissionMutation: VoidMutationAction;
   removePermissionMutation: ValueMutationAction<string>;
-  setSelectedUserId: Dispatch<SetStateAction<number | null>>;
-  setIsUserEditing: Dispatch<SetStateAction<boolean>>;
+  setSelectedUserId: (value: number | null) => void;
+  setIsUserEditing: (value: boolean) => void;
   setIsUserCreateModalOpen: Dispatch<SetStateAction<boolean>>;
-  setIsUserDeleteConfirmOpen: Dispatch<SetStateAction<boolean>>;
+  setIsUserDeleteConfirmOpen: (value: boolean) => void;
   setUserSearch: Dispatch<SetStateAction<string>>;
   setUserForm: Dispatch<SetStateAction<UserFormState>>;
   setPermissionForm: Dispatch<SetStateAction<PermissionFormState>>;
@@ -508,7 +508,11 @@ export function AdminUsersSection({
                                   <PermissionCode>{code || permission.label || "-"}</PermissionCode>
                                   {getPermissionDescription(code, permissionOptions, permission) ? (
                                     <PermissionDescription>
-                                      {getPermissionDescription(code, permissionOptions, permission)}
+                                      {getPermissionDescription(
+                                        code,
+                                        permissionOptions,
+                                        permission,
+                                      )}
                                     </PermissionDescription>
                                   ) : null}
                                 </PermissionItemContent>

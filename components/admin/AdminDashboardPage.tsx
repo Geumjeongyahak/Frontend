@@ -1,4 +1,5 @@
 "use client";
+import { useUserSelection } from "@fsd/widgets/admin/user-management";
 
 import { useEffect, useMemo, useState } from "react";
 import { isAxiosError } from "axios";
@@ -318,7 +319,15 @@ export default function AdminDashboardPage() {
     user?.role === "ADMIN" || !!studentPermissions?.includes("student:manage:*");
   const [studentSearch, setStudentSearch] = useState<string | null>(null);
   const [activeMenu, setActiveMenu] = useState<AdminMenu>("dashboard");
-  const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
+  const {
+    selectedUserId,
+    setSelectedUserId,
+    isUserEditing,
+    setIsUserEditing,
+    isUserDeleteConfirmOpen,
+    setIsUserDeleteConfirmOpen,
+    resetSelection: resetUserSelection,
+  } = useUserSelection();
   const [selectedDepartmentId, setSelectedDepartmentId] = useState<number | null>(null);
   const [selectedClassroomId, setSelectedClassroomId] = useState<number | null>(null);
   const [userSearch, setUserSearch] = useState("");
@@ -330,9 +339,7 @@ export default function AdminDashboardPage() {
   const [classroomForm, setClassroomForm] = useState<ClassroomFormState>(emptyClassroomForm);
   const [studentCreateForm, setStudentCreateForm] =
     useState<StudentCreateFormState>(emptyStudentCreateForm);
-  const [isUserEditing, setIsUserEditing] = useState(false);
   const [isUserCreateModalOpen, setIsUserCreateModalOpen] = useState(false);
-  const [isUserDeleteConfirmOpen, setIsUserDeleteConfirmOpen] = useState(false);
   const [isDepartmentEditing, setIsDepartmentEditing] = useState(false);
   const [isDepartmentCreateModalOpen, setIsDepartmentCreateModalOpen] = useState(false);
   const [isDepartmentDeleteConfirmOpen, setIsDepartmentDeleteConfirmOpen] = useState(false);
@@ -351,15 +358,13 @@ export default function AdminDashboardPage() {
 
   function resetTransientPanels() {
     channelManagement.resetSelection();
-    setSelectedUserId(null);
+    resetUserSelection();
     postManagement.closePostDetail();
     setSelectedDepartmentId(null);
     setSelectedClassroomId(null);
     purchases.resetSelection();
-    setIsUserEditing(false);
     setIsDepartmentEditing(false);
     setIsClassroomEditing(false);
-    setIsUserDeleteConfirmOpen(false);
     setIsDepartmentDeleteConfirmOpen(false);
     setIsClassroomDeleteConfirmOpen(false);
     setIsStudentCreateModalOpen(false);
@@ -802,9 +807,7 @@ export default function AdminDashboardPage() {
     mutationFn: () => deleteUser({ userId: selectedUserId ?? 0 }),
     onSuccess: () => {
       notifySuccess("사용자를 삭제했습니다.");
-      setSelectedUserId(null);
-      setIsUserEditing(false);
-      setIsUserDeleteConfirmOpen(false);
+      resetUserSelection();
       setUserForm(emptyUserForm);
       queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
       invalidateDepartmentMembershipQueries();
