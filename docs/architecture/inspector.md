@@ -2,7 +2,7 @@
 
 ## 범위
 
-Phase 2에서는 수집 규칙을 정한다. Phase 3에서 관리자 시간표 복사 모달과 교원·모바일 주간 시간표를 가상 데이터로 촬영하고 연결을 검증한다. 정적 영역 매핑은 이관 경로를 반영했다. 공개 캡처는 아직 검증되지 않았다. 설계 근거는 [계획서 5.4·8.5절과 부록 B](https://chatgpt.com/space/page_8ecb700acba4819180dd75c7dd2c4af3)다.
+Phase 2에서는 수집 규칙을 정한다. Phase 3에서 관리자 시간표 복사 모달과 교원·모바일 주간 시간표를 가상 데이터로 촬영하고 연결을 검증한다. 정적 영역 매핑은 이관 경로를 반영했다. [검토한 합성 화면 3장](../quality/inspector/architecture-manifest.json)과 측정 커밋의 영역 및 함수 링크를 [로컬 뷰어에서 확인했다](../migration/tasks/P3-37.md). 설계 근거는 [계획서 5.4·8.5절과 부록 B](https://chatgpt.com/space/page_8ecb700acba4819180dd75c7dd2c4af3)다.
 
 ## 수집과 검증
 
