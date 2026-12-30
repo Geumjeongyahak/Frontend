@@ -44,7 +44,9 @@
         "src/widgets/learning/schedule-summary/model/mapLessonsToWeeklySchedule.ts",
         "src/widgets/learning/schedule-summary/model/types.ts",
         "src/widgets/learning/schedule-summary/ui/WeeklyScheduleCard.tsx",
-        "src/widgets/learning/schedule-summary/ui/WeeklySchedulePanel.tsx"
+        "src/widgets/learning/schedule-summary/ui/WeeklySchedulePanel.tsx",
+        "src/_pages/public/home/index.ts",
+        "src/_pages/public/home/ui/LoginCard.tsx"
       ],
       "decisions": [
         {
@@ -66,6 +68,10 @@
         {
           "task": "P9-10",
           "reason": "일정 요약과 상세 팝업을 Widget으로 옮기고 공통 카드 표현을 공유한다."
+        },
+        {
+          "task": "P9-19",
+          "reason": "홈 로그인 카드에서 독립 세션과 로그인·로그아웃 기능을 연결한다."
         }
       ],
       "legacy": [
@@ -135,7 +141,9 @@
         "src/features/auth/auth-by-google/ui/GoogleLoginButton.tsx",
         "src/widgets/navigation/site-header/config/headerMenus.ts",
         "src/widgets/navigation/site-header/index.ts",
-        "src/widgets/navigation/site-header/ui/SiteHeader.tsx"
+        "src/widgets/navigation/site-header/ui/SiteHeader.tsx",
+        "src/_pages/public/home/index.ts",
+        "src/_pages/public/home/ui/LoginCard.tsx"
       ],
       "decisions": [
         {
@@ -177,6 +185,10 @@
         {
           "task": "P9-16",
           "reason": "전역 헤더의 화면별 메뉴와 표시 조건을 위젯으로 옮기고 세션과 로그아웃을 주입한다."
+        },
+        {
+          "task": "P9-19",
+          "reason": "홈 로그인 카드에서 독립 세션과 로그인·로그아웃 기능을 연결한다."
         }
       ],
       "legacy": [
