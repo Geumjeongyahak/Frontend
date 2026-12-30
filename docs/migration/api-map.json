@@ -4077,55 +4077,6 @@
         ]
       }
     ],
-    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getMyTeacherApplication": [
-      {
-        "file": "components/apply/TeacherApplyFormPage.tsx",
-        "line": 77,
-        "context": "TeacherApplyFormPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      },
-      {
-        "file": "components/apply/TeacherApplyStatusPage.tsx",
-        "line": 38,
-        "context": "TeacherApplyStatusPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      }
-    ],
-    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getAvailableTeacherSchedules": [
-      {
-        "file": "components/apply/TeacherApplyFormPage.tsx",
-        "line": 83,
-        "context": "TeacherApplyFormPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      }
-    ],
-    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.createTeacherApplication": [
-      {
-        "file": "components/apply/TeacherApplyFormPage.tsx",
-        "line": 127,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.cancelTeacherApplication": [
-      {
-        "file": "components/apply/TeacherApplyStatusPage.tsx",
-        "line": 43,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/features/auth/auth-by-email/api/auth.api.ts.confirmEmailVerification": [
       {
         "file": "components/auth/EmailVerificationForm.tsx",
@@ -5734,6 +5685,55 @@
       {
         "file": "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
         "line": 225,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getMyTeacherApplication": [
+      {
+        "file": "src/_pages/public/teacher-application/ui/TeacherApplyFormPage.tsx",
+        "line": 84,
+        "context": "TeacherApplyFormPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/teacher-application/ui/TeacherApplyStatusPage.tsx",
+        "line": 44,
+        "context": "TeacherApplyStatusPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      }
+    ],
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getAvailableTeacherSchedules": [
+      {
+        "file": "src/_pages/public/teacher-application/ui/TeacherApplyFormPage.tsx",
+        "line": 90,
+        "context": "TeacherApplyFormPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      }
+    ],
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.createTeacherApplication": [
+      {
+        "file": "src/_pages/public/teacher-application/ui/TeacherApplyFormPage.tsx",
+        "line": 132,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.cancelTeacherApplication": [
+      {
+        "file": "src/_pages/public/teacher-application/ui/TeacherApplyStatusPage.tsx",
+        "line": 49,
         "context": "callback",
         "conditions": [],
         "effects": []
