@@ -8318,6 +8318,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T17:55:27.349Z"
+        },
+        {
+          "id": "daee6ebc29980b8fb6345e06e108fee72703fb5e",
+          "commit": "daee6ebc29980b8fb6345e06e108fee72703fb5e",
+          "date": "2026-12-30T17:40:57Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/daee6ebc29980b8fb6345e06e108fee72703fb5e.json",
+          "pr": 561,
+          "title": "[P10-02] 구매 신청 및 상세 화면의 상태와 품의 표시 분리",
+          "originalTitle": "[P10-02] 구매 신청 및 상세 화면의 상태와 품의 표시 분리",
+          "runId": "52804821164",
+          "measuredAt": "2026-12-30T17:52:49.398Z",
+          "parent": "d2de4c49323d5249411e59204c51e3ce13bb3ee5",
+          "changes": {
+            "added": 12,
+            "modified": 4,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 16,
+            "measured": 14,
+            "prTotal": 16
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 16,
+          "metadataCheckedAt": "2026-12-30T17:58:15.190Z"
         }
       ],
       "status": "active",
@@ -8437,14 +8464,6 @@
       "date": "2026-12-30T17:36:29Z",
       "status": "pending",
       "runId": "52804038179"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "daee6ebc29980b8fb6345e06e108fee72703fb5e",
-      "pr": 561,
-      "date": "2026-12-30T17:40:57Z",
-      "status": "pending",
-      "runId": "52804821164"
     },
     {
       "branch": "migration/fsd",
