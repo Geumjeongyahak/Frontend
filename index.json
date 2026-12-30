@@ -8373,6 +8373,33 @@
           "metadataCheckedAt": "2026-12-30T17:58:15.190Z"
         },
         {
+          "id": "c23998c71e503f56293417382ef6b46ff7e8404f",
+          "commit": "c23998c71e503f56293417382ef6b46ff7e8404f",
+          "date": "2026-12-30T17:47:37Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/c23998c71e503f56293417382ef6b46ff7e8404f.json",
+          "pr": 565,
+          "title": "[P10-11] 모바일 홈과 부트스트랩의 미사용 연결 제거",
+          "originalTitle": "[P10-11] 모바일 홈과 부트스트랩의 미사용 연결 제거",
+          "runId": "52806010343",
+          "measuredAt": "2026-12-30T18:03:08.467Z",
+          "parent": "daee6ebc29980b8fb6345e06e108fee72703fb5e",
+          "changes": {
+            "added": 1,
+            "modified": 2,
+            "deleted": 8,
+            "renamed": 0,
+            "total": 11,
+            "measured": 8,
+            "prTotal": 11
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 11,
+          "metadataCheckedAt": "2026-12-30T18:10:02.374Z"
+        },
+        {
           "id": "8f590801c3e52a8cf2a3f5722cebf6215d707585",
           "commit": "8f590801c3e52a8cf2a3f5722cebf6215d707585",
           "date": "2026-12-30T17:52:12Z",
@@ -8510,14 +8537,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "c23998c71e503f56293417382ef6b46ff7e8404f",
-      "pr": 565,
-      "date": "2026-12-30T17:47:37Z",
-      "status": "pending",
-      "runId": "52806010343"
     },
     {
       "branch": "migration/fsd",
