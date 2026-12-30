@@ -5101,6 +5101,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T09:36:19.521Z"
+        },
+        {
+          "id": "6f83a58049f73fa49fd7c18e9095704dd97679cf",
+          "commit": "6f83a58049f73fa49fd7c18e9095704dd97679cf",
+          "date": "2026-12-30T09:25:39Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/6f83a58049f73fa49fd7c18e9095704dd97679cf.json",
+          "pr": 443,
+          "title": "[P7-04] 교칙 편집 권한과 연락망 분반별 조회 회귀 검증",
+          "originalTitle": "[P7-04] 교칙 편집 권한과 연락망 분반별 조회 회귀 검증",
+          "runId": "52720881149",
+          "measuredAt": "2026-12-30T09:35:17.447Z",
+          "parent": "bb73f4357c6c2cf85de8c533e5ad2dadc96d61f0",
+          "changes": {
+            "added": 3,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T09:38:57.757Z"
         }
       ],
       "status": "active",
@@ -5199,14 +5226,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "6f83a58049f73fa49fd7c18e9095704dd97679cf",
-      "pr": 443,
-      "date": "2026-12-30T09:25:39Z",
-      "status": "pending",
-      "runId": "52720881149"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "b9ea73cd4927c76ad986444fdb8ed37a6d406f5a",
       "pr": 440,
       "date": "2026-12-30T09:26:16Z",
@@ -5236,6 +5255,14 @@
       "date": "2026-12-30T09:35:36Z",
       "status": "pending",
       "runId": "52722478444"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "3aa2dae05a2970148ca5cc1942588599f42aa0f0",
+      "pr": 448,
+      "date": "2026-12-30T09:38:03Z",
+      "status": "pending",
+      "runId": "52722867086"
     }
   ],
   "repository": {
