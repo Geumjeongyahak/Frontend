@@ -25,7 +25,6 @@ import {
 } from "@fsd/entities/organization/user";
 import { extractApiErrorMessage } from "@fsd/shared/api";
 import { colors, radii, spacing, typography } from "@fsd/shared/config";
-import { openDatePicker } from "@fsd/shared/lib";
 import { AuthStatusSpinner, MobileRequestShell } from "@fsd/shared/ui";
 
 import {
@@ -41,6 +40,7 @@ import {
 import { RequestStatusBadge, formatRequestStatus } from "@fsd/shared/ui/request-status";
 
 import {
+  openDatePicker,
   formatUtcToKstShortDate,
   getLessonExchangeExpiresDateForApi,
   isValidIsoDate,
