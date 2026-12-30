@@ -2030,11 +2030,11 @@
       "role": "관리자",
       "level": "integration",
       "expected": "교원 정보와 소속 및 권한 변경 결과를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 관리 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "관리자 교원 등록·부서 변경과 권한 부여·회수 후 재조회",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "A07-boundary",
@@ -2042,11 +2042,11 @@
       "role": "관리자",
       "level": "integration",
       "expected": "권한 변경 실패 시 성공으로 표시하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 관리 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "권한 추가 503 한 번 합성, 실패 안내와 미저장 확인 후 실제 API 재시도",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "A08-normal",
@@ -2054,11 +2054,11 @@
       "role": "관리자",
       "level": "integration",
       "expected": "분반에서 학생을 등록하고 소속을 확인한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 학생 관리 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "합성 분반 생성 후 신규 학생 등록과 학생 상세 소속 확인",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "A08-boundary",
@@ -2078,11 +2078,11 @@
       "role": "관리자",
       "level": "integration",
       "expected": "부서와 분반 및 소속 변경을 목록에 반영한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 부서·분반 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "합성 부서와 분반 생성 및 교원 부서 변경, 학생 분반 재조회",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "A09-boundary",
@@ -3632,11 +3632,11 @@
       "role": "관리자",
       "level": "browser",
       "expected": "교원 정보와 소속 및 권한 변경 결과를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 관리 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "교원 추가·소속 변경 및 권한 부여와 회수",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "MENU-channels",
@@ -3671,11 +3671,11 @@
       "role": "관리자",
       "level": "browser",
       "expected": "부서와 분반 및 소속 변경을 목록에 반영한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 부서·분반 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "부서 생성 후 상세 재조회 및 교원 부서 선택 결과 대조",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "MENU-classrooms",
@@ -3683,11 +3683,11 @@
       "role": "관리자",
       "level": "browser",
       "expected": "분반에서 학생을 등록하고 소속을 확인한다 부서와 분반 및 소속 변경을 목록에 반영한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 학생 관리 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "생성한 분반의 학생 목록과 학생 상세 분반 대조",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": ["docs/migration/tasks/P8-10.md", "tools/quality/verification/organization.pw.ts"]
     },
     {
       "id": "MENU-lessons",
