@@ -2325,11 +2325,14 @@
       "role": "교원·관리자",
       "level": "integration",
       "expected": "권한이 없는 사용자는 수정·삭제하지 못한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 수업 결강 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "신청자 외 교원에게 수정·삭제 버튼이 나타나지 않았다. 서버 측 권한 거부는 별도로 검증하지 않았다.",
-      "resumeWhen": "격리 서버 권한 검사 결과를 확인한다."
+      "input": "신청자 외 교원에게 수정·삭제 버튼이 보이지 않는지 확인하고 격리 서버의 같은 API가 수정과 삭제를 각각 403으로 거절하는지 확인했다.",
+      "commit": "a8bec7c020e5b5b08e741166191f37294c63d528",
+      "evidence": [
+        "docs/migration/tasks/P10-46.md",
+        "tools/quality/verification/lesson-requests.pw.ts"
+      ]
     },
     {
       "id": "C01-normal",
