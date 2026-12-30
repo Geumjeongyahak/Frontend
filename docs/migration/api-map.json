@@ -6154,9 +6154,9 @@
         "effects": []
       },
       {
-        "file": "src/features/attendance/check-out-teacher/model/useCheckOutTeacher.ts",
-        "line": 14,
-        "context": "callback",
+        "file": "src/features/attendance/check-out-teacher/model/useCheckOut.ts",
+        "line": 7,
+        "context": "checkOut",
         "conditions": [],
         "effects": []
       }

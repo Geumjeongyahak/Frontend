@@ -3,6 +3,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { checkOutTeacherAttendance } from "@fsd/entities/learning/daily-schedule";
 
+export function checkOut(dailyScheduleId: number) {
+  return checkOutTeacherAttendance({ dailyScheduleId });
+}
+
 export function useCheckOutTeacher({
   onSuccess,
   onError,
@@ -11,7 +15,7 @@ export function useCheckOutTeacher({
   onError: (error: unknown) => void;
 }) {
   return useMutation({
-    mutationFn: (dailyScheduleId: number) => checkOutTeacherAttendance({ dailyScheduleId }),
+    mutationFn: checkOut,
     onSuccess,
     onError,
   });
