@@ -174,3 +174,73 @@ test("school rules and class contacts respect staff roles", async ({ browser }) 
     if (createdUser) await apiRequest("DELETE", "users/" + createdUser, undefined, admin);
   }
 });
+
+test("D07 empty contact queries show an empty state", async ({ browser }) => {
+  verifyStack();
+  const admin = await login("admin@example.test");
+  const email = "directory-empty-" + randomUUID() + "@example.test";
+  const user = await create<{ id: number }>("users", admin, {
+    email,
+    password: "BrowserOnly1!",
+    name: "빈연락망검증교원",
+    birthDate: "1990-01-01",
+    role: "VOLUNTEER",
+  });
+  requireIsolation(Number.isSafeInteger(user.id) && user.id > 0);
+  try {
+    const teacher = await login(email);
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    await context.route("**/*", (route) =>
+      [site, api].includes(new URL(route.request().url()).origin)
+        ? route.continue()
+        : route.abort(),
+    );
+    const page = await context.newPage();
+    await page.routeWebSocket("**/*", (socket) => socket.close());
+    await page.addInitScript(
+      ({ site, teacher }) => {
+        if (location.origin === site) localStorage.setItem("geumjeongyahak.accessToken", teacher);
+      },
+      { site, teacher },
+    );
+    try {
+      // Keep the real authorization response, then supply an empty synthetic directory.
+      await page.route("**/api/v1/teachers/contact-list*", async (route) => {
+        if (new URL(route.request().url()).origin !== api) return route.abort();
+        const response = await route.fetch({ maxRedirects: 0 });
+        expect(response.status()).toBe(200);
+        await route.fulfill({ response, json: [] });
+      });
+      await page.route("**/api/v1/classrooms*", async (route) => {
+        if (new URL(route.request().url()).origin !== api) return route.abort();
+        const response = await route.fetch({ maxRedirects: 0 });
+        expect(response.status()).toBe(200);
+        await route.fulfill({ response, json: { content: [] } });
+      });
+      const teacherResponse = page.waitForResponse(
+        (r) => new URL(r.url()).pathname === "/api/v1/teachers/contact-list",
+      );
+      const classroomResponse = page.waitForResponse(
+        (r) => new URL(r.url()).pathname === "/api/v1/classrooms",
+      );
+      await page.goto(site + "/staff/archive/phone-book");
+      expect(await (await teacherResponse).json()).toEqual([]);
+      expect(await (await classroomResponse).json()).toEqual({ content: [] });
+      const teachers = page.getByRole("region", { name: "교사 연락망" });
+      const students = page.getByRole("region", { name: "학생 연락망" });
+      await expect(teachers).toBeVisible();
+      await expect(students).toBeVisible();
+      await expect(teachers.getByRole("button")).toHaveCount(0);
+      await expect(students.getByRole("button")).toHaveCount(0);
+      // Empty-state messages are required even when both result lists are empty.
+      await expect(teachers.getByText(/연락망.*없/)).toBeVisible();
+      await expect(students.getByText(/연락망.*없/)).toBeVisible();
+    } finally {
+      await context.close();
+    }
+  } finally {
+    const removed = await apiRequest("DELETE", "users/" + user.id, undefined, admin);
+    expect(removed.status, "synthetic teacher cleanup").toBeGreaterThanOrEqual(200);
+    expect(removed.status, "synthetic teacher cleanup").toBeLessThan(300);
+  }
+});
