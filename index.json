@@ -2131,6 +2131,33 @@
           "metadataCheckedAt": "2026-12-29T23:53:36.147Z"
         },
         {
+          "id": "e521e2de5dd5a034e12730f0de62937f032bfc96",
+          "commit": "e521e2de5dd5a034e12730f0de62937f032bfc96",
+          "date": "2026-12-29T23:48:21Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/e521e2de5dd5a034e12730f0de62937f032bfc96.json",
+          "pr": 326,
+          "title": "[P3-08] 병합된 시간표 명세 두 건의 숫자 작업 ID 정정",
+          "originalTitle": "[P3-08] 병합된 시간표 명세 두 건의 숫자 작업 ID 정정",
+          "runId": "52639963536",
+          "measuredAt": "2026-12-29T23:56:29.778Z",
+          "parent": "9120ee844d750b0cdc0dfdb18dcb50b938a5bb5d",
+          "changes": {
+            "added": 1,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 2,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T00:00:00.782Z"
+        },
+        {
           "id": "09fa48ca92a32e72787ca61585b97fc8b89de208",
           "commit": "09fa48ca92a32e72787ca61585b97fc8b89de208",
           "date": "2026-12-29T23:49:00Z",
@@ -2140,7 +2167,6 @@
           "originalTitle": "[P3-09] 교원과 모바일 주간 시간표의 화면 동작과 재시도 차이 검증",
           "runId": "52640059421",
           "measuredAt": "2026-12-29T23:56:31.287Z",
-          "gapBefore": true,
           "parent": "e521e2de5dd5a034e12730f0de62937f032bfc96",
           "changes": {
             "added": 2,
@@ -2204,14 +2230,6 @@
       "date": "2026-12-29T19:31:22Z",
       "status": "failed",
       "runId": "52597162441"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "e521e2de5dd5a034e12730f0de62937f032bfc96",
-      "pr": 326,
-      "date": "2026-12-29T23:48:21Z",
-      "status": "pending",
-      "runId": "52639963536"
     },
     {
       "branch": "migration/fsd",
