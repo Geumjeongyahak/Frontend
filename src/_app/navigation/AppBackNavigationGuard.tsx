@@ -2,11 +2,8 @@
 
 import { useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import {
-  getBackNavigationTarget,
-  shouldConfirmExitOnBack,
-} from "@/lib/navigation/backNavigation";
-import { layout } from "@/styles/tokens";
+import { getBackNavigationTarget, shouldConfirmExitOnBack } from "@fsd/shared/lib";
+import { layout } from "@fsd/shared/config";
 
 const APP_BACK_GUARD_KEY = "__geumjeong_app_back_guard__";
 const APP_BACK_SKIP_ONCE_KEY = "__geumjeong_app_back_skip_once__";
