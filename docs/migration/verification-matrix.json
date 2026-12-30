@@ -1960,11 +1960,14 @@
       "role": "회원",
       "level": "integration",
       "expected": "연결 실패 시 기존 계정 정보를 유지하고 오류를 안내한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 내 정보 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "합성 계정 연결 요청에 503을 반환하고 오류 표시, 기존 토큰과 프로필 유지 및 연결 의도 초기화 확인",
+      "commit": "260d3d5500730061f618332837ad23e02536371f",
+      "evidence": [
+        "docs/migration/tasks/P10-32.md",
+        "tools/quality/verification/account-settings.pw.ts"
+      ]
     },
     {
       "id": "A04-normal",
@@ -3055,11 +3058,14 @@
       "role": "회원",
       "level": "browser",
       "expected": "내 정보 수정과 계정 연결을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 내 정보 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "PC와 모바일 내 정보에서 프로필 수정 진입·취소와 계정 연결 버튼 확인",
+      "commit": "260d3d5500730061f618332837ad23e02536371f",
+      "evidence": [
+        "docs/migration/tasks/P10-32.md",
+        "tools/quality/verification/account-settings.pw.ts"
+      ]
     },
     {
       "id": "R19-route",
@@ -3162,11 +3168,14 @@
       "role": "회원",
       "level": "browser",
       "expected": "설정에서 내 정보와 알림 설정을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 내 정보 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "모바일 내 정보에서 환경 설정의 알림·위치 권한을 확인하고 내 정보로 복귀",
+      "commit": "260d3d5500730061f618332837ad23e02536371f",
+      "evidence": [
+        "docs/migration/tasks/P10-32.md",
+        "tools/quality/verification/account-settings.pw.ts"
+      ]
     },
     {
       "id": "R27-route",
