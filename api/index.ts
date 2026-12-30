@@ -3,9 +3,6 @@ export * as authDto from "./auth/auth.dto";
 export * as googleOAuthState from "./auth/googleOAuthState";
 export * as tokenStorage from "./client/tokenStorage";
 
-export * as fileApi from "./file/file.api";
-export * as fileDto from "./file/file.dto";
-
 export * as classroomApi from "./classroom/classroom.api";
 export * as classroomDto from "./classroom/classroom.dto";
 

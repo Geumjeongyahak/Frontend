@@ -1,7 +1,7 @@
 import "@/test/setup";
 import {
-  uploadAdminPurchaseRequestReceiptImage as entityAdminUpload,
-  uploadPurchaseItemImage as entityItemUpload,
+  uploadAdminPurchaseRequestReceiptImage,
+  uploadPurchaseItemImage,
 } from "@fsd/entities/requests/purchase-request";
 
 import { HttpResponse, http } from "msw";
@@ -9,10 +9,6 @@ import { afterEach, expect, it, vi } from "vitest";
 import { server } from "@/mocks/server";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { setAccessToken } from "@/api/client/tokenStorage";
-import {
-  uploadAdminPurchaseRequestReceiptImage,
-  uploadPurchaseItemImage,
-} from "@/api/file/file.api";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -59,9 +55,4 @@ it.each([
   await expect(upload(new Blob(["proof"]), "proof.png")).rejects.toMatchObject({
     response: { status: 403 },
   });
-});
-
-it("기존 경로는 Entity 공개 함수를 재노출한다", () => {
-  expect(uploadPurchaseItemImage).toBe(entityItemUpload);
-  expect(uploadAdminPurchaseRequestReceiptImage).toBe(entityAdminUpload);
 });

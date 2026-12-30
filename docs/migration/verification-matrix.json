@@ -179,7 +179,7 @@
       "scope": "구매 보고와 품목별 영수증 등록·수정",
       "sourceRefs": [
         "src/entities/requests/purchase-request/api/request.api.ts",
-        "api/file/file.api.ts"
+        "src/entities/requests/purchase-request/api/file.api.ts"
       ],
       "scenarioIds": ["C03-normal", "C03-boundary"]
     },
