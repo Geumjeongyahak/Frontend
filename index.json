@@ -6751,6 +6751,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T13:20:53.385Z"
+        },
+        {
+          "id": "8364ad20598a13957b545f72da77cfd1c25e47ac",
+          "commit": "8364ad20598a13957b545f72da77cfd1c25e47ac",
+          "date": "2026-12-30T13:06:16Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/8364ad20598a13957b545f72da77cfd1c25e47ac.json",
+          "pr": 505,
+          "title": "[P8-35] 교원 관리 화면·폼과 권한 설명 이관",
+          "originalTitle": "[P8-35] 교원 관리 화면·폼과 권한 설명 이관",
+          "runId": "52756155709",
+          "measuredAt": "2026-12-30T13:18:33.526Z",
+          "parent": "94a8818c2fdfbd2b19fef7f755c240f5813d3337",
+          "changes": {
+            "added": 4,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 10,
+            "measured": 8,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-30T13:23:07.381Z"
         }
       ],
       "status": "active",
@@ -6865,14 +6892,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "8364ad20598a13957b545f72da77cfd1c25e47ac",
-      "pr": 505,
-      "date": "2026-12-30T13:06:16Z",
-      "status": "pending",
-      "runId": "52756155709"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "7ce0502ea68ae4a28d8c53e29f07fc73e50e1445",
       "pr": 508,
       "date": "2026-12-30T13:09:37Z",
@@ -6894,6 +6913,30 @@
       "date": "2026-12-30T13:19:27Z",
       "status": "pending",
       "runId": "52758365238"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "d7fbc87834c43e4b278b4cceef6e9dd21e3ab7f0",
+      "pr": 510,
+      "date": "2026-12-30T13:21:06Z",
+      "status": "pending",
+      "runId": "52758652527"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "1a010e5b702e382a7a2e0e9ab0f5b593c6e4950c",
+      "pr": 503,
+      "date": "2026-12-30T13:21:10Z",
+      "status": "pending",
+      "runId": "52758661869"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "f529a3e783af027af1e66928db56f2c75b186e62",
+      "pr": 509,
+      "date": "2026-12-30T13:21:44Z",
+      "status": "pending",
+      "runId": "52758754967"
     }
   ],
   "repository": {
