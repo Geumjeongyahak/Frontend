@@ -123,7 +123,10 @@
         "src/_pages/auth/login/ui/LoginPage.tsx",
         "src/_pages/auth/register/index.ts",
         "src/_pages/auth/register/ui/RegisterPage.tsx",
-        "src/features/auth/auth-by-google/ui/GoogleLoginButton.tsx"
+        "src/features/auth/auth-by-google/ui/GoogleLoginButton.tsx",
+        "src/widgets/navigation/site-header/config/headerMenus.ts",
+        "src/widgets/navigation/site-header/index.ts",
+        "src/widgets/navigation/site-header/ui/SiteHeader.tsx"
       ],
       "decisions": [
         {
@@ -161,6 +164,10 @@
         {
           "task": "P8-29",
           "reason": "로그인과 가입 Page가 이메일·Google 인증 공개 경로와 안전한 복귀 주소를 사용한다."
+        },
+        {
+          "task": "P9-16",
+          "reason": "전역 헤더의 화면별 메뉴와 표시 조건을 위젯으로 옮기고 세션과 로그아웃을 주입한다."
         }
       ],
       "legacy": [
@@ -2182,9 +2189,18 @@
     },
     "F02": {
       "targets": ["src/widgets/navigation/site-header"],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/widgets/navigation/site-header/config/headerMenus.ts",
+        "src/widgets/navigation/site-header/index.ts",
+        "src/widgets/navigation/site-header/ui/SiteHeader.tsx"
+      ],
+      "decisions": [
+        {
+          "task": "P9-16",
+          "reason": "전역 헤더의 화면별 메뉴와 표시 조건을 위젯으로 옮기고 세션과 로그아웃을 주입한다."
+        }
+      ],
       "legacy": ["app/layout.tsx", "components/layout/Header.tsx", "config/headerMenus.ts"]
     }
   }
