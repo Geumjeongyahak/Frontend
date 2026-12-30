@@ -6293,6 +6293,33 @@
           "metadataCheckedAt": "2026-12-30T12:25:29.679Z"
         },
         {
+          "id": "85ce52a648877ac9640df977d71ef72fc2e23535",
+          "commit": "85ce52a648877ac9640df977d71ef72fc2e23535",
+          "date": "2026-12-30T12:12:42Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/85ce52a648877ac9640df977d71ef72fc2e23535.json",
+          "pr": 485,
+          "title": "[P8-16] 이메일·Google 인증 API와 연결 상태 이관",
+          "originalTitle": "[P8-16] 이메일·Google 인증 API와 연결 상태 이관",
+          "runId": "52747480394",
+          "measuredAt": "2026-12-30T12:23:59.336Z",
+          "parent": "5e9530f1ec0b252348da6a246720a5120c3a1224",
+          "changes": {
+            "added": 9,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 17,
+            "measured": 13,
+            "prTotal": 17
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 17,
+          "metadataCheckedAt": "2026-12-30T12:29:36.077Z"
+        },
+        {
           "id": "369e9f3296f8b03a6521e4521e62896efd80be2a",
           "commit": "369e9f3296f8b03a6521e4521e62896efd80be2a",
           "date": "2026-12-30T12:13:15Z",
@@ -6302,7 +6329,6 @@
           "originalTitle": "[P8-19] 학사일정 API·조회 키와 날짜 표시 함수 이관",
           "runId": "52747567785",
           "measuredAt": "2026-12-30T12:23:39.343Z",
-          "gapBefore": true,
           "parent": "85ce52a648877ac9640df977d71ef72fc2e23535",
           "changes": {
             "added": 7,
@@ -6422,14 +6448,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "85ce52a648877ac9640df977d71ef72fc2e23535",
-      "pr": 485,
-      "date": "2026-12-30T12:12:42Z",
-      "status": "pending",
-      "runId": "52747480394"
     },
     {
       "branch": "migration/fsd",
