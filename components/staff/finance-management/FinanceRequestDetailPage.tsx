@@ -14,6 +14,10 @@ import { getDepartments } from "@/api/department/department.api";
 import { uploadPurchaseItemImage } from "@/api/file/file.api";
 import { buildPurchaseReport } from "@fsd/features/purchasing/report-purchase";
 import {
+  uploadReceiptFiles,
+  updatePurchaseReceipts,
+} from "@fsd/features/purchasing/submit-receipts";
+import {
   attachAdminPurchaseRequestProposalReceipt,
   attachPurchaseRequestProposalReceipt,
   deleteAdminPurchaseRequestProposalReceipt,
@@ -28,8 +32,6 @@ import {
   saveAdminPurchaseRequestProposal,
   savePurchaseRequestProposal,
   updateAdminPurchaseRequest,
-  updateAdminPurchaseItemReceipts,
-  updatePurchaseItemReceipts,
 } from "@/api/request/request.api";
 import type {
   PurchasePaymentMethod,
@@ -893,19 +895,9 @@ export default function FinanceRequestDetailPage({ requestId }: FinanceRequestDe
 
   const reportMutation = useMutation({
     mutationFn: async () => {
-      const uploadedReceiptIds = await Promise.all(
-        activeReportItems.map(async (item) => {
-          if (!item.receiptFile) {
-            return null;
-          }
-
-          const uploaded = await uploadPurchaseItemImage(item.receiptFile, item.receiptFile.name);
-          if (!uploaded.fileId) {
-            throw new Error("영수증 파일 업로드에 실패했습니다.");
-          }
-
-          return uploaded.fileId;
-        }),
+      const uploadedReceiptIds = await uploadReceiptFiles(
+        activeReportItems.map((item) => item.receiptFile),
+        "staff",
       );
 
       const body = buildPurchaseReport({
@@ -925,9 +917,7 @@ export default function FinanceRequestDetailPage({ requestId }: FinanceRequestDe
       });
 
       const report = isReportEditing
-        ? isAdmin
-          ? updateAdminPurchaseItemReceipts({ requestId }, body)
-          : updatePurchaseItemReceipts({ requestId }, body)
+        ? updatePurchaseReceipts({ requestId, body, isAdmin })
         : reportPurchase({ requestId }, body);
 
       const response = await report;

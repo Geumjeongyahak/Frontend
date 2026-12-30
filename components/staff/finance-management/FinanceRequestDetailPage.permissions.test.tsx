@@ -30,6 +30,11 @@ vi.mock("@/api/request/request.api", async (importOriginal) => ({
   updatePurchaseItemReceipts: mocks.update,
   updateAdminPurchaseItemReceipts: mocks.adminUpdate,
 }));
+vi.mock("@fsd/entities/requests/purchase-request", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/purchase-request")>()),
+  updatePurchaseItemReceipts: mocks.update,
+  updateAdminPurchaseItemReceipts: mocks.adminUpdate,
+}));
 vi.mock("@/api/classroom/classroom.api", () => ({ getClassrooms: async () => ({ content: [] }) }));
 vi.mock("@/api/department/department.api", () => ({
   getDepartments: async () => ({ departments: [] }),
