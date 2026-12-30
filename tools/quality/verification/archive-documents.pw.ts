@@ -221,6 +221,88 @@ test("archive document categories show published attachments and comments", asyn
       await page.getByRole("link", { name: config.writeLabel }).click();
       await expect(page).toHaveURL(site + config.listPath + "/new");
       await expect(page.getByText(config.writeTitle, { exact: true })).toBeVisible();
+
+      if (scope === "department") continue;
+
+      if (scope === "classroom") {
+        const dropdowns = page.locator('button[aria-haspopup="listbox"]');
+        await expect(dropdowns.nth(1)).toBeEnabled();
+        await dropdowns.nth(0).click();
+        await page.getByRole("option", { name: "반별", exact: true }).click();
+        await dropdowns.nth(1).click();
+        await page.getByRole("option", { name: classroom.name, exact: true }).click();
+      }
+      const writtenTitle = "화면작성검증-" + randomUUID();
+      const writtenBody = "화면에서 입력한 자료실 본문";
+      await page.getByRole("textbox", { name: "제목", exact: true }).fill(writtenTitle);
+      const editor = page.locator('.toastui-editor-ww-container [contenteditable="true"]');
+      await expect(editor).toBeVisible();
+      await editor.fill(writtenBody);
+      const created = page.waitForResponse(
+        (response) =>
+          response.request().method() === "POST" &&
+          response.url() === api + "/api/v1/channels/" + channel.id + "/posts",
+      );
+      await page.getByRole("button", { name: "작성 완료" }).click();
+      const response = await created;
+      expect(response.ok()).toBe(true);
+      const createdPost = (await response.json()) as { id: number; channelId: number };
+      requireIsolation(
+        Number.isSafeInteger(createdPost.id) && createdPost.channelId === channel.id,
+      );
+      await expect(page).toHaveURL(
+        site + config.listPath + "/" + createdPost.id + "?channelId=" + channel.id,
+      );
+      const persisted = await read<{ title: string; contentHtml: string; status: string }>(
+        "channels/" + channel.id + "/posts/" + createdPost.id,
+        teacher,
+      );
+      expect(persisted).toMatchObject({ title: writtenTitle, status: "PUBLISHED" });
+      expect(persisted.contentHtml).toContain(writtenBody);
+    }
+
+    for (const category of ["exam", "forms"] as const) {
+      const channel = cases.find((item) => item.category === category)?.channel;
+      requireIsolation(channel);
+      const prefix = "페이지검증-" + randomUUID();
+      for (let index = 0; index < 10; index++) {
+        await write("POST", "channels/" + channel.id + "/posts", teacher, {
+          title: prefix + "-" + index,
+          contentHtml: "<p>격리 페이지 검증</p>",
+          status: "PUBLISHED",
+          allowComment: true,
+        });
+      }
+      const query = new URLSearchParams({
+        channelId: String(channel.id),
+        channelType: channel.channelType,
+        title: prefix,
+        size: "9",
+      });
+      const pageOfPosts = async (index: number) => {
+        query.set("page", String(index));
+        return read<{ content: { title: string }[]; totalPages: number }>(
+          "posts?" + query.toString(),
+          teacher,
+        );
+      };
+      const first = await pageOfPosts(0);
+      const second = await pageOfPosts(1);
+      expect(first.totalPages).toBe(2);
+      expect(first.content).toHaveLength(9);
+      expect(second.content).toHaveLength(1);
+      const config = archiveDocumentConfigs[category];
+      await page.goto(site + config.listPath);
+      await page.getByRole("textbox", { name: config.title + " 검색" }).fill(prefix);
+      await page.getByRole("button", { name: "검색" }).click();
+      await expect(
+        page.getByRole("link", { name: first.content[0].title, exact: true }),
+      ).toBeVisible();
+      await page.getByRole("link", { name: "2", exact: true }).click();
+      await expect(page).toHaveURL(site + config.listPath + "?page=2");
+      await expect(
+        page.getByRole("link", { name: second.content[0].title, exact: true }),
+      ).toBeVisible();
     }
   } finally {
     await context.close();
