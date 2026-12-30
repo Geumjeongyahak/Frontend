@@ -4316,94 +4316,6 @@
         "effects": []
       }
     ],
-    "src/entities/organization/user/api/user.api.ts.getCurrentUser": [
-      {
-        "file": "hooks/useAuthSession.ts",
-        "line": 44,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 34,
-            "action": "setState"
-          },
-          {
-            "line": 38,
-            "action": "setState"
-          },
-          {
-            "line": 45,
-            "action": "setState"
-          },
-          {
-            "line": 46,
-            "action": "catch"
-          },
-          {
-            "line": 47,
-            "action": "setState"
-          }
-        ]
-      },
-      {
-        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
-        "line": 216,
-        "context": "MobileClassRequestsPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 146,
-        "context": "MobileExchangeProposalsPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/absence-request/ui/AbsenceRequestCreatePage.tsx",
-        "line": 34,
-        "context": "AbsenceRequestCreatePage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/exchange-request/ui/ExchangeRequestCreatePage.tsx",
-        "line": 44,
-        "context": "ExchangeRequestCreatePage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      }
-    ],
-    "src/features/auth/sign-out/api/auth.api.ts.logout": [
-      {
-        "file": "hooks/useAuthSession.ts",
-        "line": 61,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 56,
-            "action": "setState"
-          },
-          {
-            "line": 62,
-            "action": "catch"
-          },
-          {
-            "line": 65,
-            "action": "setState"
-          }
-        ]
-      }
-    ],
     "push.getAdminPushConfig": [
       {
         "file": "pwa/lib/pushNotifications.ts",
@@ -5229,6 +5141,51 @@
       {
         "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
         "line": 87,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/user/api/user.api.ts.getCurrentUser": [
+      {
+        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "line": 216,
+        "context": "MobileClassRequestsPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
+        "line": 146,
+        "context": "MobileExchangeProposalsPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/absence-request/ui/AbsenceRequestCreatePage.tsx",
+        "line": 34,
+        "context": "AbsenceRequestCreatePage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/exchange-request/ui/ExchangeRequestCreatePage.tsx",
+        "line": 44,
+        "context": "ExchangeRequestCreatePage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      },
+      {
+        "file": "src/entities/organization/user/api/useCurrentUserQuery.ts",
+        "line": 17,
         "context": "callback",
         "conditions": [],
         "effects": []
