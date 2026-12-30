@@ -3472,8 +3472,8 @@
         "effects": []
       },
       {
-        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
-        "line": 264,
+        "file": "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
+        "line": 247,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5648,8 +5648,8 @@
         "effects": []
       },
       {
-        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
-        "line": 271,
+        "file": "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
+        "line": 254,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5703,8 +5703,8 @@
         "effects": []
       },
       {
-        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
-        "line": 257,
+        "file": "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
+        "line": 240,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5823,8 +5823,8 @@
         "effects": []
       },
       {
-        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
-        "line": 322,
+        "file": "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
+        "line": 305,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5914,54 +5914,6 @@
           {
             "line": 65,
             "action": "setState"
-          }
-        ]
-      }
-    ],
-    "src/entities/requests/purchase-request/api/request.api.ts.getPurchaseRequests": [
-      {
-        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
-        "line": 211,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
-        "line": 246,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestListPage.tsx",
-        "line": 136,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/purchase-request/api/request.api.ts.createPurchaseRequest": [
-      {
-        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
-        "line": 277,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/features/purchasing/create-purchase-request/model/createPurchaseRequestWithProposal.ts",
-        "line": 15,
-        "context": "createPurchaseRequestWithProposal",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 35,
-            "action": "catch"
-          },
-          {
-            "line": 39,
-            "action": "catch"
           }
         ]
       }
@@ -6220,6 +6172,54 @@
         "context": "callback",
         "conditions": [],
         "effects": []
+      }
+    ],
+    "src/entities/requests/purchase-request/api/request.api.ts.getPurchaseRequests": [
+      {
+        "file": "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
+        "line": 194,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
+        "line": 229,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestListPage.tsx",
+        "line": 136,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/purchase-request/api/request.api.ts.createPurchaseRequest": [
+      {
+        "file": "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
+        "line": 260,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/features/purchasing/create-purchase-request/model/createPurchaseRequestWithProposal.ts",
+        "line": 15,
+        "context": "createPurchaseRequestWithProposal",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 35,
+            "action": "catch"
+          },
+          {
+            "line": 39,
+            "action": "catch"
+          }
+        ]
       }
     ],
     "src/entities/learning/lesson/api/lesson.api.ts.getLessons": [

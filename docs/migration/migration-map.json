@@ -953,7 +953,11 @@
         "src/features/purchasing/create-purchase-request/model/createPurchaseRequestWithProposal.ts",
         "src/_pages/staff/purchase-request/index.ts",
         "src/_pages/staff/purchase-request/model/financeRequestConstants.ts",
-        "src/_pages/staff/purchase-request/ui/FinanceRequestListPage.tsx"
+        "src/_pages/staff/purchase-request/ui/FinanceRequestListPage.tsx",
+        "src/_pages/mobile/payment-requests/index.ts",
+        "src/_pages/mobile/payment-requests/model/buildPurchaseRequestContent.ts",
+        "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
+        "src/_pages/mobile/payment-requests/ui/MobilePaymentRequestsPage.tsx"
       ],
       "decisions": [
         {
@@ -979,6 +983,10 @@
         {
           "task": "P6-27",
           "reason": "PC 목록과 페이지당 9건 기준을 같은 Page에 배치하고, 세션과 토큰 확인은 기존 진입점에서 주입한다."
+        },
+        {
+          "task": "P6-32",
+          "reason": "모바일 결제 목록·실 결제 신청·보고와 거래처 조회를 화면 모델에 둔다. 세션과 토큰은 기존 진입점에서 제공한다."
         }
       ],
       "legacy": [
@@ -1066,7 +1074,11 @@
         "src/features/purchasing/report-purchase/index.ts",
         "src/features/purchasing/report-purchase/model/buildPurchaseReport.ts",
         "src/features/purchasing/submit-receipts/index.ts",
-        "src/features/purchasing/submit-receipts/model/submitReceipts.ts"
+        "src/features/purchasing/submit-receipts/model/submitReceipts.ts",
+        "src/_pages/mobile/payment-requests/index.ts",
+        "src/_pages/mobile/payment-requests/model/buildPurchaseRequestContent.ts",
+        "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
+        "src/_pages/mobile/payment-requests/ui/MobilePaymentRequestsPage.tsx"
       ],
       "decisions": [
         {
@@ -1092,6 +1104,10 @@
         {
           "task": "P6-26",
           "reason": "품목별 병렬 영수증 업로드와 권한별 수정 요청을 공유한다. 파일 ID 누락 처리와 수정 분기는 각 화면의 기존 기준을 따른다."
+        },
+        {
+          "task": "P6-32",
+          "reason": "모바일 결제 목록·실 결제 신청·보고와 거래처 조회를 화면 모델에 둔다. 세션과 토큰은 기존 진입점에서 제공한다."
         }
       ],
       "legacy": [
@@ -1153,7 +1169,11 @@
         "src/widgets/admin/purchase-management/index.ts",
         "src/widgets/admin/purchase-management/model/confirmWithVendorBalance.ts",
         "src/widgets/admin/purchase-management/model/useAdminPurchases.ts",
-        "src/widgets/admin/purchase-management/ui/AdminPurchasesSection.tsx"
+        "src/widgets/admin/purchase-management/ui/AdminPurchasesSection.tsx",
+        "src/_pages/mobile/payment-requests/index.ts",
+        "src/_pages/mobile/payment-requests/model/buildPurchaseRequestContent.ts",
+        "src/_pages/mobile/payment-requests/model/usePaymentRequests.ts",
+        "src/_pages/mobile/payment-requests/ui/MobilePaymentRequestsPage.tsx"
       ],
       "decisions": [
         {
@@ -1167,6 +1187,10 @@
         {
           "task": "P6-25",
           "reason": "관리자 구매 조회·심사·확정과 거래처 등록 및 잔액 표시를 같은 위젯에서 관리한다. 권한과 전체 캐시 무효화는 대시보드가 제공한다."
+        },
+        {
+          "task": "P6-32",
+          "reason": "모바일 결제 목록·실 결제 신청·보고와 거래처 조회를 화면 모델에 둔다. 세션과 토큰은 기존 진입점에서 제공한다."
         }
       ],
       "legacy": [
