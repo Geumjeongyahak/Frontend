@@ -21,10 +21,7 @@ export async function uploadProfileImage(file: Blob, filename?: string) {
   return uploadImage("/api/v1/files/images/profile", file, filename);
 }
 
-// 사이트 콘텐츠 이미지를 업로드하는 요청
-export async function uploadSiteContentImage(file: Blob, filename?: string) {
-  return uploadImage("/api/v1/files/images/site-contents", file, filename);
-}
+export { uploadSiteContentImage } from "@fsd/entities/content/site-content";
 
 // 기존 관리자 구매처 영수증 이미지 업로드 경로를 호출하는 요청
 export async function uploadAdminVendorReceiptImage(file: Blob, filename?: string) {

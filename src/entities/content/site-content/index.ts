@@ -1,5 +1,6 @@
 export {
   getHistories,
+  uploadSiteContentImage,
   createHistory,
   updateHistory,
   deleteHistory,

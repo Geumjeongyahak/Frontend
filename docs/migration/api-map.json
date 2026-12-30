@@ -89,7 +89,7 @@
         ]
       },
       {
-        "module": "file",
+        "module": "src/entities/content/site-content/api/siteContent.api.ts",
         "functions": ["uploadSiteContentImage"]
       }
     ],
@@ -629,11 +629,7 @@
       },
       {
         "module": "file",
-        "functions": [
-          "uploadProfileImage",
-          "uploadSiteContentImage",
-          "uploadAdminVendorReceiptImage"
-        ]
+        "functions": ["uploadProfileImage", "uploadAdminVendorReceiptImage"]
       },
       {
         "module": "src/entities/requests/purchase-request/api/file.api.ts",
@@ -686,11 +682,7 @@
       },
       {
         "module": "file",
-        "functions": [
-          "uploadProfileImage",
-          "uploadSiteContentImage",
-          "uploadAdminVendorReceiptImage"
-        ]
+        "functions": ["uploadProfileImage", "uploadAdminVendorReceiptImage"]
       },
       {
         "module": "src/entities/requests/purchase-request/api/file.api.ts",
@@ -737,11 +729,7 @@
       },
       {
         "module": "file",
-        "functions": [
-          "uploadProfileImage",
-          "uploadSiteContentImage",
-          "uploadAdminVendorReceiptImage"
-        ]
+        "functions": ["uploadProfileImage", "uploadAdminVendorReceiptImage"]
       },
       {
         "module": "src/entities/requests/purchase-request/api/file.api.ts",
@@ -788,11 +776,7 @@
       },
       {
         "module": "file",
-        "functions": [
-          "uploadProfileImage",
-          "uploadSiteContentImage",
-          "uploadAdminVendorReceiptImage"
-        ]
+        "functions": ["uploadProfileImage", "uploadAdminVendorReceiptImage"]
       },
       {
         "module": "src/entities/requests/purchase-request/api/file.api.ts",
@@ -892,11 +876,7 @@
       },
       {
         "module": "file",
-        "functions": [
-          "uploadProfileImage",
-          "uploadSiteContentImage",
-          "uploadAdminVendorReceiptImage"
-        ]
+        "functions": ["uploadProfileImage", "uploadAdminVendorReceiptImage"]
       },
       {
         "module": "src/entities/requests/purchase-request/api/file.api.ts",
@@ -1195,18 +1175,8 @@
             }
           ]
         },
-        "uploadSiteContentImage": {
-          "line": 25,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/files/images/site-contents\"",
-              "via": "uploadImage"
-            }
-          ]
-        },
         "uploadAdminVendorReceiptImage": {
-          "line": 30,
+          "line": 27,
           "requests": [
             {
               "method": "POST",
@@ -1773,6 +1743,16 @@
             {
               "method": "DELETE",
               "endpoint": "`/api/v1/site-contents/classes/${pathParams.classInfoId}`"
+            }
+          ]
+        },
+        "uploadSiteContentImage": {
+          "line": 120,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/files/images/site-contents\"",
+              "via": "uploadImage"
             }
           ]
         }
@@ -5096,135 +5076,6 @@
         "effects": []
       }
     ],
-    "src/entities/content/site-content/api/siteContent.api.ts.getClassInfos": [
-      {
-        "file": "components/info/classes/ClassesPage.tsx",
-        "line": 109,
-        "context": "ClassesPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      }
-    ],
-    "src/entities/content/site-content/api/siteContent.api.ts.createClassInfo": [
-      {
-        "file": "components/info/classes/ClassesPage.tsx",
-        "line": 134,
-        "context": "ClassesPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "mutationFn",
-        "effects": []
-      }
-    ],
-    "src/entities/content/site-content/api/siteContent.api.ts.updateClassInfo": [
-      {
-        "file": "components/info/classes/ClassesPage.tsx",
-        "line": 140,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/site-content/api/siteContent.api.ts.deleteClassInfo": [
-      {
-        "file": "components/info/classes/ClassesPage.tsx",
-        "line": 145,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/site-content/api/siteContent.api.ts.getDepartmentInfos": [
-      {
-        "file": "components/info/departments/DepartmentsPage.tsx",
-        "line": 82,
-        "context": "DepartmentsPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      }
-    ],
-    "src/entities/content/site-content/api/siteContent.api.ts.createDepartmentInfo": [
-      {
-        "file": "components/info/departments/DepartmentsPage.tsx",
-        "line": 111,
-        "context": "DepartmentsPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "mutationFn",
-        "effects": []
-      }
-    ],
-    "src/entities/content/site-content/api/siteContent.api.ts.updateDepartmentInfo": [
-      {
-        "file": "components/info/departments/DepartmentsPage.tsx",
-        "line": 117,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/site-content/api/siteContent.api.ts.deleteDepartmentInfo": [
-      {
-        "file": "components/info/departments/DepartmentsPage.tsx",
-        "line": 122,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/site-content/api/siteContent.api.ts.getHistories": [
-      {
-        "file": "components/info/history/HistoryPage.tsx",
-        "line": 150,
-        "context": "HistoryPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      }
-    ],
-    "src/entities/content/site-content/api/siteContent.api.ts.createHistory": [
-      {
-        "file": "components/info/history/HistoryPage.tsx",
-        "line": 170,
-        "context": "HistoryPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "mutationFn",
-        "effects": []
-      }
-    ],
-    "src/entities/content/site-content/api/siteContent.api.ts.updateHistory": [
-      {
-        "file": "components/info/history/HistoryPage.tsx",
-        "line": 176,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/site-content/api/siteContent.api.ts.deleteHistory": [
-      {
-        "file": "components/info/history/HistoryPage.tsx",
-        "line": 181,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "file.uploadSiteContentImage": [
-      {
-        "file": "components/info/history/HistoryPage.tsx",
-        "line": 223,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/entities/content/post/api/post.api.ts.getPublicPost": [
       {
         "file": "components/staff/board/BoardDetailPageClient.tsx",
@@ -5879,6 +5730,135 @@
         "effects": []
       }
     ],
+    "src/entities/content/site-content/api/siteContent.api.ts.getClassInfos": [
+      {
+        "file": "src/_pages/public/school-classes/ui/SchoolClassesPage.tsx",
+        "line": 108,
+        "context": "SchoolClassesPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      }
+    ],
+    "src/entities/content/site-content/api/siteContent.api.ts.createClassInfo": [
+      {
+        "file": "src/_pages/public/school-classes/ui/SchoolClassesPage.tsx",
+        "line": 133,
+        "context": "SchoolClassesPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "mutationFn",
+        "effects": []
+      }
+    ],
+    "src/entities/content/site-content/api/siteContent.api.ts.updateClassInfo": [
+      {
+        "file": "src/_pages/public/school-classes/ui/SchoolClassesPage.tsx",
+        "line": 139,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/site-content/api/siteContent.api.ts.deleteClassInfo": [
+      {
+        "file": "src/_pages/public/school-classes/ui/SchoolClassesPage.tsx",
+        "line": 144,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/site-content/api/siteContent.api.ts.getDepartmentInfos": [
+      {
+        "file": "src/_pages/public/school-departments/ui/SchoolDepartmentsPage.tsx",
+        "line": 81,
+        "context": "SchoolDepartmentsPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      }
+    ],
+    "src/entities/content/site-content/api/siteContent.api.ts.createDepartmentInfo": [
+      {
+        "file": "src/_pages/public/school-departments/ui/SchoolDepartmentsPage.tsx",
+        "line": 110,
+        "context": "SchoolDepartmentsPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "mutationFn",
+        "effects": []
+      }
+    ],
+    "src/entities/content/site-content/api/siteContent.api.ts.updateDepartmentInfo": [
+      {
+        "file": "src/_pages/public/school-departments/ui/SchoolDepartmentsPage.tsx",
+        "line": 116,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/site-content/api/siteContent.api.ts.deleteDepartmentInfo": [
+      {
+        "file": "src/_pages/public/school-departments/ui/SchoolDepartmentsPage.tsx",
+        "line": 121,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/site-content/api/siteContent.api.ts.getHistories": [
+      {
+        "file": "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
+        "line": 151,
+        "context": "SchoolHistoryPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
+      }
+    ],
+    "src/entities/content/site-content/api/siteContent.api.ts.createHistory": [
+      {
+        "file": "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
+        "line": 172,
+        "context": "SchoolHistoryPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "mutationFn",
+        "effects": []
+      }
+    ],
+    "src/entities/content/site-content/api/siteContent.api.ts.updateHistory": [
+      {
+        "file": "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
+        "line": 178,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/site-content/api/siteContent.api.ts.deleteHistory": [
+      {
+        "file": "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
+        "line": 183,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/site-content/api/siteContent.api.ts.uploadSiteContentImage": [
+      {
+        "file": "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
+        "line": 225,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
     "src/entities/requests/absence-request/api/request.api.ts.deleteAbsenceRequest": [
       {
         "file": "src/_pages/staff/absence-request/ui/AbsenceRequestDetailPage.tsx",
@@ -6076,6 +6056,13 @@
         "effects": []
       },
       {
+        "file": "src/entities/content/site-content/api/siteContent.api.ts",
+        "line": 121,
+        "context": "uploadSiteContentImage",
+        "conditions": [],
+        "effects": []
+      },
+      {
         "file": "src/entities/requests/purchase-request/api/file.api.ts",
         "line": 5,
         "context": "uploadPurchaseItemImage",
@@ -6098,14 +6085,7 @@
       },
       {
         "file": "api/file/file.api.ts",
-        "line": 26,
-        "context": "uploadSiteContentImage",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "api/file/file.api.ts",
-        "line": 31,
+        "line": 28,
         "context": "uploadAdminVendorReceiptImage",
         "conditions": [],
         "effects": []

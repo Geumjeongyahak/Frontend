@@ -151,12 +151,22 @@
         "src/entities/content/site-content/api/siteContent.api.ts",
         "src/entities/content/site-content/api/siteContent.dto.ts",
         "src/entities/content/site-content/api/siteContent.queryKeys.ts",
-        "src/entities/content/site-content/index.ts"
+        "src/entities/content/site-content/index.ts",
+        "src/_pages/public/school-classes/index.ts",
+        "src/_pages/public/school-classes/ui/SchoolClassesPage.tsx",
+        "src/_pages/public/school-departments/index.ts",
+        "src/_pages/public/school-departments/ui/SchoolDepartmentsPage.tsx",
+        "src/_pages/public/school-history/index.ts",
+        "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx"
       ],
       "decisions": [
         {
           "task": "P8-02",
           "reason": "연혁·부서·반 소개의 공개 조회와 인증된 쓰기 및 키를 기관 정보 Entity에서 관리한다."
+        },
+        {
+          "task": "P8-05",
+          "reason": "연혁·부서·반 소개의 공개 조회와 관리자 편집 상태를 화면별로 분리하고 기존 세션 진입점을 유지한다."
         }
       ],
       "legacy": [
