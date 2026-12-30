@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
   "phase": 3,
-  "task": "P3-06",
+  "task": "P3-27",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P3-06",
+  "branch": "work/fsd-P3-27",
   "pr": null,
-  "lastVerifiedCommit": "9120ee844d750b0cdc0dfdb18dcb50b938a5bb5d",
+  "lastVerifiedCommit": "061a59c64ced1a053f9f948f3985e0656f08e6f8",
   "blockedReason": null,
   "resume": "최신 PR과 원격 통합 브랜치를 대조한다. 일부 업무의 미검증 항목은 해당 변경 전에 보완한다.",
-  "next": "주간 화면을 연결하기 전에 과목 공개 요청과 두 화면의 캐시 키 및 재시도 정책을 확인한다.",
+  "next": "교원 및 모바일 주간 화면의 인증과 재시도 차이를 확인하고 관리자 편집과 기간 복사를 차례로 연결한다.",
   "completed": [
     {
       "task": "P0-00",
@@ -563,25 +563,123 @@
       "mergeCommit": "9120ee844d750b0cdc0dfdb18dcb50b938a5bb5d",
       "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
       "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-07",
+      "pr": 325,
+      "mergeCommit": "3fd19c0a2d310bcead0bdf28f8183034f2823264",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-08",
+      "pr": 326,
+      "mergeCommit": "e521e2de5dd5a034e12730f0de62937f032bfc96",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-09",
+      "pr": 327,
+      "mergeCommit": "09fa48ca92a32e72787ca61585b97fc8b89de208",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-06",
+      "pr": 328,
+      "mergeCommit": "9e8f672611b3e99ea0cc5ec6b50ef845dec7a070",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-10",
+      "pr": 329,
+      "mergeCommit": "b24cd89dbe250166fc853b9b9f7c2ecc47e07e9c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-11",
+      "pr": 330,
+      "mergeCommit": "ff9f593004644227f2cd62c55dba0b5863ae69e6",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-14",
+      "pr": 331,
+      "mergeCommit": "439a52a85b03dd1f784868e13dbb7d15e4f53da2",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-12",
+      "pr": 332,
+      "mergeCommit": "ae79c077d345148afe1f107436c645b21fb668f2",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-13",
+      "pr": 333,
+      "mergeCommit": "0943669b857e02ba13360578bf5cc4e401a75612",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-18",
+      "pr": 334,
+      "mergeCommit": "22d4b24d55034a85ec3d2a3246e76bc82d702898",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-19",
+      "pr": 335,
+      "mergeCommit": "61bc17b0f8ecfb499640cccd7722a85213f27361",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-17",
+      "pr": 336,
+      "mergeCommit": "ce1f31270ae575d772b8e5f418625156b6fcacae",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-16",
+      "pr": 337,
+      "mergeCommit": "061a59c64ced1a053f9f948f3985e0656f08e6f8",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-15",
+      "pr": 338,
+      "mergeCommit": "c969f39b9fc8cdd554e276b2b559fcba6bb14ced",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     }
   ],
   "parallel": [
     {
-      "task": "P3-07",
-      "branch": "work/fsd-P3-07",
-      "pr": 325,
+      "task": "P3-20",
+      "branch": "work/fsd-P3-20",
+      "pr": 339,
       "status": "review"
     },
     {
-      "task": "P3-08",
-      "branch": "work/fsd-P3-08",
-      "pr": 326,
+      "task": "P3-24",
+      "branch": "work/fsd-P3-24",
+      "pr": 340,
       "status": "review"
     },
     {
-      "task": "P3-09",
-      "branch": "work/fsd-P3-09",
-      "pr": 327,
+      "task": "P3-21",
+      "branch": "work/fsd-P3-21",
+      "pr": 341,
       "status": "review"
     },
     {
