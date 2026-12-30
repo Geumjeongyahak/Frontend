@@ -5534,6 +5534,33 @@
           "metadataPartial": false,
           "prTotal": 11,
           "metadataCheckedAt": "2026-12-30T10:39:32.383Z"
+        },
+        {
+          "id": "917ac57d4f09762f997ffb0e35c2c526f1f37eb0",
+          "commit": "917ac57d4f09762f997ffb0e35c2c526f1f37eb0",
+          "date": "2026-12-30T10:31:07Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/917ac57d4f09762f997ffb0e35c2c526f1f37eb0.json",
+          "pr": 454,
+          "title": "[P6-33] 교원 구매 작성과 상세 및 품의·구매 보고 상태 이관",
+          "originalTitle": "[P6-33] 교원 구매 작성과 상세 및 품의·구매 보고 상태 이관",
+          "runId": "52731386427",
+          "measuredAt": "2026-12-30T10:40:54.213Z",
+          "parent": "8e3441eab47776cb3f402fe07270c0de6373deb6",
+          "changes": {
+            "added": 9,
+            "modified": 10,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 19,
+            "measured": 12,
+            "prTotal": 19
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 19,
+          "metadataCheckedAt": "2026-12-30T10:44:51.748Z"
         }
       ],
       "status": "active",
@@ -5637,14 +5664,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "917ac57d4f09762f997ffb0e35c2c526f1f37eb0",
-      "pr": 454,
-      "date": "2026-12-30T10:31:07Z",
-      "status": "pending",
-      "runId": "52731386427"
     },
     {
       "branch": "migration/fsd",
