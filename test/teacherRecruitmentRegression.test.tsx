@@ -8,8 +8,8 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { setAccessToken } from "@fsd/shared/api/http";
 import { AdminTeacherApplicationsSection } from "@fsd/widgets/admin/teacher-application-management";
-import TeacherApplyFormPage from "@/components/apply/TeacherApplyFormPage";
-import TeacherApplyStatusPage from "@/components/apply/TeacherApplyStatusPage";
+import TeacherApplyFormPage from "@fsd/_app/routes/teacher-apply-form";
+import TeacherApplyStatusPage from "@fsd/_app/routes/teacher-apply-status";
 import { useAuthSession } from "@fsd/_app/session";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";

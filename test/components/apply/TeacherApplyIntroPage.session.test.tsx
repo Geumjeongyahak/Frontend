@@ -3,8 +3,8 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import TeacherApplyIntroPage from "@/components/apply/TeacherApplyIntroPage";
-import { clearTokens, getAccessToken, getRefreshToken, setTokens } from "@fsd/shared/api/http";
+import TeacherApplyIntroPage from "@fsd/_app/routes/teacher-apply-intro";
+import { clearTokens, getAccessToken, getRefreshToken, setTokens } from "@fsd/shared/api";
 import {
   API_BASE_URL,
   EXPIRED_ACCESS_TOKEN,
@@ -16,12 +16,6 @@ import { server } from "@/mocks/server";
 
 const navigation = vi.hoisted(() => ({ replace: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => navigation }));
-vi.mock("@/components/apply/ApplyLayout", () => ({
-  default: ({ children }: { children: React.ReactNode }) => children,
-}));
-vi.mock("@/components/apply/ApplyAction", () => ({
-  ApplyActionLink: ({ children }: { children: React.ReactNode }) => children,
-}));
 
 let root: Root;
 let container: HTMLDivElement;

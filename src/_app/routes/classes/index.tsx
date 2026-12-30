@@ -1,7 +1,7 @@
 "use client";
 
 import { SchoolClassesPage } from "@fsd/_pages/public/school-classes";
-import { useAuthSession } from "@fsd/_app/session";
+import { useAuthSession } from "../../session";
 
 export default function ClassesPage() {
   const { status, user } = useAuthSession();

@@ -1,7 +1,7 @@
 "use client";
 
 import { SchoolHistoryPage } from "@fsd/_pages/public/school-history";
-import { useAuthSession } from "@fsd/_app/session";
+import { useAuthSession } from "../../session";
 
 export default function HistoryPage() {
   const { status, user } = useAuthSession();

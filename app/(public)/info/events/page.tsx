@@ -1,4 +1,4 @@
-import EventListPageClient from "@/components/info/events/EventListPageClient";
+import EventListPageClient from "@fsd/_app/routes/event-list";
 import { getChannels } from "@/api/channel/channel.api";
 import { getPosts } from "@/api/post/post.api";
 import type { ChannelResponseDto } from "@/api/channel/channel.dto";

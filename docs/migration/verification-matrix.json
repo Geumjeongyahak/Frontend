@@ -340,7 +340,10 @@
       "file": "app/(public)/apply/page.tsx",
       "url": "/apply",
       "businessIds": ["A06", "F02"],
-      "sourceRefs": ["app/(public)/apply/page.tsx", "components/apply/TeacherApplyIntroPage.tsx"],
+      "sourceRefs": [
+        "app/(public)/apply/page.tsx",
+        "src/_app/routes/teacher-apply-intro/index.tsx"
+      ],
       "params": [],
       "query": [],
       "redirect": null,
@@ -353,7 +356,7 @@
       "businessIds": ["A06", "F02"],
       "sourceRefs": [
         "app/(public)/apply/status/page.tsx",
-        "components/apply/TeacherApplyStatusPage.tsx"
+        "src/_app/routes/teacher-apply-status/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -367,7 +370,7 @@
       "businessIds": ["A06", "F02"],
       "sourceRefs": [
         "app/(public)/apply/write/page.tsx",
-        "components/apply/TeacherApplyFormPage.tsx"
+        "src/_app/routes/teacher-apply-form/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -504,10 +507,7 @@
       "file": "app/(public)/info/classes/page.tsx",
       "url": "/info/classes",
       "businessIds": ["A04", "F02"],
-      "sourceRefs": [
-        "app/(public)/info/classes/page.tsx",
-        "components/info/classes/ClassesPage.tsx"
-      ],
+      "sourceRefs": ["app/(public)/info/classes/page.tsx", "src/_app/routes/classes/index.tsx"],
       "params": [],
       "query": [],
       "redirect": null,
@@ -520,7 +520,7 @@
       "businessIds": ["A04", "F02"],
       "sourceRefs": [
         "app/(public)/info/departments/page.tsx",
-        "components/info/departments/DepartmentsPage.tsx"
+        "src/_app/routes/departments/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -534,7 +534,7 @@
       "businessIds": ["A05", "F02"],
       "sourceRefs": [
         "app/(public)/info/events/[postId]/page.tsx",
-        "components/info/events/EventDetailPageClient.tsx"
+        "src/_app/routes/event-detail/index.tsx"
       ],
       "params": ["postId"],
       "query": ["channelId"],
@@ -555,7 +555,7 @@
       "businessIds": ["A05", "F02"],
       "sourceRefs": [
         "app/(public)/info/events/new/page.tsx",
-        "components/info/events/EventFormPageClient.tsx"
+        "src/_app/routes/event-form/index.tsx"
       ],
       "params": [],
       "query": ["postId", "channelId"],
@@ -569,7 +569,7 @@
       "businessIds": ["A05", "F02"],
       "sourceRefs": [
         "app/(public)/info/events/page.tsx",
-        "components/info/events/EventListPageClient.tsx",
+        "src/_app/routes/event-list/index.tsx",
         "api/channel/channel.api.ts",
         "api/post/post.api.ts",
         "api/channel/channel.dto.ts",
@@ -587,10 +587,7 @@
       "file": "app/(public)/info/history/page.tsx",
       "url": "/info/history",
       "businessIds": ["A04", "F02"],
-      "sourceRefs": [
-        "app/(public)/info/history/page.tsx",
-        "components/info/history/HistoryPage.tsx"
-      ],
+      "sourceRefs": ["app/(public)/info/history/page.tsx", "src/_app/routes/history/index.tsx"],
       "params": [],
       "query": [],
       "redirect": null,
