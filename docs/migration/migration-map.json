@@ -948,7 +948,12 @@
         "src/entities/organization/department/api/department.api.ts",
         "src/entities/organization/department/api/department.dto.ts",
         "src/entities/organization/department/api/department.queryKeys.ts",
-        "src/entities/organization/department/index.ts"
+        "src/entities/organization/department/index.ts",
+        "src/features/purchasing/create-purchase-request/index.ts",
+        "src/features/purchasing/create-purchase-request/model/createPurchaseRequestWithProposal.ts",
+        "src/_pages/staff/purchase-request/index.ts",
+        "src/_pages/staff/purchase-request/model/financeRequestConstants.ts",
+        "src/_pages/staff/purchase-request/ui/FinanceRequestListPage.tsx"
       ],
       "decisions": [
         {
@@ -966,6 +971,14 @@
         {
           "task": "P6-24",
           "reason": "부서 조회·수정과 관리자 키를 부서 Entity에 연결하고 재무 전용 키와 사이트 콘텐츠 키는 유지한다."
+        },
+        {
+          "task": "P6-21",
+          "reason": "신청을 만든 뒤 선금 품의와 증빙을 순서대로 저장하고 실패하면 생성한 신청 삭제를 시도한다. 최초 오류와 PC 캐시 처리를 유지한다."
+        },
+        {
+          "task": "P6-27",
+          "reason": "PC 목록과 페이지당 9건 기준을 같은 Page에 배치하고, 세션과 토큰 확인은 기존 진입점에서 주입한다."
         }
       ],
       "legacy": [
@@ -995,7 +1008,9 @@
         "src/entities/requests/purchase-request/index.ts",
         "src/entities/requests/purchase-request/api/purchaseRequest.queryKeys.ts",
         "src/widgets/admin/purchase-management/index.ts",
-        "src/widgets/admin/purchase-management/model/confirmWithVendorBalance.ts"
+        "src/widgets/admin/purchase-management/model/confirmWithVendorBalance.ts",
+        "src/widgets/admin/purchase-management/model/useAdminPurchases.ts",
+        "src/widgets/admin/purchase-management/ui/AdminPurchasesSection.tsx"
       ],
       "decisions": [
         {
@@ -1013,6 +1028,10 @@
         {
           "task": "P6-19",
           "reason": "구매 확인과 거래처별 선금 충전 및 보정 순서를 관리자 구매 관리 모델로 옮겼다."
+        },
+        {
+          "task": "P6-25",
+          "reason": "관리자 구매 조회·심사·확정과 거래처 등록 및 잔액 표시를 같은 위젯에서 관리한다. 권한과 전체 캐시 무효화는 대시보드가 제공한다."
         }
       ],
       "legacy": [
@@ -1132,7 +1151,9 @@
         "src/entities/vendor/api/vendor.queryKeys.ts",
         "src/entities/vendor/index.ts",
         "src/widgets/admin/purchase-management/index.ts",
-        "src/widgets/admin/purchase-management/model/confirmWithVendorBalance.ts"
+        "src/widgets/admin/purchase-management/model/confirmWithVendorBalance.ts",
+        "src/widgets/admin/purchase-management/model/useAdminPurchases.ts",
+        "src/widgets/admin/purchase-management/ui/AdminPurchasesSection.tsx"
       ],
       "decisions": [
         {
@@ -1142,6 +1163,10 @@
         {
           "task": "P6-19",
           "reason": "구매 확인과 거래처별 선금 충전 및 보정 순서를 관리자 구매 관리 모델로 옮겼다."
+        },
+        {
+          "task": "P6-25",
+          "reason": "관리자 구매 조회·심사·확정과 거래처 등록 및 잔액 표시를 같은 위젯에서 관리한다. 권한과 전체 캐시 무효화는 대시보드가 제공한다."
         }
       ],
       "legacy": [

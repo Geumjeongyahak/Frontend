@@ -7,7 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ToastContainer, toast } from "react-toastify";
 import styled from "styled-components";
 import { canAccessAdmin } from "@fsd/entities/organization/user";
-import { confirmWithVendorBalance } from "@fsd/widgets/admin/purchase-management";
+import { AdminPurchasesSection, useAdminPurchases } from "@fsd/widgets/admin/purchase-management";
 import { AdminMainDashboardSection } from "@/components/admin/AdminMainDashboardSection";
 import { StatePanel } from "@/components/admin/AdminDashboardSectionParts";
 import { AdminChannelsSection } from "@/components/admin/channels/AdminChannelsSection";
@@ -19,7 +19,6 @@ import {
 } from "@/components/admin/posts/AdminPostsSection";
 import { AdminAbsenceRequestsSection } from "@/components/admin/absence-requests/AdminAbsenceRequestsSection";
 import { AdminLessonExchangeSection } from "@/components/admin/lesson-exchange/AdminLessonExchangeSection";
-import { AdminPurchasesSection } from "@/components/admin/purchase-requests/AdminPurchasesSection";
 import { AdminTeacherApplicationsSection } from "@/components/admin/teacher-applications/AdminTeacherApplicationsSection";
 import { AdminLessonManagementSection } from "@/components/admin/lesson-management/AdminLessonManagementSection";
 import {
@@ -77,15 +76,7 @@ import {
   updatePost,
 } from "@/api/post/post.api";
 import type { PostStatus } from "@/api/post/post.dto";
-import {
-  approveAdminPurchaseRequest,
-  deleteAdminPurchaseRequest,
-  getAbsenceRequests,
-  getAdminPurchaseRequestDetail,
-  getAllPurchaseRequests,
-  rejectAdminPurchaseRequest,
-} from "@/api/request/request.api";
-import type { PurchaseRequestStatus } from "@/api/request/request.dto";
+import { getAbsenceRequests } from "@/api/request/request.api";
 import {
   addUserPermission,
   createUser,
@@ -102,8 +93,6 @@ import type { PermissionDefinitionDto } from "@/api/user/user.dto";
 import type { UserResponseDto } from "@/api/user/user.dto";
 import { getLessonExchangeRequests } from "@/api/lessonExchange/lessonExchange.api";
 import { getTeacherApplications } from "@/api/teacherApplication/teacherApplication.api";
-import { createVendor, getVendors } from "@/api/vendor/vendor.api";
-import type { CreateVendorRequestDto } from "@/api/vendor/vendor.dto";
 import type { UserListItemDto } from "@/api/user/user.dto";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
 import { useAuthSession } from "@/hooks/useAuthSession";
@@ -429,7 +418,6 @@ export default function AdminDashboardPage() {
   );
   const [selectedDepartmentId, setSelectedDepartmentId] = useState<number | null>(null);
   const [selectedClassroomId, setSelectedClassroomId] = useState<number | null>(null);
-  const [selectedPurchaseId, setSelectedPurchaseId] = useState<number | null>(null);
   const [userSearch, setUserSearch] = useState("");
   const [userPage, setUserPage] = useState(1);
   const [departmentSearch, setDepartmentSearch] = useState("");
@@ -440,9 +428,6 @@ export default function AdminDashboardPage() {
   const [postChannelTypeFilter, setPostChannelTypeFilter] = useState("all");
   const [postScopeFilter, setPostScopeFilter] = useState("all");
   const [classroomSearch, setClassroomSearch] = useState("");
-  const [purchaseSearch, setPurchaseSearch] = useState("");
-  const [purchasePage, setPurchasePage] = useState(1);
-  const [purchaseStatus, setPurchaseStatus] = useState<PurchaseRequestStatus | "">("");
   const [userForm, setUserForm] = useState<UserFormState>(emptyUserForm);
   const [channelForm, setChannelForm] = useState<ChannelFormState>(emptyChannelForm);
   const [departmentForm, setDepartmentForm] = useState<DepartmentFormState>(emptyDepartmentForm);
@@ -467,7 +452,13 @@ export default function AdminDashboardPage() {
   const [isPostCreateModalOpen, setIsPostCreateModalOpen] = useState(false);
   const [postCreate, setPostCreate] = useState<PostCreateState>(emptyPostCreate);
   const [permissionForm, setPermissionForm] = useState<PermissionFormState>(emptyPermissionForm);
-  const [reviewNote, setReviewNote] = useState("");
+
+  const purchases = useAdminPurchases({
+    enabled: hasAdminAccess,
+    invalidateDashboard: () => invalidateDashboard(),
+    notifySuccess,
+    notifyError,
+  });
 
   function resetTransientPanels() {
     setSelectedUserId(null);
@@ -475,7 +466,7 @@ export default function AdminDashboardPage() {
     setSelectedPost(null);
     setSelectedDepartmentId(null);
     setSelectedClassroomId(null);
-    setSelectedPurchaseId(null);
+    purchases.resetSelection();
     setIsUserEditing(false);
     setIsChannelEditing(false);
     setIsPostEditing(false);
@@ -489,10 +480,12 @@ export default function AdminDashboardPage() {
     setStudentSearch(null);
     setStudentCreateForm(emptyStudentCreateForm);
     setPostEdit(emptyPostEdit);
-    setReviewNote("");
   }
 
   function handleActiveMenuChange(menu: AdminMenu) {
+    if (activeMenu === "purchases" && menu !== "purchases") {
+      purchases.resetVendorForm();
+    }
     resetTransientPanels();
     setActiveMenu(menu);
 
@@ -572,11 +565,6 @@ export default function AdminDashboardPage() {
     queryFn: () => getClassrooms({ page: 0, size: 100 }),
     enabled: hasAdminAccess,
     placeholderData: (previousData) => previousData,
-  });
-  const pendingPurchasesQuery = useQuery({
-    queryKey: queryKeys.admin.purchaseRequests({ status: "PENDING" }),
-    queryFn: () => getAllPurchaseRequests({ status: "PENDING" }),
-    enabled: hasAdminAccess,
   });
   const pendingAbsenceRequestsQuery = useQuery({
     queryKey: [...queryKeys.requests.absenceList(), "dashboard", "PENDING"],
@@ -686,28 +674,6 @@ export default function AdminDashboardPage() {
     enabled: hasAdminAccess,
     placeholderData: (previousData) => previousData,
   });
-  const purchasesQuery = useQuery({
-    queryKey: queryKeys.admin.purchaseRequests({
-      status: purchaseStatus || undefined,
-      keyword: purchaseSearch.trim() || undefined,
-      page: purchasePage - 1,
-      size: 11,
-    }),
-    queryFn: () =>
-      getAllPurchaseRequests({
-        status: purchaseStatus || undefined,
-        keyword: purchaseSearch.trim() || undefined,
-        page: purchasePage - 1,
-        size: 11,
-      }),
-    enabled: hasAdminAccess,
-    placeholderData: (previousData) => previousData,
-  });
-  const vendorsQuery = useQuery({
-    queryKey: queryKeys.vendors.list(),
-    queryFn: () => getVendors(),
-    enabled: hasAdminAccess,
-  });
   const permissionRegistryQuery = useQuery({
     queryKey: queryKeys.admin.permissionRegistry(),
     queryFn: getAssignablePermissions,
@@ -763,14 +729,6 @@ export default function AdminDashboardPage() {
     queryFn: () => getStudents({ classroomId: selectedClassroomId ?? 0 }),
     enabled: hasAdminAccess && selectedClassroomId !== null,
   });
-  const purchaseDetailQuery = useQuery({
-    queryKey: selectedPurchaseId
-      ? queryKeys.admin.purchaseRequestDetail(selectedPurchaseId)
-      : ["admin", "purchase-requests", "detail", "none"],
-    queryFn: () => getAdminPurchaseRequestDetail({ requestId: selectedPurchaseId ?? 0 }),
-    enabled: hasAdminAccess && selectedPurchaseId !== null,
-  });
-
   const users = useMemo(() => usersQuery.data?.content ?? [], [usersQuery.data?.content]);
   const filteredUsers = useMemo(() => {
     const collator = new Intl.Collator(["ko-KR", "en-US"], {
@@ -848,10 +806,6 @@ export default function AdminDashboardPage() {
     });
   }, [channelSearch, channels]);
   const posts = postsQuery.data?.content ?? [];
-  const purchases = useMemo(
-    () => purchasesQuery.data?.content ?? [],
-    [purchasesQuery.data?.content],
-  );
   const registry = permissionRegistryQuery.data?.length
     ? permissionRegistryQuery.data
     : fallbackPermissions;
@@ -886,8 +840,8 @@ export default function AdminDashboardPage() {
     },
   ];
   const pendingPurchaseCount = getTotalFromPage(
-    pendingPurchasesQuery.data?.content.length ?? 0,
-    pendingPurchasesQuery.data?.totalElements,
+    purchases.pendingPurchasesQuery.data?.content.length ?? 0,
+    purchases.pendingPurchasesQuery.data?.totalElements,
   );
   const pendingAbsenceRequestCount = pendingAbsenceRequestsQuery.data?.totalElements ?? 0;
   const pendingLessonExchangeRequestCount =
@@ -911,7 +865,7 @@ export default function AdminDashboardPage() {
       count: pendingPurchaseCount,
       description: `${pendingPurchaseCount}건의 검토가 필요합니다.`,
       menu: "purchases" as const,
-      onClick: () => setPurchaseStatus("PENDING"),
+      onClick: () => purchases.setPurchaseStatus("PENDING"),
     },
     {
       label: "대기 중인 교사 신청",
@@ -1440,69 +1394,6 @@ export default function AdminDashboardPage() {
     onError: (error) => notifyError(getErrorMessage(error, "학생 수정에 실패했습니다.")),
   });
 
-  const approvePurchaseMutation = useMutation({
-    mutationFn: () =>
-      approveAdminPurchaseRequest(
-        { requestId: selectedPurchaseId ?? 0 },
-        {
-          note: reviewNote.trim() || "승인합니다.",
-        },
-      ),
-    onSuccess: () => {
-      notifySuccess("구매 요청을 승인했습니다.");
-      invalidateDashboard();
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "구매 요청 승인에 실패했습니다.")),
-  });
-  const rejectPurchaseMutation = useMutation({
-    mutationFn: () =>
-      rejectAdminPurchaseRequest(
-        { requestId: selectedPurchaseId ?? 0 },
-        { note: reviewNote.trim() || "반려합니다." },
-      ),
-    onSuccess: () => {
-      notifySuccess("구매 요청을 반려했습니다.");
-      invalidateDashboard();
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "구매 요청 반려에 실패했습니다.")),
-  });
-  const confirmPurchaseMutation = useMutation({
-    mutationFn: () =>
-      confirmWithVendorBalance({
-        purchase: purchaseDetailQuery.data,
-        requestId: selectedPurchaseId ?? 0,
-        queryClient,
-      }),
-    onSuccess: () => {
-      notifySuccess("구매 요청을 결제 확인했습니다.");
-      invalidateDashboard();
-      queryClient.invalidateQueries({ queryKey: queryKeys.vendors.list() });
-      if (selectedPurchaseId) {
-        queryClient.invalidateQueries({
-          queryKey: queryKeys.admin.purchaseRequestDetail(selectedPurchaseId),
-        });
-      }
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "결제 확인에 실패했습니다.")),
-  });
-  const deletePurchaseMutation = useMutation({
-    mutationFn: () => deleteAdminPurchaseRequest({ requestId: selectedPurchaseId ?? 0 }),
-    onSuccess: () => {
-      notifySuccess("구매 요청을 삭제했습니다.");
-      setSelectedPurchaseId(null);
-      invalidateDashboard();
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "구매 요청 삭제에 실패했습니다.")),
-  });
-  const createVendorMutation = useMutation({
-    mutationFn: (body: CreateVendorRequestDto) => createVendor(body),
-    onSuccess: async () => {
-      notifySuccess("거래처를 추가했습니다.");
-      await queryClient.invalidateQueries({ queryKey: queryKeys.vendors.list() });
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "거래처 추가에 실패했습니다.")),
-  });
-
   async function handleLogout() {
     await signOut();
     router.replace("/");
@@ -1604,7 +1495,7 @@ export default function AdminDashboardPage() {
               usersQuery={usersQuery}
               departmentsQuery={departmentsQuery}
               classroomsQuery={classroomsQuery}
-              pendingPurchasesQuery={pendingPurchasesQuery}
+              pendingPurchasesQuery={purchases.pendingPurchasesQuery}
               pendingAbsenceRequestsQuery={pendingAbsenceRequestsQuery}
               pendingLessonExchangeRequestsQuery={pendingLessonExchangeRequestsQuery}
               pendingTeacherApplicationsQuery={pendingTeacherApplicationsQuery}
@@ -1782,28 +1673,7 @@ export default function AdminDashboardPage() {
           {activeMenu === "lessonExchange" ? <AdminLessonExchangeSection /> : null}
           {activeMenu === "absenceRequests" ? <AdminAbsenceRequestsSection /> : null}
           {activeMenu === "purchases" ? (
-            <AdminPurchasesSection
-              classrooms={classrooms}
-              purchases={purchases}
-              selectedPurchaseId={selectedPurchaseId}
-              purchaseStatus={purchaseStatus}
-              purchaseSearch={purchaseSearch}
-              purchasePage={purchasePage}
-              reviewNote={reviewNote}
-              purchasesQuery={purchasesQuery}
-              purchaseDetailQuery={purchaseDetailQuery}
-              vendorsQuery={vendorsQuery}
-              createVendorMutation={createVendorMutation}
-              approvePurchaseMutation={approvePurchaseMutation}
-              rejectPurchaseMutation={rejectPurchaseMutation}
-              confirmPurchaseMutation={confirmPurchaseMutation}
-              deletePurchaseMutation={deletePurchaseMutation}
-              setPurchaseStatus={setPurchaseStatus}
-              setPurchaseSearch={setPurchaseSearch}
-              setPurchasePage={setPurchasePage}
-              setSelectedPurchaseId={setSelectedPurchaseId}
-              setReviewNote={setReviewNote}
-            />
+            <AdminPurchasesSection classrooms={classrooms} {...purchases} />
           ) : null}
           {activeMenu === "teacherApplications" ? <AdminTeacherApplicationsSection /> : null}
           <ToastContainer position="top-right" autoClose={2400} newestOnTop pauseOnHover />
