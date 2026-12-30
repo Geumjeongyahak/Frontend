@@ -43,3 +43,5 @@ export {
   MetaGrid,
   MetaItem,
 } from "./parts";
+
+export { DeleteConfirmDialog } from "./DeleteConfirmDialog";

@@ -6,3 +6,4 @@ export type {
   LessonRangeQueryParamsDto,
   LessonSummaryResponseDto,
 } from "./api/lesson.dto";
+export { normalizeLessonTimeForApi } from "./lib/normalizeLessonTimeForApi";
