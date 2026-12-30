@@ -6,6 +6,7 @@ import AbsenceForm from "@/components/staff/class-management/absence-request/Abs
 import { queryKeys } from "@/lib/queryKeys";
 
 const mocks = vi.hoisted(() => ({
+  user: vi.fn(),
   exchange: vi.fn(),
   absence: vi.fn(),
   push: vi.fn(),
@@ -28,6 +29,10 @@ vi.mock("@/api/lessonExchange/lessonExchange.api", () => ({
   createLessonExchangeRequest: mocks.exchange,
 }));
 vi.mock("@/api/request/request.api", () => ({ createAbsenceRequest: mocks.absence }));
+vi.mock("@fsd/entities/organization/user", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/user")>()),
+  getCurrentUser: mocks.user,
+}));
 vi.mock("@/api/user/user.api", () => ({
   getCurrentUser: async () => ({ name: "교원", teacherAssignments: [] }),
 }));
@@ -37,6 +42,7 @@ let client: QueryClient;
 
 beforeEach(() => {
   vi.resetAllMocks();
+  mocks.user.mockResolvedValue({ name: "교원", teacherAssignments: [] });
   vi.spyOn(window, "alert").mockImplementation(() => undefined);
   client = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -173,4 +179,61 @@ it("requires an absence date and refreshes the list before navigating on success
     reason: "사유 입력",
   });
   assertRefreshOrder(check);
+});
+
+it("retains the absence form after failure and refreshes only on successful retry", async () => {
+  mocks.absence.mockRejectedValueOnce(new Error("저장 실패")).mockResolvedValueOnce({});
+  const check = expectRefreshOrder(
+    queryKeys.requests.absenceList(),
+    "/staff/class-management/absence-request",
+  );
+  const { container } = render(
+    <QueryClientProvider client={client}>
+      <AbsenceForm />
+    </QueryClientProvider>,
+  );
+  fillText("결강 신청 사유");
+  fireEvent.change(container.querySelector('input[type="date"]')!, {
+    target: { value: "2026-12-14" },
+  });
+  submit();
+  await waitFor(() => expect(mocks.toastError).toHaveBeenCalledOnce());
+  expect(screen.getByPlaceholderText("제목")).toHaveProperty("value", " 제목 입력 ");
+  expect(screen.getByPlaceholderText("결강 신청 사유")).toHaveProperty("value", " 사유 입력 ");
+  expect(screen.getByLabelText("수업 일자")).toHaveProperty("value", "26.12.14");
+  expect(check.invalidate).not.toHaveBeenCalled();
+  expect(check.remove).not.toHaveBeenCalled();
+  expect(mocks.push).not.toHaveBeenCalled();
+  await waitFor(() => expect(screen.getByRole("button", { name: "작성 완료" })).toBeTruthy());
+  submit();
+  await waitFor(() => expect(mocks.refresh).toHaveBeenCalledOnce());
+  expect(mocks.absence.mock.calls[1][0]).toEqual(mocks.absence.mock.calls[0][0]);
+  assertRefreshOrder(check);
+});
+
+it.each([
+  ["교환", ExchangeForm],
+  ["결강", AbsenceForm],
+] as const)("%s 작성은 분반 이름을 정리하고 중복을 제거한다", async (_, Form) => {
+  mocks.user.mockResolvedValue({
+    name: "교원",
+    teacherAssignments: [
+      { classroomName: " 1반 " },
+      { classroomName: "1반" },
+      { classroomName: " " },
+      { classroomName: "2반" },
+    ],
+  });
+  render(
+    <QueryClientProvider client={client}>
+      <Form />
+    </QueryClientProvider>,
+  );
+  const select = await screen.findByRole("combobox", { name: "반 이름" });
+  expect(Array.from(select.querySelectorAll("option")).map((option) => option.value)).toEqual([
+    "",
+    "1반",
+    "2반",
+  ]);
+  expect(screen.getByLabelText("작성자")).toHaveProperty("value", "교원");
 });

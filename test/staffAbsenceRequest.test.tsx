@@ -33,6 +33,10 @@ vi.mock("@/api/request/request.api", () => ({
   updateAbsenceRequest: mocks.update,
   deleteAbsenceRequest: mocks.remove,
 }));
+vi.mock("@fsd/entities/organization/user", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/user")>()),
+  getCurrentUser: async () => ({ name: "교원", teacherAssignments: [] }),
+}));
 vi.mock("@/api/user/user.api", () => ({
   getCurrentUser: async () => ({ name: "교원", teacherAssignments: [] }),
 }));
