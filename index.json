@@ -7048,6 +7048,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T13:58:21.970Z"
+        },
+        {
+          "id": "34dbab5082e715bcd29aea90bb332b64001f3652",
+          "commit": "34dbab5082e715bcd29aea90bb332b64001f3652",
+          "date": "2026-12-30T13:43:43Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/34dbab5082e715bcd29aea90bb332b64001f3652.json",
+          "pr": 516,
+          "title": "[P9-05] 관리자 운영 요약과 메뉴 모델 이관",
+          "originalTitle": "[P9-05] 관리자 운영 요약과 메뉴 모델 이관",
+          "runId": "52762432175",
+          "measuredAt": "2026-12-30T13:54:48.320Z",
+          "parent": "4fb8a978beb863ad65bd97f66fb3565b4557a84c",
+          "changes": {
+            "added": 5,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 10,
+            "measured": 6,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-30T13:59:55.236Z"
         }
       ],
       "status": "active",
@@ -7162,14 +7189,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "34dbab5082e715bcd29aea90bb332b64001f3652",
-      "pr": 516,
-      "date": "2026-12-30T13:43:43Z",
-      "status": "pending",
-      "runId": "52762432175"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
       "pr": 517,
       "date": "2026-12-30T13:50:25Z",
@@ -7183,6 +7202,14 @@
       "date": "2026-12-30T13:58:15Z",
       "status": "pending",
       "runId": "52764857350"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "6c09fa9e6bc54d1ae06b01ec773281d5c923ef05",
+      "pr": 520,
+      "date": "2026-12-30T13:59:01Z",
+      "status": "pending",
+      "runId": "52764977192"
     }
   ],
   "repository": {
