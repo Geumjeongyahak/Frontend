@@ -15,7 +15,7 @@ import { filterEventsInDateRange } from "@/api/event/eventDisplay";
 import { getMyLessons } from "@/api/lesson/lesson.api";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import { useNotificationInbox } from "@/pwa/hooks/useNotificationInbox";
-import { consumePendingAttendanceSuccessOverlay } from "@/pwa/pages/mobile-home/attendanceSuccessFlag";
+import { consumePendingAttendanceSuccessOverlay } from "@fsd/features/attendance/check-out-teacher";
 import { useAttendanceSuccessPopup } from "@/pwa/pages/mobile-home/hooks/useAttendanceSuccessPopup";
 import type { MobileHomeDayValue, MobileScheduleMode } from "@/pwa/pages/mobile-home/types";
 import {

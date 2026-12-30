@@ -2,7 +2,7 @@
 
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MOBILE_HOME_SLIDER_THRESHOLD } from "@/pwa/pages/mobile-home/constants";
+const MOBILE_HOME_SLIDER_THRESHOLD = 0.82;
 
 type UseSlideToConfirmOptions = {
   disabled: boolean;

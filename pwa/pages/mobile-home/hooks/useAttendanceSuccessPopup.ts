@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { AttendanceSuccessOverlayVariant } from "@/pwa/pages/mobile-home/attendanceSuccessFlag";
+import type { AttendanceSuccessOverlayVariant } from "@fsd/features/attendance/check-out-teacher";
 
 const POPUP_DURATION_MS = 2200;
 

@@ -432,7 +432,12 @@
         "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
         "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts",
         "src/entities/learning/lesson/api/lesson.api.ts",
-        "src/entities/learning/lesson/index.ts"
+        "src/entities/learning/lesson/index.ts",
+        "src/features/attendance/check-out-teacher/index.ts",
+        "src/features/attendance/check-out-teacher/model/attendanceSuccessFlag.ts",
+        "src/widgets/learning/teacher-attendance-panel/index.ts",
+        "src/widgets/learning/teacher-attendance-panel/model/useSlideToConfirm.ts",
+        "src/widgets/learning/teacher-attendance-panel/ui/AttendanceCheckoutModal.tsx"
       ],
       "decisions": [
         {
@@ -442,6 +447,14 @@
         {
           "task": "P4-08",
           "reason": "교원 홈의 당일 본인 수업 조회를 Entity에서 제공한다. 기존 API 경로는 호출자 전환까지 유지한다."
+        },
+        {
+          "task": "P4-11",
+          "reason": "모바일 일지와 홈에서 공유하는 출퇴근 성공 표시의 저장 및 1회 소비를 퇴근 Feature로 옮겼다."
+        },
+        {
+          "task": "P4-13",
+          "reason": "출퇴근 슬라이드와 일지 작성 안내 창을 교원 출퇴근 Widget의 공개 API로 연결했다."
         }
       ],
       "legacy": [
