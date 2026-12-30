@@ -2906,11 +2906,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "모바일 일지와 학생 출석 목록을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 학생 출석 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "모바일 목록에서 PC로 수정한 일지를 열어 학생 이름과 결석 상태를 확인한다.",
+      "commit": "1eb533193c51eb2f40f75f6e7e6c06ff196a29a4",
+      "evidence": ["docs/migration/tasks/P4-09.md"]
     },
     {
       "id": "R16-route",
@@ -3338,11 +3338,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "일지 상세에서 출석과 일지 내용을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 학생 출석 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "작성 후 상세에서 일지와 학생 상태를 수정하고 서버와 모바일 조회 결과를 비교한다.",
+      "commit": "1eb533193c51eb2f40f75f6e7e6c06ff196a29a4",
+      "evidence": ["docs/migration/tasks/P4-09.md"]
     },
     {
       "id": "R52-route",
@@ -3350,11 +3350,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "교시별 일지와 학생 출석을 작성한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 출석 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "PC에서 빈 입력을 거부한 뒤 일지와 학생 지각을 함께 저장한다.",
+      "commit": "1eb533193c51eb2f40f75f6e7e6c06ff196a29a4",
+      "evidence": ["docs/migration/tasks/P4-09.md"]
     },
     {
       "id": "R53-route",
