@@ -4074,6 +4074,33 @@
           "metadataPartial": false,
           "prTotal": 18,
           "metadataCheckedAt": "2026-12-30T06:20:15.564Z"
+        },
+        {
+          "id": "f6db4a370d87ad4a168b7e4466727c0e4b3e728a",
+          "commit": "f6db4a370d87ad4a168b7e4466727c0e4b3e728a",
+          "date": "2026-12-30T06:18:36Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/f6db4a370d87ad4a168b7e4466727c0e4b3e728a.json",
+          "pr": 402,
+          "title": "[P5-15] 교환 제안 관리 권한과 캐시 갱신 순서 통합",
+          "originalTitle": "[P5-15] 교환 제안 관리 권한과 캐시 갱신 순서 통합",
+          "runId": "52693562221",
+          "measuredAt": "2026-12-30T06:28:17.037Z",
+          "parent": "0a533fcdf15c27137ffbfbc1071eef837274fb74",
+          "changes": {
+            "added": 4,
+            "modified": 4,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 4,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T06:32:31.552Z"
         }
       ],
       "status": "active",
@@ -4164,11 +4191,19 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "f6db4a370d87ad4a168b7e4466727c0e4b3e728a",
-      "pr": 402,
-      "date": "2026-12-30T06:18:36Z",
+      "commit": "cfa8e258cbaf6c753fa8737af676262f17a6d5ec",
+      "pr": 404,
+      "date": "2026-12-30T06:24:03Z",
       "status": "pending",
-      "runId": "52693562221"
+      "runId": "52694305642"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "c75b71e16bd9dd508f5ec5cb6e8d9bd77978b7a7",
+      "pr": 403,
+      "date": "2026-12-30T06:25:33Z",
+      "status": "pending",
+      "runId": "52694514920"
     }
   ],
   "repository": {
