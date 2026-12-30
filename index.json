@@ -9075,6 +9075,33 @@
           "metadataCheckedAt": "2026-12-30T19:39:28.457Z"
         },
         {
+          "id": "415ee2b5e2eb99bb7228462b37e719853c56333d",
+          "commit": "415ee2b5e2eb99bb7228462b37e719853c56333d",
+          "date": "2026-12-30T19:27:24Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/415ee2b5e2eb99bb7228462b37e719853c56333d.json",
+          "pr": 590,
+          "title": "[P10-29] 내 정보와 구매 화면의 세션 연결을 App으로 이동",
+          "originalTitle": "[P10-29] 내 정보와 구매 화면의 세션 연결을 App으로 이동",
+          "runId": "52823425342",
+          "measuredAt": "2026-12-30T19:43:14.764Z",
+          "parent": "7e8fdea7b2529623b4887417389bc1bd68ac7366",
+          "changes": {
+            "added": 1,
+            "modified": 10,
+            "deleted": 1,
+            "renamed": 5,
+            "total": 17,
+            "measured": 10,
+            "prTotal": 17
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 17,
+          "metadataCheckedAt": "2026-12-30T19:50:27.776Z"
+        },
+        {
           "id": "950098cc789be930b4ca22d83e365a9793f38cc7",
           "commit": "950098cc789be930b4ca22d83e365a9793f38cc7",
           "date": "2026-12-30T19:29:47Z",
@@ -9084,7 +9111,6 @@
           "originalTitle": "[P10-26] 기존 업무 API 경로를 제거하고 공개 경로로 연결",
           "runId": "52823818816",
           "measuredAt": "2026-12-30T19:42:09.651Z",
-          "gapBefore": true,
           "parent": "415ee2b5e2eb99bb7228462b37e719853c56333d",
           "changes": {
             "added": 1,
@@ -9215,14 +9241,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "415ee2b5e2eb99bb7228462b37e719853c56333d",
-      "pr": 590,
-      "date": "2026-12-30T19:27:24Z",
-      "status": "pending",
-      "runId": "52823425342"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "1749fe82cbe192c06facced25ac455ae2b3d8c54",
       "pr": 592,
       "date": "2026-12-30T19:33:30Z",
@@ -9252,6 +9270,14 @@
       "date": "2026-12-30T19:45:07Z",
       "status": "pending",
       "runId": "52826441166"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "a8bec7c020e5b5b08e741166191f37294c63d528",
+      "pr": 593,
+      "date": "2026-12-30T19:48:25Z",
+      "status": "pending",
+      "runId": "52826997407"
     }
   ],
   "repository": {
