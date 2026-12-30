@@ -4858,6 +4858,34 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T08:50:15.441Z"
+        },
+        {
+          "id": "3b823e785356f00017f69ab0e234ee15e298755d",
+          "commit": "3b823e785356f00017f69ab0e234ee15e298755d",
+          "date": "2026-12-30T08:46:40Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/3b823e785356f00017f69ab0e234ee15e298755d.json",
+          "pr": 434,
+          "title": "[P6-23] 첨부 편집·다운로드 필드를 Shared UI로 이관",
+          "originalTitle": "[P6-23] 첨부 편집·다운로드 필드를 Shared UI로 이관",
+          "runId": "52714754392",
+          "measuredAt": "2026-12-30T08:55:26.504Z",
+          "gapBefore": true,
+          "parent": "89ad70fea258ed48a8714e2d65bccac1be084410",
+          "changes": {
+            "added": 4,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 3,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T08:58:47.873Z"
         }
       ],
       "status": "active",
@@ -4961,14 +4989,6 @@
       "date": "2026-12-30T08:43:55Z",
       "status": "pending",
       "runId": "52714339434"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "3b823e785356f00017f69ab0e234ee15e298755d",
-      "pr": 434,
-      "date": "2026-12-30T08:46:40Z",
-      "status": "pending",
-      "runId": "52714754392"
     },
     {
       "branch": "migration/fsd",
