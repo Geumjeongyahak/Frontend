@@ -7912,6 +7912,33 @@
           "metadataPartial": false,
           "prTotal": 16,
           "metadataCheckedAt": "2026-12-30T16:07:24.607Z"
+        },
+        {
+          "id": "07dc8a36ece35bbd82e1b5f3c3655133ffb99250",
+          "commit": "07dc8a36ece35bbd82e1b5f3c3655133ffb99250",
+          "date": "2026-12-30T16:03:59Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/07dc8a36ece35bbd82e1b5f3c3655133ffb99250.json",
+          "pr": 548,
+          "title": "[P9-26] 모바일 홈 일정과 출퇴근 상태 이관",
+          "originalTitle": "[P9-26] 모바일 홈 일정과 출퇴근 상태 이관",
+          "runId": "52787327821",
+          "measuredAt": "2026-12-30T16:15:56.355Z",
+          "parent": "7bd9629512702f7788ad4f85d7f772d598d6e767",
+          "changes": {
+            "added": 2,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 4,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T16:20:18.208Z"
         }
       ],
       "status": "active",
@@ -8026,19 +8053,19 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "07dc8a36ece35bbd82e1b5f3c3655133ffb99250",
-      "pr": 548,
-      "date": "2026-12-30T16:03:59Z",
-      "status": "pending",
-      "runId": "52787327821"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "103aae7e648baffa1c02da21336468a458c15d9c",
       "pr": 549,
       "date": "2026-12-30T16:04:53Z",
       "status": "pending",
       "runId": "52787496567"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "a55382243e5d3af8f7566b8d7958b86c48b2795d",
+      "pr": 550,
+      "date": "2026-12-30T16:19:24Z",
+      "status": "pending",
+      "runId": "52790184750"
     }
   ],
   "repository": {
