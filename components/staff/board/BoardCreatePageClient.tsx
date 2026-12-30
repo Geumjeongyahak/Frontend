@@ -8,15 +8,8 @@ import styled from "styled-components";
 import { getChannels } from "@/api/channel/channel.api";
 import { getClassrooms } from "@/api/classroom/classroom.api";
 import { getDepartments } from "@/api/department/department.api";
-import {
-  attachPostAttachment,
-  detachPostAttachment,
-  createPost,
-  getPost,
-  pinPost,
-  publishPost,
-  updatePost,
-} from "@/api/post/post.api";
+import { getPost } from "@/api/post/post.api";
+import { writePost } from "@fsd/features/content/write-post";
 import type { PostAttachmentInfoDto } from "@/api/post/post.dto";
 import ToastEditorField from "@/components/admin/posts/ToastEditorField";
 import { AttachmentEditorPanel } from "@/components/common/AttachmentField";
@@ -46,11 +39,6 @@ import {
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import { queryKeys } from "@/lib/queryKeys";
-import {
-  assertAttachmentChangeAllowed,
-  detachRemovedAttachments,
-  needsDraftForAttachmentChanges,
-} from "@/lib/post/attachmentChanges";
 
 type OpenDropdown = "type" | "scope" | null;
 
@@ -145,7 +133,9 @@ export default function BoardCreatePageClient({
           value: String(department.id),
         })) ?? [];
 
-    return dynamicOptions.length > 0 ? dynamicOptions : getBoardWriteScopeOptions(selectedBoardType);
+    return dynamicOptions.length > 0
+      ? dynamicOptions
+      : getBoardWriteScopeOptions(selectedBoardType);
   }, [selectedBoardType, classroomsQuery.data, departmentsQuery.data]);
 
   const editScopeValue = useMemo(() => {
@@ -225,13 +215,12 @@ export default function BoardCreatePageClient({
     !isEditMode ||
     user?.role === "ADMIN" ||
     (typeof user?.id === "number" && postDetailQuery.data?.authorId === user.id);
-  const isPostAuthor =
-    typeof user?.id === "number" && postDetailQuery.data?.authorId === user.id;
+  const isPostAuthor = typeof user?.id === "number" && postDetailQuery.data?.authorId === user.id;
   const selectedScopeLabel =
     selectedBoardType === "NOTICE"
       ? "공지사항"
-      : scopeOptions.find((option) => option.value === selectedBoardScope)?.label ??
-        (selectedBoardType === "CLASSROOM" ? "반별 게시판" : "부서별 게시판");
+      : (scopeOptions.find((option) => option.value === selectedBoardScope)?.label ??
+        (selectedBoardType === "CLASSROOM" ? "반별 게시판" : "부서별 게시판"));
 
   const { mutate, isPending, isError, error } = useMutation({
     mutationFn: async () => {
@@ -248,78 +237,20 @@ export default function BoardCreatePageClient({
       const title = visibleTitle.trim();
       const contentHtml = visibleContentHtml.trim();
       const allowComment = visibleAllowComment;
-      const publishBody = { title, contentHtml, allowComment };
       const hasFileUpload = selectedFiles.length > 0;
       shouldShowUploadToastRef.current = hasFileUpload;
-
-      // 첨부 변경은 작성자 본인의 초안에서만 가능하다. 초안으로 바꾸기 전에 막는다.
-      assertAttachmentChangeAllowed({
-        isEditMode,
+      return writePost({
+        channelId,
+        body: { title, contentHtml, allowComment },
+        files: selectedFiles,
+        removedFileIds: removedAttachmentIds,
         isAuthor: isPostAuthor,
-        newFileCount: selectedFiles.length,
-        removedFileIds: removedAttachmentIds,
+        errorLabel: "게시글",
+        createPinned: visibleIsPinned,
+        pinChange: canPinPost && visibleIsPinned !== (isEditMode ? initialPinned : false),
+        pinned: visibleIsPinned,
+        ...(isEditMode ? { mode: "update", postId: editPostId } : { mode: "create" }),
       });
-
-      if (needsDraftForAttachmentChanges({
-        newFileCount: selectedFiles.length,
-        removedFileIds: removedAttachmentIds,
-      })) {
-        const draftPost = isEditMode
-          ? await updatePost(
-              { channelId, postId: editPostId },
-              { title, contentHtml, status: "DRAFT", allowComment },
-            )
-          : await createPost({ channelId }, { title, contentHtml, status: "DRAFT", allowComment });
-
-        if (typeof draftPost.id !== "number") {
-          throw new Error("게시글 초안을 저장하지 못했습니다.");
-        }
-
-        for (const file of selectedFiles) {
-          await attachPostAttachment(
-            { channelId, postId: draftPost.id },
-            file,
-            file.name,
-          );
-        }
-
-        const draftPostId = draftPost.id;
-        await detachRemovedAttachments(removedAttachmentIds, (fileId) =>
-          detachPostAttachment({ channelId, postId: draftPostId, fileId }),
-        );
-
-        const published = await publishPost({ channelId, postId: draftPost.id }, publishBody);
-
-        if (canPinPost && visibleIsPinned !== (isEditMode ? initialPinned : false)) {
-          await pinPost({ channelId, postId: draftPost.id }, { isPinned: visibleIsPinned });
-        }
-
-        return published;
-      }
-
-      if (isEditMode) {
-        const updated = await updatePost(
-          { channelId, postId: editPostId },
-          { title, contentHtml, status: "PUBLISHED", allowComment },
-        );
-
-        if (canPinPost && visibleIsPinned !== initialPinned) {
-          await pinPost({ channelId, postId: editPostId }, { isPinned: visibleIsPinned });
-        }
-
-        return updated;
-      }
-
-      return createPost(
-        { channelId },
-        {
-          title,
-          contentHtml,
-          status: "PUBLISHED",
-          isPinned: visibleIsPinned,
-          allowComment,
-        },
-      );
     },
     onSuccess: async (post) => {
       if (shouldShowUploadToastRef.current) {
@@ -374,7 +305,9 @@ export default function BoardCreatePageClient({
 
   function handleRemoveSelectedFile(file: File) {
     setSelectedFiles((current) =>
-      current.filter((item) => !(item.name === file.name && item.lastModified === file.lastModified)),
+      current.filter(
+        (item) => !(item.name === file.name && item.lastModified === file.lastModified),
+      ),
     );
   }
 
@@ -513,9 +446,7 @@ export default function BoardCreatePageClient({
           {postDetailQuery.isError ? (
             <StateMessage>수정할 게시글 내용을 불러오지 못했습니다.</StateMessage>
           ) : null}
-          {!canManagePost ? (
-            <StateMessage>이 게시글을 수정할 권한이 없습니다.</StateMessage>
-          ) : null}
+          {!canManagePost ? <StateMessage>이 게시글을 수정할 권한이 없습니다.</StateMessage> : null}
           {isError ? (
             <StateMessage>
               {extractApiErrorMessage(

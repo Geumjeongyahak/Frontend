@@ -186,12 +186,19 @@
         "src/entities/content/post/api/post.api.ts",
         "src/entities/content/post/api/post.dto.ts",
         "src/entities/content/post/api/post.queryKeys.ts",
-        "src/entities/content/post/index.ts"
+        "src/entities/content/post/index.ts",
+        "src/features/content/write-post/index.ts",
+        "src/features/content/write-post/model/attachmentChanges.ts",
+        "src/features/content/write-post/model/writePost.ts"
       ],
       "decisions": [
         {
           "task": "P7-08",
           "reason": "채널 요청과 조회 키를 모은다. 게시글 DTO만 채널 유형을 참조하고 응답에서 채널 유형이 사라지면 전용 타입 경로를 제거한다."
+        },
+        {
+          "task": "P7-16",
+          "reason": "화면별 파일 변경과 게시 흐름에서 공통 처리를 재사용하고 업로드 ID 검증과 실패 시 재시도 차이를 보존한다."
         }
       ],
       "legacy": [
@@ -1416,7 +1423,10 @@
         "src/entities/content/post/index.ts",
         "src/widgets/content/post-comments/index.ts",
         "src/widgets/content/post-comments/lib/boardComments.ts",
-        "src/widgets/content/post-comments/ui/PostComments.tsx"
+        "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "src/features/content/write-post/index.ts",
+        "src/features/content/write-post/model/attachmentChanges.ts",
+        "src/features/content/write-post/model/writePost.ts"
       ],
       "decisions": [
         {
@@ -1430,6 +1440,10 @@
         {
           "task": "P7-14",
           "reason": "댓글과 답글 표시·편집·삭제 및 작성 후 갱신을 게시판과 자료실에서 함께 사용한다."
+        },
+        {
+          "task": "P7-16",
+          "reason": "화면별 파일 변경과 게시 흐름에서 공통 처리를 재사용하고 업로드 ID 검증과 실패 시 재시도 차이를 보존한다."
         }
       ],
       "legacy": [
@@ -1465,7 +1479,10 @@
         "src/entities/content/post/index.ts",
         "src/widgets/content/post-comments/index.ts",
         "src/widgets/content/post-comments/lib/boardComments.ts",
-        "src/widgets/content/post-comments/ui/PostComments.tsx"
+        "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "src/features/content/write-post/index.ts",
+        "src/features/content/write-post/model/attachmentChanges.ts",
+        "src/features/content/write-post/model/writePost.ts"
       ],
       "decisions": [
         {
@@ -1475,6 +1492,10 @@
         {
           "task": "P7-14",
           "reason": "댓글과 답글 표시·편집·삭제 및 작성 후 갱신을 게시판과 자료실에서 함께 사용한다."
+        },
+        {
+          "task": "P7-16",
+          "reason": "화면별 파일 변경과 게시 흐름에서 공통 처리를 재사용하고 업로드 ID 검증과 실패 시 재시도 차이를 보존한다."
         }
       ],
       "legacy": [
@@ -1510,7 +1531,10 @@
         "src/entities/content/post/index.ts",
         "src/widgets/content/post-comments/index.ts",
         "src/widgets/content/post-comments/lib/boardComments.ts",
-        "src/widgets/content/post-comments/ui/PostComments.tsx"
+        "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "src/features/content/write-post/index.ts",
+        "src/features/content/write-post/model/attachmentChanges.ts",
+        "src/features/content/write-post/model/writePost.ts"
       ],
       "decisions": [
         {
@@ -1520,6 +1544,10 @@
         {
           "task": "P7-14",
           "reason": "댓글과 답글 표시·편집·삭제 및 작성 후 갱신을 게시판과 자료실에서 함께 사용한다."
+        },
+        {
+          "task": "P7-16",
+          "reason": "화면별 파일 변경과 게시 흐름에서 공통 처리를 재사용하고 업로드 ID 검증과 실패 시 재시도 차이를 보존한다."
         }
       ],
       "legacy": [
@@ -1629,7 +1657,10 @@
         "src/entities/content/post/index.ts",
         "src/widgets/content/post-comments/index.ts",
         "src/widgets/content/post-comments/lib/boardComments.ts",
-        "src/widgets/content/post-comments/ui/PostComments.tsx"
+        "src/widgets/content/post-comments/ui/PostComments.tsx",
+        "src/features/content/write-post/index.ts",
+        "src/features/content/write-post/model/attachmentChanges.ts",
+        "src/features/content/write-post/model/writePost.ts"
       ],
       "decisions": [
         {
@@ -1643,6 +1674,10 @@
         {
           "task": "P7-14",
           "reason": "댓글과 답글 표시·편집·삭제 및 작성 후 갱신을 게시판과 자료실에서 함께 사용한다."
+        },
+        {
+          "task": "P7-16",
+          "reason": "화면별 파일 변경과 게시 흐름에서 공통 처리를 재사용하고 업로드 ID 검증과 실패 시 재시도 차이를 보존한다."
         }
       ],
       "legacy": [

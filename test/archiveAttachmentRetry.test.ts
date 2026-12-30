@@ -9,7 +9,7 @@ const api = vi.hoisted(() => ({
   publish: vi.fn(),
   pin: vi.fn(),
 }));
-vi.mock("@/api/post/post.api", () => ({
+vi.mock("@fsd/entities/content/post", () => ({
   createPost: api.create,
   updatePost: api.update,
   attachPostAttachment: api.upload,

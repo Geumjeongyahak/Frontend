@@ -8,7 +8,8 @@ import styled from "styled-components";
 import { getChannels } from "@/api/channel/channel.api";
 import { getClassrooms } from "@/api/classroom/classroom.api";
 import { getDepartments } from "@/api/department/department.api";
-import { createPost, getPost, pinPost, updatePost } from "@/api/post/post.api";
+import { getPost } from "@/api/post/post.api";
+import { writePost } from "@fsd/features/content/write-post";
 import type { PostAttachmentInfoDto } from "@/api/post/post.dto";
 import ToastEditorField from "@/components/admin/posts/ToastEditorField";
 import { AttachmentEditorPanel } from "@/components/common/AttachmentField";
@@ -37,13 +38,6 @@ import {
 } from "@/components/staff/board/BoardDocument.styles";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
-import {
-  assertAttachmentChangeAllowed,
-  needsDraftForAttachmentChanges,
-} from "@/lib/post/attachmentChanges";
-import {
-  publishArchivePostWithNewFiles,
-} from "@/components/staff/archive/archive-document-section/archiveDocumentUpload";
 import type { ArchiveDocumentConfig } from "@/config/archiveDocuments";
 import { queryKeys } from "@/lib/queryKeys";
 import { colors, layout, spacing, typography } from "@/styles/tokens";
@@ -196,9 +190,7 @@ function sortOptionsByReference(
 }
 
 function getHandoverTemplate(scopeType: ArchiveScopeType) {
-  return scopeType === "CLASSROOM"
-    ? CLASSROOM_HANDOVER_TEMPLATE
-    : DEPARTMENT_HANDOVER_TEMPLATE;
+  return scopeType === "CLASSROOM" ? CLASSROOM_HANDOVER_TEMPLATE : DEPARTMENT_HANDOVER_TEMPLATE;
 }
 
 export default function ArchiveDocumentFormPage({
@@ -356,8 +348,7 @@ export default function ArchiveDocumentFormPage({
         postDetailQuery.data.authorName === user?.email),
     );
 
-  const isPostAuthor =
-    typeof user?.id === "number" && postDetailQuery.data?.authorId === user.id;
+  const isPostAuthor = typeof user?.id === "number" && postDetailQuery.data?.authorId === user.id;
 
   const { mutate, isPending, isError, error } = useMutation({
     mutationFn: async () => {
@@ -370,59 +361,22 @@ export default function ArchiveDocumentFormPage({
       const hasFileUpload = files.length > 0;
       shouldShowUploadToastRef.current = hasFileUpload;
 
-      // 첨부 변경은 작성자 본인의 초안에서만 가능하다. 초안으로 바꾸기 전에 막는다.
-      assertAttachmentChangeAllowed({
-        isEditMode,
-        isAuthor: isPostAuthor,
-        newFileCount: files.length,
+      const hasAttachmentChanges = files.length > 0 || removedAttachmentIds.length > 0;
+      return writePost({
+        channelId,
+        body: { title, contentHtml, allowComment: visibleAllowComment },
+        files,
         removedFileIds: removedAttachmentIds,
+        isAuthor: isPostAuthor,
+        errorLabel: config.title,
+        requireUploadedFileId: true,
+        createPinned: visibleIsPinned,
+        pinned: visibleIsPinned,
+        pinChange:
+          (hasAttachmentChanges || canPinPost) &&
+          visibleIsPinned !== (isEditMode ? (postDetailQuery.data?.isPinned ?? false) : false),
+        ...(isEditMode ? { mode: "update", postId: editPostId } : { mode: "create" }),
       });
-
-      if (needsDraftForAttachmentChanges({ newFileCount: files.length, removedFileIds: removedAttachmentIds })) {
-        return publishArchivePostWithNewFiles({
-          channelId,
-          title,
-          contentHtml,
-          allowComment: visibleAllowComment,
-          isPinned: visibleIsPinned,
-          files,
-          removedFileIds: removedAttachmentIds,
-          errorLabel: config.title,
-          ...(isEditMode
-            ? {
-                mode: "update",
-                postId: editPostId,
-                initialPinned: postDetailQuery.data?.isPinned ?? false,
-              }
-            : { mode: "create" }),
-        });
-      }
-
-      if (isEditMode) {
-        const updatedPost = await updatePost(
-          { channelId, postId: editPostId },
-          { title, contentHtml, status: "PUBLISHED", allowComment: visibleAllowComment },
-        );
-
-        if (canPinPost && visibleIsPinned !== (postDetailQuery.data?.isPinned ?? false)) {
-          await pinPost({ channelId, postId: editPostId }, { isPinned: visibleIsPinned });
-        }
-
-        return updatedPost;
-      }
-
-      return createPost(
-        {
-          channelId,
-        },
-        {
-          title,
-          contentHtml,
-          status: "PUBLISHED",
-          allowComment: visibleAllowComment,
-          isPinned: visibleIsPinned,
-        },
-      );
     },
     onSuccess: async (post) => {
       if (shouldShowUploadToastRef.current) {
@@ -517,7 +471,9 @@ export default function ArchiveDocumentFormPage({
             <BoardDropdown
               label="인수인계서 채널"
               options={scopeDropdownOptions}
-              value={selectedScopeValue || scopeDropdownOptions[0]?.value || EMPTY_SCOPE_OPTION.value}
+              value={
+                selectedScopeValue || scopeDropdownOptions[0]?.value || EMPTY_SCOPE_OPTION.value
+              }
               disabled={isScopeSelectionDisabled}
               isOpen={openDropdown === "scope"}
               onToggle={() =>
