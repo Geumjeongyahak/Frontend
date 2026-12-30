@@ -4,7 +4,7 @@ import browser from "../browser/playwright.config";
 export default defineConfig({
   ...browser,
   testDir: ".",
-  testMatch: "attendance.pw.ts",
+  testMatch: ["attendance.pw.ts", "journal-success.pw.ts"],
   timeout: 90000,
   reporter: [["list"]],
   outputDir: path.resolve(".quality-results/attendance"),

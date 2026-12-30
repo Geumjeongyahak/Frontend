@@ -132,11 +132,21 @@ test("PC journal creation, edit and list are reflected in mobile journal", async
   const site = "http://127.0.0.1:3000";
   const api = "http://127.0.0.1:18080";
   const writes: string[] = [];
+  const invalidIdWrites: string[] = [];
+  let checkingInvalidId = false;
 
   await context.route("**/*", async (route) => {
     const req = route.request();
     const url = new URL(req.url());
     if (![site, api].includes(url.origin)) return route.abort();
+    if (
+      checkingInvalidId &&
+      url.origin === api &&
+      !["GET", "HEAD", "OPTIONS"].includes(req.method()) &&
+      !url.pathname.startsWith("/api/v1/auth/")
+    ) {
+      invalidIdWrites.push(req.method() + " " + url.pathname);
+    }
     if (
       url.origin === api &&
       url.pathname.startsWith("/api/v1/daily-schedules/") &&
@@ -204,6 +214,13 @@ test("PC journal creation, edit and list are reflected in mobile journal", async
   await expect(
     page.locator('a[href="/staff/class-management/class-journal/' + initial.dailyScheduleId + '"]'),
   ).toBeVisible();
+  await test.step("R53-route: teacher list exposes writing without sheet printing", async () => {
+    await expect(page.getByRole("link", { name: "새 수업 일지 작성하기" })).toHaveAttribute(
+      "href",
+      "/staff/class-management/class-journal/new",
+    );
+    await expect(page.getByRole("button", { name: "수업 일지 출력" })).toHaveCount(0);
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(site + "/journal");
   await page
@@ -213,4 +230,23 @@ test("PC journal creation, edit and list are reflected in mobile journal", async
   await expect(page.getByText("수정한 수업", { exact: true })).toBeVisible();
   await expect(page.getByText("테스트학생", { exact: true })).toBeVisible();
   await expect(page.getByLabel("테스트학생 출석 상태")).toHaveValue("ABSENT");
+
+  await test.step("R51-invalid-id: invalid routes do not expose the saved detail or write", async () => {
+    await page.setViewportSize({ width: 1440, height: 960 });
+    await page.goto(list + "/" + initial.dailyScheduleId);
+    await expect(page.getByText("수정한 수업", { exact: true })).toBeVisible();
+    await expect(page.getByText("테스트학생", { exact: true })).toBeVisible();
+    checkingInvalidId = true;
+    for (const id of ["invalid-id", "0"]) {
+      await page.goto(list + "/" + id);
+      await expect(page.getByText("수업 내용", { exact: true })).toBeVisible();
+      await page.waitForLoadState("networkidle");
+      await expect(page.getByText("수정한 수업", { exact: true })).toHaveCount(0);
+      await expect(page.getByText("테스트학생", { exact: true })).toHaveCount(0);
+      await expect(page.getByText("NaN", { exact: true })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "수정", exact: true })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "삭제", exact: true })).toHaveCount(0);
+    }
+    expect(invalidIdWrites).toEqual([]);
+  });
 });
