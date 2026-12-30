@@ -3993,6 +3993,33 @@
           "metadataPartial": false,
           "prTotal": 20,
           "metadataCheckedAt": "2026-12-30T05:55:34.010Z"
+        },
+        {
+          "id": "75a293cab597302c158d62bff8e772fd18a25033",
+          "commit": "75a293cab597302c158d62bff8e772fd18a25033",
+          "date": "2026-12-30T05:58:20Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/75a293cab597302c158d62bff8e772fd18a25033.json",
+          "pr": 400,
+          "title": "[P5-12] 교환·결강 신규 신청 폼과 심사 결과 재진입 검증",
+          "originalTitle": "[P5-12] 교환·결강 신규 신청 폼과 심사 결과 재진입 검증",
+          "runId": "52690826928",
+          "measuredAt": "2026-12-30T06:09:41.057Z",
+          "parent": "2c3ab24c5c8c3efd947ec6ed781d63ff75f06409",
+          "changes": {
+            "added": 3,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 0,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-30T06:13:53.987Z"
         }
       ],
       "status": "active",
@@ -4080,6 +4107,22 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "1d7eccff4085101ff14cd4e748f869df149e5696",
+      "pr": 401,
+      "date": "2026-12-30T06:05:32Z",
+      "status": "pending",
+      "runId": "52691795620"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "0a533fcdf15c27137ffbfbc1071eef837274fb74",
+      "pr": 399,
+      "date": "2026-12-30T06:06:05Z",
+      "status": "pending",
+      "runId": "52691869855"
     }
   ],
   "repository": {
