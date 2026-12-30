@@ -15,9 +15,9 @@ import {
   Label,
   Status,
   SubmitButton,
-} from "@/components/auth/AuthFormParts";
+} from "@fsd/shared/ui/auth-presentation";
 import GoogleLoginButton from "@/components/auth/GoogleLoginButton";
-import AuthShell from "@/components/auth/AuthShell";
+import { AuthShell } from "@fsd/shared/ui/auth-presentation";
 import { getSafeLoginReturnTo } from "@/lib/navigation/loginRedirect";
 import { colors, spacing, typography } from "@/styles/tokens";
 

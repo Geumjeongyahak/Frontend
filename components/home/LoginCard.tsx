@@ -7,7 +7,7 @@ import { login } from "@/api/auth/auth.api";
 import { setGoogleOAuthIntent } from "@/api/auth/googleOAuthState";
 import { baseURL } from "@/api/client/publicClient";
 import GoogleLoginButton from "@/components/auth/GoogleLoginButton";
-import { Input as AuthInput } from "@/components/auth/AuthFormParts";
+import { Input as AuthInput } from "@fsd/shared/ui/auth-presentation";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
 import HomeCard from "@/components/home/HomeCard";
 import { useAuthSession } from "@/hooks/useAuthSession";

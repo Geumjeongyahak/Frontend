@@ -13,8 +13,8 @@ import {
   Label,
   Status,
   SubmitButton,
-} from "@/components/auth/AuthFormParts";
-import AuthShell from "@/components/auth/AuthShell";
+} from "@fsd/shared/ui/auth-presentation";
+import { AuthShell } from "@fsd/shared/ui/auth-presentation";
 import { openDatePicker } from "@/utils/datePicker";
 import { formatPhoneNumber } from "@/utils/phoneNumber";
 import { getSafeLoginReturnTo } from "@/lib/navigation/loginRedirect";
@@ -82,7 +82,11 @@ export default function GoogleSignupForm({ searchParams }: GoogleSignupFormProps
   }
 
   return (
-    <AuthShell switchText="기존 로그인으로 돌아가시겠어요?" switchLabel="로그인" switchHref="/login">
+    <AuthShell
+      switchText="기존 로그인으로 돌아가시겠어요?"
+      switchLabel="로그인"
+      switchHref="/login"
+    >
       <Form onSubmit={handleSubmit} aria-label="구글 추가 회원가입 폼">
         <FieldGroup>
           <Field>
@@ -138,7 +142,12 @@ export default function GoogleSignupForm({ searchParams }: GoogleSignupFormProps
         <Status
           role="status"
           aria-live="polite"
-          $tone={statusMessage.startsWith("구글 회원가입 처리") || statusMessage.startsWith("구글 회원가입 정보를") ? "error" : "default"}
+          $tone={
+            statusMessage.startsWith("구글 회원가입 처리") ||
+            statusMessage.startsWith("구글 회원가입 정보를")
+              ? "error"
+              : "default"
+          }
           $visible={Boolean(statusMessage) || !tempToken}
         >
           {statusMessage || (!tempToken ? "구글 회원가입 정보를 다시 확인해 주세요." : " ")}

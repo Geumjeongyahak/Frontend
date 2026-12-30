@@ -6,12 +6,13 @@ import { IconAlertTriangle, IconCircleCheck, IconMailCheck } from "@tabler/icons
 import { confirmEmailVerification, resendEmailVerification } from "../../api/auth/auth.api";
 import { baseURL } from "../../api/client/publicClient";
 import { getVerificationStatusMessage } from "./authErrorMessages";
-import AuthActionCard, {
+import {
+  AuthActionCard,
   ActionButton,
   ActionForm,
   InlineActionButton,
   type ActionTone,
-} from "./AuthActionCard";
+} from "@fsd/shared/ui/auth-presentation";
 import {
   clearPendingEmailVerificationEmail,
   getPendingEmailVerificationEmail,
@@ -58,7 +59,9 @@ export default function EmailVerificationForm({
   const [statusTone, setStatusTone] = useState<ActionTone>(
     isSuccessRedirect ? "success" : isFailureRedirect ? "error" : "default",
   );
-  const [isSubmitting, setIsSubmitting] = useState((hasVerificationLink || hasTokenLink) && !resultStatus);
+  const [isSubmitting, setIsSubmitting] = useState(
+    (hasVerificationLink || hasTokenLink) && !resultStatus,
+  );
   const [cooldown, setCooldown] = useState(0);
   const cooldownRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const autoSubmittedRef = useRef(false);
@@ -147,13 +150,11 @@ export default function EmailVerificationForm({
       : showLoginAction
         ? "이메일 인증이 완료되었습니다"
         : "메일함을 확인해 주세요";
-  const description = email ? (
-    "인증 링크를 확인하고 있습니다."
-  ) : resendEmail ? (
-    "가입한 이메일로 발송된 인증 링크로 회원가입을 완료합니다."
-  ) : (
-    "회원가입 후 받은 메일의 인증하기 버튼을 열어 주세요."
-  );
+  const description = email
+    ? "인증 링크를 확인하고 있습니다."
+    : resendEmail
+      ? "가입한 이메일로 발송된 인증 링크로 회원가입을 완료합니다."
+      : "회원가입 후 받은 메일의 인증하기 버튼을 열어 주세요.";
 
   return (
     <AuthActionCard
@@ -166,7 +167,11 @@ export default function EmailVerificationForm({
       footer={
         <>
           메일을 받지 못하셨나요?{" "}
-          <InlineActionButton type="button" onClick={handleResend} disabled={!resendEmail || cooldown > 0}>
+          <InlineActionButton
+            type="button"
+            onClick={handleResend}
+            disabled={!resendEmail || cooldown > 0}
+          >
             {cooldown > 0 ? `재발송 ${cooldown}초` : "인증 메일 재발송"}
           </InlineActionButton>
         </>
@@ -174,7 +179,11 @@ export default function EmailVerificationForm({
     >
       {showLoginAction ? (
         <ActionForm as="div">
-          <ActionButton type="button" onClick={() => router.replace("/login")} disabled={isSubmitting}>
+          <ActionButton
+            type="button"
+            onClick={() => router.replace("/login")}
+            disabled={isSubmitting}
+          >
             {isSubmitting ? "인증 확인 중" : "로그인으로 이동"}
           </ActionButton>
         </ActionForm>

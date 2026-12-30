@@ -5,20 +5,15 @@ import { useRouter } from "next/navigation";
 import { IconAlertTriangle, IconLockCheck } from "@tabler/icons-react";
 import styled from "styled-components";
 import { confirmPasswordReset } from "@/api/auth/auth.api";
+import { Field, FieldGroup, Input, Label, Status } from "@fsd/shared/ui/auth-presentation";
 import {
-  Field,
-  FieldGroup,
-  Input,
-  Label,
-  Status,
-} from "@/components/auth/AuthFormParts";
-import AuthActionCard, {
+  AuthActionCard,
   AccountPill,
   ActionButton,
   ActionForm,
   InlineActionButton,
   type ActionTone,
-} from "@/components/auth/AuthActionCard";
+} from "@fsd/shared/ui/auth-presentation";
 import { colors } from "@/styles/tokens";
 
 type PasswordResetFormProps = {
@@ -218,9 +213,5 @@ const ResetStatus = styled(Status)<{
 }>`
   margin: 0;
   color: ${({ $tone, $matchState }) =>
-    $matchState === "mismatched"
-      ? "#d98882"
-      : $tone === "error"
-        ? colors.notice
-        : "#52604c"};
+    $matchState === "mismatched" ? "#d98882" : $tone === "error" ? colors.notice : "#52604c"};
 `;

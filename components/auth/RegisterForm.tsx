@@ -12,8 +12,8 @@ import {
   Label,
   Status,
   SubmitButton,
-} from "@/components/auth/AuthFormParts";
-import AuthShell from "@/components/auth/AuthShell";
+} from "@fsd/shared/ui/auth-presentation";
+import { AuthShell } from "@fsd/shared/ui/auth-presentation";
 import { getSignupErrorMessage } from "@/components/auth/authErrorMessages";
 import { setPendingEmailVerificationEmail } from "@/components/auth/emailVerificationSession";
 import { colors } from "@/styles/tokens";
