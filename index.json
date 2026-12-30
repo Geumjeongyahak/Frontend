@@ -3831,6 +3831,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T04:54:37.770Z"
+        },
+        {
+          "id": "7eea5640a9a729e980c7c76bdcca85874403b077",
+          "commit": "7eea5640a9a729e980c7c76bdcca85874403b077",
+          "date": "2026-12-30T05:11:21Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/7eea5640a9a729e980c7c76bdcca85874403b077.json",
+          "pr": 393,
+          "title": "[P4-42] 출석·수업일지 통합 검증과 Phase 4 보고 (P4-41 포함)",
+          "originalTitle": "[P4-42] 출석·수업일지 통합 검증과 Phase 4 보고 (P4-41 포함)",
+          "runId": "52684712859",
+          "measuredAt": "2026-12-30T05:20:09.171Z",
+          "parent": "effb6cbbcaa074c065cb741779e5b8068ce52c34",
+          "changes": {
+            "added": 3,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 0,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T05:24:21.818Z"
         }
       ],
       "status": "active",
