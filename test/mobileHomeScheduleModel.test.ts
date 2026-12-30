@@ -5,7 +5,7 @@ import {
   sortByStartTime,
   toAllScheduleItems,
   toMyLessonCardItems,
-} from "@/pwa/pages/mobile-home/utils";
+} from "@fsd/_pages/public/home";
 import type { LessonSummaryResponseDto } from "@fsd/entities/learning/lesson";
 
 const lessons: LessonSummaryResponseDto[] = [

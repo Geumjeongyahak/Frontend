@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import MobileRequestShell from "@/pwa/requests/components/MobileRequestShell";
-import AuthStatusSpinner from "@/pwa/pages/mobile-home/components/AuthStatusSpinner";
+import { AuthStatusSpinner } from "@fsd/shared/ui";
 import { useAppBackNavigation } from "@fsd/shared/lib";
 import {
   AuthStatusSpinner as PublicSpinner,

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import BoardDetailPageClient from "@/components/staff/board/BoardDetailPageClient";
+import BoardDetailPageClient from "@fsd/_app/routes/staff-board-detail-page";
 
 type PageProps = {
   params: Promise<{

@@ -1,8 +1,11 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import MeetingRecordsPage from "@/components/staff/archive/meeting-records/MeetingRecordsPage";
-import MeetingRecordAbsenceSection from "@/components/staff/archive/meeting-records/MeetingRecordAbsenceSection";
+import MeetingRecordsPage from "@fsd/_app/routes/staff-meeting-records-page";
+import {
+  MeetingRecordAbsenceSection,
+  MeetingRecordProvider,
+} from "@fsd/_pages/archive/meeting-records";
 
 const mocks = vi.hoisted(() => ({
   list: vi.fn(),
@@ -42,7 +45,17 @@ afterEach(() => {
   client.clear();
 });
 function mount(element: React.ReactNode) {
-  return render(<QueryClientProvider client={client}>{element}</QueryClientProvider>);
+  return render(
+    <QueryClientProvider client={client}>
+      <MeetingRecordProvider
+        session={{ status: "authenticated", user: { id: 7, name: "교원" } }}
+        Editor={() => null}
+        Viewer={() => null}
+      >
+        {element}
+      </MeetingRecordProvider>
+    </QueryClientProvider>,
+  );
 }
 
 it("회의록 목록은 인증 후 mineOnly를 전환하고 이전 결과를 숨긴다", async () => {

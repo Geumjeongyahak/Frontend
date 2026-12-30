@@ -1,5 +1,5 @@
 import { expect, it, vi } from "vitest";
-import { publishArchivePostWithNewFiles } from "@/components/staff/archive/archive-document-section/archiveDocumentUpload";
+import { writePost } from "@fsd/features/content/write-post";
 
 const api = vi.hoisted(() => ({
   create: vi.fn(),
@@ -28,19 +28,20 @@ it("자료 해제 중 실패 후 다시 저장하면 초안과 파일 업로드�
     mode: "update" as const,
     channelId: 20,
     postId: 8,
-    initialPinned: false,
-    title: "제목",
-    contentHtml: "본문",
-    allowComment: true,
-    isPinned: true,
+    body: { title: "제목", contentHtml: "본문", allowComment: true },
+    isAuthor: true,
+    requireUploadedFileId: true,
+    forceDraft: true,
+    pinned: true,
+    pinChange: true,
     files: [file],
     removedFileIds: ["old-a", "old-b"],
     errorLabel: "자료",
   };
-  await expect(publishArchivePostWithNewFiles(params)).rejects.toThrow("해제 실패");
+  await expect(writePost(params)).rejects.toThrow("해제 실패");
   expect(api.publish).not.toHaveBeenCalled();
   expect(api.pin).not.toHaveBeenCalled();
-  await expect(publishArchivePostWithNewFiles(params)).resolves.toMatchObject({
+  await expect(writePost(params)).resolves.toMatchObject({
     status: "PUBLISHED",
   });
   expect(api.update).toHaveBeenCalledTimes(2);

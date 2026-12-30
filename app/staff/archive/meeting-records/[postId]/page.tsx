@@ -1,4 +1,4 @@
-import MeetingRecordDetailPage from "@/components/staff/archive/meeting-records/MeetingRecordDetailPage";
+import MeetingRecordDetailPage from "@fsd/_app/routes/staff-meeting-record-detail-page";
 
 type PageProps = {
   params: Promise<{

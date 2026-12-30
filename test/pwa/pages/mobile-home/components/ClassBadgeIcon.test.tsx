@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import ClassBadgeIcon from "@/pwa/pages/mobile-home/components/ClassBadgeIcon";
-import { getClassIconSrc, getClassTone } from "@/pwa/pages/mobile-home/utils";
+import { ClassBadgeIcon } from "@fsd/entities/organization/classroom";
+import { getClassIconSrc, getClassTone } from "@fsd/entities/organization/classroom";
 
 describe("classroom badge appearance", () => {
   it("matches trimmed names by keyword order", () => {

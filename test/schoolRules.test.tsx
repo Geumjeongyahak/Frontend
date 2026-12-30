@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import SchoolRulesPage from "@/components/staff/archive/school-rules/SchoolRulesPage";
+import SchoolRulesPage from "@fsd/_app/routes/staff-school-rules-page";
 
 const api = vi.hoisted(() => ({
   session: { status: "authenticated", user: { role: "ADMIN" } },
@@ -28,24 +28,6 @@ vi.mock("@fsd/entities/content/post", async (importOriginal) => ({
   deletePost: api.remove,
 }));
 vi.mock("react-toastify", () => ({ toast: { success: api.success, error: api.error } }));
-vi.mock("@/components/admin/posts/ToastEditorField", () => ({
-  default: ({
-    initialValue,
-    onChange,
-  }: {
-    initialValue: string;
-    onChange: (value: string) => void;
-  }) => (
-    <textarea
-      aria-label="교칙 편집"
-      value={initialValue}
-      onChange={(event) => onChange(event.target.value)}
-    />
-  ),
-}));
-vi.mock("@/components/admin/posts/ToastViewerField", () => ({
-  default: ({ value }: { value: string }) => <div>{value}</div>,
-}));
 
 let client: QueryClient;
 beforeEach(() => {
@@ -166,3 +148,20 @@ it("게시글이 없으면 빈 내용은 저장할 수 없고 새 교칙을 생�
   );
   await waitFor(() => expect(api.success).toHaveBeenCalled());
 });
+
+vi.mock("@fsd/shared/ui/rich-text", () => ({
+  ToastEditorField: ({
+    initialValue,
+    onChange,
+  }: {
+    initialValue: string;
+    onChange: (value: string) => void;
+  }) => (
+    <textarea
+      aria-label="교칙 편집"
+      value={initialValue}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  ),
+  ToastViewerField: ({ value }: { value: string }) => <div>{value}</div>,
+}));

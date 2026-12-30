@@ -70,7 +70,7 @@
         "functions": ["logout", "logoutAllDevices"]
       },
       {
-        "module": "file",
+        "module": "src/entities/organization/user/api/file.api.ts",
         "functions": ["uploadProfileImage"]
       }
     ],
@@ -597,12 +597,16 @@
         ]
       },
       {
-        "module": "file",
-        "functions": ["uploadProfileImage", "uploadAdminVendorReceiptImage"]
+        "module": "src/entities/organization/user/api/file.api.ts",
+        "functions": ["uploadProfileImage"]
       },
       {
         "module": "src/entities/requests/purchase-request/api/file.api.ts",
         "functions": ["uploadPurchaseItemImage", "uploadAdminPurchaseRequestReceiptImage"]
+      },
+      {
+        "module": "src/entities/vendor/api/file.api.ts",
+        "functions": ["uploadAdminVendorReceiptImage"]
       },
       {
         "module": "src/shared/api/file/file.api.ts",
@@ -650,12 +654,16 @@
         "functions": ["getChannels", "getChannel"]
       },
       {
-        "module": "file",
-        "functions": ["uploadProfileImage", "uploadAdminVendorReceiptImage"]
+        "module": "src/entities/organization/user/api/file.api.ts",
+        "functions": ["uploadProfileImage"]
       },
       {
         "module": "src/entities/requests/purchase-request/api/file.api.ts",
         "functions": ["uploadPurchaseItemImage", "uploadAdminPurchaseRequestReceiptImage"]
+      },
+      {
+        "module": "src/entities/vendor/api/file.api.ts",
+        "functions": ["uploadAdminVendorReceiptImage"]
       },
       {
         "module": "src/shared/api/file/file.api.ts",
@@ -697,12 +705,16 @@
         "functions": ["getChannels", "getChannel"]
       },
       {
-        "module": "file",
-        "functions": ["uploadProfileImage", "uploadAdminVendorReceiptImage"]
+        "module": "src/entities/organization/user/api/file.api.ts",
+        "functions": ["uploadProfileImage"]
       },
       {
         "module": "src/entities/requests/purchase-request/api/file.api.ts",
         "functions": ["uploadPurchaseItemImage", "uploadAdminPurchaseRequestReceiptImage"]
+      },
+      {
+        "module": "src/entities/vendor/api/file.api.ts",
+        "functions": ["uploadAdminVendorReceiptImage"]
       },
       {
         "module": "src/shared/api/file/file.api.ts",
@@ -744,12 +756,16 @@
         "functions": ["getChannels", "getChannel"]
       },
       {
-        "module": "file",
-        "functions": ["uploadProfileImage", "uploadAdminVendorReceiptImage"]
+        "module": "src/entities/organization/user/api/file.api.ts",
+        "functions": ["uploadProfileImage"]
       },
       {
         "module": "src/entities/requests/purchase-request/api/file.api.ts",
         "functions": ["uploadPurchaseItemImage", "uploadAdminPurchaseRequestReceiptImage"]
+      },
+      {
+        "module": "src/entities/vendor/api/file.api.ts",
+        "functions": ["uploadAdminVendorReceiptImage"]
       },
       {
         "module": "src/shared/api/file/file.api.ts",
@@ -836,12 +852,16 @@
         "functions": ["getChannels", "getChannel"]
       },
       {
-        "module": "file",
-        "functions": ["uploadProfileImage", "uploadAdminVendorReceiptImage"]
+        "module": "src/entities/organization/user/api/file.api.ts",
+        "functions": ["uploadProfileImage"]
       },
       {
         "module": "src/entities/requests/purchase-request/api/file.api.ts",
         "functions": ["uploadPurchaseItemImage", "uploadAdminPurchaseRequestReceiptImage"]
+      },
+      {
+        "module": "src/entities/vendor/api/file.api.ts",
+        "functions": ["uploadAdminVendorReceiptImage"]
       },
       {
         "module": "src/shared/api/file/file.api.ts",
@@ -900,31 +920,6 @@
     ]
   },
   "modules": {
-    "file": {
-      "file": "api/file/file.api.ts",
-      "functions": {
-        "uploadProfileImage": {
-          "line": 20,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/files/images/profile\"",
-              "via": "uploadImage"
-            }
-          ]
-        },
-        "uploadAdminVendorReceiptImage": {
-          "line": 27,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/admin/request/purchase/vendors/receipt-images\"",
-              "via": "uploadImage"
-            }
-          ]
-        }
-      }
-    },
     "src/entities/content/channel/api/channel.api.ts": {
       "file": "src/entities/content/channel/api/channel.api.ts",
       "functions": {
@@ -2088,6 +2083,21 @@
         }
       }
     },
+    "src/entities/organization/user/api/file.api.ts": {
+      "file": "src/entities/organization/user/api/file.api.ts",
+      "functions": {
+        "uploadProfileImage": {
+          "line": 3,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/files/images/profile\"",
+              "via": "uploadImage"
+            }
+          ]
+        }
+      }
+    },
     "src/entities/organization/user/api/session.api.ts": {
       "file": "src/entities/organization/user/api/session.api.ts",
       "functions": {
@@ -2740,6 +2750,21 @@
             {
               "method": "POST",
               "endpoint": "`/api/v1/purchase-requests/${pathParams.requestId}/reconfirmation`"
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/vendor/api/file.api.ts": {
+      "file": "src/entities/vendor/api/file.api.ts",
+      "functions": {
+        "uploadAdminVendorReceiptImage": {
+          "line": 3,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/admin/request/purchase/vendors/receipt-images\"",
+              "via": "uploadImage"
             }
           ]
         }
@@ -5314,6 +5339,13 @@
         "effects": []
       },
       {
+        "file": "src/entities/organization/user/api/file.api.ts",
+        "line": 4,
+        "context": "uploadProfileImage",
+        "conditions": [],
+        "effects": []
+      },
+      {
         "file": "src/entities/requests/purchase-request/api/file.api.ts",
         "line": 5,
         "context": "uploadPurchaseItemImage",
@@ -5328,15 +5360,8 @@
         "effects": []
       },
       {
-        "file": "api/file/file.api.ts",
-        "line": 21,
-        "context": "uploadProfileImage",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "api/file/file.api.ts",
-        "line": 28,
+        "file": "src/entities/vendor/api/file.api.ts",
+        "line": 4,
         "context": "uploadAdminVendorReceiptImage",
         "conditions": [],
         "effects": []
