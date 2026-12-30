@@ -4781,15 +4781,15 @@
         "effects": []
       },
       {
-        "file": "components/staff/calendar/StaffCalendarPage.tsx",
-        "line": 512,
+        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
+        "line": 47,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
-        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 47,
+        "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
+        "line": 528,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4894,33 +4894,6 @@
       {
         "file": "components/staff/board/BoardDetailPageClient.tsx",
         "line": 76,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/learning/event/api/event.api.ts.createEvent": [
-      {
-        "file": "components/staff/calendar/StaffCalendarPage.tsx",
-        "line": 547,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/learning/event/api/event.api.ts.updateEvent": [
-      {
-        "file": "components/staff/calendar/StaffCalendarPage.tsx",
-        "line": 574,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/learning/event/api/event.api.ts.deleteEvent": [
-      {
-        "file": "components/staff/calendar/StaffCalendarPage.tsx",
-        "line": 595,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5759,6 +5732,33 @@
       {
         "file": "src/_pages/staff/absence-request/ui/AbsenceRequestDetailPage.tsx",
         "line": 69,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/event/api/event.api.ts.createEvent": [
+      {
+        "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
+        "line": 563,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/event/api/event.api.ts.updateEvent": [
+      {
+        "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
+        "line": 590,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/event/api/event.api.ts.deleteEvent": [
+      {
+        "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
+        "line": 611,
         "context": "callback",
         "conditions": [],
         "effects": []

@@ -601,12 +601,18 @@
         "src/entities/learning/event/api/event.dto.ts",
         "src/entities/learning/event/api/event.queryKeys.ts",
         "src/entities/learning/event/index.ts",
-        "src/entities/learning/event/lib/eventDisplay.ts"
+        "src/entities/learning/event/lib/eventDisplay.ts",
+        "src/_pages/staff/calendar/index.ts",
+        "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx"
       ],
       "decisions": [
         {
           "task": "P8-19",
           "reason": "학사일정의 월·주 조회 키, 요청과 DTO, 홈의 일정 표시 규칙을 행사 Entity에서 제공한다."
+        },
+        {
+          "task": "P8-26",
+          "reason": "학사일정 Page가 Event 공개 API를 사용하고 기존 세션과 사이드바의 독립 조회를 유지한다."
         }
       ],
       "legacy": ["api/event/event.api.ts", "components/staff/calendar/StaffCalendarPage.tsx"]
