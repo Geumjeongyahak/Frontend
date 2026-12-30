@@ -4141,29 +4141,6 @@
         "effects": []
       }
     ],
-    "src/entities/learning/event/api/event.api.ts.getAllEvents": [
-      {
-        "file": "components/home/WeeklySchedulePanel.tsx",
-        "line": 25,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 47,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
-        "line": 528,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/features/auth/auth-by-email/api/auth.api.ts.signup": [
       {
         "file": "pwa/components/MobileRegisterPage.tsx",
@@ -4289,6 +4266,29 @@
       {
         "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
         "line": 64,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/event/api/event.api.ts.getAllEvents": [
+      {
+        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
+        "line": 47,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
+        "line": 528,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/learning/schedule-summary/ui/WeeklySchedulePanel.tsx",
+        "line": 32,
         "context": "callback",
         "conditions": [],
         "effects": []

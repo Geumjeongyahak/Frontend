@@ -39,7 +39,12 @@
         "src/entities/learning/event/index.ts",
         "src/entities/learning/event/lib/eventDisplay.ts",
         "src/features/auth/require-login/index.ts",
-        "src/features/auth/require-login/model/useRequireLogin.ts"
+        "src/features/auth/require-login/model/useRequireLogin.ts",
+        "src/widgets/learning/schedule-summary/index.ts",
+        "src/widgets/learning/schedule-summary/model/mapLessonsToWeeklySchedule.ts",
+        "src/widgets/learning/schedule-summary/model/types.ts",
+        "src/widgets/learning/schedule-summary/ui/WeeklyScheduleCard.tsx",
+        "src/widgets/learning/schedule-summary/ui/WeeklySchedulePanel.tsx"
       ],
       "decisions": [
         {
@@ -57,6 +62,10 @@
         {
           "task": "P9-09",
           "reason": "로그인 확인과 보호된 홈 이동 동작을 인증 Feature에서 재사용한다."
+        },
+        {
+          "task": "P9-10",
+          "reason": "일정 요약과 상세 팝업을 Widget으로 옮기고 공통 카드 표현을 공유한다."
         }
       ],
       "legacy": [
