@@ -23,7 +23,8 @@ vi.mock("next/navigation", () => ({
 vi.mock("@fsd/_app/session", () => ({
   useAuthSession: () => ({ status: mocks.status, user: { id: 7, name: "교원" } }),
 }));
-vi.mock("@/api/client/tokenStorage", () => ({
+vi.mock("@fsd/shared/api/http", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/shared/api/http")>()),
   getAccessToken: () => "test-token",
   getRefreshToken: () => null,
 }));

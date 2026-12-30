@@ -7,7 +7,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import StaffCalendarPage from "@fsd/_app/routes/staff-calendar";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 
 const mocks = vi.hoisted(() => ({
   session: { status: "authenticated", user: { role: "VOLUNTEER" } },

@@ -1,7 +1,7 @@
 import "./setup";
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { clearTokens, setAccessToken, setRefreshToken } from "@/api/client/tokenStorage";
+import { clearTokens, setAccessToken, setRefreshToken } from "@fsd/shared/api/http";
 import { useAuthSession } from "@fsd/entities/organization/user";
 import { useProtectedHomeNavigation } from "@fsd/_pages/public/home";
 

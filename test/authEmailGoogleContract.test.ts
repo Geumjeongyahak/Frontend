@@ -10,7 +10,7 @@ import {
   connectGoogleToLocalAccount,
   connectLocalAccount,
 } from "@fsd/features/auth/auth-by-google";
-import { clearTokens, getAccessToken, getRefreshToken, setTokens } from "@/api/client/tokenStorage";
+import { clearTokens, getAccessToken, getRefreshToken, setTokens } from "@fsd/shared/api/http";
 import {
   API_BASE_URL,
   VALID_ACCESS_TOKEN,

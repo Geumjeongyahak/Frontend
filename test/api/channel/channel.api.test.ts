@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { CHANNEL_LIST_RESPONSE, CHANNEL_RESPONSE } from "@/mocks/handlers/channel.handlers";
 import { server } from "@/mocks/server";
-import { clearTokens, setAccessToken } from "@/api/client/tokenStorage";
+import { clearTokens, setAccessToken } from "@fsd/shared/api/http";
 
 import { createChannel, getChannel, getChannels, updateChannel } from "@/api/channel/channel.api";
 

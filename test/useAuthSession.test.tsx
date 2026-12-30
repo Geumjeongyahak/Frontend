@@ -10,7 +10,7 @@ import {
   getRefreshToken,
   setAccessToken,
   setTokens,
-} from "@/api/client/tokenStorage";
+} from "@fsd/shared/api/http";
 import {
   API_BASE_URL,
   VALID_ACCESS_TOKEN,

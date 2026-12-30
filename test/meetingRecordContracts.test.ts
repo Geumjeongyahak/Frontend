@@ -2,7 +2,7 @@ import "./setup";
 import { HttpResponse, http } from "msw";
 import { expect, it, vi } from "vitest";
 import { authClient } from "@fsd/shared/api";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 import { meetingRecordQueryKeys } from "@fsd/entities/meeting-record";
 
 import {

@@ -19,20 +19,17 @@ import {
   VALID_REFRESH_TOKEN,
 } from "@/mocks/handlers/auth.handlers";
 
-import { getAccessToken, getRefreshToken, setTokens } from "@/api/client/tokenStorage";
+import { getAccessToken, getRefreshToken, setTokens } from "@fsd/shared/api/http";
 import {
   adminLogin,
-  connectLocalAccount,
   confirmPasswordReset,
-  googleLogin,
-  googleSignup,
   login,
-  logout,
-  logoutAllDevices,
-  refreshToken,
   requestPasswordReset,
   signup,
-} from "@/api/auth/auth.api";
+} from "@fsd/features/auth/auth-by-email";
+import { connectLocalAccount, googleLogin, googleSignup } from "@fsd/features/auth/auth-by-google";
+import { logout, logoutAllDevices } from "@fsd/features/auth/sign-out";
+import { refreshToken } from "@fsd/entities/organization/user";
 
 describe("auth.api", () => {
   it("returns the login token DTO and stores the received tokens", async () => {

@@ -18,7 +18,7 @@ import {
   setAccessToken,
   setRefreshToken,
   setTokens,
-} from "@/api/client/tokenStorage";
+} from "@fsd/shared/api/http";
 
 describe("tokenStorage", () => {
   it("stores and reads the access token", () => {

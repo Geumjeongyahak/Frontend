@@ -2,7 +2,7 @@ import "./setup";
 
 import { HttpResponse, http } from "msw";
 import { expect, it } from "vitest";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 import {
   addDepartmentPermission,
   removeDepartmentPermission,

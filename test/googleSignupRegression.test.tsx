@@ -3,8 +3,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { HttpResponse, http } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
 import { GoogleSignupForm } from "@fsd/_pages/auth/google-signup";
-import { setGoogleOAuthIntent, getGoogleOAuthIntent } from "@/api/auth/googleOAuthState";
-import { getAccessToken } from "@/api/client/tokenStorage";
+import { setGoogleOAuthIntent, getGoogleOAuthIntent } from "@fsd/features/auth/auth-by-google";
+import { getAccessToken } from "@fsd/shared/api/http";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 

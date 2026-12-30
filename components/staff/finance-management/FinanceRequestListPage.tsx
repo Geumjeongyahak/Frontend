@@ -3,7 +3,7 @@
 import { FinanceRequestListPage as PurchaseRequestListPage } from "@fsd/_pages/staff/purchase-request";
 import type { PaymentType } from "@fsd/entities/requests/purchase-request";
 import { canAccessAdmin } from "@fsd/entities/organization/user";
-import { getAccessToken, getRefreshToken } from "@/api/client/tokenStorage";
+import { getAccessToken, getRefreshToken } from "@fsd/shared/api/http";
 import { useAuthSession } from "@fsd/_app/session";
 
 type FinanceRequestListPageProps = {

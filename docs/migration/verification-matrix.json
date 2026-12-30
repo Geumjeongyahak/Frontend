@@ -21,7 +21,12 @@
       "name": "인증",
       "role": "방문자·회원",
       "scope": "이메일·Google 로그인, 가입·연결, 이메일 확인·재발송, 비밀번호 재설정, 로그아웃",
-      "sourceRefs": ["api/auth/auth.api.ts"],
+      "sourceRefs": [
+        "src/features/auth/auth-by-email/api/auth.api.ts",
+        "src/features/auth/auth-by-google/api/auth.api.ts",
+        "src/features/auth/sign-out/api/auth.api.ts",
+        "src/entities/organization/user/api/session.api.ts"
+      ],
       "scenarioIds": ["A02-normal", "A02-boundary", "SESSION-RETRY-001"]
     },
     {
@@ -403,7 +408,7 @@
       "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/auth/google/callback/page.tsx",
-        "api/auth/auth.dto.ts",
+        "src/features/auth/auth-by-google/api/auth.dto.ts",
         "src/_pages/auth/google-callback/index.ts"
       ],
       "params": [],
@@ -434,7 +439,7 @@
       "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/auth/google/signup/page.tsx",
-        "api/auth/auth.dto.ts",
+        "src/features/auth/auth-by-google/api/auth.dto.ts",
         "src/_pages/auth/google-signup/index.ts"
       ],
       "params": [],

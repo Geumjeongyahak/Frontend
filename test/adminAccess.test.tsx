@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { getAccessToken, setAccessToken } from "@/api/client/tokenStorage";
+import { getAccessToken, setAccessToken } from "@fsd/shared/api/http";
 import { AdminDashboardPage } from "@fsd/_pages/admin/dashboard";
 import StaffSidebar from "@fsd/_app/navigation/staff-sidebar";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";

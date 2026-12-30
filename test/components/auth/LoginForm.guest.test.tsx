@@ -4,7 +4,7 @@ import { HttpResponse, http } from "msw";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { getAccessToken, getRefreshToken } from "@/api/client/tokenStorage";
+import { getAccessToken, getRefreshToken } from "@fsd/shared/api/http";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 import { LoginPage as LoginForm } from "@fsd/_pages/auth/login";

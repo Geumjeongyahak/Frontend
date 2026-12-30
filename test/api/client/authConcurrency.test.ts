@@ -6,8 +6,8 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
-import authClient from "@/api/client/authClient";
-import * as tokens from "@/api/client/tokenStorage";
+import { authClient } from "@fsd/shared/api";
+import * as tokens from "@fsd/shared/api/http";
 
 function gate() {
   let release!: () => void;

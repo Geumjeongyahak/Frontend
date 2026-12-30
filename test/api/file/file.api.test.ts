@@ -13,7 +13,7 @@ import {
   ATTACHMENT_DOWNLOAD_URL_RESPONSE,
   FILE_UPLOAD_RESPONSE,
 } from "@/mocks/handlers/file.handlers";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 import {
   deleteAttachment,
   getAttachmentDownloadUrl,

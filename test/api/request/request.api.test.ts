@@ -13,7 +13,7 @@ import {
   LESSON_EXCHANGE_REQUEST_RESPONSE,
 } from "@/mocks/handlers/request.handlers";
 import { server } from "@/mocks/server";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 
 import { getAbsenceRequests } from "@fsd/entities/requests/absence-request";
 import {

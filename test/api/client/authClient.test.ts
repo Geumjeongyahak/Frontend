@@ -7,7 +7,7 @@ import "@/test/setup";
 import { HttpResponse, http } from "msw";
 import { describe, expect, it } from "vitest";
 
-import { login } from "@/api/auth/auth.api";
+import { login } from "@fsd/features/auth/auth-by-email";
 import {
   API_BASE_URL,
   DEFAULT_LOGIN_REQUEST,
@@ -19,14 +19,14 @@ import {
 } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 
-import authClient from "@/api/client/authClient";
+import { authClient } from "@fsd/shared/api";
 import {
   clearTokens,
   getAccessToken,
   getRefreshToken,
   setAccessToken,
   setTokens,
-} from "@/api/client/tokenStorage";
+} from "@fsd/shared/api/http";
 
 describe("authClient", () => {
   it("injects the Bearer token when an access token is stored", async () => {

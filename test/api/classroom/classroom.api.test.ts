@@ -13,7 +13,7 @@ import {
   CLASSROOM_LIST_RESPONSE,
 } from "@/mocks/handlers/classroom.handlers";
 import { server } from "@/mocks/server";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 
 import { createClassroom, getClassroomDetail, getClassrooms } from "@/api/classroom/classroom.api";
 
