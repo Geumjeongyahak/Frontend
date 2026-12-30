@@ -1,3 +1,4 @@
+import { vendorQueryKeys } from "@fsd/entities/vendor";
 import { lessonExchangeQueryKeys } from "@fsd/entities/requests/lesson-exchange";
 import { absenceRequestQueryKeys } from "@fsd/entities/requests/absence-request";
 import { studentQueryKeys } from "@fsd/entities/organization/student";
@@ -34,9 +35,7 @@ export const queryKeys = {
   },
   user: userQueryKeys.user,
   classrooms: classroomQueryKeys,
-  vendors: {
-    list: () => ["vendors", "list"] as const,
-  },
+  vendors: vendorQueryKeys,
   students: studentQueryKeys,
   teachers: {
     contactList: () => ["teachers", "contact-list"] as const,

@@ -916,9 +916,19 @@
         "src/entities/organization/classroom",
         "src/entities/organization/department"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/vendor/api/vendor.api.ts",
+        "src/entities/vendor/api/vendor.dto.ts",
+        "src/entities/vendor/api/vendor.queryKeys.ts",
+        "src/entities/vendor/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P6-08",
+          "reason": "거래처 조회와 충전 API·응답 타입 및 목록 키를 하나의 공개 진입점에서 제공한다."
+        }
+      ],
       "legacy": [
         "api/request/request.api.ts",
         "api/request/request.dto.ts",
@@ -935,9 +945,19 @@
         "src/entities/requests/purchase-request",
         "src/entities/vendor"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/vendor/api/vendor.api.ts",
+        "src/entities/vendor/api/vendor.dto.ts",
+        "src/entities/vendor/api/vendor.queryKeys.ts",
+        "src/entities/vendor/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P6-08",
+          "reason": "거래처 조회와 충전 API·응답 타입 및 목록 키를 하나의 공개 진입점에서 제공한다."
+        }
+      ],
       "legacy": [
         "api/request/request.api.ts",
         "api/vendor/vendor.api.ts",
@@ -955,9 +975,19 @@
         "src/entities/requests/purchase-request",
         "src/entities/vendor"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/vendor/api/vendor.api.ts",
+        "src/entities/vendor/api/vendor.dto.ts",
+        "src/entities/vendor/api/vendor.queryKeys.ts",
+        "src/entities/vendor/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P6-08",
+          "reason": "거래처 조회와 충전 API·응답 타입 및 목록 키를 하나의 공개 진입점에서 제공한다."
+        }
+      ],
       "legacy": [
         "api/file/file.api.ts",
         "api/request/request.api.ts",
@@ -988,9 +1018,19 @@
         "src/widgets/admin/purchase-management",
         "src/entities/vendor"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/vendor/api/vendor.api.ts",
+        "src/entities/vendor/api/vendor.dto.ts",
+        "src/entities/vendor/api/vendor.queryKeys.ts",
+        "src/entities/vendor/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P6-08",
+          "reason": "거래처 조회와 충전 API·응답 타입 및 목록 키를 하나의 공개 진입점에서 제공한다."
+        }
+      ],
       "legacy": [
         "api/request/request.dto.ts",
         "api/vendor/vendor.api.ts",
