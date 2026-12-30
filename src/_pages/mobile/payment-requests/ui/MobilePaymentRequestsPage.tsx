@@ -1,6 +1,75 @@
 "use client";
 
-import Link from "next/link";
+import {
+  HeaderActionButton,
+  StatePanel,
+  LoadingPanel,
+  LoadingText,
+  StateTitle,
+  StateDescription,
+  PrimaryLink,
+  SummaryPanel,
+  SummaryCard,
+  SummaryLabel,
+  SummaryValue,
+  Panel,
+  PanelHeader,
+  PanelTitleRow,
+  PanelTitle,
+  SearchForm,
+  ViewModeLabel,
+  SwitchInput,
+  SwitchTrack,
+  SwitchThumb,
+  FieldGroup,
+  FieldLabel,
+  TextInput,
+  SearchInput,
+  Select,
+  ReadOnlyInput,
+  EmptyText,
+  RequestList,
+  PaginationRow,
+  PageArrowButton,
+  PageNumberButton,
+  PageEllipsis,
+  SearchButton,
+  RequestCard,
+  RequestButton,
+  RequestMain,
+  RequestTopRow,
+  RequestDate,
+  RequestTitle,
+  RequestMeta,
+  ChevronWrap,
+  RequestDetail,
+  DetailGrid,
+  DetailField,
+  DetailLabel,
+  DetailValue,
+  DetailStatusText,
+  DetailBlock,
+  DetailBody,
+  DetailMuted,
+  DetailRowHeader,
+  InlineTextButton,
+  InlineActionRow,
+  SecondaryOutlineButton,
+  ReportPrimaryButton,
+  ReportSecondaryButton,
+  ReportForm,
+  ReportCardList,
+  ReportCard,
+  HiddenFileInput,
+  UploadButton,
+  ReceiptLink,
+  ReportSummary,
+  ReportSummaryMetaRow,
+  ItemSummaryList,
+  ItemSummary,
+} from "./paymentRequests.styles";
+import { PaymentRequestComposer } from "./PaymentRequestComposer";
+
 import {
   IconChevronDown,
   IconChevronLeft,
@@ -8,8 +77,6 @@ import {
   IconPlus,
   IconSearch,
 } from "@tabler/icons-react";
-import styled from "styled-components";
-import { colors, radii, spacing, typography } from "@fsd/shared/config";
 import { AuthStatusSpinner, MobileRequestShell } from "@fsd/shared/ui";
 import { RequestStatusBadge, formatRequestStatus } from "@fsd/shared/ui/request-status";
 import { formatUtcToKstShortDate } from "@fsd/shared/lib";
@@ -28,6 +95,7 @@ function formatReceiptDisplayLabel(value?: string) {
 }
 
 export function MobilePaymentRequestsPage(props: MobilePaymentRequestsSessionProps) {
+  const model = usePaymentRequests(props);
   const {
     myPurchaseCountQuery,
     purchaseListQuery,
@@ -35,11 +103,6 @@ export function MobilePaymentRequestsPage(props: MobilePaymentRequestsSessionPro
     showComposer,
     setShowComposer,
     selectedRequestId,
-    title,
-    setTitle,
-    affiliationValue,
-    setAffiliationValue,
-    items,
     isReportEditing,
     viewMode,
     currentPage,
@@ -50,29 +113,20 @@ export function MobilePaymentRequestsPage(props: MobilePaymentRequestsSessionPro
     requests,
     totalPages,
     pageTokens,
-    affiliationOptions,
-    vendorBalances,
     vendorOptions,
     activeReportItems,
     canSubmitReport,
-    canSubmit,
-    applicantName,
-    createMutation,
     reportMutation,
-    updateItem,
-    addItem,
-    removeItem,
     handleSelectRequest,
     handleChangeViewMode,
     handleChangePage,
     handleSearch,
-    handleSubmit,
     startReportEditing,
     cancelReportEditing,
     updateReportItem,
     handleReceiptChange,
     handleReportSubmit,
-  } = usePaymentRequests(props);
+  } = model;
 
   return (
     <MobileRequestShell
@@ -119,133 +173,7 @@ export function MobilePaymentRequestsPage(props: MobilePaymentRequestsSessionPro
             </SummaryCard>
           </SummaryPanel>
 
-          {showComposer ? (
-            <ComposerPanel>
-              <PanelTitle>새 결제 신청서</PanelTitle>
-              <PanelNote>선금 결제 요청은 PC에서만 가능합니다.</PanelNote>
-              <Form onSubmit={handleSubmit}>
-                <FieldGroup>
-                  <FieldLabel htmlFor="mobile-payment-title">제목</FieldLabel>
-                  <TextInput
-                    id="mobile-payment-title"
-                    placeholder="예: 7월 학급 교구 구매"
-                    value={title}
-                    onChange={(event) => setTitle(event.target.value)}
-                  />
-                </FieldGroup>
-
-                <TwoColumn>
-                  <FieldGroup>
-                    <FieldLabel htmlFor="mobile-payment-classroom">소속</FieldLabel>
-                    <Select
-                      id="mobile-payment-classroom"
-                      value={affiliationValue}
-                      onChange={(event) => setAffiliationValue(event.target.value)}
-                    >
-                      <option value="">반을 선택해 주세요</option>
-                      {affiliationOptions.map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </Select>
-                  </FieldGroup>
-
-                  <FieldGroup>
-                    <FieldLabel htmlFor="mobile-payment-applicant">신청자</FieldLabel>
-                    <ReadOnlyInput id="mobile-payment-applicant" value={applicantName} readOnly />
-                  </FieldGroup>
-                </TwoColumn>
-
-                <FieldGroup>
-                  <FieldLabel htmlFor="mobile-payment-type">결제 유형</FieldLabel>
-                  <ReadOnlyInput id="mobile-payment-type" value="실 결제" readOnly />
-                </FieldGroup>
-
-                <FieldGroup>
-                  <FieldLabel>거래처 잔액</FieldLabel>
-                  <VendorGrid>
-                    {vendorBalances.map((vendor) => (
-                      <VendorCard key={vendor.name}>
-                        <span>{vendor.name}</span>
-                        <strong>
-                          {typeof vendor.balance === "number"
-                            ? `${vendor.balance.toLocaleString()}원`
-                            : "-"}
-                        </strong>
-                      </VendorCard>
-                    ))}
-                  </VendorGrid>
-                </FieldGroup>
-
-                <FieldGroup>
-                  <FieldLabel>품목</FieldLabel>
-                  <ItemStack>
-                    {items.map((item, index) => (
-                      <ItemCard key={item.id}>
-                        <ItemCardHeader>
-                          <strong>{items.length > 1 ? `품목 ${index + 1}` : "품목"}</strong>
-                          {items.length > 1 ? (
-                            <InlineMutedButton type="button" onClick={() => removeItem(item.id)}>
-                              삭제
-                            </InlineMutedButton>
-                          ) : null}
-                        </ItemCardHeader>
-
-                        <FieldGroup>
-                          <FieldLabel htmlFor={`payment-item-name-${item.id}`}>품목명</FieldLabel>
-                          <TextInput
-                            id={`payment-item-name-${item.id}`}
-                            placeholder="예: 공책"
-                            value={item.name}
-                            onChange={(event) => updateItem(item.id, { name: event.target.value })}
-                          />
-                        </FieldGroup>
-
-                        <TwoColumn>
-                          <FieldGroup>
-                            <FieldLabel htmlFor={`payment-item-quantity-${item.id}`}>
-                              수량
-                            </FieldLabel>
-                            <TextInput
-                              id={`payment-item-quantity-${item.id}`}
-                              type="number"
-                              min="1"
-                              step="1"
-                              inputMode="numeric"
-                              value={item.quantity}
-                              onChange={(event) =>
-                                updateItem(item.id, { quantity: event.target.value })
-                              }
-                            />
-                          </FieldGroup>
-                          <FieldGroup>
-                            <FieldLabel htmlFor={`payment-item-reason-${item.id}`}>사유</FieldLabel>
-                            <TextInput
-                              id={`payment-item-reason-${item.id}`}
-                              placeholder="선택 입력"
-                              value={item.reason}
-                              onChange={(event) =>
-                                updateItem(item.id, { reason: event.target.value })
-                              }
-                            />
-                          </FieldGroup>
-                        </TwoColumn>
-                      </ItemCard>
-                    ))}
-                  </ItemStack>
-
-                  <SecondaryButton type="button" onClick={addItem}>
-                    품목 추가하기
-                  </SecondaryButton>
-                </FieldGroup>
-
-                <PrimaryButton type="submit" disabled={!canSubmit}>
-                  {createMutation.isPending ? "제출 중..." : "결제 신청서 제출"}
-                </PrimaryButton>
-              </Form>
-            </ComposerPanel>
-          ) : null}
+          {showComposer ? <PaymentRequestComposer model={model} /> : null}
 
           <Panel>
             <PanelHeader>
@@ -573,724 +501,3 @@ export function MobilePaymentRequestsPage(props: MobilePaymentRequestsSessionPro
     </MobileRequestShell>
   );
 }
-
-const HeaderActionButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 2.5rem;
-  padding: 0 0.95rem;
-  border: 0;
-  border-radius: ${radii.radius999};
-  background: linear-gradient(90deg, #87c25c 0%, #5fc077 100%);
-  color: ${colors.white};
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-
-  &:disabled {
-    opacity: 0.55;
-  }
-`;
-
-const StatePanel = styled.section`
-  display: grid;
-  gap: ${spacing.space12};
-  padding: 1.5rem;
-  border-radius: 1.5rem;
-  background: ${colors.white};
-  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.06);
-`;
-
-const LoadingPanel = styled(StatePanel)`
-  justify-items: center;
-  align-content: center;
-  min-height: 16rem;
-`;
-
-const LoadingText = styled.p`
-  color: #66725f;
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-  line-height: ${typography.lineHeight150};
-`;
-
-const StateTitle = styled.h2`
-  color: ${colors.text};
-  font-size: ${typography.fontSize18};
-  font-weight: 800;
-`;
-
-const StateDescription = styled.p`
-  color: #66725f;
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-`;
-
-const PrimaryLink = styled(Link)`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  padding: 0 ${spacing.space20};
-  border-radius: ${radii.radius999};
-  background: linear-gradient(90deg, #87c25c 0%, #5fc077 100%);
-  color: ${colors.white};
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-  text-decoration: none;
-`;
-
-const SummaryPanel = styled.section`
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: ${spacing.space12};
-`;
-
-const SummaryCard = styled.div`
-  display: grid;
-  gap: ${spacing.space8};
-  padding: 1.25rem;
-  border-radius: 1.25rem;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.05);
-`;
-
-const SummaryLabel = styled.span`
-  color: #6b7665;
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-`;
-
-const SummaryValue = styled.strong`
-  color: ${colors.text};
-  font-size: ${typography.fontSize20};
-  font-weight: 800;
-  line-height: 1.2;
-`;
-
-const Panel = styled.section`
-  display: grid;
-  gap: ${spacing.space16};
-  padding: 1.5rem;
-  border-radius: 1.5rem;
-  background: ${colors.white};
-  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.06);
-`;
-
-const ComposerPanel = styled(Panel)`
-  gap: ${spacing.space20};
-`;
-
-const PanelHeader = styled.div`
-  display: grid;
-  gap: ${spacing.space4};
-`;
-
-const PanelTitleRow = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: ${spacing.space12};
-`;
-
-const PanelTitle = styled.h2`
-  color: ${colors.text};
-  font-size: ${typography.fontSize18};
-  font-weight: 800;
-`;
-
-const PanelNote = styled.p`
-  margin: -${spacing.space12} 0 0;
-  color: #72806a;
-  font-size: ${typography.fontSize13};
-  line-height: ${typography.lineHeight130};
-`;
-
-const SearchForm = styled.form`
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: ${spacing.space8};
-  margin-top: ${spacing.space8};
-`;
-
-const ViewModeLabel = styled.label`
-  position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: ${spacing.space8};
-  color: #72806a;
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-`;
-
-const SwitchInput = styled.input`
-  position: absolute;
-  opacity: 0;
-
-  &:checked + span {
-    background-color: #eef9e6;
-  }
-
-  &:checked + span span {
-    transform: translateX(1.125rem);
-    background-color: ${colors.point};
-  }
-
-  &:focus-visible + span {
-    outline: 2px solid ${colors.point};
-    outline-offset: 2px;
-  }
-`;
-
-const SwitchTrack = styled.span`
-  position: relative;
-  display: inline-flex;
-  width: 2.625rem;
-  height: 1.5rem;
-  border-radius: ${radii.radius999};
-  background-color: #d9d9d9;
-  transition: background-color 0.2s ease;
-`;
-
-const SwitchThumb = styled.span`
-  position: absolute;
-  top: 0.125rem;
-  left: 0.125rem;
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 50%;
-  background-color: #616161;
-  transition: transform 0.2s ease;
-`;
-
-const Form = styled.form`
-  display: grid;
-  gap: ${spacing.space16};
-`;
-
-const FieldGroup = styled.div`
-  display: grid;
-  gap: ${spacing.space8};
-`;
-
-const FieldLabel = styled.label`
-  color: ${colors.text};
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-`;
-
-const fieldStyle = `
-  width: 100%;
-  min-height: 3rem;
-  padding: 0 1rem;
-  border: 1px solid #d7ddd3;
-  border-radius: ${radii.radius15};
-  background: #fbfcfa;
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  outline: none;
-
-  &:focus {
-    border-color: ${colors.point};
-    box-shadow: 0 0 0 0.1875rem rgba(136, 205, 90, 0.16);
-  }
-`;
-
-const TextInput = styled.input`
-  ${fieldStyle}
-
-  &::placeholder {
-    color: ${colors.placeholder};
-  }
-`;
-
-const SearchInput = styled(TextInput)`
-  min-width: 0;
-`;
-
-const Select = styled.select`
-  ${fieldStyle}
-  appearance: none;
-`;
-
-const ReadOnlyInput = styled(TextInput)`
-  color: #61705b;
-`;
-
-const TwoColumn = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  @media (max-width: 26rem) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const VendorGrid = styled.div`
-  display: grid;
-  gap: ${spacing.space8};
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-`;
-
-const VendorCard = styled.div`
-  display: grid;
-  gap: ${spacing.space4};
-  padding: 0.875rem 1rem;
-  border: 1px solid #e3e7df;
-  border-radius: 1rem;
-  background: #fbfcfa;
-
-  span {
-    color: #64705f;
-    font-size: ${typography.fontSize13};
-  }
-
-  strong {
-    color: ${colors.text};
-    font-size: ${typography.fontSize14};
-  }
-`;
-
-const ItemStack = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-`;
-
-const ItemCard = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-  padding: 1rem;
-  border: 1px solid #e4e8e1;
-  border-radius: 1rem;
-  background: #fcfdfb;
-`;
-
-const ItemCardHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: ${spacing.space12};
-
-  strong {
-    color: ${colors.text};
-    font-size: ${typography.fontSize14};
-  }
-`;
-
-const SegmentRow = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: ${spacing.space8};
-`;
-
-const SegmentButton = styled.button<{ $active: boolean }>`
-  min-height: 2.75rem;
-  border: 1px solid ${({ $active }) => ($active ? colors.point : "#d7ddd3")};
-  border-radius: ${radii.radius15};
-  background: ${({ $active }) => ($active ? colors.pointSoft : colors.white)};
-  color: ${({ $active }) => ($active ? "#4f8f27" : colors.text)};
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-`;
-
-const SecondaryButton = styled.button`
-  min-height: 2.75rem;
-  border: 1px solid #d7ddd3;
-  border-radius: ${radii.radius15};
-  background: #f6f8f4;
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-`;
-
-const PrimaryButton = styled.button`
-  min-height: 3.125rem;
-  border: 0;
-  border-radius: ${radii.radius999};
-  background: linear-gradient(90deg, #87c25c 0%, #5fc077 100%);
-  color: ${colors.white};
-  font-size: ${typography.fontSize16};
-  font-weight: 800;
-
-  &:disabled {
-    opacity: 0.55;
-  }
-`;
-
-const InlineMutedButton = styled.button`
-  border: 0;
-  background: transparent;
-  color: #6e7a68;
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-`;
-
-const EmptyText = styled.p`
-  color: #72806a;
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-  text-align: center;
-  padding: ${spacing.space20} 0;
-`;
-
-const RequestList = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-`;
-
-const PaginationRow = styled.nav`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: ${spacing.space8};
-  margin-top: ${spacing.space8};
-`;
-
-const PageArrowButton = styled.button`
-  border: 0;
-  background: transparent;
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-
-  &:disabled {
-    opacity: 0.35;
-  }
-`;
-
-const PageNumberButton = styled.button<{ $active: boolean }>`
-  min-width: 2rem;
-  min-height: 2rem;
-  border: 0;
-  border-radius: 999px;
-  background: ${({ $active }) => ($active ? colors.pointSoft : "transparent")};
-  color: ${({ $active }) => ($active ? "#4f8f27" : colors.text)};
-  font-size: ${typography.fontSize14};
-  font-weight: ${({ $active }) => ($active ? 800 : 600)};
-`;
-
-const PageEllipsis = styled.span`
-  color: #72806a;
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-`;
-
-const SearchButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  min-height: 3rem;
-  border: 0;
-  border-radius: ${radii.radius15};
-  background: linear-gradient(90deg, #87c25c 0%, #5fc077 100%);
-  color: ${colors.white};
-`;
-
-const RequestCard = styled.article`
-  border: 1px solid #e5e8e1;
-  border-radius: 1.25rem;
-  overflow: hidden;
-  background: #fcfdfb;
-`;
-
-const RequestButton = styled.button<{ $expanded: boolean }>`
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  width: 100%;
-  padding: 1rem 2.75rem 1rem 1rem;
-  border: 0;
-  background: ${({ $expanded }) => ($expanded ? "#f7fbf2" : "transparent")};
-  text-align: left;
-`;
-
-const RequestMain = styled.div`
-  display: grid;
-  gap: ${spacing.space8};
-`;
-
-const RequestTopRow = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: ${spacing.space12};
-`;
-
-const RequestDate = styled.span`
-  color: #80907a;
-  font-size: ${typography.fontSize13};
-  font-weight: 600;
-`;
-
-const RequestTitle = styled.h3`
-  color: ${colors.text};
-  font-size: ${typography.fontSize16};
-  font-weight: 800;
-  line-height: 1.35;
-  word-break: keep-all;
-`;
-
-const RequestMeta = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  color: #6b7665;
-  font-size: ${typography.fontSize13};
-
-  strong {
-    color: #4f8f27;
-  }
-`;
-
-const ChevronWrap = styled.span<{ $expanded: boolean }>`
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #6b7665;
-  transform: rotate(${({ $expanded }) => ($expanded ? "180deg" : "0deg")});
-  transition: transform 0.2s ease;
-`;
-
-const RequestDetail = styled.section`
-  display: grid;
-  gap: ${spacing.space16};
-  padding: 1rem 1rem 1rem;
-  border-top: 1px solid #eef1eb;
-`;
-
-const DetailGrid = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-`;
-
-const DetailField = styled.div`
-  display: grid;
-  gap: ${spacing.space4};
-`;
-
-const DetailLabel = styled.span`
-  color: #72806a;
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-`;
-
-const DetailValue = styled.span`
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-  word-break: keep-all;
-`;
-
-const DetailStatusText = styled.span<{ $status?: string }>`
-  color: ${({ $status }) =>
-    $status === "APPROVED" || $status === "COMPLETED"
-      ? "#4f8f27"
-      : $status === "REJECTED" || $status === "EXPIRED" || $status === "CANCELLED"
-        ? colors.notice
-        : "#7c866f"};
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-  line-height: ${typography.lineHeight150};
-`;
-
-const DetailBlock = styled.div`
-  display: grid;
-  gap: ${spacing.space8};
-`;
-
-const DetailBody = styled.p`
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-  white-space: pre-wrap;
-`;
-
-const DetailMuted = styled.p`
-  color: #72806a;
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-`;
-
-const DetailRowHeader = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: ${spacing.space12};
-`;
-
-const InlineTextButton = styled.button`
-  border: 0;
-  background: transparent;
-  padding: 0;
-  color: #6e7a68;
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.125rem;
-`;
-
-const InlineActionRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${spacing.space8};
-`;
-
-const SecondaryOutlineButton = styled.button`
-  min-height: 2.75rem;
-  border: 1px solid #d7ddd3;
-  border-radius: ${radii.radius15};
-  background: ${colors.white};
-  padding: 0 ${spacing.space16};
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-
-  &:disabled {
-    opacity: 0.55;
-  }
-`;
-
-const ReportPrimaryButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 6rem;
-  min-height: 3rem;
-  border: 0;
-  border-radius: ${radii.radius999};
-  background: linear-gradient(90deg, #bfe7a6 0%, #7fd7a6 100%);
-  padding: 0 ${spacing.space20};
-  color: ${colors.white};
-  font-size: ${typography.fontSize16};
-  font-weight: 800;
-  white-space: nowrap;
-  flex: 0 0 auto;
-
-  &:disabled {
-    opacity: 0.55;
-  }
-`;
-
-const ReportSecondaryButton = styled(SecondaryOutlineButton)`
-  min-width: 5.5rem;
-  min-height: 3rem;
-  padding: 0 ${spacing.space20};
-  white-space: nowrap;
-  flex: 0 0 auto;
-`;
-
-const ReportForm = styled.form`
-  display: grid;
-  gap: ${spacing.space12};
-  padding-top: ${spacing.space4};
-`;
-
-const ReportCardList = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-`;
-
-const ReportCard = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-  padding: 1rem;
-  border: 1px solid #e4e8e1;
-  border-radius: 1rem;
-  background: #fcfdfb;
-`;
-
-const HiddenFileInput = styled.input`
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-`;
-
-const UploadButton = styled.label`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  border: 1px dashed #cfd6c9;
-  border-radius: ${radii.radius15};
-  background: #f7f9f5;
-  padding: 0 ${spacing.space16};
-  color: #62705c;
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-  cursor: pointer;
-`;
-
-const ReceiptLink = styled.a`
-  color: #4f8f27;
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.125rem;
-`;
-
-const ReportSummary = styled.div`
-  display: grid;
-  gap: ${spacing.space4};
-  padding: 0.875rem 1rem;
-  border-radius: 1rem;
-  background: #f7f9f5;
-
-  span {
-    color: ${colors.text};
-    font-size: ${typography.fontSize14};
-    font-weight: 700;
-  }
-
-  small {
-    color: #6f7b69;
-    font-size: ${typography.fontSize13};
-  }
-`;
-
-const ReportSummaryMetaRow = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: ${spacing.space12};
-
-  small {
-    min-width: 0;
-  }
-`;
-
-const ItemSummaryList = styled.div`
-  display: grid;
-  gap: ${spacing.space8};
-`;
-
-const ItemSummary = styled.div`
-  display: grid;
-  gap: ${spacing.space4};
-  padding: 0.875rem 1rem;
-  border-radius: 1rem;
-  background: #f7f9f5;
-
-  span {
-    color: ${colors.text};
-    font-size: ${typography.fontSize14};
-    font-weight: 700;
-  }
-
-  small {
-    color: #6f7b69;
-    font-size: ${typography.fontSize13};
-  }
-`;
