@@ -79,7 +79,7 @@ test("R39–41 D01 D02 teacher meeting and absence lifecycle", async ({ browser 
       "true",
     );
     await page.getByLabel("제목", { exact: true }).fill(title);
-    await page.locator('#meeting-agenda [contenteditable="true"]').fill("검증 안건");
+    await page.locator('#meeting-agenda [contenteditable="true"]:visible').fill("검증 안건");
     const created = page.waitForResponse(
       (response) => response.url() === api + endpoint && response.request().method() === "POST",
     );
@@ -125,16 +125,21 @@ test("R39–41 D01 D02 teacher meeting and absence lifecycle", async ({ browser 
       }
     });
     await page.getByRole("button", { name: "수정", exact: true }).last().click();
-    await reason.fill("수정 불참 사유");
-    await opinion.fill("수정 의견");
+    const edit = page.locator("#absence-report-edit-form-" + report.id);
+    const editReason = edit.getByPlaceholder("불참사유");
+    const editOpinion = edit.getByPlaceholder("의견");
+    await editReason.fill("수정 불참 사유");
+    await editOpinion.fill("수정 의견");
     const failed = page.waitForResponse(
       (response) => response.url() === reportUrl && response.request().method() === "PATCH",
     );
     await page.getByRole("button", { name: "수정 완료", exact: true }).click();
     expect((await failed).status()).toBe(503);
-    await expect(page.getByRole("alert")).toHaveText("불참 사유서 수정에 실패했습니다.");
-    await expect(reason).toHaveValue("수정 불참 사유");
-    await expect(opinion).toHaveValue("수정 의견");
+    await expect(page.getByRole("alert").filter({ hasText: "실패했습니다" })).toHaveText(
+      "불참 사유서 수정에 실패했습니다.",
+    );
+    await expect(editReason).toHaveValue("수정 불참 사유");
+    await expect(editOpinion).toHaveValue("수정 의견");
     expect((await readMeeting(record.id, teacher.token)).absenceReports).toContainEqual(
       expect.objectContaining({ id: report.id, reason: "최초 불참 사유", opinion: "최초 의견" }),
     );
@@ -152,8 +157,12 @@ test("R39–41 D01 D02 teacher meeting and absence lifecycle", async ({ browser 
 
     await page.getByRole("button", { name: "수정", exact: true }).first().click();
     await page.getByRole("tab", { name: "회의 후" }).click();
-    await page.locator('#meeting-discussion [contenteditable="true"]').fill("검증 논의 사항");
-    await page.locator('#meeting-suggestion [contenteditable="true"]').fill("검증 결정 사항");
+    await page
+      .locator('#meeting-discussion [contenteditable="true"]:visible')
+      .fill("검증 논의 사항");
+    await page
+      .locator('#meeting-suggestion [contenteditable="true"]:visible')
+      .fill("검증 결정 사항");
     const after = page.waitForResponse(
       (response) =>
         response.url() === api + endpoint + "/" + record.id &&
@@ -196,10 +205,40 @@ test("R39–41 D01 D02 teacher meeting and absence lifecycle", async ({ browser 
     await expect(page.getByText(title, { exact: true })).toBeVisible();
     await expect(page.getByText(otherTitle, { exact: true })).toHaveCount(0);
 
+    for (let i = 1; i <= 10; i++) {
+      await write("POST", "meeting-records", teacher.token, {
+        title: prefix + " 추가 " + i,
+        agenda: "<p>목록 확인</p>",
+      });
+    }
+    const secondPage = page.waitForResponse((r) => {
+      const url = new URL(r.url());
+      return (
+        r.request().method() === "GET" &&
+        url.origin === api &&
+        url.pathname === endpoint &&
+        url.searchParams.get("page") === "1" &&
+        url.searchParams.get("size") === "10" &&
+        url.searchParams.get("mineOnly") === "true"
+      );
+    });
+    await page.goto(site + routePath + "?mineOnly=1&page=2", { waitUntil: "networkidle" });
+    const secondResponse = await secondPage;
+    expect(secondResponse.ok()).toBe(true);
+    const second = (await secondResponse.json()) as { content: Meeting[]; totalPages: number };
+    expect(second.totalPages).toBe(2);
+    expect(second.content).toHaveLength(1);
+    expect(second.content[0].authorId).toBe(teacher.id);
+    await expect(page.getByText(second.content[0].title, { exact: true })).toBeVisible();
+    await expect(page.getByText(otherTitle, { exact: true })).toHaveCount(0);
     const invalidWrites: string[] = [];
     page.on("request", (request) => {
       const url = new URL(request.url());
-      if (url.origin === api && url.pathname.startsWith(endpoint) && request.method() !== "GET") {
+      if (
+        url.origin === api &&
+        url.pathname.startsWith(endpoint) &&
+        !["GET", "OPTIONS", "HEAD"].includes(request.method())
+      ) {
         invalidWrites.push(request.method());
       }
     });
@@ -209,7 +248,9 @@ test("R39–41 D01 D02 teacher meeting and absence lifecycle", async ({ browser 
     );
     await page.goto(site + routePath + "/invalid-id", { waitUntil: "networkidle" });
     expect((await invalid).status()).toBe(400);
-    await expect(page.getByRole("alert")).toHaveText("교학 회의록을 불러오지 못했습니다.");
+    await expect(
+      page.getByRole("alert").filter({ hasText: "교학 회의록을 불러오지 못했습니다." }),
+    ).toHaveText("교학 회의록을 불러오지 못했습니다.");
     expect(invalidWrites).toEqual([]);
   } finally {
     await context.close();
