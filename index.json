@@ -4966,6 +4966,34 @@
           "metadataPartial": false,
           "prTotal": 11,
           "metadataCheckedAt": "2026-12-30T09:04:39.594Z"
+        },
+        {
+          "id": "30dad696f6a907960595160a13198d78de17dfae",
+          "commit": "30dad696f6a907960595160a13198d78de17dfae",
+          "date": "2026-12-30T08:59:51Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/30dad696f6a907960595160a13198d78de17dfae.json",
+          "pr": 437,
+          "title": "[P6-28] 충전 거절 후 거래처 잔액 재표시 검증",
+          "originalTitle": "[P6-28] 충전 거절 후 거래처 잔액 재표시 검증",
+          "runId": "52716721966",
+          "measuredAt": "2026-12-30T09:11:33.395Z",
+          "gapBefore": true,
+          "parent": "3bb250c6d47d120ab4d44249d7c6662878b63d80",
+          "changes": {
+            "added": 1,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T09:15:58.659Z"
         }
       ],
       "status": "active",
@@ -5072,11 +5100,19 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "30dad696f6a907960595160a13198d78de17dfae",
-      "pr": 437,
-      "date": "2026-12-30T08:59:51Z",
+      "commit": "aebf41f990fedee68a524ca4eb7abad399286915",
+      "pr": 438,
+      "date": "2026-12-30T09:10:26Z",
       "status": "pending",
-      "runId": "52716721966"
+      "runId": "52718425567"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "9c09006b98ba966d6cf24d84add096cdfc398c5a",
+      "pr": 439,
+      "date": "2026-12-30T09:10:56Z",
+      "status": "pending",
+      "runId": "52718507723"
     }
   ],
   "repository": {
