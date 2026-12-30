@@ -8400,6 +8400,33 @@
           "metadataCheckedAt": "2026-12-30T18:10:02.374Z"
         },
         {
+          "id": "db921fa1e1d8dd25ca91ecade1c39cf61a349b37",
+          "commit": "db921fa1e1d8dd25ca91ecade1c39cf61a349b37",
+          "date": "2026-12-30T17:50:09Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/db921fa1e1d8dd25ca91ecade1c39cf61a349b37.json",
+          "pr": 564,
+          "title": "[P10-14] 설치 정보와 아이콘 생성 로직을 App으로 이동",
+          "originalTitle": "[P10-14] 설치 정보와 아이콘 생성 로직을 App으로 이동",
+          "runId": "52806453897",
+          "measuredAt": "2026-12-30T18:05:40.629Z",
+          "parent": "c23998c71e503f56293417382ef6b46ff7e8404f",
+          "changes": {
+            "added": 2,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 2,
+            "total": 7,
+            "measured": 5,
+            "prTotal": 7
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 7,
+          "metadataCheckedAt": "2026-12-30T18:13:05.400Z"
+        },
+        {
           "id": "8f590801c3e52a8cf2a3f5722cebf6215d707585",
           "commit": "8f590801c3e52a8cf2a3f5722cebf6215d707585",
           "date": "2026-12-30T17:52:12Z",
@@ -8409,7 +8436,6 @@
           "originalTitle": "[P10-10] 게시글 작성과 구매 업체 대화상자 분리",
           "runId": "52806819791",
           "measuredAt": "2026-12-30T18:03:05.948Z",
-          "gapBefore": true,
           "parent": "db921fa1e1d8dd25ca91ecade1c39cf61a349b37",
           "changes": {
             "added": 8,
@@ -8537,14 +8563,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "db921fa1e1d8dd25ca91ecade1c39cf61a349b37",
-      "pr": 564,
-      "date": "2026-12-30T17:50:09Z",
-      "status": "pending",
-      "runId": "52806453897"
     },
     {
       "branch": "migration/fsd",
