@@ -3422,13 +3422,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/archive/phone-book/useStudentContactSection.ts",
-        "line": 11,
-        "context": "getStudentContactClasses",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "components/staff/board/BoardCreatePageClient.tsx",
         "line": 91,
         "context": "callback",
@@ -3439,6 +3432,13 @@
         "file": "components/staff/board/BoardListPageClient.tsx",
         "line": 158,
         "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
+        "line": 10,
+        "context": "getStudentContactClasses",
         "conditions": [],
         "effects": []
       },
@@ -3733,8 +3733,8 @@
         "effects": []
       },
       {
-        "file": "components/staff/archive/phone-book/useStudentContactSection.ts",
-        "line": 19,
+        "file": "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
+        "line": 18,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5429,17 +5429,6 @@
         "effects": []
       }
     ],
-    "src/entities/organization/user/api/user.api.ts.getTeacherContacts": [
-      {
-        "file": "components/staff/archive/phone-book/useTeacherContactSection.ts",
-        "line": 52,
-        "context": "useTeacherContactSection",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "queryFn",
-        "effects": []
-      }
-    ],
     "src/entities/content/post/api/post.api.ts.getPublicPost": [
       {
         "file": "components/staff/board/BoardDetailPageClient.tsx",
@@ -5706,6 +5695,17 @@
             "action": "setAttachments"
           }
         ]
+      }
+    ],
+    "src/entities/organization/user/api/user.api.ts.getTeacherContacts": [
+      {
+        "file": "src/_pages/archive/phone-book/model/useTeacherContactSection.ts",
+        "line": 49,
+        "context": "useTeacherContactSection",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "queryFn",
+        "effects": []
       }
     ],
     "src/entities/content/post/api/post.api.ts.getChannelPosts": [

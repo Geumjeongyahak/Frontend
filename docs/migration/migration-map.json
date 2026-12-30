@@ -1583,12 +1583,25 @@
       "actual": [
         "src/entities/organization/student/api/student.dto.ts",
         "src/entities/organization/student/api/student.api.ts",
-        "src/entities/organization/student/index.ts"
+        "src/entities/organization/student/index.ts",
+        "src/_pages/archive/phone-book/index.ts",
+        "src/_pages/archive/phone-book/model/PhoneBookPage.types.ts",
+        "src/_pages/archive/phone-book/model/phoneBookQueryKeys.ts",
+        "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
+        "src/_pages/archive/phone-book/model/useTeacherContactSection.ts",
+        "src/_pages/archive/phone-book/ui/PhoneBookPage.styles.ts",
+        "src/_pages/archive/phone-book/ui/PhoneBookPage.tsx",
+        "src/_pages/archive/phone-book/ui/StudentContactSection.tsx",
+        "src/_pages/archive/phone-book/ui/TeacherContactSection.tsx"
       ],
       "decisions": [
         {
           "task": "P4-08",
           "reason": "연락망의 학생 목록 조회를 Entity에서 제공한다. 기존 API 경로는 호출자 전환까지 유지한다."
+        },
+        {
+          "task": "P7-11",
+          "reason": "연락망은 교원·학생·반 공개 API를 조합하고 교원·학생 정렬 및 펼침을 화면에서 관리한다."
         }
       ],
       "legacy": [
