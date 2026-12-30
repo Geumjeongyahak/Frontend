@@ -3507,6 +3507,33 @@
           "metadataPartial": false,
           "prTotal": 5,
           "metadataCheckedAt": "2026-12-30T03:39:50.593Z"
+        },
+        {
+          "id": "11c667a05550775e33630f92766151fcb5538bdb",
+          "commit": "11c667a05550775e33630f92766151fcb5538bdb",
+          "date": "2026-12-30T03:34:41Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/11c667a05550775e33630f92766151fcb5538bdb.json",
+          "pr": 381,
+          "title": "[P4-27] 모바일 학생 출석 목록을 조회와 작성에 공유",
+          "originalTitle": "[P4-27] 모바일 학생 출석 목록을 조회와 작성에 공유",
+          "runId": "52672074111",
+          "measuredAt": "2026-12-30T03:43:50.100Z",
+          "parent": "8b916dfc345bc9d852a1dd93cf72ca0bb698555e",
+          "changes": {
+            "added": 4,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 7,
+            "measured": 3,
+            "prTotal": 7
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 7,
+          "metadataCheckedAt": "2026-12-30T03:47:16.216Z"
         }
       ],
       "status": "active",
@@ -3594,14 +3621,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "11c667a05550775e33630f92766151fcb5538bdb",
-      "pr": 381,
-      "date": "2026-12-30T03:34:41Z",
-      "status": "pending",
-      "runId": "52672074111"
     },
     {
       "branch": "migration/fsd",
