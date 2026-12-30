@@ -43,10 +43,15 @@ test("purchase review and confirmation persist vendor balance and history", asyn
   const vendor = await write("POST", "admin/vendors", admin, {
     name: "검증거래처-" + randomUUID(),
   });
-  await write("POST", "admin/vendors/" + vendor.id + "/charges", admin, {
-    amount: 100,
-    memo: "검증 초기 잔액",
+  const otherVendor = await write("POST", "admin/vendors", admin, {
+    name: "검증다른거래처-" + randomUUID(),
   });
+  await write("POST", "admin/vendors/" + otherVendor.id + "/charges", admin, {
+    amount: 50,
+    memo: "다른 거래처 잔액",
+  });
+  const vendorBalance = async (id: number) =>
+    (await read<{ balance: number }>("admin/vendors/" + id, admin)).balance;
   const body = {
     title: "구매 검증 " + randomUUID(),
     content: "검증 신청",
@@ -76,16 +81,6 @@ test("purchase review and confirmation persist vendor balance and history", asyn
   expect((await write("PATCH", path + "/approve", admin, { note: "검증 승인" })).status).toBe(
     "APPROVED",
   );
-  expect(
-    (
-      await write("POST", requests + "/" + purchase.id + "/report", teacher, {
-        transactions: [
-          { vendorId: vendor.id, itemNames: ["검증 노트"], amount: 30, paymentMethod: "CARD" },
-        ],
-      })
-    ).status,
-  ).toBe("PURCHASED");
-
   const context = await browser.newContext({
     locale: "ko-KR",
     timezoneId: "Asia/Seoul",
@@ -121,9 +116,76 @@ test("purchase review and confirmation persist vendor balance and history", asyn
     await page.setViewportSize({ width: 1440, height: 960 });
     await page.goto(site + "/admin", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "결제 요청 관리", exact: true }).click();
+    const purchaseRow = page
+      .getByRole("row")
+      .filter({ has: page.getByRole("cell", { name: body.title, exact: true }) });
+    const rejectedRow = page
+      .getByRole("row")
+      .filter({ has: page.getByRole("cell", { name: body.title + " 반려", exact: true }) });
+    await expect(rejectedRow.getByRole("cell", { name: "반려", exact: true })).toBeVisible();
+    await expect(purchaseRow.getByRole("cell", { name: "승인", exact: true })).toBeVisible();
+    expect(
+      (
+        await write("POST", requests + "/" + purchase.id + "/report", teacher, {
+          transactions: [
+            { vendorId: vendor.id, itemNames: ["검증 노트"], amount: 30, paymentMethod: "CARD" },
+          ],
+        })
+      ).status,
+    ).toBe("PURCHASED");
+
+    await page.reload({ waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "결제 요청 관리", exact: true }).click();
+    await expect(purchaseRow.getByRole("cell", { name: "구매 완료", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "거래처별 잔액 확인", exact: true }).click();
+    const balances = page.getByRole("dialog", { name: "현재 거래처별 잔액" });
+    const vendorName = (await read<{ name: string }>("admin/vendors/" + vendor.id, admin)).name;
+    const otherName = (await read<{ name: string }>("admin/vendors/" + otherVendor.id, admin)).name;
+    const balanceRow = (name: string) =>
+      balances.getByRole("row").filter({ has: page.getByRole("rowheader", { name, exact: true }) });
+    await expect(
+      balanceRow(vendorName).getByRole("cell", { name: "0원", exact: true }),
+    ).toBeVisible();
+    await expect(
+      balanceRow(otherName).getByRole("cell", { name: "50원", exact: true }),
+    ).toBeVisible();
+    await balances.getByRole("button", { name: "닫기", exact: true }).click();
     await page.getByRole("cell", { name: body.title, exact: true }).click();
     await page.getByRole("button", { name: "결제 확인", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: "결제 요청 처리" });
+    await expect(dialog).toBeVisible();
+    const insufficient = page.waitForResponse(
+      (r) => r.request().method() === "PATCH" && r.url().endsWith("/" + purchase.id + "/confirm"),
+    );
+    await dialog.getByRole("button", { name: "확인", exact: true }).click();
+    expect((await insufficient).status()).toBe(409);
+    await expect
+      .poll(async () => (await read<{ status: string }>(path, admin)).status)
+      .toBe("PURCHASED");
+    expect(await vendorBalance(vendor.id)).toBe(0);
+    await expect(purchaseRow.getByRole("cell", { name: "구매 완료", exact: true })).toBeVisible();
+    await expect(page.getByText("구매 요청을 결제 확인했습니다.", { exact: true })).toHaveCount(0);
+    const failedCharge = await apiRequest(
+      "POST",
+      "admin/vendors/" + vendor.id + "/charges",
+      {
+        amount: 0,
+        memo: "실패 충전 검증",
+      },
+      admin,
+    );
+    expect([400, 409, 422]).toContain(failedCharge.status);
+    expect(await vendorBalance(vendor.id)).toBe(0);
+    expect(await vendorBalance(otherVendor.id)).toBe(50);
+    await write("POST", "admin/vendors/" + vendor.id + "/charges", admin, {
+      amount: 100,
+      memo: "검증 초기 잔액",
+    });
+    expect(await vendorBalance(vendor.id)).toBe(100);
+    await page.reload({ waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "결제 요청 관리", exact: true }).click();
+    await purchaseRow.getByRole("cell", { name: body.title, exact: true }).click();
+    await page.getByRole("button", { name: "결제 확인", exact: true }).click();
     await expect(dialog).toBeVisible();
     const confirmed = page.waitForResponse(
       (r) => r.request().method() === "PATCH" && r.url().endsWith("/" + purchase.id + "/confirm"),
@@ -134,6 +196,8 @@ test("purchase review and confirmation persist vendor balance and history", asyn
       .poll(async () => (await read<{ status: string }>(path, admin)).status)
       .toBe("CONFIRMED");
 
+    await expect(purchaseRow.getByRole("cell", { name: "결제 확인", exact: true })).toBeVisible();
+    expect(await vendorBalance(otherVendor.id)).toBe(50);
     const detail = await read<{
       transactions: { vendorId: number; amount: number; itemNames: string[] }[];
     }>(path, admin);
