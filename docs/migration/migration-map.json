@@ -315,7 +315,9 @@
         "src/entities/learning/subject/api/query-keys.ts",
         "src/widgets/learning/weekly-schedule/index.ts",
         "src/widgets/learning/weekly-schedule/model/weeklyDisplay.ts",
-        "src/widgets/learning/weekly-schedule/model/weeklyScheduleState.ts"
+        "src/widgets/learning/weekly-schedule/model/weeklyScheduleState.ts",
+        "src/_pages/staff/weekly-schedule/index.ts",
+        "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx"
       ],
       "decisions": [
         {
@@ -337,6 +339,10 @@
         {
           "task": "P3-15",
           "reason": "교원과 모바일 주간 화면이 하나의 상태 계산·표시 모듈을 사용한다. 두 화면의 렌더링과 재시도 설정은 별도로 유지한다."
+        },
+        {
+          "task": "P3-21",
+          "reason": "교원 화면의 렌더링과 조회를 Pages로 옮기고 기존 인증 훅은 상태만 전달한다. 관리자와 모바일은 기존 경로를 유지한다."
         }
       ],
       "legacy": [

@@ -3613,13 +3613,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
-        "line": 255,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
         "line": 266,
         "context": "callback",
@@ -3643,6 +3636,13 @@
       {
         "file": "pwa/components/MobileWeeklySchedulePage.tsx",
         "line": 262,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
+        "line": 255,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4487,15 +4487,15 @@
         "effects": []
       },
       {
-        "file": "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
-        "line": 261,
+        "file": "pwa/components/MobileWeeklySchedulePage.tsx",
+        "line": 269,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
-        "file": "pwa/components/MobileWeeklySchedulePage.tsx",
-        "line": 269,
+        "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
+        "line": 261,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5892,22 +5892,6 @@
         "effects": []
       }
     ],
-    "src/entities/learning/lesson/api/lesson.api.ts.getLessons": [
-      {
-        "file": "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
-        "line": 267,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobileWeeklySchedulePage.tsx",
-        "line": 276,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "request.createPurchaseRequest": [
       {
         "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
@@ -6225,6 +6209,22 @@
       {
         "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
         "line": 198,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/lesson/api/lesson.api.ts.getLessons": [
+      {
+        "file": "pwa/components/MobileWeeklySchedulePage.tsx",
+        "line": 276,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
+        "line": 267,
         "context": "callback",
         "conditions": [],
         "effects": []
