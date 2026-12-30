@@ -3773,39 +3773,39 @@
         ]
       }
     ],
-    "src/features/auth/auth-by-email/api/auth.api.ts.login": [
+    "src/entities/meeting-record/api/meetingRecord.api.ts.getMeetingRecords": [
       {
-        "file": "components/home/LoginCard.tsx",
-        "line": 56,
-        "context": "handleLogin",
+        "file": "components/home/MeetingRecordsCard.tsx",
+        "line": 22,
+        "context": "callback",
         "conditions": [],
-        "effects": [
-          {
-            "line": 52,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 53,
-            "action": "setErrorMessage"
-          },
-          {
-            "line": 60,
-            "action": "setForm"
-          },
-          {
-            "line": 61,
-            "action": "catch"
-          },
-          {
-            "line": 62,
-            "action": "setErrorMessage"
-          },
-          {
-            "line": 64,
-            "action": "setIsSubmitting"
-          }
-        ]
+        "effects": []
       },
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordsPage.tsx",
+        "line": 54,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/post.api.ts.getPublicPosts": [
+      {
+        "file": "components/home/NoticeCard.tsx",
+        "line": 28,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 248,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/features/auth/auth-by-email/api/auth.api.ts.login": [
       {
         "file": "pwa/components/MobileLoginPage.tsx",
         "line": 45,
@@ -3873,38 +3873,38 @@
             "action": "setIsSubmitting"
           }
         ]
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.getMeetingRecords": [
-      {
-        "file": "components/home/MeetingRecordsCard.tsx",
-        "line": 22,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
       },
       {
-        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordsPage.tsx",
-        "line": 54,
-        "context": "callback",
+        "file": "src/_pages/public/home/ui/LoginCard.tsx",
+        "line": 58,
+        "context": "handleLogin",
         "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/post.api.ts.getPublicPosts": [
-      {
-        "file": "components/home/NoticeCard.tsx",
-        "line": 28,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 248,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
+        "effects": [
+          {
+            "line": 54,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 55,
+            "action": "setErrorMessage"
+          },
+          {
+            "line": 62,
+            "action": "setForm"
+          },
+          {
+            "line": 63,
+            "action": "catch"
+          },
+          {
+            "line": 64,
+            "action": "setErrorMessage"
+          },
+          {
+            "line": 66,
+            "action": "setIsSubmitting"
+          }
+        ]
       }
     ],
     "src/features/auth/auth-by-email/api/auth.api.ts.signup": [
