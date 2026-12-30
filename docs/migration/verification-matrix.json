@@ -88,7 +88,10 @@
       "name": "과목·교원 배정",
       "role": "관리자",
       "scope": "과목 생성·변경·삭제, 담당 교원 배정 관리",
-      "sourceRefs": ["api/subject/subject.api.ts", "src/_pages/admin/dashboard/AdminDashboardPage.tsx"],
+      "sourceRefs": [
+        "api/subject/subject.api.ts",
+        "src/_pages/admin/dashboard/AdminDashboardPage.tsx"
+      ],
       "scenarioIds": ["B01-normal", "B01-boundary"]
     },
     {
