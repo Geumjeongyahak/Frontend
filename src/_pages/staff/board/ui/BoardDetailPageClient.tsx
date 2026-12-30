@@ -10,7 +10,7 @@ import {
   handlePostDeleteSuccess,
   postQueryKeys,
 } from "@fsd/entities/content/post";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { PostComments } from "@fsd/widgets/content/post-comments";
 import { AttachmentDownloadList } from "@fsd/shared/ui/attachment-field";
 import BoardShell from "./BoardShell";
@@ -32,6 +32,7 @@ import type { BoardSession } from "../model/boardSession";
 import { formatUtcToKstShortDate } from "@fsd/shared/lib";
 
 type BoardDetailPageClientProps = {
+  sidebar: ReactNode;
   session: BoardSession;
   ViewerField: ComponentType<{ value: string }>;
   postId: number;
@@ -40,6 +41,7 @@ type BoardDetailPageClientProps = {
 };
 
 export default function BoardDetailPageClient({
+  sidebar,
   session,
   ViewerField,
   postId,
@@ -130,7 +132,7 @@ export default function BoardDetailPageClient({
                 : "";
 
   return (
-    <BoardShell session={session}>
+    <BoardShell sidebar={sidebar}>
       <DocumentSection>
         <ActionToolbar>
           <ToolbarRight>

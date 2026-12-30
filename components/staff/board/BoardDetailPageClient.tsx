@@ -2,6 +2,7 @@
 
 import { BoardDetailPageClient } from "@fsd/_pages/staff/board";
 import { configureAuth } from "@fsd/_app/bootstrap";
+import StaffSidebar from "@/components/staff/common/StaffSidebar";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import ToastViewerField from "@/components/admin/posts/ToastViewerField";
 
@@ -17,6 +18,7 @@ export default function BoardDetailPageClientAdapter({
   const session = useAuthSession();
   return (
     <BoardDetailPageClient
+      sidebar={<StaffSidebar />}
       session={session}
       postId={postId}
       channelId={channelId}

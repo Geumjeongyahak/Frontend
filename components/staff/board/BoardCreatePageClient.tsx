@@ -2,6 +2,7 @@
 
 import { BoardCreatePageClient } from "@fsd/_pages/staff/board";
 import { configureAuth } from "@fsd/_app/bootstrap";
+import StaffSidebar from "@/components/staff/common/StaffSidebar";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import ToastEditorField from "@/components/admin/posts/ToastEditorField";
 
@@ -13,6 +14,7 @@ export default function BoardCreatePageClientAdapter({ editPostId, editChannelId
   const session = useAuthSession();
   return (
     <BoardCreatePageClient
+      sidebar={<StaffSidebar />}
       session={session}
       editPostId={editPostId}
       editChannelId={editChannelId}

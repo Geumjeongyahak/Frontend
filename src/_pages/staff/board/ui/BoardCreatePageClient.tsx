@@ -9,7 +9,7 @@ import { getClassrooms } from "@fsd/entities/organization/classroom";
 import { getDepartments } from "@fsd/entities/organization/department";
 import { getPost, postQueryKeys, type PostAttachmentInfoDto } from "@fsd/entities/content/post";
 import { writePost } from "@fsd/features/content/write-post";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { AttachmentEditorPanel } from "@fsd/shared/ui/attachment-field";
 import { FileUploadProgressNotice } from "@fsd/shared/ui";
 import { BoardDropdown, type DropdownOption } from "@fsd/shared/ui/board-dropdown";
@@ -41,6 +41,7 @@ import { extractApiErrorMessage } from "@fsd/shared/api";
 type OpenDropdown = "type" | "scope" | null;
 
 type BoardCreatePageClientProps = {
+  sidebar: ReactNode;
   session: BoardSession;
   EditorField: ComponentType<{ initialValue: string; onChange: (value: string) => void }>;
   editPostId?: number;
@@ -48,6 +49,7 @@ type BoardCreatePageClientProps = {
 };
 
 export default function BoardCreatePageClient({
+  sidebar,
   session,
   EditorField,
   editPostId,
@@ -309,7 +311,7 @@ export default function BoardCreatePageClient({
   }
 
   return (
-    <BoardShell session={session}>
+    <BoardShell sidebar={sidebar}>
       <DocumentSection>
         <Toolbar>
           <PageTitle>{isEditMode ? "글 수정" : "글쓰기"}</PageTitle>

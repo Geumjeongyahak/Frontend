@@ -2,6 +2,7 @@
 
 import { BoardListPageClient } from "@fsd/_pages/staff/board";
 import { configureAuth } from "@fsd/_app/bootstrap";
+import StaffSidebar from "@/components/staff/common/StaffSidebar";
 import { useAuthSession } from "@/hooks/useAuthSession";
 
 configureAuth();
@@ -13,6 +14,7 @@ export default function BoardListPageClientAdapter({ initialPage, initialBoardTy
   const session = useAuthSession();
   return (
     <BoardListPageClient
+      sidebar={<StaffSidebar />}
       session={session}
       initialPage={initialPage}
       initialBoardType={initialBoardType}

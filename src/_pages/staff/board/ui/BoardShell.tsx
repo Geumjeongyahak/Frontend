@@ -1,20 +1,17 @@
 import type { ReactNode } from "react";
 import styled from "styled-components";
-import { canAccessAdmin } from "@fsd/entities/organization/user";
-import type { BoardSession } from "../model/boardSession";
-import { StaffSidebar } from "@fsd/widgets/navigation/staff-sidebar";
 import { colors, layout } from "@fsd/shared/config";
 
 type BoardShellProps = {
   children: ReactNode;
-  session: BoardSession;
+  sidebar: ReactNode;
 };
 
-export default function BoardShell({ children, session }: BoardShellProps) {
+export default function BoardShell({ children, sidebar }: BoardShellProps) {
   return (
     <Main>
       <Stage>
-        <StaffSidebar hasAdminAccess={canAccessAdmin(session.status, session.user?.role)} />
+        {sidebar}
         <Content>{children}</Content>
       </Stage>
     </Main>

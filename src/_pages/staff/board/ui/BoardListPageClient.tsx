@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { useMemo, useState } from "react";
 import { IconEdit, IconSearch } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
@@ -35,6 +37,7 @@ const BOARD_STABLE_TABLE_ROWS = NOTICE_POSTS_PER_PAGE;
 type OpenDropdown = "type" | "scope" | null;
 
 type BoardListPageClientProps = {
+  sidebar: ReactNode;
   session: BoardSession;
   initialPage: number;
   initialBoardType?: BoardType;
@@ -119,6 +122,7 @@ async function getAllBoardPosts(params: { title?: string; author?: string; pageS
 }
 
 export default function BoardListPageClient({
+  sidebar,
   session,
   initialPage,
   initialBoardType = "all",
@@ -369,7 +373,7 @@ export default function BoardListPageClient({
             : "게시글이 없습니다.";
 
   return (
-    <BoardShell session={session}>
+    <BoardShell sidebar={sidebar}>
       <ListPanel
         title="게시판"
         writeLabel="글쓰기"
