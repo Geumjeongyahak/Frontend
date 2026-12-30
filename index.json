@@ -5669,6 +5669,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T11:05:28.211Z"
+        },
+        {
+          "id": "e05ed9300e56c4ad47322050a0e8502d675a488d",
+          "commit": "e05ed9300e56c4ad47322050a0e8502d675a488d",
+          "date": "2026-12-30T10:51:10Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/e05ed9300e56c4ad47322050a0e8502d675a488d.json",
+          "pr": 463,
+          "title": "[P7-17] 교학회의록 화면과 불참 사유서 이관",
+          "originalTitle": "[P7-17] 교학회의록 화면과 불참 사유서 이관",
+          "runId": "52734579261",
+          "measuredAt": "2026-12-30T11:03:49.674Z",
+          "parent": "485d4920123814208c848c3f73fdc297293024f7",
+          "changes": {
+            "added": 9,
+            "modified": 9,
+            "deleted": 0,
+            "renamed": 2,
+            "total": 20,
+            "measured": 15,
+            "prTotal": 20
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 20,
+          "metadataCheckedAt": "2026-12-30T11:08:25.173Z"
         }
       ],
       "status": "active",
@@ -5775,14 +5802,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "e05ed9300e56c4ad47322050a0e8502d675a488d",
-      "pr": 463,
-      "date": "2026-12-30T10:51:10Z",
-      "status": "pending",
-      "runId": "52734579261"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "288ca3d9e1e02520af0f76ff24216953b85a8bdf",
       "pr": 467,
       "date": "2026-12-30T11:00:08Z",
@@ -5804,6 +5823,14 @@
       "date": "2026-12-30T11:05:11Z",
       "status": "pending",
       "runId": "52736805470"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "80dcaead7a33db3b94702860707c98039d982fcf",
+      "pr": 469,
+      "date": "2026-12-30T11:06:11Z",
+      "status": "pending",
+      "runId": "52736978152"
     }
   ],
   "repository": {
