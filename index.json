@@ -7131,6 +7131,33 @@
           "metadataCheckedAt": "2026-12-30T14:13:09.288Z"
         },
         {
+          "id": "6c09fa9e6bc54d1ae06b01ec773281d5c923ef05",
+          "commit": "6c09fa9e6bc54d1ae06b01ec773281d5c923ef05",
+          "date": "2026-12-30T13:59:01Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/6c09fa9e6bc54d1ae06b01ec773281d5c923ef05.json",
+          "pr": 520,
+          "title": "[P9-08] 관리자 교원 관리 상태와 요청을 위젯으로 분리",
+          "originalTitle": "[P9-08] 관리자 교원 관리 상태와 요청을 위젯으로 분리",
+          "runId": "52764977192",
+          "measuredAt": "2026-12-30T14:13:50.096Z",
+          "parent": "d88ed67d505e5d6c09076d7d13a37aa1240b2417",
+          "changes": {
+            "added": 3,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 5,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T14:19:05.469Z"
+        },
+        {
           "id": "9268990a9ed08c09a8391afa352a9561088f5b52",
           "commit": "9268990a9ed08c09a8391afa352a9561088f5b52",
           "date": "2026-12-30T14:00:31Z",
@@ -7140,7 +7167,6 @@
           "originalTitle": "[P7-26] 게시판·자료실·교학회의 이관 결과 기록",
           "runId": "52765235087",
           "measuredAt": "2026-12-30T14:12:44.097Z",
-          "gapBefore": true,
           "parent": "6c09fa9e6bc54d1ae06b01ec773281d5c923ef05",
           "changes": {
             "added": 3,
@@ -7295,14 +7321,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "6c09fa9e6bc54d1ae06b01ec773281d5c923ef05",
-      "pr": 520,
-      "date": "2026-12-30T13:59:01Z",
-      "status": "pending",
-      "runId": "52764977192"
     },
     {
       "branch": "migration/fsd",
