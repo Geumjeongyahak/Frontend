@@ -8130,6 +8130,33 @@
           "metadataCheckedAt": "2026-12-30T17:20:45.515Z"
         },
         {
+          "id": "f20a76dcd998a5f7713f38e45d585241e382ba1a",
+          "commit": "f20a76dcd998a5f7713f38e45d585241e382ba1a",
+          "date": "2026-12-30T17:17:54Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/f20a76dcd998a5f7713f38e45d585241e382ba1a.json",
+          "pr": 555,
+          "title": "[P10-01] 세션과 교원 메뉴의 임시 경로 제거",
+          "originalTitle": "[P10-01] 세션과 교원 메뉴의 임시 경로 제거",
+          "runId": "52800754232",
+          "measuredAt": "2026-12-30T17:33:28.959Z",
+          "parent": "212f23046457f3e61ab4dd55ab8eb421476e5c8d",
+          "changes": {
+            "added": 1,
+            "modified": 85,
+            "deleted": 1,
+            "renamed": 4,
+            "total": 91,
+            "measured": 45,
+            "prTotal": 91
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 91,
+          "metadataCheckedAt": "2026-12-30T17:39:03.684Z"
+        },
+        {
           "id": "7de9fe855f434dae1aaa0e4a97c779d456e4aab3",
           "commit": "7de9fe855f434dae1aaa0e4a97c779d456e4aab3",
           "date": "2026-12-30T17:22:16Z",
@@ -8139,7 +8166,6 @@
           "originalTitle": "[P10-05] 미연결 관리자 과목 및 수업 등록 화면 제거",
           "runId": "52801538897",
           "measuredAt": "2026-12-30T17:32:14.003Z",
-          "gapBefore": true,
           "parent": "f20a76dcd998a5f7713f38e45d585241e382ba1a",
           "changes": {
             "added": 1,
@@ -8267,14 +8293,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "f20a76dcd998a5f7713f38e45d585241e382ba1a",
-      "pr": 555,
-      "date": "2026-12-30T17:17:54Z",
-      "status": "pending",
-      "runId": "52800754232"
     },
     {
       "branch": "migration/fsd",
