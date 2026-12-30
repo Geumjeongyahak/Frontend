@@ -4371,6 +4371,33 @@
           "metadataPartial": false,
           "prTotal": 7,
           "metadataCheckedAt": "2026-12-30T07:45:40.253Z"
+        },
+        {
+          "id": "ccd4aa596ae63c0dc7da9a9c9319bf20659a0e4b",
+          "commit": "ccd4aa596ae63c0dc7da9a9c9319bf20659a0e4b",
+          "date": "2026-12-30T07:33:37Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/ccd4aa596ae63c0dc7da9a9c9319bf20659a0e4b.json",
+          "pr": 413,
+          "title": "[P6-01] 거래처와 재무 문서 요청의 권한별 계약 검증",
+          "originalTitle": "[P6-01] 거래처와 재무 문서 요청의 권한별 계약 검증",
+          "runId": "52703977243",
+          "measuredAt": "2026-12-30T07:42:47.026Z",
+          "parent": "721cb6c77f66789cb0d2d546e0c673553c06270b",
+          "changes": {
+            "added": 1,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T07:46:51.374Z"
         }
       ],
       "status": "active",
@@ -4458,14 +4485,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "ccd4aa596ae63c0dc7da9a9c9319bf20659a0e4b",
-      "pr": 413,
-      "date": "2026-12-30T07:33:37Z",
-      "status": "pending",
-      "runId": "52703977243"
     },
     {
       "branch": "migration/fsd",
