@@ -12,15 +12,17 @@ import {
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import styled from "styled-components";
-import { uploadPurchaseItemImage } from "@/api/file/file.api";
 import { buildPurchaseReport } from "@fsd/features/purchasing/report-purchase";
+import {
+  uploadReceiptFiles,
+  updatePurchaseReceipts,
+} from "@fsd/features/purchasing/submit-receipts";
 import { getClassrooms } from "@/api/classroom/classroom.api";
 import {
   createPurchaseRequest,
   getPurchaseRequestDetail,
   getPurchaseRequests,
   reportPurchase,
-  updatePurchaseItemReceipts,
 } from "@/api/request/request.api";
 import type {
   CreatePurchaseRequestDto,
@@ -302,15 +304,9 @@ export default function MobilePaymentRequestsPage() {
         throw new Error("보고할 결제 신청 상세가 없습니다.");
       }
 
-      const uploadedReceiptIds = await Promise.all(
-        activeReportItems.map(async (item) => {
-          if (!item.receiptFile) {
-            return null;
-          }
-
-          const uploaded = await uploadPurchaseItemImage(item.receiptFile, item.receiptFile.name);
-          return uploaded.fileId ?? null;
-        }),
+      const uploadedReceiptIds = await uploadReceiptFiles(
+        activeReportItems.map((item) => item.receiptFile),
+        "mobile",
       );
 
       const body = buildPurchaseReport({
@@ -320,7 +316,7 @@ export default function MobilePaymentRequestsPage() {
       });
 
       if (activeDetail.status === "PURCHASED") {
-        return updatePurchaseItemReceipts({ requestId: selectedRequestId }, body);
+        return updatePurchaseReceipts({ requestId: selectedRequestId, body, isAdmin: false });
       }
 
       return reportPurchase({ requestId: selectedRequestId }, body);

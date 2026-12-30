@@ -29,6 +29,10 @@ vi.mock("@/api/request/request.api", async (importOriginal) => ({
   attachPurchaseRequestProposalReceipt: mocks.attach,
   deletePurchaseRequestProposalReceipt: mocks.remove,
 }));
+vi.mock("@fsd/entities/requests/purchase-request", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/purchase-request")>()),
+  uploadPurchaseItemImage: mocks.upload,
+}));
 vi.mock("@/api/file/file.api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/api/file/file.api")>()),
   uploadPurchaseItemImage: mocks.upload,
