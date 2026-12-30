@@ -3418,7 +3418,7 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeRequestDetail": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 92,
+        "line": 97,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3432,7 +3432,7 @@
       },
       {
         "file": "pwa/components/MobileExchangeProposalsPage.tsx",
-        "line": 151,
+        "line": 156,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3448,14 +3448,14 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeProposals": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 99,
+        "line": 104,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "pwa/components/MobileExchangeProposalsPage.tsx",
-        "line": 174,
+        "line": 181,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3464,14 +3464,14 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.createLessonExchangeProposal": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 116,
+        "line": 121,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "pwa/components/MobileExchangeProposalsPage.tsx",
-        "line": 186,
+        "line": 193,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3480,7 +3480,7 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.updateLessonExchangeRequest": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 133,
+        "line": 136,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3489,14 +3489,14 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.acceptLessonExchangeProposal": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 152,
+        "line": 155,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "pwa/components/MobileExchangeProposalsPage.tsx",
-        "line": 204,
+        "line": 208,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3505,14 +3505,14 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.updateLessonExchangeProposal": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 178,
+        "line": 173,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "pwa/components/MobileExchangeProposalsPage.tsx",
-        "line": 237,
+        "line": 233,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3521,14 +3521,14 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.withdrawLessonExchangeProposal": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 198,
+        "line": 191,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "pwa/components/MobileExchangeProposalsPage.tsx",
-        "line": 256,
+        "line": 249,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3537,7 +3537,7 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.cancelLessonExchangeRequest": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
-        "line": 217,
+        "line": 208,
         "context": "callback",
         "conditions": [],
         "effects": []
