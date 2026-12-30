@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "revision": "1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d",
+  "runId": "284559ff-3df6-4c87-8869-81f742f77467",
+  "publication": {
+    "status": "approved"
+  },
+  "screens": [
+    {
+      "id": "admin-copy",
+      "title": "관리자 시간표 복사",
+      "route": "/admin",
+      "role": "ADMIN",
+      "state": "복사 모달 열림",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "image": {
+        "path": "images/284559ff-3df6-4c87-8869-81f742f77467-admin-copy.png",
+        "sha256": "0492ebbfcb1f3971d312daf036914e44507d946ac045d2ab12f061e0b5a5e861"
+      },
+      "regions": [
+        {
+          "id": "copy-dialog",
+          "label": "시간표 복사 모달",
+          "locator": "role=dialog[name=\"시간표 복사\"]",
+          "source": {
+            "path": "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
+            "layer": "widgets",
+            "slice": "admin/timetable-management",
+            "segment": "ui",
+            "startLine": 945,
+            "endLine": 1005
+          },
+          "links": {
+            "workId": "B02",
+            "scenarioIds": ["SCHEDULE-COPY-003", "SCHEDULE-COPY-004"],
+            "apiIds": [
+              "src/entities/learning/subject/api/subject.api.ts.getSubjects",
+              "src/entities/learning/subject/api/subject.api.ts.copySubjects"
+            ],
+            "stateIds": ["B02"],
+            "flowPath": "docs/architecture/flows/timetable.md"
+          },
+          "box": {
+            "x": 520,
+            "y": 351.25,
+            "width": 400,
+            "height": 257.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "teacher-weekly",
+      "title": "교원 주간 시간표",
+      "route": "/staff/class-management/weekly-schedule",
+      "role": "VOLUNTEER",
+      "state": "주간 이동 표시",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "image": {
+        "path": "images/284559ff-3df6-4c87-8869-81f742f77467-teacher-weekly.png",
+        "sha256": "e5fdb855dfa24bf75ab2f95fd49d9dee968e60a15cbfb9ca8e6cb602fa325956"
+      },
+      "regions": [
+        {
+          "id": "week-navigation",
+          "label": "주간 시간표 이동",
+          "locator": "label=\"주간 시간표 이동\"",
+          "source": {
+            "path": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
+            "layer": "pages",
+            "slice": "staff/weekly-schedule",
+            "segment": "ui",
+            "startLine": 298,
+            "endLine": 338
+          },
+          "links": {
+            "workId": "B02",
+            "scenarioIds": ["B02-normal"],
+            "apiIds": [
+              "src/entities/learning/subject/api/subject.api.ts.getSubjects",
+              "src/entities/learning/lesson/api/lesson.api.ts.getLessons"
+            ],
+            "stateIds": ["B02"],
+            "flowPath": "docs/architecture/flows/timetable.md"
+          },
+          "box": {
+            "x": 1162.8125,
+            "y": 148.984375,
+            "width": 147.1875,
+            "height": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-weekly",
+      "title": "모바일 주간 시간표",
+      "route": "/schedule",
+      "role": "VOLUNTEER",
+      "state": "다음 주 버튼 표시",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scroll": {
+        "x": 0,
+        "y": 0
+      },
+      "image": {
+        "path": "images/284559ff-3df6-4c87-8869-81f742f77467-mobile-weekly.png",
+        "sha256": "d1e214ac97b8628e6db98bb7472c646e385ffff33bf606e51740d4221bffc352"
+      },
+      "regions": [
+        {
+          "id": "next-week",
+          "label": "다음 주 버튼",
+          "locator": "role=button[name=\"다음 주\"]",
+          "source": {
+            "path": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
+            "layer": "pages",
+            "slice": "mobile/weekly-schedule",
+            "segment": "ui",
+            "startLine": 371,
+            "endLine": 377
+          },
+          "links": {
+            "workId": "B02",
+            "scenarioIds": ["B02-normal"],
+            "apiIds": [
+              "src/entities/learning/subject/api/subject.api.ts.getSubjects",
+              "src/entities/learning/lesson/api/lesson.api.ts.getLessons"
+            ],
+            "stateIds": ["B02"],
+            "flowPath": "docs/architecture/flows/timetable.md"
+          },
+          "box": {
+            "x": 236.359375,
+            "y": 254.03125,
+            "width": 15.234375,
+            "height": 16
+          }
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "browser": "145.0.7632.6",
+    "locale": "ko-KR",
+    "timezone": "Asia/Seoul",
+    "deviceScaleFactor": 1
+  }
+}
