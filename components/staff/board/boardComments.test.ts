@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildBoardCommentThread } from "./boardComments";
+import { buildBoardCommentThread } from "@fsd/widgets/content/post-comments";
 
 describe("buildBoardCommentThread", () => {
   it("groups replies under their parent comment in chronological order", () => {
