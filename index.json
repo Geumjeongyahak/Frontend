@@ -7536,6 +7536,33 @@
           "metadataCheckedAt": "2026-12-30T15:09:30.034Z"
         },
         {
+          "id": "7d82e4f357cea5145ef2820f8ae953f575872fa9",
+          "commit": "7d82e4f357cea5145ef2820f8ae953f575872fa9",
+          "date": "2026-12-30T14:59:26Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/7d82e4f357cea5145ef2820f8ae953f575872fa9.json",
+          "pr": 533,
+          "title": "[P9-25] 홈과 알림·관리자 메뉴의 격리 브라우저 검증",
+          "originalTitle": "[P9-25] 홈과 알림·관리자 메뉴의 격리 브라우저 검증",
+          "runId": "52775594655",
+          "measuredAt": "2026-12-30T15:10:45.063Z",
+          "parent": "17951ea1d0e4b514daeec411c027d8441145966c",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T15:16:32.330Z"
+        },
+        {
           "id": "e3078411ae8503205c33fb8a68b8578612e5e076",
           "commit": "e3078411ae8503205c33fb8a68b8578612e5e076",
           "date": "2026-12-30T14:59:27Z",
@@ -7545,7 +7572,6 @@
           "originalTitle": "[P9-29] 공통 헤더의 세션 연결을 App으로 이관",
           "runId": "52775597940",
           "measuredAt": "2026-12-30T15:10:03.240Z",
-          "gapBefore": true,
           "parent": "7d82e4f357cea5145ef2820f8ae953f575872fa9",
           "changes": {
             "added": 2,
@@ -7673,14 +7699,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "7d82e4f357cea5145ef2820f8ae953f575872fa9",
-      "pr": 533,
-      "date": "2026-12-30T14:59:26Z",
-      "status": "pending",
-      "runId": "52775594655"
     },
     {
       "branch": "migration/fsd",
