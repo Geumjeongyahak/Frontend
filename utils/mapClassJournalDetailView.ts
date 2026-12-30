@@ -1,8 +1,9 @@
-import type {
-  DailyScheduleDetailResponseDto,
-  DailyScheduleLessonResponseDto,
-  UpdateDailyScheduleJournalRequestDto,
-} from "@/api/dailySchedule/dailySchedule.dto";
+import { orderDailyScheduleLessons } from "@fsd/features/learning/write-class-journal";
+export {
+  buildUpdateJournalBody,
+  orderDailyScheduleLessons,
+} from "@fsd/features/learning/write-class-journal";
+import type { DailyScheduleDetailResponseDto } from "@/api/dailySchedule/dailySchedule.dto";
 import { getDailyStudentAttendanceLabel } from "@/utils/dailyStudentAttendance";
 import { formatPhone } from "@/utils/formatPhone";
 import { formatUtcToKstShortDate } from "@/utils/formatUtcToKstShortDate";
@@ -24,35 +25,6 @@ function formatLessonsActivityTime(lessons: DailyScheduleDetailResponseDto["less
 
   if (start && end) return `${start} - ${end}`;
   return start || end || "";
-}
-
-export function orderDailyScheduleLessons(lessons?: DailyScheduleLessonResponseDto[]) {
-  return [...(lessons ?? [])]
-    .map((lesson, index) => ({ lesson, index }))
-    .sort((a, b) => {
-      const periodA = a.lesson.period;
-      const periodB = b.lesson.period;
-      if (typeof periodA === "number" && typeof periodB === "number") return periodA - periodB;
-      return a.index - b.index;
-    })
-    .map(({ lesson }) => lesson);
-}
-
-export function buildUpdateJournalBody(
-  schedule: DailyScheduleDetailResponseDto,
-  notes: string[],
-): UpdateDailyScheduleJournalRequestDto {
-  const orderedLessons = orderDailyScheduleLessons(schedule.lessons);
-
-  return {
-    personalInfoConsent: schedule.personalInfoConsent ?? true,
-    residentRegistrationNumberPrefix: schedule.residentRegistrationNumberPrefix ?? undefined,
-    lessonJournals: Array.from({ length: LESSON_PERIOD_COUNT }, (_, index) => {
-      const lessonId = orderedLessons[index]?.lessonId;
-      if (typeof lessonId !== "number") return null;
-      return { lessonId, note: notes[index] ?? "" };
-    }).filter((entry): entry is { lessonId: number; note: string } => entry !== null),
-  };
 }
 
 export type ClassJournalDetailView = {
@@ -81,7 +53,10 @@ export function mapClassJournalDetailView(
     className: schedule.classroomName ?? "",
     activityDate: formatUtcToKstShortDate(`${schedule.lessonDate}T00:00:00`),
     activityTime: formatLessonsActivityTime(schedule.lessons),
-    lessons: Array.from({ length: LESSON_PERIOD_COUNT }, (_, index) => orderedLessons[index]?.note ?? ""),
+    lessons: Array.from(
+      { length: LESSON_PERIOD_COUNT },
+      (_, index) => orderedLessons[index]?.note ?? "",
+    ),
     attendance: Array.from({ length: ATTENDANCE_SLOT_COUNT }, (_, index) => {
       const student = students[index];
       if (!student) return { name: "", status: "" };
