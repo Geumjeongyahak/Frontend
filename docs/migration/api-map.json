@@ -5364,7 +5364,7 @@
       },
       {
         "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 45,
+        "line": 47,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5748,7 +5748,7 @@
       },
       {
         "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 38,
+        "line": 40,
         "context": "callback",
         "conditions": [],
         "effects": []
