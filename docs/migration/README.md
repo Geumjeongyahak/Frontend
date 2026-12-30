@@ -72,3 +72,5 @@ PR을 생성한 뒤 정한 시간 범위 안에서 리뷰 응답을 확인한다
 [Phase 3 시간표 파일럿과 후속 이관 판정](reports/P3.md)
 
 [Phase 4 출석·수업일지 이관 결과](reports/P4.md)
+
+[Phase 5 수업 교환·결강 이관 결과](reports/P5.md)
