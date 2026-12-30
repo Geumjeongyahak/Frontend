@@ -8,7 +8,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { StudentResponseDto } from "@/api/student/student.dto";
 import { setAccessToken } from "@/api/client/tokenStorage";
 import { useAuthSession } from "@fsd/_app/session";
-import { queryKeys } from "@/lib/queryKeys";
+import { studentQueryKeys } from "@fsd/entities/organization/student";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 import AdminDashboardPage from "@fsd/_app/routes/admin-dashboard";
@@ -197,7 +197,7 @@ it("shows students across classrooms and adds the selected student by ID", async
 });
 
 it("handles a duplicate registration by returning to the matching existing students", async () => {
-  client.setQueryData(queryKeys.students.list({ name: "민수" }), []);
+  client.setQueryData(studentQueryKeys.list({ name: "민수" }), []);
   const create = vi.fn(() => HttpResponse.json({ code: "BIZ-04-001" }, { status: 409 }));
   server.use(http.post(studentsUrl, create));
   await openClassroom("student:write:*");

@@ -2,7 +2,7 @@ import { QueryClient } from "@tanstack/react-query";
 import { expect, it, vi } from "vitest";
 import { getBoardScopeOptions, getBoardWriteScopeOptions } from "@fsd/entities/content/channel";
 import { handlePostDeleteSuccess } from "@fsd/entities/content/post";
-import { queryKeys } from "@/lib/queryKeys";
+import { postQueryKeys } from "@fsd/entities/content/post";
 
 it.each(["CLASSROOM", "DEPARTMENT"] as const)(
   "목록에서 선택 가능한 전체를 %s 작성 범위에서 제외한다",
@@ -15,8 +15,8 @@ it.each(["CLASSROOM", "DEPARTMENT"] as const)(
 );
 it("삭제 시 이동 후 상세만 제거하고 목록과 추가 키는 즉시 재조회하지 않는다", () => {
   const client = new QueryClient();
-  const detail = queryKeys.posts.boardDetail(3, 7),
-    other = queryKeys.posts.boardDetail(4, 7),
+  const detail = postQueryKeys.boardDetail(3, 7),
+    other = postQueryKeys.boardDetail(4, 7),
     list = ["posts", "board", { page: 1 }],
     extra = ["staff", "board", "notices"];
   for (const key of [detail, other, extra]) client.setQueryData(key, { id: 7 });

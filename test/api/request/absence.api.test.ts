@@ -4,7 +4,7 @@ import { http, HttpResponse } from "msw";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 import { setAccessToken } from "@/api/client/tokenStorage";
-import { queryKeys } from "@/lib/queryKeys";
+import { absenceRequestQueryKeys } from "@fsd/entities/requests/absence-request";
 import {
   createAbsenceRequest,
   getAbsenceRequestDetail,
@@ -18,8 +18,8 @@ const path = { requestId: 17 };
 const input = { lessonDate: "2099-06-08", title: "결강 신청", reason: "사유" };
 
 it("retains absence list and detail keys independently of other requests", () => {
-  expect(queryKeys.requests.absenceList()).toEqual(["absence-requests"]);
-  expect(queryKeys.requests.absenceDetail(17)).toEqual(["absence-request", 17]);
+  expect(absenceRequestQueryKeys.list()).toEqual(["absence-requests"]);
+  expect(absenceRequestQueryKeys.detail(17)).toEqual(["absence-request", 17]);
 });
 
 it("preserves absence write payloads, approval, rejection and empty deletion responses", async () => {

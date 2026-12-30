@@ -2,7 +2,7 @@ import { act, render, renderHook, screen, waitFor } from "@testing-library/react
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { queryKeys } from "@/lib/queryKeys";
+import { lessonExchangeQueryKeys } from "@fsd/entities/requests/lesson-exchange";
 import { useExchangePostPage } from "./useExchangePostPage";
 import ExchangePostPage from "./page";
 
@@ -130,7 +130,7 @@ describe("exchange detail forms", () => {
     });
     expect(result.current.editForm.getValues("title")).toBe("편집 중 제목");
     expect(invalidate).toHaveBeenCalledWith({
-      queryKey: queryKeys.requests.lessonExchangeProposals(12),
+      queryKey: lessonExchangeQueryKeys.proposals(12),
     });
   });
 
@@ -179,9 +179,9 @@ describe("exchange detail forms", () => {
     await waitFor(() => expect(invalidate).toHaveBeenCalledTimes(3));
     expect(mocks.accept).toHaveBeenCalledWith({ requestId: 12, proposalId: 101 });
     expect(invalidate.mock.calls.map(([options]) => options?.queryKey)).toEqual([
-      queryKeys.requests.lessonExchangeDetail(12),
-      queryKeys.requests.lessonExchangeProposals(12),
-      queryKeys.requests.lessonExchangeList(),
+      lessonExchangeQueryKeys.detail(12),
+      lessonExchangeQueryKeys.proposals(12),
+      lessonExchangeQueryKeys.list(),
     ]);
     await waitFor(() => expect(result.current.canChangeExchangeTarget).toBe(true));
   });
