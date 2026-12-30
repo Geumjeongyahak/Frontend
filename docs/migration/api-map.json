@@ -4,7 +4,7 @@
   "businesses": {
     "A01": [
       {
-        "module": "post",
+        "module": "src/entities/content/post/api/post.api.ts",
         "functions": ["getPosts", "getPublicPosts", "getPublicPost"]
       },
       {
@@ -95,9 +95,8 @@
     ],
     "A05": [
       {
-        "module": "post",
+        "module": "src/entities/content/post/api/post.api.ts",
         "functions": [
-          "uploadPostMultipart",
           "getPosts",
           "getPublicPosts",
           "getChannelPosts",
@@ -121,7 +120,7 @@
         ]
       },
       {
-        "module": "channel",
+        "module": "src/entities/content/channel/api/channel.api.ts",
         "functions": ["getChannels", "getChannel"]
       },
       {
@@ -658,9 +657,8 @@
     ],
     "D03": [
       {
-        "module": "post",
+        "module": "src/entities/content/post/api/post.api.ts",
         "functions": [
-          "uploadPostMultipart",
           "getPosts",
           "getPublicPosts",
           "getChannelPosts",
@@ -684,11 +682,11 @@
         ]
       },
       {
-        "module": "comment",
+        "module": "src/entities/content/post/api/comment.api.ts",
         "functions": ["getComments", "createComment", "updateComment", "deleteComment"]
       },
       {
-        "module": "channel",
+        "module": "src/entities/content/channel/api/channel.api.ts",
         "functions": ["getChannels", "getChannel"]
       },
       {
@@ -711,9 +709,8 @@
     ],
     "D04": [
       {
-        "module": "post",
+        "module": "src/entities/content/post/api/post.api.ts",
         "functions": [
-          "uploadPostMultipart",
           "getPosts",
           "getPublicPosts",
           "getChannelPosts",
@@ -737,11 +734,11 @@
         ]
       },
       {
-        "module": "comment",
+        "module": "src/entities/content/post/api/comment.api.ts",
         "functions": ["getComments", "createComment", "updateComment", "deleteComment"]
       },
       {
-        "module": "channel",
+        "module": "src/entities/content/channel/api/channel.api.ts",
         "functions": ["getChannels", "getChannel"]
       },
       {
@@ -764,9 +761,8 @@
     ],
     "D05": [
       {
-        "module": "post",
+        "module": "src/entities/content/post/api/post.api.ts",
         "functions": [
-          "uploadPostMultipart",
           "getPosts",
           "getPublicPosts",
           "getChannelPosts",
@@ -790,11 +786,11 @@
         ]
       },
       {
-        "module": "comment",
+        "module": "src/entities/content/post/api/comment.api.ts",
         "functions": ["getComments", "createComment", "updateComment", "deleteComment"]
       },
       {
-        "module": "channel",
+        "module": "src/entities/content/channel/api/channel.api.ts",
         "functions": ["getChannels", "getChannel"]
       },
       {
@@ -817,9 +813,8 @@
     ],
     "D06": [
       {
-        "module": "post",
+        "module": "src/entities/content/post/api/post.api.ts",
         "functions": [
-          "uploadPostMultipart",
           "getPosts",
           "getPublicPosts",
           "getChannelPosts",
@@ -843,7 +838,7 @@
         ]
       },
       {
-        "module": "channel",
+        "module": "src/entities/content/channel/api/channel.api.ts",
         "functions": ["getChannels", "getChannel"]
       }
     ],
@@ -871,9 +866,8 @@
     ],
     "E01": [
       {
-        "module": "post",
+        "module": "src/entities/content/post/api/post.api.ts",
         "functions": [
-          "uploadPostMultipart",
           "getPosts",
           "getPublicPosts",
           "getChannelPosts",
@@ -897,11 +891,11 @@
         ]
       },
       {
-        "module": "comment",
+        "module": "src/entities/content/post/api/comment.api.ts",
         "functions": ["getComments", "createComment", "updateComment", "deleteComment"]
       },
       {
-        "module": "channel",
+        "module": "src/entities/content/channel/api/channel.api.ts",
         "functions": ["getChannels", "getChannel"]
       },
       {
@@ -924,7 +918,7 @@
     ],
     "E02": [
       {
-        "module": "channel",
+        "module": "src/entities/content/channel/api/channel.api.ts",
         "functions": [
           "getChannels",
           "createChannel",
@@ -1091,56 +1085,6 @@
         }
       }
     },
-    "channel": {
-      "file": "api/channel/channel.api.ts",
-      "functions": {
-        "getChannels": {
-          "line": 11,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/channels\""
-            }
-          ]
-        },
-        "createChannel": {
-          "line": 19,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/channels\""
-            }
-          ]
-        },
-        "getChannel": {
-          "line": 25,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/channels/${pathParams.id}`"
-            }
-          ]
-        },
-        "updateChannel": {
-          "line": 33,
-          "requests": [
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/channels/${pathParams.id}`"
-            }
-          ]
-        },
-        "deleteChannel": {
-          "line": 45,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/channels/${pathParams.id}`"
-            }
-          ]
-        }
-      }
-    },
     "classroom": {
       "file": "api/classroom/classroom.api.ts",
       "functions": {
@@ -1177,47 +1121,6 @@
             {
               "method": "DELETE",
               "endpoint": "`/api/v1/classrooms/${pathParams.id}`"
-            }
-          ]
-        }
-      }
-    },
-    "comment": {
-      "file": "api/comment/comment.api.ts",
-      "functions": {
-        "getComments": {
-          "line": 11,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments`"
-            }
-          ]
-        },
-        "createComment": {
-          "line": 19,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments`"
-            }
-          ]
-        },
-        "updateComment": {
-          "line": 31,
-          "requests": [
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments/${pathParams.commentId}`"
-            }
-          ]
-        },
-        "deleteComment": {
-          "line": 43,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments/${pathParams.commentId}`"
             }
           ]
         }
@@ -1482,204 +1385,6 @@
             {
               "method": "DELETE",
               "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/attachments/${pathParams.fileId}`"
-            }
-          ]
-        }
-      }
-    },
-    "post": {
-      "file": "api/post/post.api.ts",
-      "functions": {
-        "uploadPostMultipart": {
-          "line": 31,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "endpoint"
-            }
-          ]
-        },
-        "getPosts": {
-          "line": 46,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/posts\""
-            }
-          ]
-        },
-        "getPublicPosts": {
-          "line": 53,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/posts\""
-            }
-          ]
-        },
-        "getChannelPosts": {
-          "line": 61,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts`"
-            }
-          ]
-        },
-        "createPost": {
-          "line": 75,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts`"
-            }
-          ]
-        },
-        "getPost": {
-          "line": 84,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}`"
-            }
-          ]
-        },
-        "getPublicPost": {
-          "line": 91,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}`"
-            }
-          ]
-        },
-        "updatePost": {
-          "line": 99,
-          "requests": [
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}`"
-            }
-          ]
-        },
-        "deletePost": {
-          "line": 108,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}`"
-            }
-          ]
-        },
-        "createDraft": {
-          "line": 115,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/drafts`"
-            }
-          ]
-        },
-        "getMyDrafts": {
-          "line": 123,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/me/drafts`"
-            }
-          ]
-        },
-        "saveDraft": {
-          "line": 131,
-          "requests": [
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/draft`"
-            }
-          ]
-        },
-        "publishPost": {
-          "line": 140,
-          "requests": [
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/publish`"
-            }
-          ]
-        },
-        "pinPost": {
-          "line": 149,
-          "requests": [
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/pin`"
-            }
-          ]
-        },
-        "attachPostImage": {
-          "line": 158,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/images`",
-              "via": "uploadPostMultipart"
-            }
-          ]
-        },
-        "attachPostFile": {
-          "line": 171,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/attachments`"
-            }
-          ]
-        },
-        "attachPostAttachment": {
-          "line": 183,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/attachments`",
-              "via": "uploadPostMultipart"
-            }
-          ]
-        },
-        "detachPostAttachment": {
-          "line": 196,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/attachments/${pathParams.fileId}`"
-            }
-          ]
-        },
-        "attachAdminPostImage": {
-          "line": 203,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/admin/channel/${pathParams.channelId}/posts/${pathParams.postId}/images`",
-              "via": "uploadPostMultipart"
-            }
-          ]
-        },
-        "attachAdminPostAttachment": {
-          "line": 216,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/admin/channel/${pathParams.channelId}/posts/${pathParams.postId}/attachments`",
-              "via": "uploadPostMultipart"
-            }
-          ]
-        },
-        "detachAdminPostAttachment": {
-          "line": 229,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/admin/channel/${pathParams.channelId}/posts/${pathParams.postId}/attachments/${pathParams.fileId}`"
             }
           ]
         }
@@ -1997,6 +1702,286 @@
             {
               "method": "PATCH",
               "endpoint": "`/api/v1/admin/teacher-applications/${pathParams.applicationId}/reject`"
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/content/channel/api/channel.api.ts": {
+      "file": "src/entities/content/channel/api/channel.api.ts",
+      "functions": {
+        "getChannels": {
+          "line": 11,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/channels\""
+            }
+          ]
+        },
+        "createChannel": {
+          "line": 19,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/channels\""
+            }
+          ]
+        },
+        "getChannel": {
+          "line": 25,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/channels/${pathParams.id}`"
+            }
+          ]
+        },
+        "updateChannel": {
+          "line": 31,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/channels/${pathParams.id}`"
+            }
+          ]
+        },
+        "deleteChannel": {
+          "line": 43,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/channels/${pathParams.id}`"
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/content/post/api/comment.api.ts": {
+      "file": "src/entities/content/post/api/comment.api.ts",
+      "functions": {
+        "getComments": {
+          "line": 11,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments`"
+            }
+          ]
+        },
+        "createComment": {
+          "line": 19,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments`"
+            }
+          ]
+        },
+        "updateComment": {
+          "line": 31,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments/${pathParams.commentId}`"
+            }
+          ]
+        },
+        "deleteComment": {
+          "line": 43,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments/${pathParams.commentId}`"
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/content/post/api/post.api.ts": {
+      "file": "src/entities/content/post/api/post.api.ts",
+      "functions": {
+        "getPosts": {
+          "line": 18,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/posts\""
+            }
+          ]
+        },
+        "getPublicPosts": {
+          "line": 25,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/posts\""
+            }
+          ]
+        },
+        "getChannelPosts": {
+          "line": 33,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts`"
+            }
+          ]
+        },
+        "createPost": {
+          "line": 47,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts`"
+            }
+          ]
+        },
+        "getPost": {
+          "line": 56,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}`"
+            }
+          ]
+        },
+        "getPublicPost": {
+          "line": 63,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}`"
+            }
+          ]
+        },
+        "updatePost": {
+          "line": 71,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}`"
+            }
+          ]
+        },
+        "deletePost": {
+          "line": 80,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}`"
+            }
+          ]
+        },
+        "createDraft": {
+          "line": 85,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/drafts`"
+            }
+          ]
+        },
+        "getMyDrafts": {
+          "line": 93,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/me/drafts`"
+            }
+          ]
+        },
+        "saveDraft": {
+          "line": 101,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/draft`"
+            }
+          ]
+        },
+        "publishPost": {
+          "line": 110,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/publish`"
+            }
+          ]
+        },
+        "pinPost": {
+          "line": 119,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/pin`"
+            }
+          ]
+        },
+        "attachPostImage": {
+          "line": 128,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/images`",
+              "via": "uploadImage"
+            }
+          ]
+        },
+        "attachPostFile": {
+          "line": 141,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/attachments`"
+            }
+          ]
+        },
+        "attachPostAttachment": {
+          "line": 153,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/attachments`",
+              "via": "uploadImage"
+            }
+          ]
+        },
+        "detachPostAttachment": {
+          "line": 166,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/attachments/${pathParams.fileId}`"
+            }
+          ]
+        },
+        "attachAdminPostImage": {
+          "line": 173,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/admin/channel/${pathParams.channelId}/posts/${pathParams.postId}/images`",
+              "via": "uploadImage"
+            }
+          ]
+        },
+        "attachAdminPostAttachment": {
+          "line": 186,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/admin/channel/${pathParams.channelId}/posts/${pathParams.postId}/attachments`",
+              "via": "uploadImage"
+            }
+          ]
+        },
+        "detachAdminPostAttachment": {
+          "line": 199,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/admin/channel/${pathParams.channelId}/posts/${pathParams.postId}/attachments/${pathParams.fileId}`"
             }
           ]
         }
@@ -3163,7 +3148,7 @@
     }
   },
   "callsites": {
-    "channel.getChannels": [
+    "src/entities/content/channel/api/channel.api.ts.getChannels": [
       {
         "file": "app/(public)/info/events/page.tsx",
         "line": 26,
@@ -3247,7 +3232,7 @@
         "effects": []
       }
     ],
-    "post.getPosts": [
+    "src/entities/content/post/api/post.api.ts.getPosts": [
       {
         "file": "app/(public)/info/events/page.tsx",
         "line": 30,
@@ -3647,7 +3632,7 @@
         "effects": []
       }
     ],
-    "channel.getChannel": [
+    "src/entities/content/channel/api/channel.api.ts.getChannel": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 700,
@@ -3656,7 +3641,7 @@
         "effects": []
       }
     ],
-    "post.getPost": [
+    "src/entities/content/post/api/post.api.ts.getPost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 707,
@@ -3830,7 +3815,7 @@
         "effects": []
       }
     ],
-    "channel.createChannel": [
+    "src/entities/content/channel/api/channel.api.ts.createChannel": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1104,
@@ -3839,7 +3824,7 @@
         "effects": []
       }
     ],
-    "channel.updateChannel": [
+    "src/entities/content/channel/api/channel.api.ts.updateChannel": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1115,
@@ -3848,7 +3833,7 @@
         "effects": []
       }
     ],
-    "channel.deleteChannel": [
+    "src/entities/content/channel/api/channel.api.ts.deleteChannel": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1129,
@@ -3857,7 +3842,7 @@
         "effects": []
       }
     ],
-    "post.createPost": [
+    "src/entities/content/post/api/post.api.ts.createPost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1143,
@@ -3919,7 +3904,7 @@
         "effects": []
       }
     ],
-    "post.updatePost": [
+    "src/entities/content/post/api/post.api.ts.updatePost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1166,
@@ -3993,7 +3978,7 @@
         "effects": []
       }
     ],
-    "post.pinPost": [
+    "src/entities/content/post/api/post.api.ts.pinPost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1176,
@@ -4055,7 +4040,7 @@
         "effects": []
       }
     ],
-    "post.deletePost": [
+    "src/entities/content/post/api/post.api.ts.deletePost": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1198,
@@ -5199,7 +5184,7 @@
         "effects": []
       }
     ],
-    "post.getPublicPosts": [
+    "src/entities/content/post/api/post.api.ts.getPublicPosts": [
       {
         "file": "components/home/NoticeCard.tsx",
         "line": 28,
@@ -5318,7 +5303,7 @@
         "effects": []
       }
     ],
-    "post.attachPostAttachment": [
+    "src/entities/content/post/api/post.api.ts.attachPostAttachment": [
       {
         "file": "components/info/events/EventFormPageClient.tsx",
         "line": 142,
@@ -5345,7 +5330,7 @@
         "effects": []
       }
     ],
-    "post.detachPostAttachment": [
+    "src/entities/content/post/api/post.api.ts.detachPostAttachment": [
       {
         "file": "components/info/events/EventFormPageClient.tsx",
         "line": 151,
@@ -5368,7 +5353,7 @@
         "effects": []
       }
     ],
-    "post.publishPost": [
+    "src/entities/content/post/api/post.api.ts.publishPost": [
       {
         "file": "components/info/events/EventFormPageClient.tsx",
         "line": 154,
@@ -5551,7 +5536,7 @@
         "effects": []
       }
     ],
-    "post.getChannelPosts": [
+    "src/entities/content/post/api/post.api.ts.getChannelPosts": [
       {
         "file": "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
         "line": 92,
@@ -5560,7 +5545,7 @@
         "effects": []
       }
     ],
-    "comment.getComments": [
+    "src/entities/content/post/api/comment.api.ts.getComments": [
       {
         "file": "components/staff/board/BoardCommentSection.tsx",
         "line": 39,
@@ -5569,7 +5554,7 @@
         "effects": []
       }
     ],
-    "comment.createComment": [
+    "src/entities/content/post/api/comment.api.ts.createComment": [
       {
         "file": "components/staff/board/BoardCommentSection.tsx",
         "line": 50,
@@ -5578,7 +5563,7 @@
         "effects": []
       }
     ],
-    "comment.updateComment": [
+    "src/entities/content/post/api/comment.api.ts.updateComment": [
       {
         "file": "components/staff/board/BoardCommentSection.tsx",
         "line": 67,
@@ -5587,7 +5572,7 @@
         "effects": []
       }
     ],
-    "comment.deleteComment": [
+    "src/entities/content/post/api/comment.api.ts.deleteComment": [
       {
         "file": "components/staff/board/BoardCommentSection.tsx",
         "line": 79,
@@ -5596,7 +5581,7 @@
         "effects": []
       }
     ],
-    "post.getPublicPost": [
+    "src/entities/content/post/api/post.api.ts.getPublicPost": [
       {
         "file": "components/staff/board/BoardDetailPageClient.tsx",
         "line": 76,
@@ -6302,6 +6287,34 @@
       }
     ],
     "src/shared/api/file/file.api.ts.uploadImage": [
+      {
+        "file": "src/entities/content/post/api/post.api.ts",
+        "line": 133,
+        "context": "attachPostImage",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/entities/content/post/api/post.api.ts",
+        "line": 158,
+        "context": "attachPostAttachment",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/entities/content/post/api/post.api.ts",
+        "line": 178,
+        "context": "attachAdminPostImage",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/entities/content/post/api/post.api.ts",
+        "line": 191,
+        "context": "attachAdminPostAttachment",
+        "conditions": [],
+        "effects": []
+      },
       {
         "file": "src/entities/requests/purchase-request/api/file.api.ts",
         "line": 5,
