@@ -228,15 +228,66 @@ test("prepaid confirmation preserves the expected vendor balance", async ({ brow
   await context.route("**/*", (route) =>
     [site, api].includes(new URL(route.request().url()).origin) ? route.continue() : route.abort(),
   );
-  try {
+  const openSession = async (token: string) => {
     const page = await context.newPage();
     await page.routeWebSocket("**/*", (ws) => ws.close());
     await page.addInitScript(
-      ({ site, admin }) => {
-        if (location.origin === site) localStorage.setItem("geumjeongyahak.accessToken", admin);
+      ({ site, token }) => {
+        if (location.origin === site) localStorage.setItem("geumjeongyahak.accessToken", token);
       },
-      { site, admin },
+      { site, token },
     );
+    return page;
+  };
+  try {
+    const mobile = await openSession(teacher);
+    await mobile.setViewportSize({ width: 390, height: 844 });
+    await mobile.goto(site + "/requests/payment", { waitUntil: "networkidle" });
+    await mobile.getByRole("button", { name: "작성", exact: true }).click();
+    await expect(mobile.getByText("선금 결제 요청은 PC에서만 가능합니다.")).toBeVisible();
+    await expect(mobile.getByLabel("결제 유형")).toHaveValue("실 결제");
+    await mobile.getByRole("button", { name: "닫기", exact: true }).click();
+    const mobileRequest = mobile.getByRole("button").filter({ hasText: title });
+    await expect(mobileRequest).toContainText("구매 완료");
+    await mobileRequest.click();
+    await expect(mobile.getByText("구매 보고 내역", { exact: true })).toBeVisible();
+    await expect(mobile.getByRole("link", { name: "영수증", exact: true })).toBeVisible();
+    await mobile.close();
+
+    // Both roles can enter the purchased proposal editor, but document requests
+    // use the role-specific endpoint. Cancel without changing the shared fixture.
+    for (const [token, prefix] of [
+      [teacher, ""],
+      [admin, "admin/"],
+    ] as const) {
+      const detail = await openSession(token);
+      await detail.setViewportSize({ width: 1440, height: 960 });
+      await detail.goto(site + "/staff/finance-management/" + purchase.id, {
+        waitUntil: "networkidle",
+      });
+      await expect(
+        detail.getByRole("link", { name: "synthetic.png 다운로드" }).first(),
+      ).toBeVisible();
+      await expect(detail.getByRole("button", { name: "결의서 출력", exact: true })).toBeDisabled();
+      const edit = detail.getByRole("button", { name: "수정", exact: true }).first();
+      await expect(edit).toBeEnabled();
+      await edit.click();
+      await expect(detail.getByText("영수증 첨부", { exact: true })).toBeVisible();
+      await expect(detail.getByLabel("제목 (관리자 승인 후 수정 불가)")).toBeDisabled();
+      await detail.getByRole("button", { name: "취소", exact: true }).first().click();
+      const proposalResponse = detail.waitForResponse(
+        (r) =>
+          r.request().method() === "POST" &&
+          new URL(r.url()).pathname === "/api/v1/" + prefix + path + "/proposal-document",
+      );
+      const download = detail.waitForEvent("download");
+      await detail.getByRole("button", { name: "품의서 출력", exact: true }).click();
+      expect((await proposalResponse).ok()).toBe(true);
+      expect((await download).suggestedFilename()).toBe("품의서.docx");
+      await detail.close();
+    }
+
+    const page = await openSession(admin);
     const writes: string[] = [];
     page.on("request", (request) => {
       const url = new URL(request.url());
@@ -316,18 +367,13 @@ test("prepaid confirmation preserves the expected vendor balance", async ({ brow
     expect(await read<History[]>(vendorPath + "/histories", admin)).toEqual(histories);
     // Switch to the requester session after the administrator has finished.
     await page.close();
-    const staff = await context.newPage();
-    await staff.routeWebSocket("**/*", (ws) => ws.close());
-    await staff.addInitScript(
-      ({ site, teacher }) => {
-        if (location.origin === site) localStorage.setItem("geumjeongyahak.accessToken", teacher);
-      },
-      { site, teacher },
-    );
+    const staff = await openSession(teacher);
     await staff.goto(site + "/staff/finance-management/" + purchase.id, {
       waitUntil: "networkidle",
     });
     await expect(staff.getByRole("link", { name: "synthetic.png 다운로드" }).first()).toBeVisible();
+    await expect(staff.getByRole("button", { name: "수정", exact: true }).first()).toBeDisabled();
+    await expect(staff.getByRole("button", { name: "결의서 출력", exact: true })).toBeEnabled();
 
     const failedDocumentUrl = api + "/api/v1/" + path + "/proposal-document";
     const blockedDownloads: string[] = [];
@@ -385,6 +431,27 @@ test("prepaid confirmation preserves the expected vendor balance", async ({ brow
     } finally {
       await rm(temp, { recursive: true, force: true });
     }
+    await staff.close();
+    const adminDetail = await openSession(admin);
+    await adminDetail.goto(site + "/staff/finance-management/" + purchase.id, {
+      waitUntil: "networkidle",
+    });
+    await expect(
+      adminDetail.getByRole("link", { name: "synthetic.png 다운로드" }).first(),
+    ).toBeVisible();
+    await expect(
+      adminDetail.getByRole("button", { name: "수정", exact: true }).first(),
+    ).toBeDisabled();
+    const resolution = adminDetail.waitForResponse(
+      (r) =>
+        r.request().method() === "POST" &&
+        new URL(r.url()).pathname === "/api/v1/" + adminPath + "/resolution-document",
+    );
+    const adminDownload = adminDetail.waitForEvent("download");
+    await adminDetail.getByRole("button", { name: "결의서 출력", exact: true }).click();
+    expect((await resolution).ok()).toBe(true);
+    expect((await adminDownload).suggestedFilename()).toBe("결의서.docx");
+    await adminDetail.close();
   } finally {
     await context.close();
   }

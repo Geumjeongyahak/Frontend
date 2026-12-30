@@ -3394,7 +3394,7 @@
       },
       {
         "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
-        "line": 271,
+        "line": 266,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3459,7 +3459,7 @@
       },
       {
         "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
-        "line": 266,
+        "line": 261,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3630,7 +3630,7 @@
       },
       {
         "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
-        "line": 276,
+        "line": 271,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5755,124 +5755,6 @@
         "effects": []
       }
     ],
-    "src/entities/requests/purchase-request/api/request.api.ts.createPurchaseRequest": [
-      {
-        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
-        "line": 332,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 409,
-            "action": "catch"
-          },
-          {
-            "line": 414,
-            "action": "catch"
-          }
-        ]
-      },
-      {
-        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
-        "line": 277,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/purchase-request/api/request.api.ts.savePurchaseRequestProposal": [
-      {
-        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
-        "line": 339,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 409,
-            "action": "catch"
-          },
-          {
-            "line": 414,
-            "action": "catch"
-          }
-        ]
-      }
-    ],
-    "src/entities/requests/purchase-request/api/file.api.ts.uploadPurchaseItemImage": [
-      {
-        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
-        "line": 399,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 409,
-            "action": "catch"
-          },
-          {
-            "line": 414,
-            "action": "catch"
-          }
-        ]
-      },
-      {
-        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
-        "line": 732,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/features/purchasing/submit-receipts/model/submitReceipts.ts",
-        "line": 15,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/purchase-request/api/request.api.ts.attachPurchaseRequestProposalReceipt": [
-      {
-        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
-        "line": 404,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 409,
-            "action": "catch"
-          },
-          {
-            "line": 414,
-            "action": "catch"
-          }
-        ]
-      }
-    ],
-    "src/entities/requests/purchase-request/api/request.api.ts.deletePurchaseRequest": [
-      {
-        "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
-        "line": 413,
-        "context": "callback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 409,
-            "action": "catch"
-          },
-          {
-            "line": 414,
-            "action": "catch"
-          }
-        ]
-      },
-      {
-        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
-        "line": 614,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/entities/requests/purchase-request/api/request.api.ts.getPurchaseRequestDetail": [
       {
         "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
@@ -5889,6 +5771,31 @@
         "effects": []
       }
     ],
+    "src/entities/requests/purchase-request/api/request.api.ts.deletePurchaseRequest": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 614,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/features/purchasing/create-purchase-request/model/createPurchaseRequestWithProposal.ts",
+        "line": 38,
+        "context": "createPurchaseRequestWithProposal",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 35,
+            "action": "catch"
+          },
+          {
+            "line": 39,
+            "action": "catch"
+          }
+        ]
+      }
+    ],
     "src/entities/requests/purchase-request/api/request.api.ts.updateAdminPurchaseRequest": [
       {
         "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
@@ -5897,6 +5804,38 @@
         "conditions": [
           "isAdmin &&\n        request.status === \"PENDING\" &&\n        editAffiliationValue !== requestAffiliationValue &&\n        selectedAffiliation"
         ],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/purchase-request/api/file.api.ts.uploadPurchaseItemImage": [
+      {
+        "file": "components/staff/finance-management/FinanceRequestDetailPage.tsx",
+        "line": 732,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/features/purchasing/create-purchase-request/model/createPurchaseRequestWithProposal.ts",
+        "line": 25,
+        "context": "createPurchaseRequestWithProposal",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 35,
+            "action": "catch"
+          },
+          {
+            "line": 39,
+            "action": "catch"
+          }
+        ]
+      },
+      {
+        "file": "src/features/purchasing/submit-receipts/model/submitReceipts.ts",
+        "line": 15,
+        "context": "callback",
+        "conditions": [],
         "effects": []
       }
     ],
@@ -5947,29 +5886,6 @@
       {
         "file": "pwa/components/MobilePaymentRequestsPage.tsx",
         "line": 322,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/purchase-request/api/request.api.ts.getPurchaseRequests": [
-      {
-        "file": "components/staff/finance-management/FinanceRequestListPage.tsx",
-        "line": 130,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
-        "line": 211,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
-        "line": 246,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6059,6 +5975,54 @@
           {
             "line": 65,
             "action": "setState"
+          }
+        ]
+      }
+    ],
+    "src/entities/requests/purchase-request/api/request.api.ts.getPurchaseRequests": [
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 211,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 246,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/purchase-request/ui/FinanceRequestListPage.tsx",
+        "line": 136,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/purchase-request/api/request.api.ts.createPurchaseRequest": [
+      {
+        "file": "pwa/components/MobilePaymentRequestsPage.tsx",
+        "line": 277,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/features/purchasing/create-purchase-request/model/createPurchaseRequestWithProposal.ts",
+        "line": 15,
+        "context": "createPurchaseRequestWithProposal",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 35,
+            "action": "catch"
+          },
+          {
+            "line": 39,
+            "action": "catch"
           }
         ]
       }
@@ -6517,6 +6481,42 @@
         "context": "createLessonExchangeRequest",
         "conditions": [],
         "effects": []
+      }
+    ],
+    "src/entities/requests/purchase-request/api/request.api.ts.savePurchaseRequestProposal": [
+      {
+        "file": "src/features/purchasing/create-purchase-request/model/createPurchaseRequestWithProposal.ts",
+        "line": 22,
+        "context": "createPurchaseRequestWithProposal",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 35,
+            "action": "catch"
+          },
+          {
+            "line": 39,
+            "action": "catch"
+          }
+        ]
+      }
+    ],
+    "src/entities/requests/purchase-request/api/request.api.ts.attachPurchaseRequestProposalReceipt": [
+      {
+        "file": "src/features/purchasing/create-purchase-request/model/createPurchaseRequestWithProposal.ts",
+        "line": 30,
+        "context": "createPurchaseRequestWithProposal",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 35,
+            "action": "catch"
+          },
+          {
+            "line": 39,
+            "action": "catch"
+          }
+        ]
       }
     ],
     "src/entities/requests/purchase-request/api/request.api.ts.updateAdminPurchaseItemReceipts": [
