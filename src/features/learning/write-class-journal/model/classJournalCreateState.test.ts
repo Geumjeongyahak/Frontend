@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { SubjectDetailResponseDto } from "@/api/subject/subject.dto";
-import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
+import type { SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
+import type { LessonSummaryResponseDto } from "@fsd/entities/learning/lesson";
 import {
   buildTodayLessonOptions,
   buildTodayLessonOptionsFromSubjects,

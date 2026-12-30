@@ -6,9 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import styled from "styled-components";
 import type {
-  DailyScheduleLessonResponseDto,
   DailyStudentAttendanceStatus,
-  LessonJournalRequestDto,
   UpdateDailyStudentAttendanceItemRequestDto,
 } from "@/api/dailySchedule/dailySchedule.dto";
 import {
@@ -16,7 +14,6 @@ import {
   getDailyScheduleDetailIfExists,
   updateStudentAttendances,
 } from "@/api/dailySchedule/dailySchedule.api";
-import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
 import { getMyLessons } from "@/api/lesson/lesson.api";
 import type { StudentListResponseDto } from "@/api/student/student.dto";
 import { getStudents } from "@/api/student/student.api";
@@ -40,10 +37,11 @@ import {
   getDailyStudentAttendanceStatusOrDefault,
 } from "@/utils/dailyStudentAttendance";
 import {
+  buildLessonJournals,
   buildTodayLessonOptions,
   buildTodayLessonOptionsFromSubjects,
   formatLessonRange,
-} from "./classJournalCreateState";
+} from "@fsd/features/learning/write-class-journal";
 
 const lessonPeriods = [1, 2, 3] as const;
 const attendanceColumns = Array.from({ length: 10 }, (_, index) => index);
@@ -91,38 +89,13 @@ function buildStudentAttendances(
   });
 }
 
-function buildLessonJournals(
-  lessons: Array<
-    Pick<DailyScheduleLessonResponseDto, "lessonId" | "period"> |
-    Pick<LessonSummaryResponseDto, "lessonId" | "period">
-  > | undefined,
-  formData: FormData,
-): LessonJournalRequestDto[] {
-  const orderedLessons = [...(lessons ?? [])]
-    .map((lesson, index) => ({ lesson, index }))
-    .sort((a, b) => {
-      const periodA = a.lesson.period;
-      const periodB = b.lesson.period;
-      if (typeof periodA === "number" && typeof periodB === "number") return periodA - periodB;
-      return a.index - b.index;
-    })
-    .map(({ lesson }) => lesson);
-
-  return lessonPeriods.flatMap((period, index) => {
-    const note = String(formData.get(`lesson${period}`) ?? "").trim();
-    const lesson = orderedLessons.find((item) => item.period === period) ?? orderedLessons[index];
-    const lessonId = lesson?.lessonId;
-
-    if (typeof lessonId !== "number" || !note) return [];
-    return [{ lessonId, note }];
-  });
-}
-
 export default function ClassJournalCreatePage() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const todayIsoDate = useMemo(() => getKstTodayIsoDate(), []);
-  const [attendanceNameOverrides, setAttendanceNameOverrides] = useState<Record<string, string>>({});
+  const [attendanceNameOverrides, setAttendanceNameOverrides] = useState<Record<string, string>>(
+    {},
+  );
   const [additionalAttendanceRows, setAdditionalAttendanceRows] = useState(0);
   const { status: authStatus, user: currentUser } = useAuthSession();
   const isAuthenticated = authStatus === "authenticated";
@@ -152,7 +125,8 @@ export default function ClassJournalCreatePage() {
     () => buildTodayLessonOptionsFromSubjects(myAssignedSubjectsQuery.data ?? [], todayIsoDate),
     [myAssignedSubjectsQuery.data, todayIsoDate],
   );
-  const todayLessonOptions = lessonBackedOptions.length > 0 ? lessonBackedOptions : subjectBackedOptions;
+  const todayLessonOptions =
+    lessonBackedOptions.length > 0 ? lessonBackedOptions : subjectBackedOptions;
   const hasTodayLessons = todayLessonOptions.length > 0;
   const showNoClassNotice =
     myTodayLessonsQuery.isFetched && myAssignedSubjectsQuery.isFetched && !hasTodayLessons;
@@ -250,26 +224,24 @@ export default function ClassJournalCreatePage() {
   }, [scheduleDetail?.lessonDate, selectedTodayLesson?.lessonDate]);
 
   const resolvedActivityTime = useMemo(
-    () => formatLessonRange(scheduleDetail?.lessons ?? []) || selectedTodayLesson?.activityTime || "",
+    () =>
+      formatLessonRange(scheduleDetail?.lessons ?? []) || selectedTodayLesson?.activityTime || "",
     [scheduleDetail?.lessons, selectedTodayLesson?.activityTime],
   );
   const journalSourceLessons = (
-    scheduleDetail?.lessons?.length ? scheduleDetail.lessons : myTodayLessonsQuery.data ?? []
+    scheduleDetail?.lessons?.length ? scheduleDetail.lessons : (myTodayLessonsQuery.data ?? [])
   ).filter((lesson) => typeof lesson.lessonId === "number");
 
   const resolvedClassroomName = useMemo(
     () =>
-      resolveClassroomName(
-        enrollmentClassroomId,
-        enrolledStudents,
-        scheduleDetail?.classroomName,
-      ),
+      resolveClassroomName(enrollmentClassroomId, enrolledStudents, scheduleDetail?.classroomName),
     [enrollmentClassroomId, enrolledStudents, scheduleDetail?.classroomName],
   );
   const selectedClassroomName = selectedTodayLesson?.classroomName?.trim() ?? "";
   const hasResolvedSchedule = Boolean(selectedTodayLesson);
 
-  const lessonDateValue = resolvedLessonDate || (hasResolvedSchedule ? todayIsoDate.slice(2).replace(/-/g, ".") : "-");
+  const lessonDateValue =
+    resolvedLessonDate || (hasResolvedSchedule ? todayIsoDate.slice(2).replace(/-/g, ".") : "-");
   const classroomNameValue = selectedClassroomName || resolvedClassroomName || "-";
   const activityTimeValue = resolvedActivityTime || "-";
 
@@ -321,7 +293,10 @@ export default function ClassJournalCreatePage() {
     const lessonDate = parseKoreanShortDateToIsoDate(lessonDateValue.trim());
     const parsedClassroomId = enrollmentClassroomId;
     const personalInfoConsent = formData.get("privacyConsent") === "on";
-    const lessonJournals = buildLessonJournals(journalSourceLessons, formData);
+    const lessonJournals = buildLessonJournals(
+      journalSourceLessons,
+      lessonPeriods.map((period) => String(formData.get(`lesson${period}`) ?? "")),
+    );
 
     if (!lessonDate) {
       toast.error("활동 일자를 00.00.00 형식으로 입력해 주세요.");
@@ -342,8 +317,7 @@ export default function ClassJournalCreatePage() {
       return;
     }
 
-    const residentRegistrationNumberPrefix =
-      birthPrefix.trim();
+    const residentRegistrationNumberPrefix = birthPrefix.trim();
 
     submitMutation.mutate({
       attendances: buildStudentAttendances(formData, enrolledStudents),
@@ -485,11 +459,7 @@ export default function ClassJournalCreatePage() {
                 name={`lesson${period}`}
                 placeholder={`${period}교시 수업 내용을 작성해주세요`}
                 onInput={(event) => autoResizeTextarea(event.currentTarget)}
-                disabled={
-                  !hasTodayLessons ||
-                  isAttendanceBlocked ||
-                  isJournalAlreadyWrittenBlocked
-                }
+                disabled={!hasTodayLessons || isAttendanceBlocked || isJournalAlreadyWrittenBlocked}
               />
             </LessonField>
           ))}
@@ -514,9 +484,7 @@ export default function ClassJournalCreatePage() {
                         aria-label={`${rowIndex * 10 + column + 1}번 학생 이름`}
                         value={getAttendanceName(nameKey)}
                         disabled={
-                          !hasTodayLessons ||
-                          isAttendanceBlocked ||
-                          isJournalAlreadyWrittenBlocked
+                          !hasTodayLessons || isAttendanceBlocked || isJournalAlreadyWrittenBlocked
                         }
                         onChange={(event) =>
                           setAttendanceNameOverrides((current) => ({
@@ -556,11 +524,7 @@ export default function ClassJournalCreatePage() {
             </AttendanceBlocks>
             <AddAttendanceButton
               type="button"
-              disabled={
-                !hasTodayLessons ||
-                isAttendanceBlocked ||
-                isJournalAlreadyWrittenBlocked
-              }
+              disabled={!hasTodayLessons || isAttendanceBlocked || isJournalAlreadyWrittenBlocked}
               onClick={() => setAdditionalAttendanceRows((count) => count + 1)}
             >
               출석부 추가하기

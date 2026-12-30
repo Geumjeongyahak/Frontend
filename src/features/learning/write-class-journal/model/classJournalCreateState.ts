@@ -1,5 +1,5 @@
-import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
-import type { SubjectDayOfWeek, SubjectDetailResponseDto } from "@/api/subject/subject.dto";
+import type { LessonSummaryResponseDto } from "@fsd/entities/learning/lesson";
+import type { SubjectDayOfWeek, SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 
 export type TodayLessonOption = {
   classroomId: number;
@@ -47,14 +47,16 @@ export function buildTodayLessonOptions(lessons: LessonSummaryResponseDto[]) {
 
       if (typeof classroomId !== "number" || !lessonDate) return [];
 
-      return [{
-        classroomId,
-        classroomName: first.classroomName?.trim() || "",
-        subjectName: first.subjectName?.trim() || "",
-        activityTime: formatLessonRange(group),
-        lessonDate,
-        source: "lesson",
-      } satisfies TodayLessonOption];
+      return [
+        {
+          classroomId,
+          classroomName: first.classroomName?.trim() || "",
+          subjectName: first.subjectName?.trim() || "",
+          activityTime: formatLessonRange(group),
+          lessonDate,
+          source: "lesson",
+        } satisfies TodayLessonOption,
+      ];
     })
     .sort((a, b) => {
       if (a.lessonDate !== b.lessonDate) return a.lessonDate.localeCompare(b.lessonDate);
@@ -80,16 +82,14 @@ export function buildTodayLessonOptionsFromSubjects(
   const todayDayOfWeek = mapIsoDayToSubjectDay(isoDate);
   const grouped = new Map<number, SubjectDetailResponseDto[]>();
 
-  for (const subject of subjects
-    .filter((subject) => {
-      if (subject.isActive === false) return false;
-      if (typeof subject.classroomId !== "number") return false;
-      if (subject.dayOfWeek !== todayDayOfWeek) return false;
-      if (subject.startAt && subject.startAt > isoDate) return false;
-      if (subject.endAt && subject.endAt < isoDate) return false;
-      return true;
-    })
-  ) {
+  for (const subject of subjects.filter((subject) => {
+    if (subject.isActive === false) return false;
+    if (typeof subject.classroomId !== "number") return false;
+    if (subject.dayOfWeek !== todayDayOfWeek) return false;
+    if (subject.startAt && subject.startAt > isoDate) return false;
+    if (subject.endAt && subject.endAt < isoDate) return false;
+    return true;
+  })) {
     const classroomId = subject.classroomId as number;
     const current = grouped.get(classroomId) ?? [];
     current.push(subject);
