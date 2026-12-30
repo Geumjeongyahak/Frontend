@@ -8508,6 +8508,33 @@
           "metadataCheckedAt": "2026-12-30T18:18:58.240Z"
         },
         {
+          "id": "173dfc6fc3aa012be5d91ecc4da80e35823afc05",
+          "commit": "173dfc6fc3aa012be5d91ecc4da80e35823afc05",
+          "date": "2026-12-30T18:02:14Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/173dfc6fc3aa012be5d91ecc4da80e35823afc05.json",
+          "pr": 569,
+          "title": "[P10-15] 기존 수업 API와 타입을 수업 Entity로 통합",
+          "originalTitle": "[P10-15] 기존 수업 API와 타입을 수업 Entity로 통합",
+          "runId": "52808575911",
+          "measuredAt": "2026-12-30T18:15:15.009Z",
+          "parent": "f71c75980f6fdd4c64cb548f9b3761103086c22c",
+          "changes": {
+            "added": 1,
+            "modified": 10,
+            "deleted": 2,
+            "renamed": 0,
+            "total": 13,
+            "measured": 6,
+            "prTotal": 13
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 13,
+          "metadataCheckedAt": "2026-12-30T18:23:15.489Z"
+        },
+        {
           "id": "99c02584454a2b3f414ca6848f87bfe25d0ea655",
           "commit": "99c02584454a2b3f414ca6848f87bfe25d0ea655",
           "date": "2026-12-30T18:04:00Z",
@@ -8517,7 +8544,6 @@
           "originalTitle": "[P10-12] 모집과 행사 및 빈 조회 경계 검증",
           "runId": "52808882689",
           "measuredAt": "2026-12-30T18:14:54.717Z",
-          "gapBefore": true,
           "parent": "173dfc6fc3aa012be5d91ecc4da80e35823afc05",
           "changes": {
             "added": 1,
@@ -8645,14 +8671,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "173dfc6fc3aa012be5d91ecc4da80e35823afc05",
-      "pr": 569,
-      "date": "2026-12-30T18:02:14Z",
-      "status": "pending",
-      "runId": "52808575911"
     },
     {
       "branch": "migration/fsd",
