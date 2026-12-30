@@ -2,8 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import { AppToastContainer, QueryProvider, StyledComponentsRegistry } from "@fsd/_app/providers";
-import Header from "@/components/layout/Header";
-import { AppBackNavigationGuard } from "@fsd/_app/navigation";
+import { AppBackNavigationGuard, AppSiteHeader } from "@fsd/_app/navigation";
 import MobileBootstrap from "@/pwa/bootstrap/MobileBootstrap";
 import "react-toastify/dist/ReactToastify.css";
 import "@toast-ui/editor/dist/toastui-editor.css";
@@ -30,7 +29,7 @@ export default function RootLayout({
             <Suspense fallback={null}>
               <AppBackNavigationGuard />
             </Suspense>
-            <Header />
+            <AppSiteHeader />
             {children}
             <AppToastContainer />
           </QueryProvider>
