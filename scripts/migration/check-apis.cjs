@@ -95,6 +95,9 @@ function catalog(root) {
     ),
   ];
   const modules = {};
+  const sources = [];
+  const transports = new Map();
+  const directModules = {};
   for (const file of files.sort()) {
     const sf = source(root, file);
     // Keep legacy keys stable and identify new modules by their full path.
@@ -118,6 +121,35 @@ function catalog(root) {
       });
       if (calls.length) direct[fn.name.text] = calls;
     }
+    modules[name] = { file, functions };
+    sources.push({ file, sf, declarations, direct, functions });
+    directModules[name] = { file, functions: { ...direct } };
+    for (const [fn, requests] of Object.entries(direct)) {
+      if (requests.every((r) => r.endpoint === "endpoint"))
+        transports.set(name + "." + fn, requests);
+    }
+  }
+  // Resolve named imports only after all direct HTTP calls are known.
+  const { exported } = sourceResolver(root, directModules);
+  for (const { file, sf, declarations, direct, functions } of sources) {
+    for (const statement of sf.statements) {
+      if (
+        !ts.isImportDeclaration(statement) ||
+        statement.importClause?.isTypeOnly ||
+        !ts.isStringLiteral(statement.moduleSpecifier)
+      )
+        continue;
+      const bindings = statement.importClause?.namedBindings;
+      if (!bindings || !ts.isNamedImports(bindings)) continue;
+      const target = resolveSource(root, file, statement.moduleSpecifier.text);
+      for (const element of bindings.elements) {
+        if (element.isTypeOnly) continue;
+        const requests = transports.get(
+          exported(target, (element.propertyName ?? element.name).text),
+        );
+        if (requests) direct[element.name.text] = requests;
+      }
+    }
     for (const fn of declarations) {
       const calls = [...(direct[fn.name.text] ?? [])];
       visit(fn.body, (node) => {
@@ -139,7 +171,6 @@ function catalog(root) {
         requests: calls,
       };
     }
-    modules[name] = { file, functions };
   }
   return modules;
 }
@@ -195,8 +226,7 @@ function resolveSource(root, from, specifier) {
   );
 }
 
-function callsites(root, modules) {
-  const result = {};
+function sourceResolver(root, modules) {
   const moduleFiles = new Map(Object.entries(modules).map(([key, module]) => [module.file, key]));
   const parsed = new Map();
   function parsedSource(file) {
@@ -252,6 +282,11 @@ function callsites(root, modules) {
     }
     return null;
   }
+  return { exported, parsedSource };
+}
+function callsites(root, modules) {
+  const result = {};
+  const { exported, parsedSource } = sourceResolver(root, modules);
   for (const file of ["app", "components", "hooks", "lib", "pwa", "src", "api"].flatMap((dir) =>
     walk(root, dir).sort(),
   )) {
