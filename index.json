@@ -8265,6 +8265,33 @@
           "metadataCheckedAt": "2026-12-30T17:50:32.560Z"
         },
         {
+          "id": "fdaf8dcc62d5ccc3d504e78945625048e9e1d2c7",
+          "commit": "fdaf8dcc62d5ccc3d504e78945625048e9e1d2c7",
+          "date": "2026-12-30T17:36:29Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/fdaf8dcc62d5ccc3d504e78945625048e9e1d2c7.json",
+          "pr": 562,
+          "title": "[P10-08] 교원·분반·부서 필드와 표시 로직 분리",
+          "originalTitle": "[P10-08] 교원·분반·부서 필드와 표시 로직 분리",
+          "runId": "52804038179",
+          "measuredAt": "2026-12-30T17:52:24.429Z",
+          "parent": "551ed72ec9b51e4aa94fed0a9b09741086cb99bd",
+          "changes": {
+            "added": 9,
+            "modified": 4,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 13,
+            "measured": 11,
+            "prTotal": 13
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 13,
+          "metadataCheckedAt": "2026-12-30T18:00:50.269Z"
+        },
+        {
           "id": "b8fcc86ed3e49f01ad384ef54b8893b7e97c55e2",
           "commit": "b8fcc86ed3e49f01ad384ef54b8893b7e97c55e2",
           "date": "2026-12-30T17:39:14Z",
@@ -8274,7 +8301,6 @@
           "originalTitle": "[P10-09] 회귀 검사를 기존 구현 폴더에서 test로 이동",
           "runId": "52804518145",
           "measuredAt": "2026-12-30T17:51:01.057Z",
-          "gapBefore": true,
           "parent": "fdaf8dcc62d5ccc3d504e78945625048e9e1d2c7",
           "changes": {
             "added": 1,
@@ -8456,14 +8482,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "fdaf8dcc62d5ccc3d504e78945625048e9e1d2c7",
-      "pr": 562,
-      "date": "2026-12-30T17:36:29Z",
-      "status": "pending",
-      "runId": "52804038179"
     },
     {
       "branch": "migration/fsd",
