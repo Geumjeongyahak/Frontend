@@ -1,7 +1,7 @@
 import "./setup";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import MobileSettingsPage from "@/pwa/components/MobileSettingsPage";
+import { MobileSettingsPage } from "@fsd/_pages/mobile/settings";
 
 const mocks = vi.hoisted(() => ({
   replace: vi.fn(),
@@ -21,7 +21,6 @@ vi.mock("next/navigation", () => ({
 vi.mock("react-toastify", () => ({
   toast: { info: mocks.info, success: mocks.success, error: mocks.error },
 }));
-vi.mock("@/pwa/lib/pushNotifications", () => ({ syncPushSubscription: mocks.sync }));
 vi.mock("@fsd/features/notifications/subscribe-push", () => ({ syncPushSubscription: mocks.sync }));
 
 const permissions = Object.getOwnPropertyDescriptor(navigator, "permissions");

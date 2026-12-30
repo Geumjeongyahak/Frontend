@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   MOBILE_HOME_CARD_RADIUS,
   MOBILE_HOME_CARD_SHADOW,
-  MOBILE_HOME_DAYS,
   MOBILE_HOME_GRADIENT,
   MOBILE_HOME_PAGE_MAX_WIDTH,
   MOBILE_HOME_SLIDER_KNOB_SIZE,
@@ -10,7 +9,8 @@ import {
   MOBILE_HOME_TITLE_FONT,
   mobileHomeCardStyle,
   mobileHomeTone,
-} from "@/pwa/pages/mobile-home/constants";
+} from "@fsd/shared/config";
+import { MOBILE_HOME_DAYS } from "@fsd/_pages/public/home";
 
 describe("mobile home constants", () => {
   it("keeps the mobile design values used by attendance", () => {

@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import MobileNotificationPage from "@/pwa/components/MobileNotificationPage";
-import { useNotificationInbox } from "@/pwa/hooks/useNotificationInbox";
+import { MobileNotificationPage } from "@fsd/_pages/mobile/notifications";
+import { useNotificationInbox } from "@fsd/entities/notification";
 import {
   addNotificationRecord,
   getNotificationRecords,
   getUnreadNotificationCount,
   markAllNotificationsAsRead,
   type NotificationRecord,
-} from "@/pwa/lib/notificationStore";
+} from "@fsd/entities/notification";
 
 const navigation = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn() }));
 vi.mock("next/navigation", () => ({

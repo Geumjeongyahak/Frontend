@@ -1,10 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import HomeHeader from "@/pwa/pages/mobile-home/components/HomeHeader";
-import WeeklyScheduleSection from "@/pwa/pages/mobile-home/components/WeeklyScheduleSection";
-import ClassJournalShortcutSection from "@/pwa/pages/mobile-home/components/ClassJournalShortcutSection";
-import RequestShortcutSection from "@/pwa/pages/mobile-home/components/RequestShortcutSection";
-import TimetableShortcutSection from "@/pwa/pages/mobile-home/components/TimetableShortcutSection";
+import { HomeHeader } from "@fsd/_pages/public/home";
+import { WeeklyScheduleSection } from "@fsd/_pages/public/home";
+import { ClassJournalShortcutSection } from "@fsd/_pages/public/home";
+import { RequestShortcutSection } from "@fsd/_pages/public/home";
+import { TimetableShortcutSection } from "@fsd/_pages/public/home";
 
 describe("mobile home presentation", () => {
   it("shows schedule details, expands the list and resets the dialog for a different day", () => {
