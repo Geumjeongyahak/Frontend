@@ -1,9 +1,5 @@
-"use client";
+import { configureAuth } from "@fsd/_app/bootstrap";
 
-import { WeeklySchedulePanel } from "@fsd/widgets/learning/schedule-summary";
-import { useProtectedHomeNavigation } from "@/components/home/useProtectedHomeNavigation";
+configureAuth();
 
-export default function HomeWeeklySchedulePanel() {
-  const { navigateWhenAuthenticated, user } = useProtectedHomeNavigation();
-  return <WeeklySchedulePanel navigateWhenAuthenticated={navigateWhenAuthenticated} user={user} />;
-}
+export { HomeWeeklySchedulePanel as default } from "@fsd/_pages/public/home";

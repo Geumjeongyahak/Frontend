@@ -17,3 +17,16 @@ export type {
   MyLessonCardItem,
   WeeklyScheduleListItem,
 } from "./model/mobile";
+export { DesktopHomePage } from "./ui/DesktopHomePage";
+export { MeetingRecordsCard } from "./ui/MeetingRecordsCard";
+export { HomeWeeklySchedulePanel } from "./ui/HomeWeeklySchedulePanel";
+export { useProtectedHomeNavigation } from "./model/useProtectedHomeNavigation";
+export { useMobileHomeScreen } from "./model/mobile";
+export type { MobileHomeNavigation } from "./model/mobile";
+export { default as HomeHeader } from "./ui/mobile/HomeHeader";
+export { default as ClassJournalShortcutSection } from "./ui/mobile/ClassJournalShortcutSection";
+export { default as RequestShortcutSection } from "./ui/mobile/RequestShortcutSection";
+export { default as TimetableShortcutSection } from "./ui/mobile/TimetableShortcutSection";
+export { default as WeeklyScheduleSection } from "./ui/mobile/WeeklyScheduleSection";
+export { default as ScheduleDetailModal } from "./ui/mobile/ScheduleDetailModal";
+export type { MobileScheduleDetail } from "./ui/mobile/ScheduleDetailModal";

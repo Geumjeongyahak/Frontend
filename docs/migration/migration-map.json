@@ -52,7 +52,19 @@
         "src/_pages/public/home/model/mobile/days.ts",
         "src/_pages/public/home/model/mobile/index.ts",
         "src/_pages/public/home/model/mobile/schedule.ts",
-        "src/_pages/public/home/model/mobile/types.ts"
+        "src/_pages/public/home/model/mobile/types.ts",
+        "src/_pages/public/home/model/sessionActions.ts",
+        "src/_pages/public/home/model/useProtectedHomeNavigation.ts",
+        "src/_pages/public/home/ui/DesktopHomePage.tsx",
+        "src/_pages/public/home/ui/HomeWeeklySchedulePanel.tsx",
+        "src/_pages/public/home/ui/MeetingRecordsCard.tsx",
+        "src/_pages/public/home/model/mobile/useMobileHomeScreen.ts",
+        "src/_pages/public/home/ui/mobile/ClassJournalShortcutSection.tsx",
+        "src/_pages/public/home/ui/mobile/HomeHeader.tsx",
+        "src/_pages/public/home/ui/mobile/RequestShortcutSection.tsx",
+        "src/_pages/public/home/ui/mobile/ScheduleDetailModal.tsx",
+        "src/_pages/public/home/ui/mobile/TimetableShortcutSection.tsx",
+        "src/_pages/public/home/ui/mobile/WeeklyScheduleSection.tsx"
       ],
       "decisions": [
         {
@@ -86,6 +98,18 @@
         {
           "task": "P9-23",
           "reason": "모바일 홈의 요일·일정 표시와 타입을 공개 홈 모델에서 관리한다."
+        },
+        {
+          "task": "P9-24",
+          "reason": "데스크톱 홈 카드별 세션과 회의록·일정의 보호 이동을 공개 홈 Page에서 조합한다."
+        },
+        {
+          "task": "P9-26",
+          "reason": "모바일 홈의 일지·일정 조회와 이동 상태를 Page 모델로 조합한다."
+        },
+        {
+          "task": "P9-28",
+          "reason": "모바일 홈의 헤더·주간 일정·상세·바로가기를 Page 내부에 둔다."
         }
       ],
       "legacy": [
@@ -159,7 +183,9 @@
         "src/_pages/public/home/index.ts",
         "src/_pages/public/home/ui/LoginCard.tsx",
         "src/_pages/auth/login/ui/LoginScreen.tsx",
-        "src/_pages/auth/login/ui/MobileLoginPage.tsx"
+        "src/_pages/auth/login/ui/MobileLoginPage.tsx",
+        "src/_pages/auth/register/ui/MobileRegisterPage.tsx",
+        "src/_pages/auth/register/ui/RegisterScreen.tsx"
       ],
       "decisions": [
         {
@@ -209,6 +235,10 @@
         {
           "task": "P9-30",
           "reason": "PC·모바일 로그인과 반응형 화면을 Login Page에 두고 기존 이동 조건을 유지한다."
+        },
+        {
+          "task": "P9-39",
+          "reason": "모바일 회원가입과 PC 등록 화면의 반응형 조합을 같은 Page에서 제공하고 입력 검증과 요청 조건을 유지한다."
         }
       ],
       "legacy": [

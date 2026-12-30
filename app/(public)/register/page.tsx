@@ -1,34 +1,5 @@
-import styled from "styled-components";
-import RegisterForm from "@/components/auth/RegisterForm";
-import MobileRegisterPage from "@/pwa/components/MobileRegisterPage";
-import { layout } from "@/styles/tokens";
+import { RegisterScreen } from "@fsd/_pages/auth/register";
 
 export default function Page() {
-  return (
-    <>
-      <DesktopShell>
-        <RegisterForm />
-      </DesktopShell>
-      <MobileShell>
-        <MobileRegisterPage />
-      </MobileShell>
-    </>
-  );
+  return <RegisterScreen />;
 }
-
-const DesktopShell = styled.div`
-  display: block;
-
-  @media (max-width: ${layout.breakpointMobile}) {
-    display: none;
-  }
-`;
-
-const MobileShell = styled.div`
-  display: none;
-
-  @media (max-width: ${layout.breakpointMobile}) {
-    display: block;
-  }
-`;
-

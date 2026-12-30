@@ -1,4 +1,4 @@
-import { test, expect, type Request } from "@playwright/test";
+import { test, expect, type Page, type Request } from "@playwright/test";
 // Browser traffic for these tests is restricted to the local fixture server.
 test.beforeEach(async ({ context }) => {
   await context.route("**/*", (route) => {
@@ -8,6 +8,54 @@ test.beforeEach(async ({ context }) => {
       : route.abort("blockedbyclient");
   });
 });
+
+async function expectDashboardHeading(page: Page, url: string) {
+  const diagnostics: string[] = [];
+  const safePath = (address: string) => {
+    try {
+      const parsed = new URL(address);
+      return ["127.0.0.1", "localhost", "[::1]"].includes(parsed.hostname)
+        ? parsed.pathname.slice(0, 200)
+        : "<external>";
+    } catch {
+      return "<invalid URL>";
+    }
+  };
+  const onError = (error: Error) =>
+    diagnostics.push(
+      "pageerror: " + error.message.replace(/https?:\/\/[^\s)]+/g, safePath).slice(0, 300),
+    );
+  const onFailed = (request: Request) =>
+    diagnostics.push("requestfailed: " + safePath(request.url()));
+  const onResponse = (response: import("@playwright/test").Response) => {
+    if (response.status() >= 400)
+      diagnostics.push("HTTP " + response.status() + " " + safePath(response.url()));
+  };
+  page.on("pageerror", onError);
+  page.on("requestfailed", onFailed);
+  page.on("response", onResponse);
+  try {
+    await page.goto(url);
+    await expect(page.getByRole("heading", { name: "프로젝트 전체" })).toBeVisible({
+      timeout: 15000,
+    });
+  } catch (error) {
+    const body = await page
+      .locator("body")
+      .innerText()
+      .catch(() => "<unavailable>");
+    throw new Error(
+      "Dashboard startup: " +
+        JSON.stringify({ body: body.slice(0, 1000), diagnostics: diagnostics.slice(0, 20) }),
+      { cause: error },
+    );
+  } finally {
+    page.off("pageerror", onError);
+    page.off("requestfailed", onFailed);
+    page.off("response", onResponse);
+  }
+}
+
 import fs from "node:fs";
 const snapshot = JSON.parse(fs.readFileSync("dashboard/public/data/snapshot.json", "utf8"));
 test("actual JSON cards and 31-metric matrix; definition navigation", async ({ page }) => {
@@ -39,12 +87,9 @@ test("actual JSON cards and 31-metric matrix; definition navigation", async ({ p
       completed.set(url.pathname, request);
     }
   });
-  await page.goto("/");
+  await expectDashboardHeading(page, "/");
   // The first Vite page may compile modules on a cold CI runner. Wait for the
   // rendered result before checking the requests already consumed by the app.
-  await expect(page.getByRole("heading", { name: "프로젝트 전체" })).toBeVisible({
-    timeout: 15000,
-  });
   // Use the fixture as the expected report list even if Chromium discards response bodies.
   const manifest = JSON.parse(fs.readFileSync("dashboard/public/data/index.json", "utf8")) as {
     branches: { reports: { file: string }[] }[];

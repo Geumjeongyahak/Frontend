@@ -2,7 +2,7 @@ import "./setup";
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { clearTokens, setAccessToken, setRefreshToken } from "@/api/client/tokenStorage";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { useAuthSession } from "@fsd/entities/organization/user";
 import { useProtectedHomeNavigation } from "@/components/home/useProtectedHomeNavigation";
 
 const mocks = vi.hoisted(() => ({
@@ -13,7 +13,10 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: mocks.push }) }));
 vi.mock("react-toastify", () => ({ toast: { info: mocks.info } }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: mocks.session }));
+vi.mock("@fsd/entities/organization/user", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/user")>()),
+  useAuthSession: mocks.session,
+}));
 
 function session(status: ReturnType<typeof useAuthSession>["status"]) {
   mocks.session.mockReturnValue({

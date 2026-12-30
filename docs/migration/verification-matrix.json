@@ -2074,11 +2074,14 @@
       "role": "관리자",
       "level": "integration",
       "expected": "중복 등록 또는 저장 실패 시 입력과 오류를 유지한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 학생 관리 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "신규 학생 저장 503 후 입력과 오류 유지, 단일 전송과 미저장 재조회 확인",
+      "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+      "evidence": [
+        "docs/migration/tasks/P9-36.md",
+        "tools/quality/verification/admin-boundaries.pw.ts"
+      ]
     },
     {
       "id": "A09-normal",
@@ -2098,11 +2101,14 @@
       "role": "관리자",
       "level": "integration",
       "expected": "권한 없는 부서 변경은 허용하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 부서·분반 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "방문자 계정의 부서 변경 403과 기존 저장값 유지 확인",
+      "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+      "evidence": [
+        "docs/migration/tasks/P9-36.md",
+        "tools/quality/verification/admin-boundaries.pw.ts"
+      ]
     },
     {
       "id": "B01-normal",
@@ -3166,11 +3172,14 @@
       "role": "지원자·관리자",
       "level": "browser",
       "expected": "관리자 메뉴별 화면과 선택 상태를 전환한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 모집 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "관리 메뉴 전환·선택 해제와 새로고침 복원 확인",
+      "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+      "evidence": [
+        "docs/migration/tasks/P9-36.md",
+        "tools/quality/verification/admin-boundaries.pw.ts"
+      ]
     },
     {
       "id": "R30-route",
