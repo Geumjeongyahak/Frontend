@@ -2697,6 +2697,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T01:25:02.842Z"
+        },
+        {
+          "id": "a897b6f669c71beb9acab495be59d48b0f1e675f",
+          "commit": "a897b6f669c71beb9acab495be59d48b0f1e675f",
+          "date": "2026-12-30T01:18:56Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/a897b6f669c71beb9acab495be59d48b0f1e675f.json",
+          "pr": 351,
+          "title": "[P3-32] 분반 정렬과 종류 표시 규칙을 세 시간표에서 공유",
+          "originalTitle": "[P3-32] 분반 정렬과 종류 표시 규칙을 세 시간표에서 공유",
+          "runId": "52653447444",
+          "measuredAt": "2026-12-30T01:26:49.395Z",
+          "parent": "5519b1aef2bcfb9172478b3d19816ccdee30ce5e",
+          "changes": {
+            "added": 3,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 11,
+            "measured": 7,
+            "prTotal": 11
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 11,
+          "metadataCheckedAt": "2026-12-30T01:29:58.927Z"
         }
       ],
       "status": "active",
@@ -2787,11 +2814,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "a897b6f669c71beb9acab495be59d48b0f1e675f",
-      "pr": 351,
-      "date": "2026-12-30T01:18:56Z",
+      "commit": "722e1c7175c74fae021e5e6d1608edd7434f4ebf",
+      "pr": 352,
+      "date": "2026-12-30T01:25:19Z",
       "status": "pending",
-      "runId": "52653447444"
+      "runId": "52654363891"
     }
   ],
   "repository": {
