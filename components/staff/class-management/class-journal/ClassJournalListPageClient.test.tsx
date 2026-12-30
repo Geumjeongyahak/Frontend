@@ -91,3 +91,35 @@ it("keeps PC journal search, links and administrator sheet printing", async () =
     ),
   );
 });
+
+it("announces spreadsheet loading while the journal output link is pending", async () => {
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  server.use(
+    http.get(API_BASE_URL + "/api/v1/daily-schedules/journal-sheet-link", async () => {
+      await pending;
+      return HttpResponse.json({ url: "https://example.test/sheet" });
+    }),
+    http.get(API_BASE_URL + "/api/v1/daily-schedules", () =>
+      HttpResponse.json({ content: [], totalPages: 1 }),
+    ),
+  );
+  vi.spyOn(window, "open").mockReturnValue(null);
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  clients.push(client);
+  render(
+    <QueryClientProvider client={client}>
+      <ClassJournalListPageClient />
+    </QueryClientProvider>,
+  );
+  fireEvent.click(await screen.findByRole("button", { name: "수업 일지 출력" }));
+  try {
+    const status = await screen.findByText("스프레드시트 불러오는 중...");
+    expect(status.closest('[role="status"]')?.getAttribute("aria-live")).toBe("polite");
+  } finally {
+    release();
+  }
+  await waitFor(() => expect(screen.queryByText("스프레드시트 불러오는 중...")).toBeNull());
+});
