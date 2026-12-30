@@ -8967,6 +8967,33 @@
           "metadataCheckedAt": "2026-12-30T19:23:23.746Z"
         },
         {
+          "id": "ca4139aa48e327bc89c8cb724570859e7be3d31b",
+          "commit": "ca4139aa48e327bc89c8cb724570859e7be3d31b",
+          "date": "2026-12-30T19:10:10Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/ca4139aa48e327bc89c8cb724570859e7be3d31b.json",
+          "pr": 586,
+          "title": "[P10-34] 구현 파일 49개의 책임과 분리 판단 기록",
+          "originalTitle": "[P10-34] 구현 파일 49개의 책임과 분리 판단 기록",
+          "runId": "52820449966",
+          "measuredAt": "2026-12-30T19:25:42.409Z",
+          "parent": "473b16601f8223fa992991dafad20863d5d33b38",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T19:32:00.859Z"
+        },
+        {
           "id": "606a107c1f7a576c7ac8d1feda9ae94b30840f89",
           "commit": "606a107c1f7a576c7ac8d1feda9ae94b30840f89",
           "date": "2026-12-30T19:13:59Z",
@@ -8976,7 +9003,6 @@
           "originalTitle": "[P10-35] 댓글 위젯의 표시 규칙과 스타일 분리",
           "runId": "52821110226",
           "measuredAt": "2026-12-30T19:24:55.088Z",
-          "gapBefore": true,
           "parent": "ca4139aa48e327bc89c8cb724570859e7be3d31b",
           "changes": {
             "added": 2,
@@ -9107,14 +9133,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "ca4139aa48e327bc89c8cb724570859e7be3d31b",
-      "pr": 586,
-      "date": "2026-12-30T19:10:10Z",
-      "status": "pending",
-      "runId": "52820449966"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "1fa82ad7ed52ac65ed252ab6f0877813c0f2e655",
       "pr": 589,
       "date": "2026-12-30T19:18:02Z",
@@ -9136,6 +9154,14 @@
       "date": "2026-12-30T19:27:24Z",
       "status": "pending",
       "runId": "52823425342"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "950098cc789be930b4ca22d83e365a9793f38cc7",
+      "pr": 591,
+      "date": "2026-12-30T19:29:47Z",
+      "status": "pending",
+      "runId": "52823818816"
     }
   ],
   "repository": {
