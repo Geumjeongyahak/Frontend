@@ -1,6 +1,6 @@
 # 시간표 업무 흐름
 
-기준 [34b5892](https://github.com/Geumjeongyahak/Frontend/commit/34b5892f75f2dd91a44fc85fd988a7da42447ca8)에서 확인한 B01 과목과 B02 시간표의 흐름이다. 경로는 이 커밋의 구현을 가리킨다. 이관 후에는 [이관 지도](../../migration/migration-map.json)의 실제 경로와 다시 대조한다.
+기준 [1a73a11](https://github.com/Geumjeongyahak/Frontend/commit/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d)에서 확인한 B01 과목과 B02 시간표의 흐름이다. 경로는 이 커밋의 구현을 가리킨다. [이관 지도](../../migration/migration-map.json)에서 실제 경로를 확인한다.
 
 ## 조회와 표시
 
@@ -19,11 +19,11 @@ flowchart TD
 
 교원·모바일은 인증 상태에서 조회를 활성화한다. 주를 이동하면 날짜 범위와 수업 Query Key가 바뀐다. `getSubjectsForCell`은 분반·요일·기간 겹침을 필터링하고 교시 오름차순, 시작일 내림차순으로 정렬한다. `getPeriodSubject`는 해당 교시의 첫 항목을 선택한다. 주간 화면은 수업의 교환·결강·출퇴근 정보를 겹쳐 표시한다. 출결 표시는 담당 교원과 시작 시각 조건을 확인한다. [선택 함수][select]와 [주간 상태][weekly-state]를 참고한다.
 
-| 화면   | 조회와 상태                                                                            | 차이                                                                                                                                                                                     |
-| ------ | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 관리자 | `queryKeys.admin.classrooms()`, `admin.subjects()`, `admin.activeAssignableTeachers()` | [관리자 편집][admin]은 월 기준으로 칸을 만들고 과목·교시·교원 편집과 복사를 제공한다. B01의 [과목 목록·등록][subject-create] 및 [상세 편집][subject-detail]도 같은 과목 캐시를 사용한다. |
-| 교원   | `queryKeys.classrooms.list()`, `admin.subjects()`, `lessons.weekly(from, to)`          | [교원 화면][teacher]은 주 이동과 셀 상세를 제공한다. 닫을 때 선택 셀을 초기화한다.                                                                                                       |
-| 모바일 | 교원과 같은 세 Query Key                                                               | [모바일 화면][mobile]은 모바일 탐색·배치와 상세를 제공한다. 주 이동과 셀 선택은 화면 상태로 관리한다.                                                                                    |
+| 화면   | 조회와 상태                                                                                                                    | 차이                                                                                                                                                                                     |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 관리자 | `classroomQueryKeys.admin.classrooms()`, `subjectQueryKeys.admin.subjects()`, `userQueryKeys.admin.activeAssignableTeachers()` | [관리자 편집][admin]은 월 기준으로 칸을 만들고 과목·교시·교원 편집과 복사를 제공한다. B01의 [과목 목록·등록][subject-create] 및 [상세 편집][subject-detail]도 같은 과목 캐시를 사용한다. |
+| 교원   | `classroomQueryKeys.list()`, `subjectQueryKeys.admin.subjects()`, `lessonQueryKeys.weekly(from, to)`                           | [교원 화면][teacher]은 주 이동과 셀 상세를 제공한다. 닫을 때 선택 셀을 초기화한다.                                                                                                       |
+| 모바일 | 교원과 같은 세 Query Key                                                                                                       | [모바일 화면][mobile]은 모바일 탐색·배치와 상세를 제공한다. 주 이동과 셀 선택은 화면 상태로 관리한다.                                                                                    |
 
 ## 관리자 저장과 복사
 
@@ -55,7 +55,7 @@ B01 [상세 편집][subject-detail]은 이름과 일정 변경을 각각 저장�
 | 과목 삭제·복사      | `DELETE /api/v1/subjects/{subjectId}`, `POST /api/v1/subjects/copy` |
 | 주간 수업 조회      | `GET /api/v1/lessons`에 `from`·`to` 전달                            |
 
-요청 구현은 [과목 API][subject-api]와 [수업 API][lesson-api], 키 정의는 [Query Key][keys]에 있다. 조회 오류와 변경 오류는 화면별로 처리한다. 주간 화면은 기본 조회와 수업 조회 실패 안내를 표시한다. 관리자 셀 저장 실패는 재조회 후 폼 오류를 표시하며, 복사 실패는 대상 기간을 유지한다.
+요청 구현은 [과목 API][subject-api]와 [수업 API][lesson-api], 과목 키 정의는 [Query Key][keys]에 있다. 분반과 수업 키는 [분반 키][classroom-keys]와 [수업 키][lesson-keys]에 있다. 조회 오류와 변경 오류는 화면별로 처리한다. 주간 화면은 기본 조회와 수업 조회 실패 안내를 표시한다. 관리자 셀 저장 실패는 재조회 후 폼 오류를 표시하며, 복사 실패는 대상 기간을 유지한다.
 
 ## 검증 근거
 
@@ -69,18 +69,20 @@ B01 [상세 편집][subject-detail]은 이름과 일정 변경을 각각 저장�
 
 위 테스트 파일의 존재는 이 문서 작성 시 전체 테스트를 실행했다는 뜻이 아니다. 실제 데이터와 공개 화면의 영역 연결은 [Inspector 규칙](../inspector.md)에 따라 후속 검증한다.
 
-[select]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/src/entities/learning/subject/model/selectSubjects.ts
-[weekly-state]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/components/staff/class-management/weekly-schedule/weeklyScheduleState.ts
-[admin]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/components/admin/lesson-management/AdminLessonScheduleTables.tsx
-[teacher]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx
-[mobile]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/pwa/components/MobileWeeklySchedulePage.tsx
-[subject-create]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/components/admin/subjects/create/AdminSubjectCreateForm.tsx
-[subject-detail]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/components/admin/subjects/detail/useAdminSubjectDetail.ts
-[copy]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/components/admin/lesson-management/lessonScheduleCopy.ts
-[subject-api]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/api/subject/subject.api.ts
-[lesson-api]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/api/lesson/lesson.api.ts
-[keys]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/lib/queryKeys.ts
-[cell-test]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/components/admin/lesson-management/lessonScheduleCellSave.test.ts
-[copy-test]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/components/admin/lesson-management/lessonScheduleCopy.test.ts
-[admin-test]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/components/admin/lesson-management/AdminLessonScheduleTables.test.tsx
-[weekly-test]: https://github.com/Geumjeongyahak/Frontend/blob/34b5892f75f2dd91a44fc85fd988a7da42447ca8/components/staff/class-management/weekly-schedule/weeklyScheduleState.test.ts
+[select]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/entities/learning/subject/model/selectSubjects.ts#L3
+[weekly-state]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/widgets/learning/weekly-schedule/model/weeklyScheduleState.ts#L136
+[admin]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx#L310
+[teacher]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx#L246
+[mobile]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx#L260
+[subject-create]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/components/admin/subjects/create/AdminSubjectCreateForm.tsx#L138
+[subject-detail]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/components/admin/subjects/detail/useAdminSubjectDetail.ts#L38
+[copy]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/widgets/admin/timetable-management/lib/selectCopySubjects.ts#L9
+[subject-api]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/entities/learning/subject/api/subject.api.ts#L17
+[lesson-api]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/entities/learning/lesson/api/lesson.api.ts#L4
+[keys]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/entities/learning/subject/api/query-keys.ts#L1
+[cell-test]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/components/admin/lesson-management/lessonScheduleCellSave.test.ts
+[copy-test]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/components/admin/lesson-management/lessonScheduleCopy.test.ts
+[admin-test]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/components/admin/lesson-management/AdminLessonScheduleTables.test.tsx
+[weekly-test]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/components/staff/class-management/weekly-schedule/weeklyScheduleState.test.ts
+[classroom-keys]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/entities/organization/classroom/api/classroom.queryKeys.ts#L1
+[lesson-keys]: https://github.com/Geumjeongyahak/Frontend/blob/1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d/src/entities/learning/lesson/api/lesson.queryKeys.ts#L1
