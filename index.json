@@ -2266,6 +2266,34 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T00:43:22.964Z"
+        },
+        {
+          "id": "061a59c64ced1a053f9f948f3985e0656f08e6f8",
+          "commit": "061a59c64ced1a053f9f948f3985e0656f08e6f8",
+          "date": "2026-12-30T00:33:27Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/061a59c64ced1a053f9f948f3985e0656f08e6f8.json",
+          "pr": 337,
+          "title": "[P3-16] Inspector 수집 파일명과 시간표 흐름도 참조 검증",
+          "originalTitle": "[P3-16] Inspector 수집 파일명과 시간표 흐름도 참조 검증",
+          "runId": "52646790448",
+          "measuredAt": "2026-12-30T00:40:47.260Z",
+          "gapBefore": true,
+          "parent": "ce1f31270ae575d772b8e5f418625156b6fcacae",
+          "changes": {
+            "added": 1,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T00:44:06.218Z"
         }
       ],
       "status": "active",
@@ -2377,14 +2405,6 @@
       "date": "2026-12-30T00:33:01Z",
       "status": "pending",
       "runId": "52646726635"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "061a59c64ced1a053f9f948f3985e0656f08e6f8",
-      "pr": 337,
-      "date": "2026-12-30T00:33:27Z",
-      "status": "pending",
-      "runId": "52646790448"
     },
     {
       "branch": "migration/fsd",
