@@ -2038,7 +2038,9 @@
         "src/features/auth/sign-out/api/auth.dto.ts",
         "src/features/auth/auth-by-email/api/auth.api.ts",
         "src/features/auth/auth-by-email/api/auth.dto.ts",
-        "src/features/auth/auth-by-email/index.ts"
+        "src/features/auth/auth-by-email/index.ts",
+        "src/_pages/admin/access-denied/index.ts",
+        "src/_pages/admin/access-denied/ui/AdminAccessDeniedPage.tsx"
       ],
       "decisions": [
         {
@@ -2052,6 +2054,10 @@
         {
           "task": "P8-16",
           "reason": "이메일 로그인과 가입·인증, Google 인증·연결 및 로그아웃 요청을 해당 인증 Feature에서 제공한다."
+        },
+        {
+          "task": "P9-03",
+          "reason": "접근 거부 안내와 홈 복귀 경로를 분리하고 관리자 로그인 리다이렉트와 권한 판정은 유지한다."
         }
       ],
       "legacy": [
