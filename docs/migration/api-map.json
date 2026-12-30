@@ -126,7 +126,11 @@
       },
       {
         "module": "file",
-        "functions": ["uploadPostImage", "uploadAttachment"]
+        "functions": ["uploadPostImage"]
+      },
+      {
+        "module": "src/shared/api/file/file.api.ts",
+        "functions": ["uploadAttachment"]
       }
     ],
     "A06": [
@@ -631,16 +635,17 @@
       {
         "module": "file",
         "functions": [
-          "uploadImage",
           "uploadPurchaseItemImage",
           "uploadProfileImage",
           "uploadPostImage",
           "uploadSiteContentImage",
           "uploadAdminVendorReceiptImage",
-          "uploadAdminPurchaseRequestReceiptImage",
-          "uploadDriveFile",
-          "uploadAttachment"
+          "uploadAdminPurchaseRequestReceiptImage"
         ]
+      },
+      {
+        "module": "src/shared/api/file/file.api.ts",
+        "functions": ["uploadImage", "uploadDriveFile", "uploadAttachment"]
       }
     ],
     "D02": [
@@ -687,16 +692,17 @@
       {
         "module": "file",
         "functions": [
-          "uploadImage",
           "uploadPurchaseItemImage",
           "uploadProfileImage",
           "uploadPostImage",
           "uploadSiteContentImage",
           "uploadAdminVendorReceiptImage",
-          "uploadAdminPurchaseRequestReceiptImage",
-          "uploadDriveFile",
-          "uploadAttachment"
+          "uploadAdminPurchaseRequestReceiptImage"
         ]
+      },
+      {
+        "module": "src/shared/api/file/file.api.ts",
+        "functions": ["uploadImage", "uploadDriveFile", "uploadAttachment"]
       }
     ],
     "D04": [
@@ -737,16 +743,17 @@
       {
         "module": "file",
         "functions": [
-          "uploadImage",
           "uploadPurchaseItemImage",
           "uploadProfileImage",
           "uploadPostImage",
           "uploadSiteContentImage",
           "uploadAdminVendorReceiptImage",
-          "uploadAdminPurchaseRequestReceiptImage",
-          "uploadDriveFile",
-          "uploadAttachment"
+          "uploadAdminPurchaseRequestReceiptImage"
         ]
+      },
+      {
+        "module": "src/shared/api/file/file.api.ts",
+        "functions": ["uploadImage", "uploadDriveFile", "uploadAttachment"]
       }
     ],
     "D05": [
@@ -787,16 +794,17 @@
       {
         "module": "file",
         "functions": [
-          "uploadImage",
           "uploadPurchaseItemImage",
           "uploadProfileImage",
           "uploadPostImage",
           "uploadSiteContentImage",
           "uploadAdminVendorReceiptImage",
-          "uploadAdminPurchaseRequestReceiptImage",
-          "uploadDriveFile",
-          "uploadAttachment"
+          "uploadAdminPurchaseRequestReceiptImage"
         ]
+      },
+      {
+        "module": "src/shared/api/file/file.api.ts",
+        "functions": ["uploadImage", "uploadDriveFile", "uploadAttachment"]
       }
     ],
     "D06": [
@@ -891,16 +899,17 @@
       {
         "module": "file",
         "functions": [
-          "uploadImage",
           "uploadPurchaseItemImage",
           "uploadProfileImage",
           "uploadPostImage",
           "uploadSiteContentImage",
           "uploadAdminVendorReceiptImage",
-          "uploadAdminPurchaseRequestReceiptImage",
-          "uploadDriveFile",
-          "uploadAttachment"
+          "uploadAdminPurchaseRequestReceiptImage"
         ]
+      },
+      {
+        "module": "src/shared/api/file/file.api.ts",
+        "functions": ["uploadImage", "uploadDriveFile", "uploadAttachment"]
       }
     ],
     "E02": [
@@ -1337,17 +1346,8 @@
     "file": {
       "file": "api/file/file.api.ts",
       "functions": {
-        "uploadImage": {
-          "line": 22,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "endpoint"
-            }
-          ]
-        },
         "uploadPurchaseItemImage": {
-          "line": 37,
+          "line": 14,
           "requests": [
             {
               "method": "POST",
@@ -1357,7 +1357,7 @@
           ]
         },
         "uploadProfileImage": {
-          "line": 42,
+          "line": 19,
           "requests": [
             {
               "method": "POST",
@@ -1367,7 +1367,7 @@
           ]
         },
         "uploadPostImage": {
-          "line": 47,
+          "line": 24,
           "requests": [
             {
               "method": "POST",
@@ -1377,7 +1377,7 @@
           ]
         },
         "uploadSiteContentImage": {
-          "line": 52,
+          "line": 29,
           "requests": [
             {
               "method": "POST",
@@ -1387,7 +1387,7 @@
           ]
         },
         "uploadAdminVendorReceiptImage": {
-          "line": 57,
+          "line": 34,
           "requests": [
             {
               "method": "POST",
@@ -1397,48 +1397,12 @@
           ]
         },
         "uploadAdminPurchaseRequestReceiptImage": {
-          "line": 62,
+          "line": 39,
           "requests": [
             {
               "method": "POST",
               "endpoint": "\"/admin/request/purchase/purchase-requests/receipt-images\"",
               "via": "uploadImage"
-            }
-          ]
-        },
-        "uploadDriveFile": {
-          "line": 67,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/files/drive/${pathParams.target}`"
-            }
-          ]
-        },
-        "uploadAttachment": {
-          "line": 88,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/files/attachments\""
-            }
-          ]
-        },
-        "getAttachmentDownloadUrl": {
-          "line": 104,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/files/attachments/${pathParams.fileId}/download-url`"
-            }
-          ]
-        },
-        "deleteAttachment": {
-          "line": 113,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/files/attachments/${pathParams.fileId}`"
             }
           ]
         }
@@ -3127,6 +3091,56 @@
             {
               "method": "POST",
               "endpoint": "\"/api/v1/auth/logout\""
+            }
+          ]
+        }
+      }
+    },
+    "src/shared/api/file/file.api.ts": {
+      "file": "src/shared/api/file/file.api.ts",
+      "functions": {
+        "uploadImage": {
+          "line": 22,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "endpoint"
+            }
+          ]
+        },
+        "uploadDriveFile": {
+          "line": 37,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/files/drive/${pathParams.target}`"
+            }
+          ]
+        },
+        "uploadAttachment": {
+          "line": 58,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/files/attachments\""
+            }
+          ]
+        },
+        "getAttachmentDownloadUrl": {
+          "line": 74,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/files/attachments/${pathParams.fileId}/download-url`"
+            }
+          ]
+        },
+        "deleteAttachment": {
+          "line": 83,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/files/attachments/${pathParams.fileId}`"
             }
           ]
         }
@@ -5316,7 +5330,7 @@
         ]
       }
     ],
-    "file.getAttachmentDownloadUrl": [
+    "src/shared/api/file/file.api.ts.getAttachmentDownloadUrl": [
       {
         "file": "components/common/AttachmentField.tsx",
         "line": 126,
@@ -6619,6 +6633,50 @@
             "action": "setTokens"
           }
         ]
+      }
+    ],
+    "src/shared/api/file/file.api.ts.uploadImage": [
+      {
+        "file": "api/file/file.api.ts",
+        "line": 15,
+        "context": "uploadPurchaseItemImage",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "api/file/file.api.ts",
+        "line": 20,
+        "context": "uploadProfileImage",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "api/file/file.api.ts",
+        "line": 25,
+        "context": "uploadPostImage",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "api/file/file.api.ts",
+        "line": 30,
+        "context": "uploadSiteContentImage",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "api/file/file.api.ts",
+        "line": 35,
+        "context": "uploadAdminVendorReceiptImage",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "api/file/file.api.ts",
+        "line": 40,
+        "context": "uploadAdminPurchaseRequestReceiptImage",
+        "conditions": [],
+        "effects": []
       }
     ]
   }

@@ -230,3 +230,22 @@ test("B07 records the five exchange operations once at their transport owner", (
     );
   }
 });
+
+test("image upload wrappers retain endpoints through a named public import", (t) => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "fsd-image-import-"));
+  t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
+  const files = {
+    "api/file/file.api.ts":
+      "import { send as upload } from '@fsd/shared/api/file'; export function uploadProfileImage(file) {return upload('/profile',file)}",
+    "src/shared/api/file/index.ts": "export { uploadImage as send } from './file.api';",
+    "src/shared/api/file/file.api.ts":
+      "export function uploadImage(endpoint,file) {return authClient.post(endpoint,file)}",
+  };
+  for (const [file, content] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(fixture, file)), { recursive: true });
+    fs.writeFileSync(path.join(fixture, file), content);
+  }
+  assert.deepEqual(catalog(fixture).file.functions.uploadProfileImage?.requests, [
+    { method: "POST", endpoint: "'/profile'", via: "upload" },
+  ]);
+});

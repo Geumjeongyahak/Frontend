@@ -1,33 +1,8 @@
-export interface FileUploadResponseDto {
-  fileId?: string;
-  originalName?: string;
-  contentType?: string;
-  fileSize?: number;
-  ext?: string;
-  isGoogleDrive?: boolean;
-  url?: string;
-}
-
-export interface FileDownloadUrlResponseDto {
-  downloadUrl?: string;
-}
-
-export interface FilePathParamsDto {
-  fileId: string;
-}
-
-export type DriveUploadTarget =
-  | "handover"
-  | "examMaterials"
-  | "documentForms"
-  | "meetingRecords"
-  | "board";
-
-export interface DriveFileUploadPathParamsDto {
-  target: DriveUploadTarget;
-}
-
-export interface DriveFileUploadQueryParamsDto {
-  scopeType?: string;
-  scopeId?: number;
-}
+export type {
+  FileUploadResponseDto,
+  FileDownloadUrlResponseDto,
+  FilePathParamsDto,
+  DriveUploadTarget,
+  DriveFileUploadPathParamsDto,
+  DriveFileUploadQueryParamsDto,
+} from "@fsd/shared/api/file";
