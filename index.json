@@ -6645,6 +6645,33 @@
           "metadataCheckedAt": "2026-12-30T13:00:18.446Z"
         },
         {
+          "id": "024efb10b09e6017b14b40b07fe3e6b68b19c19e",
+          "commit": "024efb10b09e6017b14b40b07fe3e6b68b19c19e",
+          "date": "2026-12-30T12:54:35Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/024efb10b09e6017b14b40b07fe3e6b68b19c19e.json",
+          "pr": 502,
+          "title": "[P8-31] Google 콜백과 가입 화면 이관",
+          "originalTitle": "[P8-31] Google 콜백과 가입 화면 이관",
+          "runId": "52754237539",
+          "measuredAt": "2026-12-30T13:06:23.721Z",
+          "parent": "48c95f313272558de544bceda2e6ed9c3c2d421e",
+          "changes": {
+            "added": 7,
+            "modified": 7,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 14,
+            "measured": 10,
+            "prTotal": 14
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 14,
+          "metadataCheckedAt": "2026-12-30T13:12:02.562Z"
+        },
+        {
           "id": "f491a4ff33446f34839fdcb9d497c2d449317540",
           "commit": "f491a4ff33446f34839fdcb9d497c2d449317540",
           "date": "2026-12-30T12:57:03Z",
@@ -6654,7 +6681,6 @@
           "originalTitle": "[P8-33] 부서 관리 화면을 관리자 Widget으로 이관",
           "runId": "52754634072",
           "measuredAt": "2026-12-30T13:06:38.325Z",
-          "gapBefore": true,
           "parent": "024efb10b09e6017b14b40b07fe3e6b68b19c19e",
           "changes": {
             "added": 3,
@@ -6785,14 +6811,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "024efb10b09e6017b14b40b07fe3e6b68b19c19e",
-      "pr": 502,
-      "date": "2026-12-30T12:54:35Z",
-      "status": "pending",
-      "runId": "52754237539"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "c5ba99ece15ae40414707e7a412724c8d6a3bb60",
       "pr": 500,
       "date": "2026-12-30T13:03:55Z",
@@ -6822,6 +6840,14 @@
       "date": "2026-12-30T13:09:37Z",
       "status": "pending",
       "runId": "52756707320"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "51090ebd7d205ff77ab5b208cc0566fa6bbb2d04",
+      "pr": 506,
+      "date": "2026-12-30T13:11:28Z",
+      "status": "pending",
+      "runId": "52757024082"
     }
   ],
   "repository": {
