@@ -189,3 +189,28 @@ it.each([
   );
   if (stored === "users") expect(search().value).toBe("");
 });
+
+it("keeps the post title filter across menu changes and requests the first page", async () => {
+  click(button("게시글 관리"));
+  function titleSearch() {
+    const input = container.querySelector<HTMLInputElement>('input[placeholder="제목 검색"]');
+    if (!input) throw new Error("Post search missing");
+    return input;
+  }
+  fill(titleSearch(), "가상공고");
+  await vi.waitFor(() =>
+    expect(
+      client
+        .getQueryCache()
+        .findAll({ queryKey: ["admin", "posts"] })
+        .some(({ queryKey }) => {
+          const filters = queryKey[2] as { page?: number; title?: string; size?: number };
+          return filters?.title === "가상공고" && filters.page === 0 && filters.size === 11;
+        }),
+    ).toBe(true),
+  );
+  click(button("대시보드"));
+  click(button("게시글 관리"));
+  expect(titleSearch().value).toBe("가상공고");
+  expect(container.querySelector('[aria-label="게시글 상세/수정"]')).toBeNull();
+});
