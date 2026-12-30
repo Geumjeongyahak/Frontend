@@ -6861,6 +6861,33 @@
           "metadataCheckedAt": "2026-12-30T13:35:26.355Z"
         },
         {
+          "id": "d7fbc87834c43e4b278b4cceef6e9dd21e3ab7f0",
+          "commit": "d7fbc87834c43e4b278b4cceef6e9dd21e3ab7f0",
+          "date": "2026-12-30T13:21:06Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/d7fbc87834c43e4b278b4cceef6e9dd21e3ab7f0.json",
+          "pr": 510,
+          "title": "[P9-01] PC 홈 카드와 보호된 이동 경로 회귀 추가",
+          "originalTitle": "[P9-01] PC 홈 카드와 보호된 이동 경로 회귀 추가",
+          "runId": "52758652527",
+          "measuredAt": "2026-12-30T13:35:35.421Z",
+          "parent": "b0ec1f70b0540c404f3a65ae3743ae9bea1f93ed",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T13:42:08.159Z"
+        },
+        {
           "id": "1a010e5b702e382a7a2e0e9ab0f5b593c6e4950c",
           "commit": "1a010e5b702e382a7a2e0e9ab0f5b593c6e4950c",
           "date": "2026-12-30T13:21:10Z",
@@ -6870,7 +6897,6 @@
           "originalTitle": "[P7-25] 교원의 교칙 수정 거부와 원문 보존 검증",
           "runId": "52758661869",
           "measuredAt": "2026-12-30T13:32:43.369Z",
-          "gapBefore": true,
           "parent": "d7fbc87834c43e4b278b4cceef6e9dd21e3ab7f0",
           "changes": {
             "added": 1,
@@ -7025,14 +7051,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "d7fbc87834c43e4b278b4cceef6e9dd21e3ab7f0",
-      "pr": 510,
-      "date": "2026-12-30T13:21:06Z",
-      "status": "pending",
-      "runId": "52758652527"
     },
     {
       "branch": "migration/fsd",
