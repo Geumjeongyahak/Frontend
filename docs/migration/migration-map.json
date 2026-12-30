@@ -735,7 +735,9 @@
         "src/entities/requests/lesson-exchange/api/lessonExchange.queryKeys.ts",
         "src/entities/requests/lesson-exchange/index.ts",
         "src/entities/organization/user/model/getAssignmentClassNames.ts",
-        "src/entities/organization/user/index.ts"
+        "src/entities/organization/user/index.ts",
+        "src/features/lesson-requests/manage-exchange-proposal/index.ts",
+        "src/features/lesson-requests/manage-exchange-proposal/model/manageExchangeProposal.ts"
       ],
       "decisions": [
         {
@@ -749,6 +751,10 @@
         {
           "task": "P5-10",
           "reason": "모바일 신청에 필요한 담당 분반명 규칙을 사용자 Entity로 이동한다."
+        },
+        {
+          "task": "P5-15",
+          "reason": "제안 관리 권한과 상세·제안·목록의 갱신 순서를 PC 및 모바일에서 공유한다."
         }
       ],
       "legacy": [
