@@ -1,14 +1,12 @@
 "use client";
 
-import { configureAuth } from "../../bootstrap";
-
-import { useProtectedHomeNavigation } from "@fsd/_pages/public/home";
+import { useAuthSession } from "../../session";
+import { useRequireLogin } from "@fsd/features/auth/require-login";
 import { MobileWeeklySchedulePage } from "@fsd/_pages/mobile/weekly-schedule";
 
-configureAuth();
-
 export default function MobileWeeklySchedulePageEntry() {
-  const { isAuthenticated, isAuthLoading } = useProtectedHomeNavigation();
+  const { status, refreshSession } = useAuthSession();
+  const { isAuthenticated, isAuthLoading } = useRequireLogin({ status, refreshSession });
   return (
     <MobileWeeklySchedulePage isAuthenticated={isAuthenticated} isAuthLoading={isAuthLoading} />
   );
