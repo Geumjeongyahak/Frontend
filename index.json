@@ -2859,6 +2859,33 @@
           "metadataPartial": false,
           "prTotal": 5,
           "metadataCheckedAt": "2026-12-30T02:14:32.503Z"
+        },
+        {
+          "id": "13143c7342274a53ebc5f9d3213e0217b4a43d92",
+          "commit": "13143c7342274a53ebc5f9d3213e0217b4a43d92",
+          "date": "2026-12-30T02:15:58Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/13143c7342274a53ebc5f9d3213e0217b4a43d92.json",
+          "pr": 357,
+          "title": "[P3-38] 시간표 파일럿 검증과 후속 이관 판정",
+          "originalTitle": "[P3-38] 시간표 파일럿 검증과 후속 이관 판정",
+          "runId": "52661354013",
+          "measuredAt": "2026-12-30T02:24:08.286Z",
+          "parent": "ab50249b3bd5e7992c9ceeb5ee2f77e8ba991873",
+          "changes": {
+            "added": 2,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 0,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-30T02:27:36.777Z"
         }
       ],
       "status": "active",
@@ -2946,6 +2973,22 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "8bca78d89c5a3985ae93fd5892eda0fb584d65e9",
+      "pr": 358,
+      "date": "2026-12-30T02:26:45Z",
+      "status": "pending",
+      "runId": "52662849515"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "ea6b5030141b7a4413e570e64642df79410cac56",
+      "pr": 359,
+      "date": "2026-12-30T02:27:11Z",
+      "status": "pending",
+      "runId": "52662908347"
     }
   ],
   "repository": {
