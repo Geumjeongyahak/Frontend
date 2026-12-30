@@ -2302,11 +2302,16 @@
       "role": "교원",
       "level": "integration",
       "expected": "선결제와 실결제 신청을 구분해 저장한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 결제 신청 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "선금과 실결제를 각각 교원 계정으로 신청하고 거래처 충전과 차감 결과를 대조했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P6-12.md",
+        "tools/quality/verification/purchases.pw.ts",
+        "docs/migration/tasks/P6-06.md",
+        "tools/quality/verification/prepaid.pw.ts"
+      ]
     },
     {
       "id": "C01-boundary",
@@ -2326,11 +2331,11 @@
       "role": "관리자",
       "level": "integration",
       "expected": "승인·반려 및 구매 확정 상태를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 결제 심사 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "관리자 메뉴에서 반려·승인·구매 완료와 결제 확인을 대조했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P6-12.md", "tools/quality/verification/purchases.pw.ts"]
     },
     {
       "id": "C02-boundary",
@@ -2338,11 +2343,11 @@
       "role": "관리자",
       "level": "integration",
       "expected": "잔액 부족 시 구매 확정을 성공으로 표시하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 결제 심사 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "잔액 0에서 30 결제 확인이 409로 거절되고 구매 완료가 유지됐다. 성공 문구가 보이지 않았다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P6-12.md", "tools/quality/verification/purchases.pw.ts"]
     },
     {
       "id": "C03-normal",
@@ -2398,11 +2403,11 @@
       "role": "교원·관리자",
       "level": "integration",
       "expected": "거래처 잔액과 관리자 충전 결과를 확인한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 거래처 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "두 거래처를 모달에서 구분하고 100 충전 뒤 30 차감 이력과 양쪽 잔액을 재조회했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P6-12.md", "tools/quality/verification/purchases.pw.ts"]
     },
     {
       "id": "C05-boundary",
@@ -3618,11 +3623,11 @@
       "role": "관리자",
       "level": "browser",
       "expected": "승인·반려 및 구매 확정 상태를 표시한다 거래처 잔액과 관리자 충전 결과를 확인한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 결제 심사 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "결제 요청 관리에서 승인·반려, 거래처 잔액 표시와 충전 후 재진입을 확인하고 확정 뒤 잔액을 재조회했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P6-12.md", "tools/quality/verification/purchases.pw.ts"]
     },
     {
       "id": "MENU-teacherApplications",
