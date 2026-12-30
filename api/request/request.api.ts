@@ -1,4 +1,11 @@
 import authClient from "../client/authClient";
+import {
+  getLessonExchangeRequests as getEntityLessonExchangeRequests,
+  createLessonExchangeRequest as createEntityLessonExchangeRequest,
+  getLessonExchangeRequestDetail as getEntityLessonExchangeRequestDetail,
+  approveLessonExchangeRequest as approveEntityLessonExchangeRequest,
+  rejectLessonExchangeRequest as rejectEntityLessonExchangeRequest,
+} from "@fsd/entities/requests/lesson-exchange";
 import type {
   ApproveLessonExchangeRequestDto,
   CreateAdminPurchaseRequestDto,
@@ -392,53 +399,46 @@ export async function requestReconfirmation(pathParams: RequestPathParamsDto) {
 }
 
 // 수업 교환 요청 목록을 조회하는 요청
-export async function getLessonExchangeRequests(query?: LessonExchangeRequestStatusQueryParamsDto) {
-  const response = await authClient.get<LessonExchangeRequestListResponseDto>(
-    "/api/v1/lesson-exchange-requests",
-    {
-      params: query,
-    },
-  );
-  return response.data;
+export async function getLessonExchangeRequests(
+  query?: LessonExchangeRequestStatusQueryParamsDto,
+): Promise<LessonExchangeRequestListResponseDto> {
+  return (await getEntityLessonExchangeRequests(query)) as LessonExchangeRequestListResponseDto;
 }
 
 // 수업 교환 요청을 생성하는 요청
-export async function createLessonExchangeRequest(body: CreateLessonExchangeRequestDto) {
-  const response = await authClient.post<LessonExchangeRequestResponseDto>(
-    "/api/v1/lesson-exchange-requests",
-    body,
-  );
-  return response.data;
+export async function createLessonExchangeRequest(
+  body: CreateLessonExchangeRequestDto,
+): Promise<LessonExchangeRequestResponseDto> {
+  return (await createEntityLessonExchangeRequest(body)) as LessonExchangeRequestResponseDto;
 }
 
 // 특정 수업 교환 요청 상세를 조회하는 요청
-export async function getLessonExchangeRequestDetail(pathParams: RequestPathParamsDto) {
-  const response = await authClient.get<LessonExchangeRequestResponseDto>(
-    `/api/v1/lesson-exchange-requests/${pathParams.requestId}`,
-  );
-  return response.data;
+export async function getLessonExchangeRequestDetail(
+  pathParams: RequestPathParamsDto,
+): Promise<LessonExchangeRequestResponseDto> {
+  return (await getEntityLessonExchangeRequestDetail(
+    pathParams,
+  )) as LessonExchangeRequestResponseDto;
 }
 
 // 특정 수업 교환 요청을 승인하는 요청
 export async function approveLessonExchangeRequest(
   pathParams: RequestPathParamsDto,
   body: ApproveLessonExchangeRequestDto,
-) {
-  const response = await authClient.patch<LessonExchangeRequestResponseDto>(
-    `/api/v1/lesson-exchange-requests/${pathParams.requestId}/approve`,
+): Promise<LessonExchangeRequestResponseDto> {
+  return (await approveEntityLessonExchangeRequest(
+    pathParams,
     body,
-  );
-  return response.data;
+  )) as LessonExchangeRequestResponseDto;
 }
 
 // 특정 수업 교환 요청을 반려하는 요청
 export async function rejectLessonExchangeRequest(
   pathParams: RequestPathParamsDto,
   body: RejectRequestDto,
-) {
-  const response = await authClient.patch<LessonExchangeRequestResponseDto>(
-    `/api/v1/lesson-exchange-requests/${pathParams.requestId}/reject`,
+): Promise<LessonExchangeRequestResponseDto> {
+  return (await rejectEntityLessonExchangeRequest(
+    pathParams,
     body,
-  );
-  return response.data;
+  )) as LessonExchangeRequestResponseDto;
 }
