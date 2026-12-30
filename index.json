@@ -4506,6 +4506,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T07:56:46.211Z"
+        },
+        {
+          "id": "499ca06e022d58480ca84be4a0b00d8c753a3bca",
+          "commit": "499ca06e022d58480ca84be4a0b00d8c753a3bca",
+          "date": "2026-12-30T07:47:20Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/499ca06e022d58480ca84be4a0b00d8c753a3bca.json",
+          "pr": 418,
+          "title": "[P6-07] 선금 충전 단계별 실패와 복수 거래 재시도 검증",
+          "originalTitle": "[P6-07] 선금 충전 단계별 실패와 복수 거래 재시도 검증",
+          "runId": "52705909466",
+          "measuredAt": "2026-12-30T07:55:52.496Z",
+          "parent": "0a00ff7d82635042da6fb7b3f69a601851e1ebff",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T07:59:13.029Z"
         }
       ],
       "status": "active",
@@ -4596,14 +4623,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "499ca06e022d58480ca84be4a0b00d8c753a3bca",
-      "pr": 418,
-      "date": "2026-12-30T07:47:20Z",
-      "status": "pending",
-      "runId": "52705909466"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "66583db2d76525aa267ab777928c318408b913cb",
       "pr": 419,
       "date": "2026-12-30T07:47:53Z",
@@ -4625,6 +4644,14 @@
       "date": "2026-12-30T07:52:22Z",
       "status": "pending",
       "runId": "52706623677"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "e6842bb2dfede9f20884f656ba56c7f7023307af",
+      "pr": 422,
+      "date": "2026-12-30T07:58:27Z",
+      "status": "pending",
+      "runId": "52707468794"
     }
   ],
   "repository": {
