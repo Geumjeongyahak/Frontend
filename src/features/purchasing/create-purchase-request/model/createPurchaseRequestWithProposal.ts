@@ -10,7 +10,7 @@ import {
 
 export async function createPurchaseRequestWithProposal(
   body: CreatePurchaseRequestDto,
-  prepaid?: { data: SavePurchaseRequestProposalRequestDto; receiptFiles: File[] },
+  prepaid?: { buildProposal: () => SavePurchaseRequestProposalRequestDto; receiptFiles: File[] },
 ) {
   const purchaseRequest = await createPurchaseRequest(body);
 
@@ -19,7 +19,7 @@ export async function createPurchaseRequestWithProposal(
   }
 
   try {
-    await savePurchaseRequestProposal({ requestId: purchaseRequest.id }, prepaid.data);
+    await savePurchaseRequestProposal({ requestId: purchaseRequest.id }, prepaid.buildProposal());
 
     for (const receiptFile of prepaid.receiptFiles) {
       const uploaded = await uploadPurchaseItemImage(receiptFile, receiptFile.name);

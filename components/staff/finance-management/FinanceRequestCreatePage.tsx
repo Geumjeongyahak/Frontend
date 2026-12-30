@@ -327,7 +327,7 @@ export default function FinanceRequestCreatePage() {
         body,
         paymentType === "PREPAID"
           ? {
-              data: {
+              buildProposal: () => ({
                 proposalTitle: body.title,
                 resolutionTitle: body.title,
                 completionDate: approvalDate,
@@ -388,7 +388,7 @@ export default function FinanceRequestCreatePage() {
                   estimatedUnitPrice: item.unitPrice,
                   expectedAmountWithinRange: item.amount <= approvalAmountValue,
                 })),
-              },
+              }),
               receiptFiles,
             }
           : undefined,

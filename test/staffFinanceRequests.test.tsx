@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { createPurchaseRequestWithProposal } from "@fsd/features/purchasing/create-purchase-request";
 import FinanceRequestCreatePage from "@/components/staff/finance-management/FinanceRequestCreatePage";
 import FinanceRequestListPage from "@/components/staff/finance-management/FinanceRequestListPage";
 
@@ -295,4 +296,29 @@ it("선금 업로드 응답에 파일 ID가 없으면 연결을 중단하고 요
   expect(mocks.attach).not.toHaveBeenCalled();
   expect(mocks.remove).toHaveBeenCalledWith({ requestId: 12 });
   expect(mocks.push).not.toHaveBeenCalled();
+});
+
+it("생성된 ID가 있을 때만 품의를 조립하고 조립 실패도 정리한다", async () => {
+  const failure = new Error("품의 조립 실패");
+  const buildProposal = vi.fn(() => {
+    throw failure;
+  });
+  const body = { title: "제목", content: "내용", paymentType: "PREPAID" as const, items: [] };
+  mocks.create.mockResolvedValueOnce({});
+  await expect(
+    createPurchaseRequestWithProposal(body, { buildProposal, receiptFiles: [] }),
+  ).resolves.toEqual({});
+  expect(buildProposal).not.toHaveBeenCalled();
+  expect(mocks.remove).not.toHaveBeenCalled();
+
+  mocks.remove.mockRejectedValueOnce(new Error("정리 실패"));
+  await expect(
+    createPurchaseRequestWithProposal(body, { buildProposal, receiptFiles: [] }),
+  ).rejects.toBe(failure);
+  expect(buildProposal).toHaveBeenCalledTimes(1);
+  expect(mocks.remove).toHaveBeenCalledWith({ requestId: 12 });
+  expect(mocks.save).not.toHaveBeenCalled();
+  expect(mocks.create.mock.invocationCallOrder[1]).toBeLessThan(
+    buildProposal.mock.invocationCallOrder[0],
+  );
 });
