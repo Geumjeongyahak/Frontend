@@ -2294,6 +2294,33 @@
           "metadataCheckedAt": "2026-12-30T00:43:22.964Z"
         },
         {
+          "id": "c969f39b9fc8cdd554e276b2b559fcba6bb14ced",
+          "commit": "c969f39b9fc8cdd554e276b2b559fcba6bb14ced",
+          "date": "2026-12-30T00:32:59Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/c969f39b9fc8cdd554e276b2b559fcba6bb14ced.json",
+          "pr": 338,
+          "title": "[P3-15] 교원·모바일 주간 시간표의 공통 상태와 표시 규칙 통합",
+          "originalTitle": "[P3-15] 교원·모바일 주간 시간표의 공통 상태와 표시 규칙 통합",
+          "runId": "52646722205",
+          "measuredAt": "2026-12-30T00:40:41.790Z",
+          "parent": "61bc17b0f8ecfb499640cccd7722a85213f27361",
+          "changes": {
+            "added": 3,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 1,
+            "total": 10,
+            "measured": 5,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-30T00:44:54.751Z"
+        },
+        {
           "id": "061a59c64ced1a053f9f948f3985e0656f08e6f8",
           "commit": "061a59c64ced1a053f9f948f3985e0656f08e6f8",
           "date": "2026-12-30T00:33:27Z",
@@ -2410,14 +2437,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "c969f39b9fc8cdd554e276b2b559fcba6bb14ced",
-      "pr": 338,
-      "date": "2026-12-30T00:32:59Z",
-      "status": "pending",
-      "runId": "52646722205"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "ce1f31270ae575d772b8e5f418625156b6fcacae",
       "pr": 336,
       "date": "2026-12-30T00:33:01Z",
@@ -2431,6 +2450,14 @@
       "date": "2026-12-30T00:40:42Z",
       "status": "pending",
       "runId": "52647845966"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "b8b6b05e6842b71b59df56b37a2ff87cae0fbbbf",
+      "pr": 341,
+      "date": "2026-12-30T00:44:45Z",
+      "status": "pending",
+      "runId": "52648450145"
     }
   ],
   "repository": {
