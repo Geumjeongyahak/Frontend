@@ -7779,6 +7779,33 @@
           "metadataCheckedAt": "2026-12-30T15:48:15.767Z"
         },
         {
+          "id": "f32afbb2ee11f9ba5c5469a74e13a95d07e32a63",
+          "commit": "f32afbb2ee11f9ba5c5469a74e13a95d07e32a63",
+          "date": "2026-12-30T15:28:32Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/f32afbb2ee11f9ba5c5469a74e13a95d07e32a63.json",
+          "pr": 540,
+          "title": "[P9-23] 모바일 홈 일정 모델과 요일 계산을 Page로 이관",
+          "originalTitle": "[P9-23] 모바일 홈 일정 모델과 요일 계산을 Page로 이관",
+          "runId": "52780935349",
+          "measuredAt": "2026-12-30T15:44:57.345Z",
+          "parent": "fbfbed12f6b486ec276a6e0102e4890df25c31cb",
+          "changes": {
+            "added": 6,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 12,
+            "measured": 8,
+            "prTotal": 12
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 12,
+          "metadataCheckedAt": "2026-12-30T15:51:56.253Z"
+        },
+        {
           "id": "ebacbc1b69954f3438c797ce8b94ed3e6d328ba4",
           "commit": "ebacbc1b69954f3438c797ce8b94ed3e6d328ba4",
           "date": "2026-12-30T15:28:49Z",
@@ -7788,7 +7815,6 @@
           "originalTitle": "[P9-35] 대시보드 첫 화면에서 현재 탐색의 자료 수신만 검증",
           "runId": "52780986078",
           "measuredAt": "2026-12-30T15:41:10.124Z",
-          "gapBefore": true,
           "parent": "f32afbb2ee11f9ba5c5469a74e13a95d07e32a63",
           "changes": {
             "added": 1,
@@ -7943,14 +7969,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "f32afbb2ee11f9ba5c5469a74e13a95d07e32a63",
-      "pr": 540,
-      "date": "2026-12-30T15:28:32Z",
-      "status": "pending",
-      "runId": "52780935349"
     },
     {
       "branch": "migration/fsd",
