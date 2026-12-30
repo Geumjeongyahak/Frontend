@@ -3113,20 +3113,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 74,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 152,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
         "line": 70,
         "context": "callback",
@@ -3167,6 +3153,20 @@
         "context": "callback",
         "conditions": [],
         "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "line": 78,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 158,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
       }
     ],
     "src/entities/content/post/api/post.api.ts.getPosts": [
@@ -3190,34 +3190,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 87,
-        "context": "getAllBoardPosts",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 102,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 215,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 248,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
         "line": 194,
         "context": "callback",
@@ -3227,6 +3199,34 @@
       {
         "file": "src/_pages/public/school-events/ui/EventListPageClient.tsx",
         "line": 52,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 91,
+        "context": "getAllBoardPosts",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 106,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 221,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 254,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3287,20 +3287,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 84,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 164,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
         "line": 233,
         "context": "callback",
@@ -3310,6 +3296,20 @@
       {
         "file": "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
         "line": 116,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "line": 88,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 170,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3345,20 +3345,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 79,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 158,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
         "line": 227,
         "context": "callback",
@@ -3389,6 +3375,20 @@
       {
         "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
         "line": 272,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "line": 83,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 164,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4446,8 +4446,8 @@
         "effects": []
       },
       {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 242,
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 248,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4471,110 +4471,6 @@
       {
         "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
         "line": 528,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/post.api.ts.getPost": [
-      {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 89,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardDetailPageClient.tsx",
-        "line": 77,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
-        "line": 104,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
-        "line": 240,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
-        "line": 119,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
-        "line": 47,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/public/school-events/ui/EventFormPageClient.tsx",
-        "line": 64,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/post-management/model/useAdminPosts.ts",
-        "line": 203,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/post.api.ts.deletePost": [
-      {
-        "file": "components/staff/board/BoardDetailPageClient.tsx",
-        "line": 50,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
-        "line": 81,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
-        "line": 187,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
-        "line": 65,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/post-management/model/useAdminPosts.ts",
-        "line": 282,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/post.api.ts.getPublicPost": [
-      {
-        "file": "components/staff/board/BoardDetailPageClient.tsx",
-        "line": 76,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4764,6 +4660,101 @@
             "action": "setIsSaving"
           }
         ]
+      }
+    ],
+    "src/entities/content/post/api/post.api.ts.deletePost": [
+      {
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
+        "line": 81,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
+        "line": 187,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
+        "line": 65,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardDetailPageClient.tsx",
+        "line": 65,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/post-management/model/useAdminPosts.ts",
+        "line": 282,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/post.api.ts.getPost": [
+      {
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
+        "line": 104,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
+        "line": 240,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
+        "line": 119,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
+        "line": 47,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/school-events/ui/EventFormPageClient.tsx",
+        "line": 64,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "line": 93,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardDetailPageClient.tsx",
+        "line": 92,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/post-management/model/useAdminPosts.ts",
+        "line": 203,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
       }
     ],
     "src/entities/meeting-record/api/meetingRecord.api.ts.createAbsenceReport": [
@@ -5732,6 +5723,15 @@
       {
         "file": "src/_pages/staff/absence-request/ui/AbsenceRequestDetailPage.tsx",
         "line": 69,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/post.api.ts.getPublicPost": [
+      {
+        "file": "src/_pages/staff/board/ui/BoardDetailPageClient.tsx",
+        "line": 91,
         "context": "callback",
         "conditions": [],
         "effects": []
