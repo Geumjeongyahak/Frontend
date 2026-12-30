@@ -7021,6 +7021,33 @@
           "metadataPartial": false,
           "prTotal": 9,
           "metadataCheckedAt": "2026-12-30T13:51:56.627Z"
+        },
+        {
+          "id": "4fb8a978beb863ad65bd97f66fb3565b4557a84c",
+          "commit": "4fb8a978beb863ad65bd97f66fb3565b4557a84c",
+          "date": "2026-12-30T13:43:02Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/4fb8a978beb863ad65bd97f66fb3565b4557a84c.json",
+          "pr": 514,
+          "title": "[P9-06] 격리 브라우저의 서비스 워커와 알림 이동 검사 추가",
+          "originalTitle": "[P9-06] 격리 브라우저의 서비스 워커와 알림 이동 검사 추가",
+          "runId": "52762321276",
+          "measuredAt": "2026-12-30T13:54:22.010Z",
+          "parent": "3a0c6520fcc566050109085989d3b84d0a77c9af",
+          "changes": {
+            "added": 3,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T13:58:21.970Z"
         }
       ],
       "status": "active",
@@ -7135,14 +7162,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "4fb8a978beb863ad65bd97f66fb3565b4557a84c",
-      "pr": 514,
-      "date": "2026-12-30T13:43:02Z",
-      "status": "pending",
-      "runId": "52762321276"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "34dbab5082e715bcd29aea90bb332b64001f3652",
       "pr": 516,
       "date": "2026-12-30T13:43:43Z",
@@ -7156,6 +7175,14 @@
       "date": "2026-12-30T13:50:25Z",
       "status": "pending",
       "runId": "52763557920"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "d88ed67d505e5d6c09076d7d13a37aa1240b2417",
+      "pr": 515,
+      "date": "2026-12-30T13:58:15Z",
+      "status": "pending",
+      "runId": "52764857350"
     }
   ],
   "repository": {
