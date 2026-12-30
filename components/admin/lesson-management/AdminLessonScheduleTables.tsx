@@ -22,14 +22,12 @@ import {
 } from "@fsd/entities/organization/classroom";
 import {
   assignSubjectTeacher,
-  copySubjects,
   createSubject,
   deleteSubject,
   getSubjects,
   updateSubject,
   updateSubjectSchedule,
 } from "@/api/subject/subject.api";
-import type { CopySubjectFailureDto } from "@/api/subject/subject.dto";
 import { getUsers } from "@/api/user/user.api";
 import type { UserListItemDto } from "@/api/user/user.dto";
 import {
@@ -47,17 +45,13 @@ import { AdminLessonDeleteConfirmModal } from "@/components/admin/lesson-managem
 import { normalizeLessonTimeForApi } from "@/components/admin/lesson-management/lessonCreateError";
 import {
   formatCellSaveError,
+  formatCopyFailure,
+  getCopySourceSubjectIds,
+  useCopyTimetable,
   getPeriodSaveSteps,
   resolveCommonFields,
 } from "@fsd/widgets/admin/timetable-management";
 import { getLessonMonthRange } from "@/components/admin/lesson-management/lessonMonthFilter";
-import {
-  COPY_SUBJECT_LIMIT,
-  extractCopyFailures,
-  formatCopyFailure,
-  getCopySourceSubjectIds,
-  getNextMonthRange,
-} from "@/components/admin/lesson-management/lessonScheduleCopy";
 import { filterAssignableTeachers } from "@/components/admin/teacherAssignmentRoles";
 import {
   filterActiveSubjects,
@@ -328,16 +322,6 @@ export function AdminLessonScheduleTables() {
   const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
   const [periodColors, setPeriodColors] = useState<PeriodColorMap>(() => readStoredPeriodColors());
   const [settingsModal, setSettingsModal] = useState<"settings" | "colors" | "copy" | null>(null);
-  // 열 때의 원본 달·과목을 고정해 둔다 (모달이 열린 채 배경에서 달을 바꿔도 대상이 바뀌지 않게)
-  const [copyTarget, setCopyTarget] = useState<{
-    sourceLabel: string;
-    sourceIds: number[];
-    from: string;
-    to: string;
-  } | null>(null);
-  const [copyFailures, setCopyFailures] = useState<CopySubjectFailureDto[]>([]);
-  const [copyError, setCopyError] = useState<string | null>(null);
-
   const classroomsQuery = useQuery({
     queryKey: queryKeys.admin.classrooms(),
     queryFn: () => getClassrooms({ page: 0, size: 100 }),
@@ -607,56 +591,23 @@ export function AdminLessonScheduleTables() {
     ),
   ];
   const copySourceIds = getCopySourceSubjectIds(subjects, monthRange, displayedCells);
-  const openCopyModal = () => {
-    setSettingsModal("copy");
-    setCopyFailures([]);
-    setCopyError(null);
-    setCopyTarget({
-      sourceLabel: monthStart.format("YYYY년 M월"),
-      sourceIds: copySourceIds,
-      ...getNextMonthRange(monthRange.from),
-    });
-  };
-  const closeCopyModal = () => {
-    setSettingsModal(null);
-    setCopyTarget(null);
-    setCopyFailures([]);
-    setCopyError(null);
-  };
-  const copyMutation = useMutation({
-    mutationFn: (target: { sourceIds: number[]; from: string; to: string }) => {
-      if (!target.from || !target.to) throw new Error("새 기간을 입력해 주세요.");
-      if (target.from > target.to) throw new Error("시작일은 종료일보다 늦을 수 없습니다.");
-      if (target.sourceIds.length > COPY_SUBJECT_LIMIT) {
-        throw new Error(
-          `한 번에 ${COPY_SUBJECT_LIMIT}개까지 복사할 수 있습니다. 지금은 ${target.sourceIds.length}개입니다.`,
-        );
-      }
-      return copySubjects({
-        subjectIds: target.sourceIds,
-        startAt: target.from,
-        endAt: target.to,
-      });
-    },
-    onSuccess: async (result, target) => {
-      toast.success(`과목 ${result.copiedCount}개를 복사했습니다.`);
-      await queryClient.invalidateQueries({ queryKey: queryKeys.admin.subjects() });
-      setMonthStart(dayjs(target.from).startOf("month"));
-      closeCopyModal();
-    },
-    onError: (error) => {
-      const failures = extractCopyFailures(error);
-      setCopyFailures(failures);
-      setCopyError(extractApiErrorMessage(error, "시간표를 복사하지 못했습니다."));
-    },
-  });
+  const {
+    copyTarget,
+    setCopyTarget,
+    copyError,
+    copyFailures,
+    openCopyModal,
+    closeCopyModal,
+    submitCopy,
+    isCopyPending,
+  } = useCopyTimetable(monthStart, copySourceIds, setMonthStart, setSettingsModal);
 
   useEffect(() => {
     if (!selectedCell && !settingsModal && !copyTarget) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       if (copyTarget) {
-        if (!copyMutation.isPending) closeCopyModal();
+        if (!isCopyPending) closeCopyModal();
       } else if (isResetConfirmOpen) {
         if (!resetCellMutation.isPending) setIsResetConfirmOpen(false);
       } else if (selectedCell) {
@@ -675,7 +626,7 @@ export function AdminLessonScheduleTables() {
       aria-label="이전"
       title="시간표 설정으로 돌아가기"
       autoFocus
-      disabled={copyMutation.isPending}
+      disabled={isCopyPending}
       onClick={() => {
         if (copyTarget) closeCopyModal();
         setSettingsModal("settings");
@@ -985,7 +936,7 @@ export function AdminLessonScheduleTables() {
       ) : null}
 
       {settingsModal === "copy" && copyTarget ? (
-        <ModalBackdrop onMouseDown={() => !copyMutation.isPending && closeCopyModal()}>
+        <ModalBackdrop onMouseDown={() => !isCopyPending && closeCopyModal()}>
           <ColorModalDialog
             role="dialog"
             aria-modal="true"
@@ -1009,7 +960,7 @@ export function AdminLessonScheduleTables() {
                 <TextInput
                   type="date"
                   value={copyTarget.from}
-                  disabled={copyMutation.isPending}
+                  disabled={isCopyPending}
                   onChange={(event) => setCopyTarget({ ...copyTarget, from: event.target.value })}
                 />
               </Label>
@@ -1019,7 +970,7 @@ export function AdminLessonScheduleTables() {
                   type="date"
                   value={copyTarget.to}
                   min={copyTarget.from || undefined}
-                  disabled={copyMutation.isPending}
+                  disabled={isCopyPending}
                   onChange={(event) => setCopyTarget({ ...copyTarget, to: event.target.value })}
                 />
               </Label>
@@ -1038,23 +989,11 @@ export function AdminLessonScheduleTables() {
             ) : null}
             <ModalActions>
               <ButtonRow>
-                <SmallButton
-                  type="button"
-                  disabled={copyMutation.isPending}
-                  onClick={closeCopyModal}
-                >
+                <SmallButton type="button" disabled={isCopyPending} onClick={closeCopyModal}>
                   취소
                 </SmallButton>
-                <LessonActionButton
-                  type="button"
-                  disabled={copyMutation.isPending}
-                  onClick={() => {
-                    setCopyError(null);
-                    setCopyFailures([]);
-                    copyMutation.mutate(copyTarget);
-                  }}
-                >
-                  {copyMutation.isPending ? "복사 중..." : "복사"}
+                <LessonActionButton type="button" disabled={isCopyPending} onClick={submitCopy}>
+                  {isCopyPending ? "복사 중..." : "복사"}
                 </LessonActionButton>
               </ButtonRow>
             </ModalActions>

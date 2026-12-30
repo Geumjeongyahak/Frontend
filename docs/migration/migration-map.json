@@ -329,7 +329,10 @@
         "src/_pages/staff/weekly-schedule/index.ts",
         "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
         "src/_pages/mobile/weekly-schedule/index.ts",
-        "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx"
+        "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
+        "src/widgets/admin/timetable-management/lib/selectCopySubjects.ts",
+        "src/widgets/admin/timetable-management/lib/copyFailure.ts",
+        "src/widgets/admin/timetable-management/model/useCopyTimetable.ts"
       ],
       "decisions": [
         {
@@ -363,6 +366,10 @@
         {
           "task": "P3-32",
           "reason": "분반 ID, 종류 판정, 정렬과 종류 라벨을 분반 Entity에서 공유한다. 관리자와 교원·모바일 시간표는 공개 API를 사용한다."
+        },
+        {
+          "task": "P3-33",
+          "reason": "복사 대상과 충돌 표시를 분리하고 요청과 재시도 상태는 관리자 시간표 Widget에서 관리한다."
         }
       ],
       "legacy": [

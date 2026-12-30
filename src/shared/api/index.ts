@@ -6,3 +6,5 @@ export {
   configureAuthClient,
   publicClient,
 } from "./http";
+
+export { extractApiErrorMessage } from "./error";
