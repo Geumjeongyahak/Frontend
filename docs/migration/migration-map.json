@@ -731,6 +731,8 @@
         "src/widgets/admin/exchange-management/model/useAdminLessonExchangeRequests.ts",
         "src/widgets/admin/exchange-management/ui/AdminLessonExchangeRequestsDetailPanel.tsx",
         "src/widgets/admin/exchange-management/ui/AdminLessonExchangeRequestsListPanel.tsx",
+        "src/_pages/staff/exchange-request/index.ts",
+        "src/_pages/staff/exchange-request/ui/ExchangeRequestListPage.tsx",
         "src/widgets/admin/exchange-management/ui/AdminLessonExchangeSection.tsx",
         "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts",
         "src/entities/requests/lesson-exchange/api/lessonExchange.dto.ts",
@@ -749,6 +751,10 @@
         {
           "task": "P5-13",
           "reason": "교환 목록과 선택 상세를 함께 갱신하는 관리자 심사 UI를 독립 Widget으로 이동한다."
+        },
+        {
+          "task": "P5-18",
+          "reason": "교원 목록의 검색과 필터 및 페이지 처리를 Page로 이동하고 세션을 주입한다."
         },
         {
           "task": "P5-07",
@@ -801,6 +807,8 @@
         "src/widgets/admin/absence-management/model/useAdminAbsenceRequests.ts",
         "src/widgets/admin/absence-management/ui/AdminAbsenceRequestsDetailPanel.tsx",
         "src/widgets/admin/absence-management/ui/AdminAbsenceRequestsListPanel.tsx",
+        "src/_pages/staff/absence-request/index.ts",
+        "src/_pages/staff/absence-request/ui/AbsenceRequestListPage.tsx",
         "src/widgets/admin/absence-management/ui/AdminAbsenceRequestsSection.tsx",
         "src/entities/requests/absence-request/api/absenceRequest.dto.ts",
         "src/entities/requests/absence-request/api/absenceRequest.queryKeys.ts",
@@ -817,6 +825,10 @@
         {
           "task": "P5-13",
           "reason": "결강 목록 조회와 심사 UI를 독립 Widget으로 이동한다."
+        },
+        {
+          "task": "P5-18",
+          "reason": "교원 목록의 검색과 필터 및 페이지 처리를 Page로 이동하고 세션을 주입한다."
         },
         {
           "task": "P5-08",
