@@ -3669,22 +3669,6 @@
         ]
       }
     ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.getMeetingRecords": [
-      {
-        "file": "components/home/MeetingRecordsCard.tsx",
-        "line": 22,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordsPage.tsx",
-        "line": 54,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/features/auth/auth-by-email/api/auth.api.ts.signup": [
       {
         "file": "pwa/components/MobileRegisterPage.tsx",
@@ -4218,6 +4202,22 @@
         ]
       }
     ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.getMeetingRecords": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordsPage.tsx",
+        "line": 54,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/home/ui/MeetingRecordsCard.tsx",
+        "line": 22,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
     "src/entities/organization/student/api/student.api.ts.getStudents": [
       {
         "file": "src/_pages/archive/phone-book/model/useStudentContactSection.ts",
@@ -4684,32 +4684,32 @@
       },
       {
         "file": "src/_pages/public/home/ui/LoginCard.tsx",
-        "line": 58,
+        "line": 56,
         "context": "handleLogin",
         "conditions": [],
         "effects": [
           {
-            "line": 54,
+            "line": 52,
             "action": "setIsSubmitting"
           },
           {
-            "line": 55,
+            "line": 53,
             "action": "setErrorMessage"
           },
           {
-            "line": 62,
+            "line": 60,
             "action": "setForm"
           },
           {
-            "line": 63,
+            "line": 61,
             "action": "catch"
           },
           {
-            "line": 64,
+            "line": 62,
             "action": "setErrorMessage"
           },
           {
-            "line": 66,
+            "line": 64,
             "action": "setIsSubmitting"
           }
         ]
