@@ -48,7 +48,11 @@
         "src/_pages/public/home/index.ts",
         "src/_pages/public/home/ui/LoginCard.tsx",
         "src/_pages/public/home/ui/EventPhotoCard.tsx",
-        "src/_pages/public/home/ui/NoticeCard.tsx"
+        "src/_pages/public/home/ui/NoticeCard.tsx",
+        "src/_pages/public/home/model/mobile/days.ts",
+        "src/_pages/public/home/model/mobile/index.ts",
+        "src/_pages/public/home/model/mobile/schedule.ts",
+        "src/_pages/public/home/model/mobile/types.ts"
       ],
       "decisions": [
         {
@@ -78,6 +82,10 @@
         {
           "task": "P9-22",
           "reason": "홈에서 공지와 행사 사진을 조회하고 글과 목록으로 이동한다."
+        },
+        {
+          "task": "P9-23",
+          "reason": "모바일 홈의 요일·일정 표시와 타입을 공개 홈 모델에서 관리한다."
         }
       ],
       "legacy": [
