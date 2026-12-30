@@ -4157,6 +4157,33 @@
           "metadataCheckedAt": "2026-12-30T06:38:53.893Z"
         },
         {
+          "id": "8b2e746340bd411548503044dc89f7a7ee48f202",
+          "commit": "8b2e746340bd411548503044dc89f7a7ee48f202",
+          "date": "2026-12-30T06:37:57Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/8b2e746340bd411548503044dc89f7a7ee48f202.json",
+          "pr": 405,
+          "title": "[P5-18] 교원 교환·결강 목록을 업무별 Page로 이관",
+          "originalTitle": "[P5-18] 교원 교환·결강 목록을 업무별 Page로 이관",
+          "runId": "52696198546",
+          "measuredAt": "2026-12-30T06:48:14.962Z",
+          "parent": "c75b71e16bd9dd508f5ec5cb6e8d9bd77978b7a7",
+          "changes": {
+            "added": 7,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 12,
+            "measured": 8,
+            "prTotal": 12
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 12,
+          "metadataCheckedAt": "2026-12-30T06:53:06.783Z"
+        },
+        {
           "id": "d55221017d82c4afa5b053674a22551171775aa0",
           "commit": "d55221017d82c4afa5b053674a22551171775aa0",
           "date": "2026-12-30T06:39:48Z",
@@ -4166,7 +4193,6 @@
           "originalTitle": "[P5-22] 교환·결강 검증표에 브라우저 결과 14건 연결",
           "runId": "52696443594",
           "measuredAt": "2026-12-30T06:48:35.394Z",
-          "gapBefore": true,
           "parent": "8b2e746340bd411548503044dc89f7a7ee48f202",
           "changes": {
             "added": 1,
@@ -4270,14 +4296,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "8b2e746340bd411548503044dc89f7a7ee48f202",
-      "pr": 405,
-      "date": "2026-12-30T06:37:57Z",
-      "status": "pending",
-      "runId": "52696198546"
     },
     {
       "branch": "migration/fsd",
