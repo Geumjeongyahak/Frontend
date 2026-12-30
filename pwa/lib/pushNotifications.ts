@@ -1,4 +1,6 @@
-import "@/api/client/authClient";
+import { configureAuth } from "@fsd/_app/bootstrap";
+
+configureAuth();
 
 export {
   PUSH_TOKEN_STORAGE_KEY,
