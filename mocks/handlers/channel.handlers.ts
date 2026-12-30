@@ -3,7 +3,7 @@ import { HttpResponse, http, type RequestHandler } from "msw";
 import type {
   CreateChannelRequestDto,
   UpdateChannelRequestDto,
-} from "../../api/channel/channel.dto";
+} from "@fsd/entities/content/channel";
 import { API_BASE_URL, REFRESHED_ACCESS_TOKEN, VALID_ACCESS_TOKEN } from "./auth.handlers";
 
 export const CHANNEL_RESPONSE = {

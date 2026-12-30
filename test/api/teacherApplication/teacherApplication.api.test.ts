@@ -13,8 +13,8 @@ import {
   getAvailableTeacherSchedules,
   getTeacherApplications,
   rejectTeacherApplication,
-} from "@/api/teacherApplication/teacherApplication.api";
-import type { CreateTeacherApplicationRequestDto } from "@/api/teacherApplication/teacherApplication.dto";
+} from "@fsd/entities/organization/teacher-application";
+import type { CreateTeacherApplicationRequestDto } from "@fsd/entities/organization/teacher-application";
 
 const APPLICATION_BODY: CreateTeacherApplicationRequestDto = {
   birthDate: "1999-03-15",

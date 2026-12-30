@@ -14,7 +14,7 @@ import {
   deleteMeetingRecordAttachment,
   getMeetingRecords,
   updateMeetingRecord,
-} from "@/api/meetingRecord/meetingRecord.api";
+} from "@fsd/entities/meeting-record";
 
 describe("meetingRecord.api", () => {
   it("returns meeting records with query params", async () => {

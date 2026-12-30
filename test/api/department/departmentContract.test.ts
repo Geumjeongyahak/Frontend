@@ -1,8 +1,5 @@
 import "@/test/setup";
-import {
-  departmentQueryKeys,
-  getDepartments as entityGetDepartments,
-} from "@fsd/entities/organization/department";
+import { departmentQueryKeys } from "@fsd/entities/organization/department";
 import { siteContentQueryKeys } from "@fsd/entities/content/site-content";
 
 import { HttpResponse, http } from "msw";
@@ -14,9 +11,8 @@ import {
   addDepartmentPermission,
   deleteDepartment,
   getDepartmentDetail,
-  getDepartments,
   removeDepartmentPermission,
-} from "@/api/department/department.api";
+} from "@fsd/entities/organization/department";
 
 it("부서 상세와 삭제의 경로와 인증을 유지한다", async () => {
   setAccessToken(VALID_ACCESS_TOKEN);
@@ -72,7 +68,6 @@ it("권한 변환은 코드 없는 항목을 제외하고 역할별 중복을 �
 });
 
 it("기존 관리자 키와 API는 Entity 공개 경로를 사용한다", () => {
-  expect(getDepartments).toBe(entityGetDepartments);
   expect(departmentQueryKeys.admin.list()).toEqual(["admin", "departments"]);
   expect(departmentQueryKeys.admin.detail(8)).toEqual(["admin", "departments", "detail", 8]);
   expect(siteContentQueryKeys.departments()).toEqual(["site-content", "departments"]);

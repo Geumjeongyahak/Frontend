@@ -1,9 +1,9 @@
 "use client";
 
-import { MyPageSessionAdapter } from "@/components/auth/MyPageSessionAdapter";
+import AccountMyPage from "../account-my-page";
 import { useAppBackNavigation } from "@fsd/shared/lib";
 
 export default function MobileMyPage() {
   const { handleBack } = useAppBackNavigation({ fallbackHref: "/" });
-  return <MyPageSessionAdapter onBack={handleBack} />;
+  return <AccountMyPage onBack={handleBack} />;
 }

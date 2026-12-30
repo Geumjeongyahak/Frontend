@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import FinanceRequestDetailPage from "@/components/staff/finance-management/FinanceRequestDetailPage";
+import FinanceRequestDetailPage from "@fsd/_app/routes/staff-finance-request-detail";
 
 const mocks = vi.hoisted(() => ({
   user: { id: 7, role: "STAFF" },

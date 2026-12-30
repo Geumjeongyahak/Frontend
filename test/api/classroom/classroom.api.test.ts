@@ -15,7 +15,11 @@ import {
 import { server } from "@/mocks/server";
 import { setAccessToken } from "@fsd/shared/api/http";
 
-import { createClassroom, getClassroomDetail, getClassrooms } from "@/api/classroom/classroom.api";
+import {
+  createClassroom,
+  getClassroomDetail,
+  getClassrooms,
+} from "@fsd/entities/organization/classroom";
 
 describe("classroom.api", () => {
   it("returns classrooms and sends authorization header with query params", async () => {

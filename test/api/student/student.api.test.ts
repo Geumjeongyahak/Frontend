@@ -14,7 +14,7 @@ import {
   getStudents,
   removeStudentFromClassroom,
   updateStudent,
-} from "@/api/student/student.api";
+} from "@fsd/entities/organization/student";
 
 describe("student.api", () => {
   it("returns students with auth header and query params", async () => {

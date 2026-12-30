@@ -8,7 +8,7 @@ import { COMMENT_LIST_RESPONSE, COMMENT_RESPONSE } from "@/mocks/handlers/commen
 import { server } from "@/mocks/server";
 import { setAccessToken } from "@fsd/shared/api/http";
 
-import { createComment, deleteComment, getComments } from "@/api/comment/comment.api";
+import { createComment, deleteComment, getComments } from "@fsd/entities/content/post";
 
 describe("comment.api", () => {
   it("returns comments for a post", async () => {

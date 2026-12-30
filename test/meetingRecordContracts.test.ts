@@ -13,7 +13,7 @@ import {
   linkMeetingRecordAttachment,
   updateAbsenceReport,
   updateMeetingRecord,
-} from "@/api/meetingRecord/meetingRecord.api";
+} from "@fsd/entities/meeting-record";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 
