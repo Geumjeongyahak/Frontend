@@ -3777,6 +3777,34 @@
           "metadataPartial": false,
           "prTotal": 14,
           "metadataCheckedAt": "2026-12-30T04:35:48.845Z"
+        },
+        {
+          "id": "effb6cbbcaa074c065cb741779e5b8068ce52c34",
+          "commit": "effb6cbbcaa074c065cb741779e5b8068ce52c34",
+          "date": "2026-12-30T04:42:28Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/effb6cbbcaa074c065cb741779e5b8068ce52c34.json",
+          "pr": 392,
+          "title": "[P4-38] 잘못된 일지 주소와 모바일 제출 후 퇴근 검증 (P4-39 포함)",
+          "originalTitle": "[P4-38] 잘못된 일지 주소와 모바일 제출 후 퇴근 검증 (P4-39 포함)",
+          "runId": "52681001970",
+          "measuredAt": "2026-12-30T04:51:12.554Z",
+          "parent": "a567ba8892471d6c6774224cffa019937b061283",
+          "changes": {
+            "added": 3,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 0,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T04:54:37.770Z",
+          "gapBefore": true
         }
       ],
       "status": "active",
@@ -3864,6 +3892,14 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "a567ba8892471d6c6774224cffa019937b061283",
+      "pr": 391,
+      "date": "2026-12-30T04:42:01Z",
+      "status": "pending",
+      "runId": "52680943796"
     }
   ],
   "repository": {
