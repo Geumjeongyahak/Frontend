@@ -4535,6 +4535,33 @@
           "metadataCheckedAt": "2026-12-30T07:59:13.029Z"
         },
         {
+          "id": "66583db2d76525aa267ab777928c318408b913cb",
+          "commit": "66583db2d76525aa267ab777928c318408b913cb",
+          "date": "2026-12-30T07:47:53Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/66583db2d76525aa267ab777928c318408b913cb.json",
+          "pr": 419,
+          "title": "[P6-06] 격리 서버에서 선결제 증빙과 구매 확정 후 충전 이력 검증",
+          "originalTitle": "[P6-06] 격리 서버에서 선결제 증빙과 구매 확정 후 충전 이력 검증",
+          "runId": "52705984514",
+          "measuredAt": "2026-12-30T07:59:10.811Z",
+          "parent": "499ca06e022d58480ca84be4a0b00d8c753a3bca",
+          "changes": {
+            "added": 3,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T08:04:10.936Z"
+        },
+        {
           "id": "efd95c7857bccbd9dc1d841efa7b2a5fa9fd7e65",
           "commit": "efd95c7857bccbd9dc1d841efa7b2a5fa9fd7e65",
           "date": "2026-12-30T07:49:53Z",
@@ -4544,7 +4571,6 @@
           "originalTitle": "[P6-08] 거래처 요청과 목록 키를 거래처 Entity로 이관",
           "runId": "52706265345",
           "measuredAt": "2026-12-30T07:59:25.931Z",
-          "gapBefore": true,
           "parent": "66583db2d76525aa267ab777928c318408b913cb",
           "changes": {
             "added": 5,
@@ -4648,14 +4674,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "66583db2d76525aa267ab777928c318408b913cb",
-      "pr": 419,
-      "date": "2026-12-30T07:47:53Z",
-      "status": "pending",
-      "runId": "52705984514"
     },
     {
       "branch": "migration/fsd",
