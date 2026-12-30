@@ -20,6 +20,11 @@ import {
   updateLessonExchangeRequest,
   withdrawLessonExchangeProposal,
 } from "@/api/lessonExchange/lessonExchange.api";
+import {
+  canManageExchangeProposal,
+  invalidateAcceptedExchangeProposal,
+  invalidateExchangeProposals,
+} from "@fsd/features/lesson-requests/manage-exchange-proposal";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import { queryKeys } from "@/lib/queryKeys";
@@ -115,9 +120,7 @@ export function useExchangePostPage() {
     mutationFn: (body: LessonExchangeProposalRequestDto) =>
       createLessonExchangeProposal({ requestId: postId }, body),
     onSuccess: () => {
-      void queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeProposals(postId),
-      });
+      void invalidateExchangeProposals(queryClient, postId);
 
       proposalForm.reset();
 
@@ -153,15 +156,7 @@ export function useExchangePostPage() {
     onSuccess: async () => {
       setIsChangingExchangeTarget(false);
 
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeDetail(postId),
-      });
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeProposals(postId),
-      });
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeList(),
-      });
+      await invalidateAcceptedExchangeProposal(queryClient, postId);
     },
     onError: (error) => {
       toast.error(extractApiErrorMessage(error, "교환 제안 수락에 실패했습니다."));
@@ -177,9 +172,7 @@ export function useExchangePostPage() {
       body: LessonExchangeProposalRequestDto;
     }) => updateLessonExchangeProposal({ requestId: postId, proposalId }, body),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeProposals(postId),
-      });
+      await invalidateExchangeProposals(queryClient, postId);
       setEditingProposalId(null);
       setEditingProposalValues({
         className: "",
@@ -197,9 +190,7 @@ export function useExchangePostPage() {
     mutationFn: (proposalId: number) =>
       withdrawLessonExchangeProposal({ requestId: postId, proposalId }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeProposals(postId),
-      });
+      await invalidateExchangeProposals(queryClient, postId);
       setEditingProposalId(null);
       setEditingProposalValues({
         className: "",
@@ -328,11 +319,7 @@ export function useExchangePostPage() {
   };
 
   const canManageProposal = (proposal: LessonExchangeProposalDto) =>
-    isAuthenticated &&
-    typeof user?.id === "number" &&
-    typeof proposal.proposedById === "number" &&
-    user.id === proposal.proposedById &&
-    (proposal.status === "ACTIVE" || proposal.status == null);
+    canManageExchangeProposal(isAuthenticated, user?.id, proposal);
 
   const startProposalEdit = (proposal: LessonExchangeProposalDto) => {
     if (!proposal.id || !canManageProposal(proposal)) {

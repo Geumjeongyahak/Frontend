@@ -16,6 +16,11 @@ import {
   updateLessonExchangeProposal,
   withdrawLessonExchangeProposal,
 } from "@/api/lessonExchange/lessonExchange.api";
+import {
+  canManageExchangeProposal,
+  invalidateAcceptedExchangeProposal,
+  invalidateExchangeProposals,
+} from "@fsd/features/lesson-requests/manage-exchange-proposal";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import { queryKeys } from "@/lib/queryKeys";
@@ -186,9 +191,7 @@ export default function MobileExchangeProposalsPage({
       return createLessonExchangeProposal({ requestId }, body);
     },
     onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeProposals(requestId),
-      });
+      await invalidateExchangeProposals(queryClient, requestId);
       setProposalLessonDate("");
       setProposalLessonDateText("");
       setProposalContent("");
@@ -203,15 +206,7 @@ export default function MobileExchangeProposalsPage({
     mutationFn: (proposalId: number) =>
       acceptLessonExchangeProposal({ requestId, proposalId }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeDetail(requestId),
-      });
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeProposals(requestId),
-      });
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeList(),
-      });
+      await invalidateAcceptedExchangeProposal(queryClient, requestId);
       toast.success("교환 제안을 수락했습니다.");
     },
     onError: (error) => {
@@ -237,9 +232,7 @@ export default function MobileExchangeProposalsPage({
       return updateLessonExchangeProposal({ requestId, proposalId }, body);
     },
     onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeProposals(requestId),
-      });
+      await invalidateExchangeProposals(queryClient, requestId);
       setEditingProposalId(null);
       setEditingProposalLessonDate("");
       setEditingProposalLessonDateText("");
@@ -255,9 +248,7 @@ export default function MobileExchangeProposalsPage({
     mutationFn: (proposalId: number) =>
       withdrawLessonExchangeProposal({ requestId, proposalId }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.lessonExchangeProposals(requestId),
-      });
+      await invalidateExchangeProposals(queryClient, requestId);
       setEditingProposalId(null);
       setEditingProposalLessonDate("");
       setEditingProposalLessonDateText("");
@@ -293,13 +284,7 @@ export default function MobileExchangeProposalsPage({
     proposedById?: number;
     status?: string | null;
   }) {
-    return (
-      isAuthenticated &&
-      typeof currentUser?.id === "number" &&
-      typeof proposal.proposedById === "number" &&
-      currentUser.id === proposal.proposedById &&
-      (proposal.status === "ACTIVE" || proposal.status == null)
-    );
+    return canManageExchangeProposal(isAuthenticated, currentUser?.id, proposal);
   }
 
   function handleProposalLessonDateChange(value: string) {
