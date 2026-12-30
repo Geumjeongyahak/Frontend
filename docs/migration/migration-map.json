@@ -722,9 +722,19 @@
         "src/entities/requests/lesson-exchange",
         "src/entities/organization/user"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts",
+        "src/entities/requests/lesson-exchange/api/lessonExchange.dto.ts",
+        "src/entities/requests/lesson-exchange/api/lessonExchange.queryKeys.ts",
+        "src/entities/requests/lesson-exchange/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P5-07",
+          "reason": "교환 전용 요청과 목록·상세·제안 조회 키를 같은 Entity로 이동한다."
+        }
+      ],
       "legacy": [
         "api/lessonExchange/lessonExchange.api.ts",
         "api/request/request.api.ts",
@@ -754,9 +764,19 @@
         "src/entities/requests/absence-request",
         "src/entities/organization/user"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/requests/absence-request/api/absenceRequest.dto.ts",
+        "src/entities/requests/absence-request/api/absenceRequest.queryKeys.ts",
+        "src/entities/requests/absence-request/api/request.api.ts",
+        "src/entities/requests/absence-request/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P5-08",
+          "reason": "결강 신청과 관리자 심사 API 및 조회 키를 결강 Entity로 옮긴다."
+        }
+      ],
       "legacy": [
         "api/request/request.api.ts",
         "api/request/request.dto.ts",

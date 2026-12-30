@@ -1,3 +1,5 @@
+import { lessonExchangeQueryKeys } from "@fsd/entities/requests/lesson-exchange";
+import { absenceRequestQueryKeys } from "@fsd/entities/requests/absence-request";
 import { studentQueryKeys } from "@fsd/entities/organization/student";
 import { userQueryKeys } from "@fsd/entities/organization/user";
 import { lessonQueryKeys } from "@fsd/entities/learning/lesson";
@@ -53,12 +55,11 @@ export const queryKeys = {
     detail: (recordId: number) => ["meeting-records", "detail", recordId] as const,
   },
   requests: {
-    lessonExchangeList: () => ["lesson-exchange-requests"] as const,
-    lessonExchangeDetail: (requestId: number) => ["lesson-exchange-request", requestId] as const,
-    lessonExchangeProposals: (requestId: number) =>
-      ["lesson-exchange-request-proposals", requestId] as const,
-    absenceList: () => ["absence-requests"] as const,
-    absenceDetail: (requestId: number) => ["absence-request", requestId] as const,
+    lessonExchangeList: lessonExchangeQueryKeys.list,
+    lessonExchangeDetail: lessonExchangeQueryKeys.detail,
+    lessonExchangeProposals: lessonExchangeQueryKeys.proposals,
+    absenceList: absenceRequestQueryKeys.list,
+    absenceDetail: absenceRequestQueryKeys.detail,
     purchaseList: (params?: {
       status?: string;
       paymentType?: "PREPAID" | "ACTUAL";
