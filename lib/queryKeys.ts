@@ -1,4 +1,4 @@
-import { siteContentQueryKeys } from "@fsd/entities/site-content";
+import { siteContentQueryKeys } from "@fsd/entities/content/site-content";
 import { channelQueryKeys } from "@fsd/entities/content/channel";
 import { postQueryKeys, commentQueryKeys } from "@fsd/entities/content/post";
 import { meetingRecordQueryKeys } from "@fsd/entities/meeting-record";

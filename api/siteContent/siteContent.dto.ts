@@ -15,4 +15,4 @@ export type {
   SiteHistoryPathParamsDto,
   SiteContentDepartmentPathParamsDto,
   SiteContentClassPathParamsDto,
-} from "@fsd/entities/site-content";
+} from "@fsd/entities/content/site-content";

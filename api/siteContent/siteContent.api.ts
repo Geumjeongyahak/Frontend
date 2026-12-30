@@ -15,4 +15,4 @@ export {
   createClassInfo,
   updateClassInfo,
   deleteClassInfo,
-} from "@fsd/entities/site-content";
+} from "@fsd/entities/content/site-content";

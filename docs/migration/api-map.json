@@ -72,7 +72,7 @@
     ],
     "A04": [
       {
-        "module": "siteContent",
+        "module": "src/entities/content/site-content/api/siteContent.api.ts",
         "functions": [
           "getHistories",
           "createHistory",
@@ -1345,119 +1345,6 @@
         }
       }
     },
-    "siteContent": {
-      "file": "api/siteContent/siteContent.api.ts",
-      "functions": {
-        "getHistories": {
-          "line": 19,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/site-contents/history\""
-            }
-          ]
-        },
-        "createHistory": {
-          "line": 27,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/site-contents/history\""
-            }
-          ]
-        },
-        "updateHistory": {
-          "line": 36,
-          "requests": [
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/site-contents/history/${pathParams.historyId}`"
-            }
-          ]
-        },
-        "deleteHistory": {
-          "line": 48,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/site-contents/history/${pathParams.historyId}`"
-            }
-          ]
-        },
-        "getDepartmentInfos": {
-          "line": 53,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/site-contents/departments\""
-            }
-          ]
-        },
-        "createDepartmentInfo": {
-          "line": 61,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/site-contents/departments\""
-            }
-          ]
-        },
-        "updateDepartmentInfo": {
-          "line": 70,
-          "requests": [
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/site-contents/departments/${pathParams.departmentInfoId}`"
-            }
-          ]
-        },
-        "deleteDepartmentInfo": {
-          "line": 82,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/site-contents/departments/${pathParams.departmentInfoId}`"
-            }
-          ]
-        },
-        "getClassInfos": {
-          "line": 89,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/site-contents/classes\""
-            }
-          ]
-        },
-        "createClassInfo": {
-          "line": 97,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/site-contents/classes\""
-            }
-          ]
-        },
-        "updateClassInfo": {
-          "line": 106,
-          "requests": [
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/site-contents/classes/${pathParams.classInfoId}`"
-            }
-          ]
-        },
-        "deleteClassInfo": {
-          "line": 118,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/site-contents/classes/${pathParams.classInfoId}`"
-            }
-          ]
-        }
-      }
-    },
     "student": {
       "file": "api/student/student.api.ts",
       "functions": {
@@ -1878,6 +1765,119 @@
             {
               "method": "DELETE",
               "endpoint": "`/admin/channel/${pathParams.channelId}/posts/${pathParams.postId}/attachments/${pathParams.fileId}`"
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/content/site-content/api/siteContent.api.ts": {
+      "file": "src/entities/content/site-content/api/siteContent.api.ts",
+      "functions": {
+        "getHistories": {
+          "line": 18,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/site-contents/history\""
+            }
+          ]
+        },
+        "createHistory": {
+          "line": 26,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/site-contents/history\""
+            }
+          ]
+        },
+        "updateHistory": {
+          "line": 35,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/site-contents/history/${pathParams.historyId}`"
+            }
+          ]
+        },
+        "deleteHistory": {
+          "line": 47,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/site-contents/history/${pathParams.historyId}`"
+            }
+          ]
+        },
+        "getDepartmentInfos": {
+          "line": 52,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/site-contents/departments\""
+            }
+          ]
+        },
+        "createDepartmentInfo": {
+          "line": 60,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/site-contents/departments\""
+            }
+          ]
+        },
+        "updateDepartmentInfo": {
+          "line": 69,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/site-contents/departments/${pathParams.departmentInfoId}`"
+            }
+          ]
+        },
+        "deleteDepartmentInfo": {
+          "line": 81,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/site-contents/departments/${pathParams.departmentInfoId}`"
+            }
+          ]
+        },
+        "getClassInfos": {
+          "line": 86,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/site-contents/classes\""
+            }
+          ]
+        },
+        "createClassInfo": {
+          "line": 94,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/site-contents/classes\""
+            }
+          ]
+        },
+        "updateClassInfo": {
+          "line": 103,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/site-contents/classes/${pathParams.classInfoId}`"
+            }
+          ]
+        },
+        "deleteClassInfo": {
+          "line": 115,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/site-contents/classes/${pathParams.classInfoId}`"
             }
           ]
         }
@@ -5223,7 +5223,7 @@
         "effects": []
       }
     ],
-    "siteContent.getClassInfos": [
+    "src/entities/content/site-content/api/siteContent.api.ts.getClassInfos": [
       {
         "file": "components/info/classes/ClassesPage.tsx",
         "line": 109,
@@ -5234,7 +5234,7 @@
         "effects": []
       }
     ],
-    "siteContent.createClassInfo": [
+    "src/entities/content/site-content/api/siteContent.api.ts.createClassInfo": [
       {
         "file": "components/info/classes/ClassesPage.tsx",
         "line": 134,
@@ -5245,7 +5245,7 @@
         "effects": []
       }
     ],
-    "siteContent.updateClassInfo": [
+    "src/entities/content/site-content/api/siteContent.api.ts.updateClassInfo": [
       {
         "file": "components/info/classes/ClassesPage.tsx",
         "line": 140,
@@ -5254,7 +5254,7 @@
         "effects": []
       }
     ],
-    "siteContent.deleteClassInfo": [
+    "src/entities/content/site-content/api/siteContent.api.ts.deleteClassInfo": [
       {
         "file": "components/info/classes/ClassesPage.tsx",
         "line": 145,
@@ -5263,7 +5263,7 @@
         "effects": []
       }
     ],
-    "siteContent.getDepartmentInfos": [
+    "src/entities/content/site-content/api/siteContent.api.ts.getDepartmentInfos": [
       {
         "file": "components/info/departments/DepartmentsPage.tsx",
         "line": 82,
@@ -5274,7 +5274,7 @@
         "effects": []
       }
     ],
-    "siteContent.createDepartmentInfo": [
+    "src/entities/content/site-content/api/siteContent.api.ts.createDepartmentInfo": [
       {
         "file": "components/info/departments/DepartmentsPage.tsx",
         "line": 111,
@@ -5285,7 +5285,7 @@
         "effects": []
       }
     ],
-    "siteContent.updateDepartmentInfo": [
+    "src/entities/content/site-content/api/siteContent.api.ts.updateDepartmentInfo": [
       {
         "file": "components/info/departments/DepartmentsPage.tsx",
         "line": 117,
@@ -5294,7 +5294,7 @@
         "effects": []
       }
     ],
-    "siteContent.deleteDepartmentInfo": [
+    "src/entities/content/site-content/api/siteContent.api.ts.deleteDepartmentInfo": [
       {
         "file": "components/info/departments/DepartmentsPage.tsx",
         "line": 122,
@@ -5380,7 +5380,7 @@
         "effects": []
       }
     ],
-    "siteContent.getHistories": [
+    "src/entities/content/site-content/api/siteContent.api.ts.getHistories": [
       {
         "file": "components/info/history/HistoryPage.tsx",
         "line": 150,
@@ -5391,7 +5391,7 @@
         "effects": []
       }
     ],
-    "siteContent.createHistory": [
+    "src/entities/content/site-content/api/siteContent.api.ts.createHistory": [
       {
         "file": "components/info/history/HistoryPage.tsx",
         "line": 170,
@@ -5402,7 +5402,7 @@
         "effects": []
       }
     ],
-    "siteContent.updateHistory": [
+    "src/entities/content/site-content/api/siteContent.api.ts.updateHistory": [
       {
         "file": "components/info/history/HistoryPage.tsx",
         "line": 176,
@@ -5411,7 +5411,7 @@
         "effects": []
       }
     ],
-    "siteContent.deleteHistory": [
+    "src/entities/content/site-content/api/siteContent.api.ts.deleteHistory": [
       {
         "file": "components/info/history/HistoryPage.tsx",
         "line": 181,
