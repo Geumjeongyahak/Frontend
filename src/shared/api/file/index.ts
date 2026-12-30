@@ -1,5 +1,6 @@
 export {
   uploadImage,
+  uploadPostImage,
   uploadDriveFile,
   uploadAttachment,
   getAttachmentDownloadUrl,
