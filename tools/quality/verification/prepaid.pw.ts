@@ -205,7 +205,7 @@ test("prepaid confirmation preserves the expected vendor balance", async ({ brow
     });
     await page.setViewportSize({ width: 1440, height: 960 });
     await page.goto(site + "/admin", { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: "결제 요청 관리" }).click();
+    await page.getByRole("button", { name: "결제 요청 관리", exact: true }).click();
     await page.getByRole("row").filter({ hasText: title }).click();
     await page.getByRole("button", { name: "결제 확인", exact: true }).click();
     const dialog = page.getByRole("dialog");
