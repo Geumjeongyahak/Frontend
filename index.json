@@ -6345,6 +6345,33 @@
           "metadataPartial": false,
           "prTotal": 13,
           "metadataCheckedAt": "2026-12-30T12:27:13.222Z"
+        },
+        {
+          "id": "be84fcf585849b4a5d79f38104eb669f4d268fdd",
+          "commit": "be84fcf585849b4a5d79f38104eb669f4d268fdd",
+          "date": "2026-12-30T12:14:02Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/be84fcf585849b4a5d79f38104eb669f4d268fdd.json",
+          "pr": 488,
+          "title": "[P7-22] 관리자 게시글 조회와 수정·고정·삭제 모델 이관",
+          "originalTitle": "[P7-22] 관리자 게시글 조회와 수정·고정·삭제 모델 이관",
+          "runId": "52747694092",
+          "measuredAt": "2026-12-30T12:26:24.942Z",
+          "parent": "369e9f3296f8b03a6521e4521e62896efd80be2a",
+          "changes": {
+            "added": 3,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 1,
+            "total": 9,
+            "measured": 5,
+            "prTotal": 9
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 9,
+          "metadataCheckedAt": "2026-12-30T12:31:22.663Z"
         }
       ],
       "status": "active",
@@ -6448,14 +6475,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "be84fcf585849b4a5d79f38104eb669f4d268fdd",
-      "pr": 488,
-      "date": "2026-12-30T12:14:02Z",
-      "status": "pending",
-      "runId": "52747694092"
     },
     {
       "branch": "migration/fsd",
