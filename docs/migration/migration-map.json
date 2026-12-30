@@ -229,7 +229,9 @@
         "src/_pages/account/my-page/model/profile.ts",
         "src/_pages/account/my-page/model/session.ts",
         "src/_pages/account/my-page/ui/DesktopMyPage.tsx",
-        "src/_pages/account/my-page/ui/MobileMyPage.tsx"
+        "src/_pages/account/my-page/ui/MobileMyPage.tsx",
+        "src/_pages/mobile/settings/index.ts",
+        "src/_pages/mobile/settings/ui/MobileSettingsPage.tsx"
       ],
       "decisions": [
         {
@@ -243,6 +245,10 @@
         {
           "task": "P8-27",
           "reason": "PC·모바일 내 정보 화면과 프로필 처리 함수를 이관하고 세션과 Google 연결은 어댑터로 유지한다."
+        },
+        {
+          "task": "P9-20",
+          "reason": "기존 권한 요청과 구독 시점을 유지하고 모바일 설정을 별도 Page로 옮긴다."
         }
       ],
       "legacy": [
@@ -2161,7 +2167,9 @@
         "src/features/notifications/subscribe-push/index.ts",
         "src/features/notifications/subscribe-push/model/syncPushSubscription.ts",
         "src/_pages/mobile/notifications/index.ts",
-        "src/_pages/mobile/notifications/ui/MobileNotificationPage.tsx"
+        "src/_pages/mobile/notifications/ui/MobileNotificationPage.tsx",
+        "src/_pages/mobile/settings/index.ts",
+        "src/_pages/mobile/settings/ui/MobileSettingsPage.tsx"
       ],
       "decisions": [
         {
@@ -2179,6 +2187,10 @@
         {
           "task": "P9-17",
           "reason": "알림 목록 진입 시 전체 읽음 처리와 대상 경로 이동을 모바일 Page에 연결한다."
+        },
+        {
+          "task": "P9-20",
+          "reason": "기존 권한 요청과 구독 시점을 유지하고 모바일 설정을 별도 Page로 옮긴다."
         }
       ],
       "legacy": [
