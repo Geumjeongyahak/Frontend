@@ -13,10 +13,11 @@ export function buildAttendances(
   return (entries ?? []).flatMap((entry, index) => {
     if (typeof entry.studentId !== "number") return [];
 
-    const status = index < (editedStatuses?.length ?? 0) ? editedStatuses![index] : entry.status;
+    const status =
+      editedStatuses && index < editedStatuses.length
+        ? editedStatuses[index]
+        : getDailyStudentAttendanceStatusOrDefault(entry.status);
 
-    return [
-      { studentId: entry.studentId, status: getDailyStudentAttendanceStatusOrDefault(status) },
-    ];
+    return [{ studentId: entry.studentId, status }];
   });
 }
