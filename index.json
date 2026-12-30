@@ -5507,6 +5507,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T10:36:31.544Z"
+        },
+        {
+          "id": "8e3441eab47776cb3f402fe07270c0de6373deb6",
+          "commit": "8e3441eab47776cb3f402fe07270c0de6373deb6",
+          "date": "2026-12-30T10:27:10Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/8e3441eab47776cb3f402fe07270c0de6373deb6.json",
+          "pr": 458,
+          "title": "[P7-09] 회의록과 불참 사유서 API 및 조회 키 이관",
+          "originalTitle": "[P7-09] 회의록과 불참 사유서 API 및 조회 키 이관",
+          "runId": "52730753276",
+          "measuredAt": "2026-12-30T10:36:05.438Z",
+          "parent": "900b007e5025bffe49c222afe3882d45c348ba4d",
+          "changes": {
+            "added": 5,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 11,
+            "measured": 7,
+            "prTotal": 11
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 11,
+          "metadataCheckedAt": "2026-12-30T10:39:32.383Z"
         }
       ],
       "status": "active",
@@ -5610,14 +5637,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "8e3441eab47776cb3f402fe07270c0de6373deb6",
-      "pr": 458,
-      "date": "2026-12-30T10:27:10Z",
-      "status": "pending",
-      "runId": "52730753276"
     },
     {
       "branch": "migration/fsd",
