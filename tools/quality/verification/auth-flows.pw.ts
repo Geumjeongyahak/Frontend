@@ -95,10 +95,7 @@ async function visibleButton(page: Page, name: string) {
   return page.getByRole("button", { name, exact: true }).filter({ visible: true });
 }
 
-test("R03 confirms email codes and resends only after a successful request", async ({
-  page,
-  auth,
-}) => {
+test("R03 confirms email codes and displays the success result", async ({ page, auth }) => {
   auth.reply({
     path: "/api/v1/auth/email-verification/confirm",
     body: { email: "member@example.test", verificationCode: "123456" },
@@ -106,7 +103,9 @@ test("R03 confirms email codes and resends only after a successful request", asy
   await page.goto(site + "/auth/email-verification?email=member%40example.test&code=123456");
   await expect(page).toHaveURL(site + "/auth/email-verification?status=success");
   await expect(page.getByText("이메일 인증이 완료되었습니다. 로그인해 주세요.")).toBeVisible();
+});
 
+test("R03 resends after a failed request and starts the cooldown", async ({ page, auth }) => {
   await page.goto(site + "/auth/email-verification?email=member%40example.test");
   auth.reply({
     path: "/api/v1/auth/email-verification/resend",
