@@ -3,7 +3,7 @@ import {
   formatTeacherApplicationPreference,
   formatTeacherApplicationStatus,
   toTeacherScheduleOption,
-} from "@/components/apply/teacherApplicationUtils";
+} from "@fsd/entities/organization/teacher-application";
 
 describe("teacherApplicationUtils", () => {
   it("formats teacher schedule options for the dropdown", () => {

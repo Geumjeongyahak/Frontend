@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatPhoneNumber, getPhoneNumberDigits } from "@/utils/phoneNumber";
+import { formatPhoneNumber, getPhoneNumberDigits } from "@fsd/shared/lib";
 
 describe("phoneNumber", () => {
   it("removes non-numeric input and limits phone number digits", () => {

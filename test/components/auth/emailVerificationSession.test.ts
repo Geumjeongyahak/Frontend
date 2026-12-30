@@ -6,7 +6,7 @@ import {
   clearPendingEmailVerificationEmail,
   getPendingEmailVerificationEmail,
   setPendingEmailVerificationEmail,
-} from "@/components/auth/emailVerificationSession";
+} from "@fsd/features/auth/auth-by-email";
 
 describe("emailVerificationSession", () => {
   it("stores pending email in sessionStorage instead of the URL", () => {

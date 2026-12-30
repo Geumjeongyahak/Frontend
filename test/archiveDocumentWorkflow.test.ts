@@ -3,7 +3,7 @@ import {
   isArchiveDocumentPost,
   resolveArchiveChannel,
   resolveArchiveChannelByName,
-} from "@/components/staff/archive/archive-document-section/archiveDocumentChannels";
+} from "@fsd/entities/content/channel";
 import { publishArchivePostWithNewFiles } from "@/components/staff/archive/archive-document-section/archiveDocumentUpload";
 import { archiveDocumentConfigs } from "@/config/archiveDocuments";
 

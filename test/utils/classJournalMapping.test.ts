@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { DailyScheduleDetailResponseDto } from "@/api/dailySchedule/dailySchedule.dto";
-import { mapClassJournalListItem } from "@/utils/mapClassJournalListItem";
-import { mapClassJournalDetailView } from "@/utils/mapClassJournalDetailView";
-import { buildClassJournalHref } from "@/utils/classJournalHref";
+import { mapClassJournalListItem } from "@fsd/entities/learning/daily-schedule";
+import { mapClassJournalDetailView } from "@fsd/_pages/staff/class-journal";
+import { buildClassJournalHref } from "@fsd/_pages/staff/class-journal";
 
 function schedule(
   overrides: Partial<DailyScheduleDetailResponseDto> = {},

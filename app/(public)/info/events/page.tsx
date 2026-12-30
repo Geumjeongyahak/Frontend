@@ -3,11 +3,8 @@ import { getChannels } from "@/api/channel/channel.api";
 import { getPosts } from "@/api/post/post.api";
 import type { ChannelResponseDto } from "@/api/channel/channel.dto";
 import type { PostListResponseDto } from "@/api/post/post.dto";
-import {
-  EVENT_CHANNEL_TYPE,
-  EVENTS_PER_PAGE,
-  findEventChannel,
-} from "@/components/info/events/eventUtils";
+import { EVENT_CHANNEL_TYPE, findEventChannel } from "@fsd/entities/content/channel";
+import { EVENTS_PER_PAGE } from "@fsd/entities/content/post";
 
 type PageProps = {
   searchParams?: Promise<{

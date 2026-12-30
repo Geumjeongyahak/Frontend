@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { replaceProposalReceipts } from "@/components/staff/finance-management/replaceProposalReceipts";
+import { replaceProposalReceipts } from "@fsd/_pages/staff/purchase-request";
 
 function createCalls() {
   const calls: string[] = [];

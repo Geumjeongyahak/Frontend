@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import AuthShell from "@/components/auth/AuthShell";
+import { AuthShell } from "@fsd/shared/ui/auth-presentation";
 import AuthActionCard, { ActionButton, ActionForm } from "@/components/auth/AuthActionCard";
-import { Field, Form, Input, Label, Status, SubmitButton } from "@/components/auth/AuthFormParts";
+import { Field, Form, Input, Label, Status, SubmitButton } from "@fsd/shared/ui/auth-presentation";
 
 afterEach(cleanup);
 

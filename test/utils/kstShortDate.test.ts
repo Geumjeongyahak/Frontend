@@ -6,7 +6,7 @@ import {
   getLessonExchangeExpiresDateForApi,
   isValidIsoDate,
   parseKoreanShortDateToIsoDate,
-} from "@/utils/kstShortDate";
+} from "@fsd/shared/lib";
 
 describe("kstShortDate", () => {
   it("parses yy.mm.dd to ISO date", () => {

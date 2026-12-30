@@ -8,7 +8,7 @@ import { getAccessToken, getRefreshToken } from "@/api/client/tokenStorage";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 import LoginForm from "@/components/auth/LoginForm";
-import PasswordResetForm from "@/components/auth/PasswordResetForm";
+import { PasswordResetPage as PasswordResetForm } from "@fsd/_pages/auth/password-reset";
 
 const navigation = vi.hoisted(() => ({ replace: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => navigation }));

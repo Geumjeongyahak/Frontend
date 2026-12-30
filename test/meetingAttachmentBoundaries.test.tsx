@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import MeetingRecordFormPage from "@/components/staff/archive/meeting-records/MeetingRecordFormPage";
-import { extractMeetingRecordAttachments } from "@/components/staff/archive/meeting-records/meetingRecordAttachments";
+import { extractMeetingRecordAttachments } from "@fsd/_pages/archive/meeting-records";
 
 const api = vi.hoisted(() => ({
   create: vi.fn(),

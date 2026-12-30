@@ -5,7 +5,7 @@ import {
   assertAttachmentChangeAllowed,
   detachRemovedAttachments,
   needsDraftForAttachmentChanges,
-} from "@/lib/post/attachmentChanges";
+} from "@fsd/features/content/write-post";
 
 describe("attachment changes", () => {
   it("needs a draft only when files are added or removed", () => {

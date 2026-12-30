@@ -4,7 +4,7 @@ import { HttpResponse, http } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
 import { RegisterScreen } from "@fsd/_pages/auth/register";
 import MobileRegisterPage from "@/pwa/components/MobileRegisterPage";
-import { getPendingEmailVerificationEmail } from "@/components/auth/emailVerificationSession";
+import { getPendingEmailVerificationEmail } from "@fsd/features/auth/auth-by-email";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 

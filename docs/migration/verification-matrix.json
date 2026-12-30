@@ -318,7 +318,7 @@
       "role": "방문자·회원",
       "scope": "PC·모바일 표시, 인증 화면 헤더 숨김, 로그인 전후 메뉴와 뒤로 가기, 리다이렉트",
       "sourceRefs": [
-        "components/layout/Header.tsx",
+        "src/_app/navigation/index.ts",
         "src/widgets/navigation/site-header/config/headerMenus.ts",
         "app/layout.tsx",
         "src/_app/navigation/AppBackNavigationGuard.tsx"
@@ -373,7 +373,7 @@
       "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/auth/email-verification/page.tsx",
-        "components/auth/EmailVerificationForm.tsx"
+        "src/_pages/auth/email-verification/index.ts"
       ],
       "params": [],
       "query": ["email", "code", "token", "status", "errorCode"],
@@ -395,7 +395,7 @@
       "sourceRefs": [
         "app/(public)/auth/google/callback/page.tsx",
         "api/auth/auth.dto.ts",
-        "components/auth/GoogleCallbackPage.tsx"
+        "src/_pages/auth/google-callback/index.ts"
       ],
       "params": [],
       "query": [
@@ -426,7 +426,7 @@
       "sourceRefs": [
         "app/(public)/auth/google/signup/page.tsx",
         "api/auth/auth.dto.ts",
-        "components/auth/GoogleSignupForm.tsx"
+        "src/_pages/auth/google-signup/index.ts"
       ],
       "params": [],
       "query": [
@@ -456,7 +456,7 @@
       "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/auth/password-reset/page.tsx",
-        "components/auth/PasswordResetRequestForm.tsx"
+        "src/_pages/auth/password-reset/index.ts"
       ],
       "params": [],
       "query": ["email"],
@@ -477,7 +477,7 @@
       "businessIds": ["A02", "F02"],
       "sourceRefs": [
         "app/(public)/auth/reset-password/page.tsx",
-        "components/auth/PasswordResetForm.tsx"
+        "src/_pages/auth/password-reset/index.ts"
       ],
       "params": [],
       "query": ["email", "code"],
@@ -566,7 +566,8 @@
         "api/post/post.api.ts",
         "api/channel/channel.dto.ts",
         "api/post/post.dto.ts",
-        "components/info/events/eventUtils.ts"
+        "src/entities/content/channel/index.ts",
+        "src/entities/content/post/index.ts"
       ],
       "params": [],
       "query": ["page"],
@@ -656,7 +657,7 @@
         "app/(public)/login/page.tsx",
         "components/auth/LoginForm.tsx",
         "pwa/components/MobileLoginPage.tsx",
-        "styles/tokens.ts"
+        "src/shared/config/index.ts"
       ],
       "params": [],
       "query": ["returnTo"],
@@ -679,7 +680,7 @@
         "app/(public)/mypage/page.tsx",
         "components/auth/MyPage.tsx",
         "pwa/components/MobileMyPage.tsx",
-        "styles/tokens.ts"
+        "src/shared/config/index.ts"
       ],
       "params": [],
       "query": [],
@@ -721,7 +722,7 @@
       "file": "app/(public)/page.tsx",
       "url": "/",
       "businessIds": ["A01", "A02", "B04", "D01", "E03", "F02"],
-      "sourceRefs": ["app/(public)/page.tsx", "components/home/HomePage.tsx"],
+      "sourceRefs": ["app/(public)/page.tsx", "src/_pages/public/home/index.ts"],
       "params": [],
       "query": [],
       "redirect": null,
@@ -753,7 +754,7 @@
         "app/(public)/register/page.tsx",
         "components/auth/RegisterForm.tsx",
         "pwa/components/MobileRegisterPage.tsx",
-        "styles/tokens.ts"
+        "src/shared/config/index.ts"
       ],
       "params": [],
       "query": [],
@@ -886,10 +887,7 @@
       "file": "app/admin/access-denied/page.tsx",
       "url": "/admin/access-denied",
       "businessIds": ["E04", "F02"],
-      "sourceRefs": [
-        "app/admin/access-denied/page.tsx",
-        "components/admin/AdminAccessDeniedPage.tsx"
-      ],
+      "sourceRefs": ["app/admin/access-denied/page.tsx", "src/_pages/admin/access-denied/index.ts"],
       "params": [],
       "query": [],
       "redirect": null,
@@ -1271,7 +1269,7 @@
       "businessIds": ["D07", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/phone-book/page.tsx",
-        "components/staff/archive/phone-book/PhoneBookPage.tsx"
+        "src/_pages/archive/phone-book/index.ts"
       ],
       "params": [],
       "query": [],
@@ -1363,7 +1361,7 @@
       "sourceRefs": [
         "app/staff/board/page.tsx",
         "components/staff/board/BoardListPageClient.tsx",
-        "components/staff/board/boardOptions.ts"
+        "src/entities/content/channel/index.ts"
       ],
       "params": [],
       "query": ["page", "type"],
@@ -1410,14 +1408,14 @@
         "app/staff/class-management/absence-request/[postId]/page.tsx",
         "src/entities/requests/absence-request/api/request.api.ts",
         "src/entities/requests/absence-request/api/absenceRequest.dto.ts",
-        "components/common/VariantButton.tsx",
+        "src/shared/ui/index.ts",
         "src/shared/ui/request-status/DesktopRequestStatusBadge.tsx",
-        "styles/tokens.ts",
+        "src/shared/config/index.ts",
         "src/_app/session/index.ts",
-        "lib/extractApiErrorMessage.ts",
+        "src/shared/api/error/index.ts",
         "lib/queryKeys.ts",
-        "utils/formatRequestStatus.ts",
-        "utils/formatUtcToKstShortDate.ts"
+        "src/shared/ui/request-status/index.ts",
+        "src/shared/lib/index.ts"
       ],
       "params": ["postId"],
       "query": [],
@@ -1440,7 +1438,7 @@
       "businessIds": ["B08", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/absence-request/new/page.tsx",
-        "components/staff/class-management/absence-request/AbsenceRequestForm.tsx"
+        "src/_pages/staff/absence-request/index.ts"
       ],
       "params": [],
       "query": [],
@@ -1563,8 +1561,8 @@
       "businessIds": ["B07", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/exchange-request/[postId]/accepted/page.tsx",
-        "styles/tokens.ts",
-        "components/common/VariantButton.tsx",
+        "src/shared/config/index.ts",
+        "src/shared/ui/index.ts",
         "src/_pages/staff/exchange-request/ui/ExchangeProposalList.tsx",
         "src/_pages/staff/exchange-request/ui/ExchangeRequestDetail.tsx",
         "src/_pages/staff/exchange-request/model/useExchangePostPage.ts"
@@ -1618,11 +1616,10 @@
         "app/staff/class-management/exchange-request/new/page.tsx",
         "api/lessonExchange/lessonExchange.api.ts",
         "api/user/user.api.ts",
-        "lib/extractApiErrorMessage.ts",
+        "src/shared/api/error/index.ts",
         "lib/queryKeys.ts",
-        "utils/kstShortDate.ts",
-        "styles/tokens.ts",
-        "utils/datePicker.ts"
+        "src/shared/lib/index.ts",
+        "src/shared/config/index.ts"
       ],
       "params": [],
       "query": [],

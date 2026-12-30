@@ -1,10 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { expect, it, vi } from "vitest";
-import {
-  getBoardScopeOptions,
-  getBoardWriteScopeOptions,
-} from "@/components/staff/board/boardOptions";
-import { handlePostDeleteSuccess } from "@/lib/post/postDeleteCache";
+import { getBoardScopeOptions, getBoardWriteScopeOptions } from "@fsd/entities/content/channel";
+import { handlePostDeleteSuccess } from "@fsd/entities/content/post";
 import { queryKeys } from "@/lib/queryKeys";
 
 it.each(["CLASSROOM", "DEPARTMENT"] as const)(

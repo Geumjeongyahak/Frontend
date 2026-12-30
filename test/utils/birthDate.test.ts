@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import * as userEntity from "@fsd/entities/organization/user";
+
 import {
   formatBirthDate,
   toBirthDateInputValue,
   toResidentRegistrationNumberPrefix,
-} from "@/utils/birthDate";
+} from "@fsd/entities/organization/user";
 
 describe("birthDate utils", () => {
   it("formats resident registration number prefix to display birth date", () => {
@@ -46,8 +46,10 @@ describe("birthDate synthetic boundaries", () => {
   });
 });
 
-it("re-exports the user entity birth date functions from the legacy path", () => {
-  expect(formatBirthDate).toBe(userEntity.formatBirthDate);
-  expect(toBirthDateInputValue).toBe(userEntity.toBirthDateInputValue);
-  expect(toResidentRegistrationNumberPrefix).toBe(userEntity.toResidentRegistrationNumberPrefix);
+it("round trips the birth date input through a six-digit prefix", () => {
+  const input = "1990-11-23";
+  const prefix = toResidentRegistrationNumberPrefix(input);
+  expect(prefix).toBe("901123");
+  expect(toBirthDateInputValue(prefix)).toBe(input);
+  expect(formatBirthDate(prefix)).toBe("1990.11.23");
 });

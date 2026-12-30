@@ -1,5 +1,5 @@
 import { isAxiosError } from "axios";
-import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
+import { extractApiErrorMessage } from "@fsd/shared/api/error";
 
 const LESSON_TIME_OVERLAP_MESSAGE = "시간대가 겹치는 수업이 존재합니다";
 

@@ -1,7 +1,7 @@
 import { AxiosError, type AxiosResponse } from "axios";
 import { describe, expect, it } from "vitest";
 
-import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
+import { extractApiErrorMessage } from "@fsd/shared/api/error";
 
 function axiosErrorWith(data: unknown, status = 400) {
   const error = new AxiosError("Request failed");

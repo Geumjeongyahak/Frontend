@@ -180,7 +180,8 @@ test("PC journal creation, edit and list are reflected in mobile journal", async
   await expect(submit).toBeEnabled();
   await expect(page.getByLabel("1번 학생 이름", { exact: true })).toHaveValue("테스트학생");
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForLoadState("networkidle");
+  await expect(page.locator("#lesson-1")).toBeEditable();
+  await expect(page.getByLabel("1번 학생 출석 상태", { exact: true })).toBeEnabled();
   await submit.click();
   await expect(
     page.getByText("수업 내용을 한 교시 이상 입력해 주세요.", { exact: true }),

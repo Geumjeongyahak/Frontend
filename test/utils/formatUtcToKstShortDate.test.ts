@@ -3,7 +3,7 @@ import {
   formatUtcToKstDatetimeLocalInput,
   formatUtcToKstShortDate,
   formatUtcToKstShortDateTime,
-} from "@/utils/formatUtcToKstShortDate";
+} from "@fsd/shared/lib";
 
 it("formats timestamps on either side of KST midnight", () => {
   expect(formatUtcToKstShortDate("2026-12-31T14:59:59Z")).toBe("26.12.31");
