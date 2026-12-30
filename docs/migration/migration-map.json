@@ -453,7 +453,10 @@
         "src/features/attendance/check-out-teacher/model/attendanceSuccessFlag.ts",
         "src/widgets/learning/teacher-attendance-panel/index.ts",
         "src/widgets/learning/teacher-attendance-panel/model/useSlideToConfirm.ts",
-        "src/widgets/learning/teacher-attendance-panel/ui/AttendanceCheckoutModal.tsx"
+        "src/widgets/learning/teacher-attendance-panel/ui/AttendanceCheckoutModal.tsx",
+        "src/widgets/learning/teacher-attendance-panel/lib/attendanceLocation.ts",
+        "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
+        "src/features/attendance/check-out-teacher/model/useCheckOutTeacher.ts"
       ],
       "decisions": [
         {
@@ -471,6 +474,10 @@
         {
           "task": "P4-13",
           "reason": "출퇴근 슬라이드와 일지 작성 안내 창을 교원 출퇴근 Widget의 공개 API로 연결했다."
+        },
+        {
+          "task": "P4-23",
+          "reason": "홈 세션과 팝업을 주입하고 위치 및 출퇴근 조건은 패널에서 처리한다."
         }
       ],
       "legacy": [

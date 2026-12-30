@@ -21,12 +21,15 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@/api/dailySchedule/dailySchedule.api", () => ({
+vi.mock("@fsd/entities/learning/daily-schedule", () => ({
   getDailyScheduleDetailIfExists: mocks.getSchedule,
   updateTeacherAttendance: mocks.updateAttendance,
   checkOutTeacherAttendance: mocks.checkout,
 }));
-vi.mock("@/api/lesson/lesson.api", () => ({ getMyLessons: mocks.lessons }));
+vi.mock("@fsd/entities/learning/lesson", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/learning/lesson")>()),
+  getMyLessons: mocks.lessons,
+}));
 vi.mock("@/api/event/event.api", () => ({ getAllEvents: mocks.events }));
 vi.mock("@/components/home/useProtectedHomeNavigation", () => ({
   useProtectedHomeNavigation: () => ({
