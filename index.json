@@ -7131,6 +7131,34 @@
           "metadataCheckedAt": "2026-12-30T14:13:09.288Z"
         },
         {
+          "id": "9268990a9ed08c09a8391afa352a9561088f5b52",
+          "commit": "9268990a9ed08c09a8391afa352a9561088f5b52",
+          "date": "2026-12-30T14:00:31Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/9268990a9ed08c09a8391afa352a9561088f5b52.json",
+          "pr": 518,
+          "title": "[P7-26] 게시판·자료실·교학회의 이관 결과 기록",
+          "originalTitle": "[P7-26] 게시판·자료실·교학회의 이관 결과 기록",
+          "runId": "52765235087",
+          "measuredAt": "2026-12-30T14:12:44.097Z",
+          "gapBefore": true,
+          "parent": "6c09fa9e6bc54d1ae06b01ec773281d5c923ef05",
+          "changes": {
+            "added": 3,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 0,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T14:17:22.560Z"
+        },
+        {
           "id": "f858f0a9ca94040c204b8662469b9b64c43ae63b",
           "commit": "f858f0a9ca94040c204b8662469b9b64c43ae63b",
           "date": "2026-12-30T14:01:10Z",
@@ -7140,7 +7168,6 @@
           "originalTitle": "[P9-09] 홈에서 인증 확인 후 이동하는 기능 이관",
           "runId": "52765356157",
           "measuredAt": "2026-12-30T14:11:20.307Z",
-          "gapBefore": true,
           "parent": "9268990a9ed08c09a8391afa352a9561088f5b52",
           "changes": {
             "added": 4,
@@ -7279,19 +7306,19 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "9268990a9ed08c09a8391afa352a9561088f5b52",
-      "pr": 518,
-      "date": "2026-12-30T14:00:31Z",
-      "status": "pending",
-      "runId": "52765235087"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "fc4bcc2a44335d7c5732c70231c4313bbe8f4d16",
       "pr": 521,
       "date": "2026-12-30T14:13:27Z",
       "status": "pending",
       "runId": "52767484677"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "5fa185eb71ae27276d325912902b79e332a07601",
+      "pr": 522,
+      "date": "2026-12-30T14:17:08Z",
+      "status": "pending",
+      "runId": "52768138874"
     }
   ],
   "repository": {
