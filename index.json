@@ -3345,6 +3345,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T03:19:55.506Z"
+        },
+        {
+          "id": "67477fa23f890543ba2ecc2d9b53437efe5cacdd",
+          "commit": "67477fa23f890543ba2ecc2d9b53437efe5cacdd",
+          "date": "2026-12-30T03:10:20Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/67477fa23f890543ba2ecc2d9b53437efe5cacdd.json",
+          "pr": 375,
+          "title": "[P4-17] 일지 출력 대기 안내와 파일 진행 표시를 Shared UI로 이동",
+          "originalTitle": "[P4-17] 일지 출력 대기 안내와 파일 진행 표시를 Shared UI로 이동",
+          "runId": "52668737028",
+          "measuredAt": "2026-12-30T03:17:58.221Z",
+          "parent": "1b41ce62f582ed98d37e024307c318f877a62160",
+          "changes": {
+            "added": 3,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 3,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T03:21:00.430Z"
         }
       ],
       "status": "active",
@@ -3432,14 +3459,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "67477fa23f890543ba2ecc2d9b53437efe5cacdd",
-      "pr": 375,
-      "date": "2026-12-30T03:10:20Z",
-      "status": "pending",
-      "runId": "52668737028"
     },
     {
       "branch": "migration/fsd",
