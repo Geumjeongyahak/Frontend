@@ -6075,6 +6075,33 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-30T11:54:27.031Z"
+        },
+        {
+          "id": "53c73a727e18cbd29d7c81dc79554ac319217a3f",
+          "commit": "53c73a727e18cbd29d7c81dc79554ac319217a3f",
+          "date": "2026-12-30T11:41:37Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/53c73a727e18cbd29d7c81dc79554ac319217a3f.json",
+          "pr": 477,
+          "title": "[P8-10] 조직 관리 소속 변경과 권한 재시도 검증",
+          "originalTitle": "[P8-10] 조직 관리 소속 변경과 권한 재시도 검증",
+          "runId": "52742594467",
+          "measuredAt": "2026-12-30T11:54:48.109Z",
+          "parent": "8bf0ec7f26883fde234019e57dac3e6c9b8d71ff",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T11:59:34.026Z"
         }
       ],
       "status": "active",
@@ -6178,14 +6205,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "53c73a727e18cbd29d7c81dc79554ac319217a3f",
-      "pr": 477,
-      "date": "2026-12-30T11:41:37Z",
-      "status": "pending",
-      "runId": "52742594467"
     },
     {
       "branch": "migration/fsd",
