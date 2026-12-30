@@ -218,11 +218,6 @@ export default function BoardCreatePageClient({
     user?.role === "ADMIN" ||
     (typeof user?.id === "number" && postDetailQuery.data?.authorId === user.id);
   const isPostAuthor = typeof user?.id === "number" && postDetailQuery.data?.authorId === user.id;
-  const selectedScopeLabel =
-    selectedBoardType === "NOTICE"
-      ? "공지사항"
-      : (scopeOptions.find((option) => option.value === selectedBoardScope)?.label ??
-        (selectedBoardType === "CLASSROOM" ? "반별 게시판" : "부서별 게시판"));
 
   const { mutate, isPending, isError, error } = useMutation({
     mutationFn: async () => {
