@@ -139,61 +139,77 @@ test("prepaid confirmation preserves the expected vendor balance", async ({ brow
     purchaseRequestId: number | null;
   };
   const initial = await read<History[]>(vendorPath + "/histories", admin);
-  const title = "선금 검증 " + randomUUID();
-  const purchase = await write<{ id: number; status: string }>(
-    "POST",
-    "purchase-requests",
-    teacher,
-    {
-      title,
-      content: "검증 신청",
-      classroomId,
-      paymentType: "PREPAID",
-      items: [{ name: "검증 노트", quantity: 1, reason: "수업 검증" }],
-    },
-  );
-  const path = "purchase-requests/" + purchase.id;
-  const adminPath = "admin/" + path;
-  const date = new Date().toISOString().slice(0, 10);
-  await write("PUT", path + "/proposal", teacher, {
-    proposalTitle: "선금 검증 품의",
-    resolutionTitle: "선금 검증 결의",
-    completionDate: date,
-    proposalDate: date,
-    proposalAmount: 30,
-    paymentAccount: "NATIONAL_SUBSIDY_04",
-    items: [{ content: "검증 노트", specification: "권", quantity: 1, estimatedUnitPrice: 30 }],
+  const department = await write<{ id: number }>("POST", "departments", admin, {
+    name: "증빙검증부",
+    description: "합성 부서",
   });
-  const receipt = await uploadReceipt(teacher);
-  expect(receipt).toMatchObject({ contentType: "image/png", fileId: expect.any(String) });
-  await write("POST", path + "/proposal/receipts", teacher, { fileId: receipt.fileId });
-  expect(
-    (await write<{ status: string }>("PATCH", adminPath + "/approve", admin, { note: "검증 승인" }))
-      .status,
-  ).toBe("APPROVED");
-  expect(
-    (
-      await write<{ status: string }>("POST", path + "/report", teacher, {
-        transactions: [
-          {
-            vendorId: vendor.id,
-            itemNames: ["검증 노트"],
-            amount: 30,
-            paymentMethod: "CARD",
-            receiptFileId: receipt.fileId,
-          },
-        ],
-      })
-    ).status,
-  ).toBe("PURCHASED");
   type Detail = {
     status: string;
     totalPrice: number;
     paymentType: string;
     items: { name: string; paymentType?: string }[];
     transactions: { vendorId: number; amount: number; receiptFileId: string }[];
-    proposal: { proposalAmount: number; receipts: { fileId: string }[] };
+    proposal: {
+      items: { content: string; quantity: number; estimatedUnitPrice: number }[];
+      proposalAmount: number;
+      receipts: { fileId: string }[];
+    };
   };
+  async function seed(content = "검증 신청") {
+    const title = "선금 검증 " + randomUUID();
+    const purchase = await write<{ id: number; status: string }>(
+      "POST",
+      "purchase-requests",
+      teacher,
+      {
+        title,
+        content,
+        classroomId,
+        paymentType: "PREPAID",
+        items: [{ name: "검증 노트", quantity: 1, reason: "수업 검증" }],
+      },
+    );
+    const path = "purchase-requests/" + purchase.id;
+    const adminPath = "admin/" + path;
+    const date = new Date().toISOString().slice(0, 10);
+    await write("PUT", path + "/proposal", teacher, {
+      requestDepartmentId: department.id,
+      proposalTitle: "선금 검증 품의",
+      resolutionTitle: "선금 검증 결의",
+      completionDate: date,
+      proposalDate: date,
+      proposalAmount: 30,
+      paymentAccount: "NATIONAL_SUBSIDY_04",
+      items: [{ content: "검증 노트", specification: "권", quantity: 1, estimatedUnitPrice: 30 }],
+    });
+    const receipt = await uploadReceipt(teacher);
+    expect(receipt).toMatchObject({ contentType: "image/png", fileId: expect.any(String) });
+    await write("POST", path + "/proposal/receipts", teacher, { fileId: receipt.fileId });
+    expect(
+      (
+        await write<{ status: string }>("PATCH", adminPath + "/approve", admin, {
+          note: "검증 승인",
+        })
+      ).status,
+    ).toBe("APPROVED");
+    expect(
+      (
+        await write<{ status: string }>("POST", path + "/report", teacher, {
+          transactions: [
+            {
+              vendorId: vendor.id,
+              itemNames: ["검증 노트"],
+              amount: 30,
+              paymentMethod: "CARD",
+              receiptFileId: receipt.fileId,
+            },
+          ],
+        })
+      ).status,
+    ).toBe("PURCHASED");
+    return { purchase, path, receipt, adminPath, title };
+  }
+  const { purchase, path, receipt, adminPath, title } = await seed();
   const reported = await read<Detail>(adminPath, admin);
   expect(reported).toMatchObject({ status: "PURCHASED", paymentType: "PREPAID", totalPrice: 30 });
   expect(reported.proposal).toMatchObject({
@@ -313,6 +329,23 @@ test("prepaid confirmation preserves the expected vendor balance", async ({ brow
     });
     await expect(staff.getByRole("link", { name: "synthetic.png 다운로드" }).first()).toBeVisible();
 
+    const failedDocumentUrl = api + "/api/v1/" + path + "/proposal-document";
+    const blockedDownloads: string[] = [];
+    const recordDownload = () => blockedDownloads.push("download");
+    staff.on("download", recordDownload);
+    await staff.route(
+      failedDocumentUrl,
+      (route) => route.fulfill({ status: 503, json: { message: "문서 출력에 실패했습니다." } }),
+      { times: 1 },
+    );
+    const failedDocument = staff.waitForResponse(
+      (r) => r.request().method() === "POST" && r.url() === failedDocumentUrl,
+    );
+    await staff.getByRole("button", { name: "품의서 출력", exact: true }).click();
+    expect((await failedDocument).status()).toBe(503);
+    await expect(staff.getByText("문서 출력에 실패했습니다.", { exact: true })).toBeVisible();
+    expect(blockedDownloads).toEqual([]);
+    staff.off("download", recordDownload);
     const temp = await mkdtemp(nodePath.join(os.tmpdir(), "isolated-prepaid-docx-"));
     try {
       for (const [label, endpoint, filename] of [
@@ -355,4 +388,91 @@ test("prepaid confirmation preserves the expected vendor balance", async ({ brow
   } finally {
     await context.close();
   }
+  async function checkReplacementFailure(withProductSection: boolean) {
+    const content = withProductSection
+      ? [
+          "분반: 테스트분반",
+          "신청자: 구매검증교원",
+          "결제 유형: 선금 결제",
+          "",
+          "[품의 개요]",
+          "검증 신청",
+          "",
+          "[예산 내역]",
+          "1. 세부사업: 검증 / 세부 항목: 수업 / 산출 내역: 검증 노트",
+          "",
+          "[품목 내역]",
+          "1. 내용: 검증 노트 / 규격: 권 / 수량: 1 / 예상 단가: 30 / 예상 금액: 30",
+        ].join("\n")
+      : "검증 신청";
+    const { purchase, path, receipt, adminPath } = await seed(content);
+    const original = await read<Detail>(path, teacher);
+    expect(original.proposal.items).toHaveLength(1);
+    const edit = await browser.newContext({
+      locale: "ko-KR",
+      timezoneId: "Asia/Seoul",
+      serviceWorkers: "block",
+    });
+    try {
+      await edit.route("**/*", (route) =>
+        [site, api].includes(new URL(route.request().url()).origin)
+          ? route.continue()
+          : route.abort(),
+      );
+      const editor = await edit.newPage();
+      await editor.routeWebSocket("**/*", (ws) => ws.close());
+      await editor.addInitScript(
+        ({ site, teacher }) => {
+          if (location.origin === site) localStorage.setItem("geumjeongyahak.accessToken", teacher);
+        },
+        { site, teacher },
+      );
+      await editor.goto(site + "/staff/finance-management/" + purchase.id, {
+        waitUntil: "networkidle",
+      });
+      await editor.getByRole("button", { name: "수정", exact: true }).first().click();
+      const files = editor.locator('input[type="file"][name="files"]');
+      await files.setInputFiles(
+        ["one.png", "two.png"].map((name) => ({ name, mimeType: "image/png", buffer: png })),
+      );
+      await expect(editor.getByText("one.png", { exact: true }).first()).toBeVisible();
+      const attachUrl = api + "/api/v1/" + path + "/proposal/receipts";
+      let attaches = 0,
+        removals = 0;
+      editor.on("request", (request) => {
+        if (request.method() === "DELETE" && request.url().startsWith(attachUrl + "/")) removals++;
+      });
+      await editor.route(attachUrl, (route) => {
+        if (route.request().method() !== "POST" || ++attaches !== 2) return route.continue();
+        return route.fulfill({ status: 503, json: { message: "합성 연결 실패" } });
+      });
+      const failedAttach = editor.waitForResponse(
+        (r) => r.url() === attachUrl && r.status() === 503,
+      );
+      await editor.getByRole("button", { name: "수정 완료", exact: true }).click();
+      await failedAttach;
+      await expect(editor.getByText("합성 연결 실패", { exact: true })).toBeVisible();
+      expect(attaches).toBe(2);
+      expect(removals).toBe(0);
+      await expect(editor.getByRole("button", { name: "수정 완료", exact: true })).toBeVisible();
+      const partial = await read<Detail>(path, teacher);
+      expect(partial.proposal.receipts).toHaveLength(2);
+      if (withProductSection) {
+        expect(partial.proposal.items).toMatchObject([
+          { content: "검증 노트", quantity: 1, estimatedUnitPrice: 30 },
+        ]);
+      } else {
+        // The current editor reads products from the formatted content section.
+        expect(partial.proposal.items).toEqual([]);
+        const result = await apiRequest("PATCH", adminPath + "/confirm", undefined, admin);
+        expect(result.status).toBe(409);
+        expect(result.data).toMatchObject({ title: "PR-021" });
+      }
+      expect(partial.proposal.receipts.some((r) => r.fileId === receipt.fileId)).toBe(true);
+    } finally {
+      await edit.close();
+    }
+  }
+  await checkReplacementFailure(true);
+  await checkReplacementFailure(false);
 });
