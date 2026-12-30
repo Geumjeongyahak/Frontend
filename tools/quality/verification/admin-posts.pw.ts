@@ -142,16 +142,19 @@ test("MENU-posts admin filters, manages a post and verifies its comments and att
     );
     const commentBody = page.getByText(comment, { exact: true });
     await expect(commentBody).toBeVisible();
-    expect(await read<{ content: string }[]>(postPath + "/comments", admin)).toContainEqual(
-      expect.objectContaining({ content: comment }),
-    );
+    const saved = (
+      await read<{ id: number; content: string }[]>(postPath + "/comments", admin)
+    ).find((row) => row.content === comment);
+    expect(saved).toBeDefined();
     const commentGroup = commentBody.locator("../..");
     await commentGroup.getByRole("button", { name: "수정", exact: true }).click();
     await page
       .getByPlaceholder("내용", { exact: true })
       .last()
       .fill(comment + "-수정");
-    await page.getByRole("button", { name: "수정 완료" }).click();
+    await responseFor(page, "PUT", postPath + "/comments/" + saved!.id, () =>
+      page.getByRole("button", { name: "수정 완료" }).click(),
+    );
     await expect(page.getByText(comment + "-수정", { exact: true })).toBeVisible();
     expect(await read<{ content: string }[]>(postPath + "/comments", admin)).toContainEqual(
       expect.objectContaining({ content: comment + "-수정" }),
