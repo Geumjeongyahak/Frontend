@@ -2535,6 +2535,33 @@
           "metadataPartial": false,
           "prTotal": 15,
           "metadataCheckedAt": "2026-12-30T01:04:56.697Z"
+        },
+        {
+          "id": "a0f41e44c6f9ff48f98ad1c91108dab9e4a761ab",
+          "commit": "a0f41e44c6f9ff48f98ad1c91108dab9e4a761ab",
+          "date": "2026-12-30T00:55:16Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/a0f41e44c6f9ff48f98ad1c91108dab9e4a761ab.json",
+          "pr": 340,
+          "title": "[P3-24] 관리자 시간표의 월 범위와 수업 시각 변환 및 삭제 확인 분리",
+          "originalTitle": "[P3-24] 관리자 시간표의 월 범위와 수업 시각 변환 및 삭제 확인 분리",
+          "runId": "52650009788",
+          "measuredAt": "2026-12-30T01:02:42.925Z",
+          "parent": "b0156e76af7ba2db9fcd3d58527afab6f8d0fc01",
+          "changes": {
+            "added": 6,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 11,
+            "measured": 9,
+            "prTotal": 11
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 11,
+          "metadataCheckedAt": "2026-12-30T01:05:41.066Z"
         }
       ],
       "status": "active",
@@ -2622,14 +2649,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "a0f41e44c6f9ff48f98ad1c91108dab9e4a761ab",
-      "pr": 340,
-      "date": "2026-12-30T00:55:16Z",
-      "status": "pending",
-      "runId": "52650009788"
     },
     {
       "branch": "migration/fsd",
