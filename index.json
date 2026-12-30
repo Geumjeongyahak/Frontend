@@ -6183,6 +6183,33 @@
           "metadataPartial": false,
           "prTotal": 10,
           "metadataCheckedAt": "2026-12-30T12:06:41.107Z"
+        },
+        {
+          "id": "e95d1a5f75f74c007a98025de6085024f571a8e2",
+          "commit": "e95d1a5f75f74c007a98025de6085024f571a8e2",
+          "date": "2026-12-30T11:56:11Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/e95d1a5f75f74c007a98025de6085024f571a8e2.json",
+          "pr": 482,
+          "title": "[P8-13] 학사일정 권한별 조회와 변경 실패 후 재시도 회귀",
+          "originalTitle": "[P8-13] 학사일정 권한별 조회와 변경 실패 후 재시도 회귀",
+          "runId": "52744861111",
+          "measuredAt": "2026-12-30T12:09:23.558Z",
+          "parent": "917b8934058e74154fd245715cb0da4df8e7eaac",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T12:14:03.331Z"
         }
       ],
       "status": "active",
@@ -6289,19 +6316,50 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "e95d1a5f75f74c007a98025de6085024f571a8e2",
-      "pr": 482,
-      "date": "2026-12-30T11:56:11Z",
-      "status": "pending",
-      "runId": "52744861111"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "a7fd9dcc27d38b5bc4bc28f024a6abea4e45db5a",
       "pr": 483,
       "date": "2026-12-30T12:02:34Z",
       "status": "pending",
       "runId": "52745866624"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "4f485c618a879548c726452a2317b201c36855a3",
+      "pr": 484,
+      "date": "2026-12-30T12:09:23Z",
+      "status": "pending",
+      "runId": "52746954407"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "5e9530f1ec0b252348da6a246720a5120c3a1224",
+      "pr": 486,
+      "date": "2026-12-30T12:10:59Z",
+      "status": "pending",
+      "runId": "52747211564"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "85ce52a648877ac9640df977d71ef72fc2e23535",
+      "pr": 485,
+      "date": "2026-12-30T12:12:42Z",
+      "status": "pending",
+      "runId": "52747480394"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "369e9f3296f8b03a6521e4521e62896efd80be2a",
+      "pr": 487,
+      "date": "2026-12-30T12:13:15Z",
+      "status": "pending",
+      "runId": "52747567785"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "be84fcf585849b4a5d79f38104eb669f4d268fdd",
+      "pr": 488,
+      "date": "2026-12-30T12:14:02Z",
+      "status": "missing"
     }
   ],
   "repository": {
