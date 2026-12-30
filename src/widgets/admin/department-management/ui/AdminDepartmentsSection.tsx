@@ -1,12 +1,56 @@
 "use client";
 
+import {
+  DepartmentListSection,
+  DepartmentListFrame,
+  Pagination,
+  PageArrowButton,
+  PageNumberButton,
+  PanelBackdrop,
+  SlidePanel,
+  PanelHeader,
+  CloseIcon,
+  ClosePanelButton,
+  DetailFormView,
+  PanelContent,
+  DetailBlock,
+  DetailBlockTitle,
+  EmptyListItem,
+  PermissionAddForm,
+  PermissionAddHeader,
+  PermissionAddTitle,
+  PermissionItemContent,
+  PermissionCode,
+  PermissionDescription,
+  PermissionPreview,
+  PermissionPreviewLabel,
+  PermissionPreviewCard,
+  PermissionPreviewCode,
+  PermissionPreviewDescription,
+  DepartmentSelect,
+  ModalBackdrop,
+  ModalDialog,
+  ModalHeader,
+  ConfirmDialog,
+  ConfirmTitle,
+  ConfirmMessage,
+  DepartmentActionButton,
+} from "./AdminDepartmentsSection.styles";
+import { DepartmentFields } from "./AdminDepartmentsSectionFields";
+import {
+  getPermissionActions,
+  getPermissionDefinition,
+  getDefaultPermissionScope,
+  getPermissionCode,
+  type DepartmentFormState,
+  type PermissionFormState,
+} from "../model/departmentSectionDisplay";
+
 import { useState } from "react";
 import type { Dispatch, MouseEvent, SetStateAction } from "react";
-import styled from "styled-components";
 import type {
   DepartmentDetailResponseDto,
   DepartmentListItemDto,
-  PermissionResponseDto,
 } from "@fsd/entities/organization/department";
 import {
   getPermissionDescription,
@@ -21,7 +65,6 @@ import {
   Label,
   List,
   ListItem,
-  SectionCard,
   SectionHeaderRow,
   SectionTitle,
   SmallButton,
@@ -29,7 +72,6 @@ import {
   TablePaddingRows,
   TextInput,
 } from "@fsd/shared/ui/admin-controls";
-import { colors, layout, radii, spacing, typography } from "@fsd/shared/config";
 
 const DEPARTMENTS_PER_PAGE = 11;
 
@@ -47,47 +89,6 @@ type VoidMutationAction = {
 type ValueMutationAction<TVariables> = {
   isPending: boolean;
   mutate: (variables: TVariables) => void;
-};
-
-function getPermissionActions(permissionOptions: PermissionDefinitionDto[], resourceType: string) {
-  return permissionOptions
-    .filter((option) => option.resourceCode === resourceType)
-    .map((option) => option.actionCode)
-    .filter(
-      (value, index, array): value is string => Boolean(value) && array.indexOf(value) === index,
-    );
-}
-
-function getPermissionDefinition(
-  permissionOptions: PermissionDefinitionDto[],
-  resourceType: string,
-  actionType: string,
-) {
-  return permissionOptions.find(
-    (option) => option.resourceCode === resourceType && option.actionCode === actionType,
-  );
-}
-
-function getDefaultPermissionScope(definition?: PermissionDefinitionDto) {
-  const canUseGlobal = definition?.globalAllowed ?? definition?.scope !== "TARGET_ONLY";
-
-  return canUseGlobal ? "GLOBAL" : "TARGET";
-}
-
-function getPermissionCode(permission: PermissionResponseDto) {
-  return permission.permissionCode ?? permission.code ?? permission.name ?? "";
-}
-
-type DepartmentFormState = {
-  name: string;
-  description: string;
-};
-
-type PermissionFormState = {
-  resourceType: string;
-  actionType: string;
-  scope: "GLOBAL" | "TARGET";
-  target: string;
 };
 
 export type AdminDepartmentsSectionProps = {
@@ -642,427 +643,3 @@ export function AdminDepartmentsSection({
     </>
   );
 }
-
-type DepartmentFieldsProps = {
-  form: DepartmentFormState;
-  disabled: boolean;
-  setDepartmentForm: Dispatch<SetStateAction<DepartmentFormState>>;
-};
-
-function DepartmentFields({ form, disabled, setDepartmentForm }: DepartmentFieldsProps) {
-  return (
-    <>
-      <Label>
-        이름
-        <TextInput
-          value={form.name}
-          disabled={disabled}
-          onChange={(event) =>
-            setDepartmentForm((current) => ({ ...current, name: event.target.value }))
-          }
-          required
-        />
-      </Label>
-      <Label>
-        설명
-        <TextInput
-          value={form.description}
-          disabled={disabled}
-          onChange={(event) =>
-            setDepartmentForm((current) => ({ ...current, description: event.target.value }))
-          }
-          required
-        />
-      </Label>
-    </>
-  );
-}
-
-const DepartmentListSection = styled(SectionCard)<{ $isPanelOpen: boolean }>`
-  position: relative;
-  display: grid;
-  align-content: start;
-  overflow: hidden;
-  box-shadow: ${({ $isPanelOpen }) => ($isPanelOpen ? "inset 0 0 0 1px #e6e9e7" : "none")};
-`;
-
-const DepartmentListFrame = styled.div`
-  position: relative;
-  min-height: 22.35rem;
-  border-radius: 0.5rem;
-
-  @media (min-width: 120rem) {
-    min-height: 22.5rem;
-  }
-`;
-
-const Pagination = styled.nav`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: ${spacing.space16};
-  font-size: ${typography.fontSize16};
-
-  @media (min-width: 120rem) {
-    gap: ${spacing.space16};
-    margin-top: ${spacing.space28};
-    font-size: ${typography.fontSize16};
-  }
-`;
-
-const PageArrowButton = styled.button`
-  border: none;
-  background: transparent;
-  color: #666;
-  font: inherit;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.3;
-    cursor: default;
-  }
-`;
-
-const PageNumberButton = styled.button<{ $isActive?: boolean }>`
-  border: none;
-  background: transparent;
-  padding: 0;
-  color: ${({ $isActive }) => ($isActive ? "#111" : "#9a9a9a")};
-  font: inherit;
-  font-size: ${typography.fontSize16};
-  font-weight: ${({ $isActive }) => ($isActive ? 700 : 400)};
-  cursor: pointer;
-
-  @media (min-width: 120rem) {
-    font-size: ${typography.fontSize16};
-  }
-`;
-
-const PanelBackdrop = styled.div`
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background-color: rgba(17, 24, 39, 0.18);
-  pointer-events: none;
-  animation: fadeDepartmentPanelBackdropIn 0.18s ease-out both;
-
-  @keyframes fadeDepartmentPanelBackdropIn {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
-  }
-`;
-
-const SlidePanel = styled.aside`
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 3;
-  display: grid;
-  align-content: start;
-  gap: ${spacing.space12};
-  width: 75%;
-  max-height: 100%;
-  min-height: 100%;
-  overflow-y: auto;
-  border-left: 1px solid #e6e9e7;
-  background-color: ${colors.white};
-  padding: 1.25rem 1rem;
-  box-shadow: -1rem 0 2rem rgba(17, 24, 39, 0.12);
-  animation: slideDepartmentPanelIn 0.22s ease-out both;
-
-  @keyframes slideDepartmentPanelIn {
-    from {
-      opacity: 0;
-      transform: translateX(100%);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  @media (min-width: 120rem) {
-    padding: 2rem 1.75rem;
-  }
-
-  @media (max-width: ${layout.breakpointMobile}) {
-    width: 88%;
-  }
-`;
-
-const PanelHeader = styled.div`
-  display: flex;
-  align-items: center;
-  gap: ${spacing.space8};
-
-  ${SectionTitle} {
-    margin-bottom: 0;
-  }
-`;
-
-const CloseIcon = styled.span`
-  display: block;
-  width: 1.5rem;
-  height: 1.5rem;
-  background-color: currentColor;
-  mask: url("/chevron_right.svg") center / contain no-repeat;
-  -webkit-mask: url("/chevron_right.svg") center / contain no-repeat;
-`;
-
-const ClosePanelButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 0;
-  border-radius: 0.375rem;
-  background-color: transparent;
-  color: #1f2b28;
-  cursor: pointer;
-
-  &:hover {
-    background-color: #f5fff0;
-    color: #5eb63a;
-  }
-`;
-
-const DetailFormView = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-`;
-
-const PanelContent = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-`;
-
-const DetailBlock = styled.div`
-  display: grid;
-  gap: ${spacing.space4};
-
-  ${List} {
-    margin: 0;
-  }
-`;
-
-const DetailBlockTitle = styled.h3`
-  margin: 0;
-  color: #64706c;
-  font-size: ${typography.fontSize13};
-  font-weight: 800;
-  line-height: ${typography.lineHeight130};
-`;
-
-const EmptyListItem = styled.li`
-  display: flex;
-  align-items: center;
-  min-height: 2.375rem;
-  padding: ${spacing.space8};
-  border: 1px solid #e6e9e7;
-  border-radius: 0.375rem;
-  color: #64706c;
-  font-size: ${typography.fontSize13};
-`;
-
-const PermissionAddForm = styled(FormGrid)`
-  margin-top: ${spacing.space12};
-`;
-
-const PermissionAddHeader = styled.div`
-  padding-top: ${spacing.space12};
-  border-top: 1px solid #e6e9e7;
-`;
-
-const PermissionAddTitle = styled.h4`
-  margin: 0;
-  color: #000000;
-  font-size: ${typography.fontSize16};
-  font-weight: 800;
-  line-height: ${typography.lineHeight130};
-`;
-
-const PermissionItemContent = styled.span`
-  display: grid;
-  gap: ${spacing.space4};
-  min-width: 0;
-`;
-
-const PermissionCode = styled.span`
-  color: #1f2b28;
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-  line-height: ${typography.lineHeight130};
-  word-break: break-word;
-`;
-
-const PermissionDescription = styled.span`
-  color: #64706c;
-  font-size: ${typography.fontSize13};
-  font-weight: 500;
-  line-height: ${typography.lineHeight130};
-  word-break: keep-all;
-`;
-
-const PermissionPreview = styled.div`
-  display: grid;
-  gap: ${spacing.space4};
-`;
-
-const PermissionPreviewLabel = styled.span`
-  color: #64706c;
-  font-size: ${typography.fontSize13};
-  font-weight: 800;
-  line-height: ${typography.lineHeight130};
-`;
-
-const PermissionPreviewCard = styled.div`
-  display: grid;
-  gap: ${spacing.space4};
-  padding: ${spacing.space8} ${spacing.space12};
-  border: 1px solid ${colors.border};
-  border-radius: 0.375rem;
-  background-color: ${colors.background};
-`;
-
-const PermissionPreviewCode = styled.span`
-  color: #1f2b28;
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-  line-height: ${typography.lineHeight130};
-  word-break: break-word;
-`;
-
-const PermissionPreviewDescription = styled.span`
-  color: #64706c;
-  font-size: ${typography.fontSize13};
-  line-height: ${typography.lineHeight130};
-  word-break: keep-all;
-`;
-
-const DepartmentSelect = styled.select`
-  width: 100%;
-  min-height: 2.375rem;
-  border: 1px solid ${colors.border};
-  border-radius: 0.375rem;
-  padding: 0 2.5rem 0 ${spacing.space12};
-  background-color: ${colors.white};
-  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6L8 10L12 6' stroke='%2364706C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-position: right 0.875rem center;
-  background-repeat: no-repeat;
-  background-size: 1rem;
-  color: #1f2b28;
-  font-family: inherit;
-  font-size: ${typography.fontSize14};
-  appearance: none;
-  outline: none;
-
-  &:focus {
-    border-color: ${colors.point};
-  }
-
-  &:disabled {
-    opacity: 1;
-    color: #64706c;
-    background-color: ${colors.white};
-  }
-`;
-
-const ModalBackdrop = styled.div`
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: ${spacing.space20};
-  background-color: rgb(0 0 0 / 42%);
-`;
-
-const ModalDialog = styled.div`
-  display: grid;
-  gap: ${spacing.space16};
-  width: min(100%, 32rem);
-  max-height: calc(100vh - 2.5rem);
-  overflow-y: auto;
-  padding: ${spacing.space20};
-  border-radius: ${radii.radius12};
-  background-color: ${colors.white};
-  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 18%);
-`;
-
-const ModalHeader = styled.div`
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: ${spacing.space16};
-
-  ${SectionTitle} {
-    margin-bottom: 0;
-  }
-`;
-
-const ConfirmDialog = styled(ModalDialog)`
-  width: min(100%, 24rem);
-`;
-
-const ConfirmTitle = styled.h3`
-  margin: 0;
-  color: ${colors.text};
-  font-size: ${typography.fontSize16};
-  font-weight: 700;
-`;
-
-const ConfirmMessage = styled.p`
-  margin: 0;
-  color: #64706c;
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight130};
-`;
-
-const DepartmentActionButton = styled.button.attrs<{ type?: "button" | "submit" | "reset" }>(
-  ({ type }) => ({
-    type: type ?? "button",
-  }),
-)`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.375rem;
-  border: 1px solid ${colors.point};
-  border-radius: 0.375rem;
-  background-color: ${colors.white};
-  padding: 0 ${spacing.space16};
-  color: ${colors.point};
-  font-family: inherit;
-  font-size: ${typography.fontSize14};
-  font-weight: 600;
-  line-height: ${typography.lineHeight130};
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    opacity 0.15s ease;
-
-  &:not(:disabled):hover {
-    background-color: ${colors.pointSoft};
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  @media (min-width: 120rem) {
-    min-height: 2.375rem;
-    padding: 0 ${spacing.space16};
-    font-size: ${typography.fontSize14};
-  }
-`;
