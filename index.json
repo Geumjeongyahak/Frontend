@@ -8209,6 +8209,33 @@
           "metadataPartial": false,
           "prTotal": 12,
           "metadataCheckedAt": "2026-12-30T17:43:12.560Z"
+        },
+        {
+          "id": "5dd09cde8dd7e270a1467888371e75f3fe198b75",
+          "commit": "5dd09cde8dd7e270a1467888371e75f3fe198b75",
+          "date": "2026-12-30T17:27:48Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/5dd09cde8dd7e270a1467888371e75f3fe198b75.json",
+          "pr": 557,
+          "title": "[P10-03] 모바일 신청 작성 폼과 스타일 분리",
+          "originalTitle": "[P10-03] 모바일 신청 작성 폼과 스타일 분리",
+          "runId": "52802510346",
+          "measuredAt": "2026-12-30T17:39:18.440Z",
+          "parent": "4d22bcbdc6e949a5922d65519ca8e0829e5478b4",
+          "changes": {
+            "added": 5,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 6,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T17:45:24.504Z"
         }
       ],
       "status": "active",
@@ -8320,14 +8347,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "5dd09cde8dd7e270a1467888371e75f3fe198b75",
-      "pr": 557,
-      "date": "2026-12-30T17:27:48Z",
-      "status": "pending",
-      "runId": "52802510346"
     },
     {
       "branch": "migration/fsd",
