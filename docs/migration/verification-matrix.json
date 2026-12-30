@@ -3732,11 +3732,11 @@
       "role": "관리자",
       "level": "browser",
       "expected": "게시판 유형과 글·댓글·첨부를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 게시판 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "관리자 메뉴의 게시판 유형·게시글 생성·고정·수정·삭제와 같은 글의 게시판 상세에서 댓글 작성·수정, 첨부 추가·제거를 확인하고 서버와 대조",
+      "commit": "260d3d5500730061f618332837ad23e02536371f",
+      "evidence": ["docs/migration/tasks/P10-31.md", "tools/quality/verification/admin-posts.pw.ts"]
     },
     {
       "id": "MENU-departments",
