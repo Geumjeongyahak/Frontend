@@ -68,6 +68,7 @@ test("organization administration preserves associations and permission retries"
     owned.push({ path, id });
     return id;
   }
+  let failed = false;
   try {
     const denied = await session(guest);
     await denied.goto(site + "/admin");
@@ -201,13 +202,37 @@ test("organization administration preserves associations and permission retries"
       panel.getByRole("button", { name: "제거", exact: true }).click(),
     );
     await expect.poll(async () => await read<unknown[]>(permissionPath, admin)).toEqual([]);
+  } catch (error) {
+    failed = true;
+    throw error;
   } finally {
-    await context.close();
     const failures: string[] = [];
-    for (const item of owned.reverse()) {
-      const result = await apiRequest("DELETE", item.path + "/" + item.id, undefined, admin);
-      if (result.status < 200 || result.status >= 300) failures.push(item.path + "/" + item.id);
+    try {
+      await context.close();
+    } catch {
+      failures.push("context close failed");
     }
-    expect(failures, "synthetic cleanup").toEqual([]);
+    for (const item of owned.reverse()) {
+      const path = item.path + "/" + item.id;
+      try {
+        if (item.path === "users") {
+          // User deletion is soft. Release the department first to remove its foreign key.
+          const release = await apiRequest("DELETE", path + "/department", undefined, admin);
+          if (release.status < 200 || release.status >= 300) {
+            failures.push(path + "/department: " + release.status);
+            continue;
+          }
+        }
+        const result = await apiRequest("DELETE", path, undefined, admin);
+        if (result.status < 200 || result.status >= 300) failures.push(path + ": " + result.status);
+      } catch {
+        failures.push(path + ": request failed");
+      }
+    }
+    if (failed && failures.length) {
+      test.info().annotations.push({ type: "cleanup", description: failures.join(", ") });
+    } else if (!failed) {
+      expect(failures, "synthetic cleanup").toEqual([]);
+    }
   }
 });
