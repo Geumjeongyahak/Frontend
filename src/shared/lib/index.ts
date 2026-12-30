@@ -14,3 +14,4 @@ export {
   formatUtcToKstDatetimeLocalInput,
 } from "./formatUtcToKstShortDate";
 export { formatPhone } from "./formatPhone";
+export { formatPhoneNumber, getPhoneNumberDigits } from "./phoneNumber";
