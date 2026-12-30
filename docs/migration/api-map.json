@@ -3949,7 +3949,7 @@
       },
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 143,
+        "line": 144,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5741,7 +5741,7 @@
       },
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 108,
+        "line": 109,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5755,7 +5755,7 @@
       },
       {
         "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
-        "line": 68,
+        "line": 64,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5771,14 +5771,14 @@
       },
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 160,
+        "line": 161,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
-        "line": 91,
+        "line": 87,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5794,7 +5794,7 @@
       },
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 203,
+        "line": 202,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5810,7 +5810,7 @@
       },
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 206,
+        "line": 205,
         "context": "callback",
         "conditions": ["typeof schedule.dailyScheduleId === \"number\" && attendances.length > 0"],
         "effects": []
@@ -6162,7 +6162,7 @@
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.updateJournal": [
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 202,
+        "line": 201,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6178,7 +6178,7 @@
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.checkOutTeacherAttendance": [
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 213,
+        "line": 212,
         "context": "callback",
         "conditions": [
           "typeof schedule.dailyScheduleId === \"number\" && !hasExistingJournal && !hasCheckedOut"
@@ -6266,7 +6266,7 @@
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.updateTeacherAttendance": [
       {
         "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
-        "line": 118,
+        "line": 114,
         "context": "callback",
         "conditions": [],
         "effects": []

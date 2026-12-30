@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
   "phase": 4,
-  "task": "P4-27",
+  "task": "P4-32",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P4-27",
+  "branch": "work/fsd-P4-32",
   "pr": null,
-  "lastVerifiedCommit": "c7fab5a59b27115e30f4800ebcb8fcd571a6f750",
+  "lastVerifiedCommit": "6b65a3e7a76476144a8d9b83152cd252ce9d9259",
   "blockedReason": null,
   "resume": "최신 PR과 원격 통합 브랜치를 대조한다. 단계별 미검증 항목은 해당 변경 전에 보완한다. 일지 재제출과 최신 일정 조회 실패 시 퇴근 요청은 P4-12의 결정에 따라 기존 동작을 유지한다.",
-  "next": "교원 패널과 일지 화면을 연결하고 학생 출석 항목 변환을 통합한다. 부분 실패와 퇴근 재조회 동작은 유지한다.",
+  "next": "PC 작성과 모바일 목록·작성을 연결하고 격리 서버에서 저장과 화면을 비교한다.",
   "completed": [
     {
       "task": "P0-00",
@@ -934,27 +934,72 @@
       "mergeCommit": "c7fab5a59b27115e30f4800ebcb8fcd571a6f750",
       "checks": "browser SUCCESS, verify SUCCESS",
       "review": "Cloud 무응답, 자체 검토"
-    }
-  ],
-  "parallel": [
+    },
     {
       "task": "P4-22",
-      "branch": "work/fsd-P4-22",
       "pr": 378,
-      "status": "review"
+      "mergeCommit": "3684bc41a9a07f3c61b535c59c8fb1667291f1b0",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     },
     {
       "task": "P4-23",
-      "branch": "work/fsd-P4-23",
       "pr": 379,
-      "status": "review"
+      "mergeCommit": "54aea7764392fe83a617f1606b82068416b64039",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     },
     {
       "task": "P4-26",
-      "branch": "work/fsd-P4-26",
       "pr": 380,
-      "status": "review"
+      "mergeCommit": "8b916dfc345bc9d852a1dd93cf72ca0bb698555e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     },
+    {
+      "task": "P4-27",
+      "pr": 381,
+      "mergeCommit": "11c667a05550775e33630f92766151fcb5538bdb",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-28",
+      "pr": 382,
+      "mergeCommit": "d7f9b8208f50bcce3c133d589f3f2409d3df446c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-29",
+      "pr": 383,
+      "mergeCommit": "05e733e65bbe93123d5e8835914c0bc39afa2546",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-30",
+      "pr": 384,
+      "mergeCommit": "1647f9d63e960a45eba08bb0e0c8cd16b1107fd1",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-25",
+      "pr": 385,
+      "mergeCommit": "51d0cb22b191a7da1343751b5616c9ff0c882e5c",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-31",
+      "pr": 386,
+      "mergeCommit": "6b65a3e7a76476144a8d9b83152cd252ce9d9259",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    }
+  ],
+  "parallel": [
     {
       "task": "P0-05-notifications",
       "status": "local_only"
