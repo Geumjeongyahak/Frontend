@@ -12,9 +12,7 @@ test("JOURNAL-PARTIAL-001 and ATTENDANCE-CHECKOUT-001 retry and checked-out edit
 test("JOURNAL-PARTIAL-001 retry after checkout failure", async ({ page }) => {
   await verifyPartialSave(page, "checkout");
 });
-async function verifyPartialSave(page: Page, failure: "attendance" | "checkout") {
-  const context = page.context();
-  const checkoutFailure = failure === "checkout";
+async function prepareJournal(lessonDate: string, lessonEndDate: string) {
   verifyStack();
   const admin = await login("admin@example.test");
   const email = "teacher-" + randomUUID() + "@example.test";
@@ -38,8 +36,6 @@ async function verifyPartialSave(page: Page, failure: "attendance" | "checkout")
     ?.classrooms?.find((c: { name: string }) => c.name === "테스트분반")?.id;
   requireIsolation(Number.isSafeInteger(classroomId));
 
-  const lessonDate = checkoutFailure ? "2099-06-15" : "2099-06-08";
-
   const subject = await apiRequest(
     "POST",
     "subjects",
@@ -48,7 +44,7 @@ async function verifyPartialSave(page: Page, failure: "attendance" | "checkout")
       classroomId,
       name: "모바일검증",
       startAt: lessonDate,
-      endAt: checkoutFailure ? "2099-06-16" : "2099-06-09",
+      endAt: lessonEndDate,
       dayOfWeek: "MONDAY",
       period: 1,
       startTime: "19:20:00",
@@ -78,6 +74,15 @@ async function verifyPartialSave(page: Page, failure: "attendance" | "checkout")
     admin,
   );
   expect(adjusted.status).toBe(200);
+  return { admin, email, password, initial, path, read };
+}
+
+async function verifyPartialSave(page: Page, failure: "attendance" | "checkout") {
+  const context = page.context();
+  const checkoutFailure = failure === "checkout";
+  const lessonDate = checkoutFailure ? "2099-06-15" : "2099-06-08";
+  const lessonEndDate = checkoutFailure ? "2099-06-16" : "2099-06-09";
+  const { admin, email, password, path, read } = await prepareJournal(lessonDate, lessonEndDate);
   const site = "http://127.0.0.1:3000",
     api = "http://127.0.0.1:18080";
   const writes: string[] = [];
@@ -183,3 +188,95 @@ async function verifyPartialSave(page: Page, failure: "attendance" | "checkout")
   expect(result.studentAttendances).toMatchObject([{ status: "ABSENT" }]);
   expect(result.teacherAttendance?.isCheckedOut).toBe(true);
 }
+
+test("PC journal creation, edit and list are reflected in mobile journal", async ({
+  page,
+  context,
+}) => {
+  const lessonDate = "2099-06-22";
+  const { email, password, initial, path, read } = await prepareJournal(lessonDate, "2099-06-23");
+  const site = "http://127.0.0.1:3000";
+  const api = "http://127.0.0.1:18080";
+  const writes: string[] = [];
+
+  await context.route("**/*", async (route) => {
+    const req = route.request();
+    const url = new URL(req.url());
+    if (![site, api].includes(url.origin)) return route.abort();
+    if (
+      url.origin === api &&
+      url.pathname.startsWith("/api/v1/daily-schedules/") &&
+      ["PATCH", "POST", "DELETE"].includes(req.method())
+    ) {
+      writes.push(req.method() + " " + url.pathname.slice(8));
+    }
+    return route.continue();
+  });
+  await page.routeWebSocket("**/*", (socket) => socket.close());
+  await page.clock.setFixedTime(new Date(lessonDate + "T19:45:00+09:00"));
+  await page.goto(site + "/login");
+  const form = page.getByRole("form", { name: "로그인 폼" });
+  await form.getByLabel("이메일", { exact: true }).fill(email);
+  await form.getByLabel("비밀번호", { exact: true }).fill(password);
+  await form.getByRole("button", { name: "로그인", exact: true }).click();
+  await expect(page).toHaveURL(site + "/");
+
+  const list = site + "/staff/class-management/class-journal";
+  await page.goto(list + "/new");
+  const submit = page.getByRole("button", { name: "수업 일지 제출하기" });
+  await expect(submit).toBeEnabled();
+  await expect(page.getByLabel("1번 학생 이름", { exact: true })).toHaveValue("테스트학생");
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForLoadState("networkidle");
+  await submit.click();
+  await expect(
+    page.getByText("수업 내용을 한 교시 이상 입력해 주세요.", { exact: true }),
+  ).toBeVisible();
+  expect(writes).toEqual([]);
+
+  await page.locator("#lesson-1").fill("수업 검증");
+  const status = page.getByLabel("1번 학생 출석 상태", { exact: true });
+  await status.selectOption("LATE");
+  await submit.click();
+  await expect(page).toHaveURL(list + "/" + initial.dailyScheduleId);
+  await expect(page.getByText("수업 검증", { exact: true })).toBeVisible();
+  const saved = await read();
+  expect(saved.studentAttendances).toMatchObject([{ status: "LATE" }]);
+  expect(saved.teacherAttendance?.isCheckedOut).toBe(false);
+
+  const dialogs: string[] = [];
+  page.on("dialog", async (dialog) => {
+    dialogs.push(dialog.message());
+    await dialog.accept();
+  });
+  await page.getByRole("button", { name: "수정", exact: true }).click();
+  await page.locator("textarea").first().fill("수정한 수업");
+  await status.selectOption("ABSENT");
+  await page.getByRole("button", { name: "저장", exact: true }).click();
+  await expect(page.getByText("수정한 수업", { exact: true })).toBeVisible();
+  await expect.poll(() => dialogs).toContain("수업 일지가 수정되었습니다.");
+  const updated = await read();
+  expect(updated.studentAttendances).toMatchObject([{ status: "ABSENT" }]);
+  expect(updated.lessons).toMatchObject([{ note: "수정한 수업" }]);
+  expect(updated.teacherAttendance?.isCheckedOut).toBe(false);
+  expect(writes).toEqual([
+    "POST daily-schedules/journal",
+    "PATCH " + path + "/student-attendances",
+    "PATCH " + path + "/journal",
+    "PATCH " + path + "/student-attendances",
+  ]);
+
+  await page.goto(list);
+  await expect(
+    page.locator('a[href="/staff/class-management/class-journal/' + initial.dailyScheduleId + '"]'),
+  ).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(site + "/journal");
+  await page
+    .getByRole("button", { name: /테스트분반/ })
+    .first()
+    .click();
+  await expect(page.getByText("수정한 수업", { exact: true })).toBeVisible();
+  await expect(page.getByText("테스트학생", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("테스트학생 출석 상태")).toHaveValue("ABSENT");
+});
