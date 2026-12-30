@@ -27,7 +27,8 @@ test("actual JSON cards and 31-metric matrix; definition navigation", async ({ p
   const indexResponse = await indexResponsePromise;
   expect(indexResponse.ok(), "색인 응답 상태").toBeTruthy();
   expect(await indexResponse.finished(), "색인 응답 완료").toBeNull();
-  const manifest = (await indexResponse.json()) as {
+  // Use the fixture as the expected report list even if Chromium discards response bodies.
+  const manifest = JSON.parse(fs.readFileSync("dashboard/public/data/index.json", "utf8")) as {
     branches: { reports: { file: string }[] }[];
   };
   const files = new Set(manifest.branches.flatMap((branch) => branch.reports.map((r) => r.file)));
