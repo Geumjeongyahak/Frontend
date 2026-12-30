@@ -3075,6 +3075,33 @@
           "metadataPartial": false,
           "prTotal": 9,
           "metadataCheckedAt": "2026-12-30T02:51:27.789Z"
+        },
+        {
+          "id": "1d5eba91462025380c1d40564bb77c8bc964b147",
+          "commit": "1d5eba91462025380c1d40564bb77c8bc964b147",
+          "date": "2026-12-30T02:45:18Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1d5eba91462025380c1d40564bb77c8bc964b147.json",
+          "pr": 365,
+          "title": "[P4-09] PC 일지 작성과 수정 후 모바일 재조회 검증",
+          "originalTitle": "[P4-09] PC 일지 작성과 수정 후 모바일 재조회 검증",
+          "runId": "52665381386",
+          "measuredAt": "2026-12-30T02:54:31.845Z",
+          "parent": "e7edfd06412fc17860ce494d6ebcdcd3f593ee08",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T02:58:26.561Z"
         }
       ],
       "status": "active",
@@ -3162,14 +3189,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "1d5eba91462025380c1d40564bb77c8bc964b147",
-      "pr": 365,
-      "date": "2026-12-30T02:45:18Z",
-      "status": "pending",
-      "runId": "52665381386"
     },
     {
       "branch": "migration/fsd",
