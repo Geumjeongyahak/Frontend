@@ -7237,6 +7237,33 @@
           "metadataPartial": false,
           "prTotal": 7,
           "metadataCheckedAt": "2026-12-30T14:28:35.930Z"
+        },
+        {
+          "id": "5fa185eb71ae27276d325912902b79e332a07601",
+          "commit": "5fa185eb71ae27276d325912902b79e332a07601",
+          "date": "2026-12-30T14:17:08Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/5fa185eb71ae27276d325912902b79e332a07601.json",
+          "pr": 522,
+          "title": "[P9-10] 홈 일정 요약과 상세 팝업을 위젯으로 이관",
+          "originalTitle": "[P9-10] 홈 일정 요약과 상세 팝업을 위젯으로 이관",
+          "runId": "52768138874",
+          "measuredAt": "2026-12-30T14:31:13.709Z",
+          "parent": "fc4bcc2a44335d7c5732c70231c4313bbe8f4d16",
+          "changes": {
+            "added": 8,
+            "modified": 7,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 15,
+            "measured": 12,
+            "prTotal": 15
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 15,
+          "metadataCheckedAt": "2026-12-30T14:36:37.362Z"
         }
       ],
       "status": "active",
@@ -7351,14 +7378,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "5fa185eb71ae27276d325912902b79e332a07601",
-      "pr": 522,
-      "date": "2026-12-30T14:17:08Z",
-      "status": "pending",
-      "runId": "52768138874"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "36922ebd05090a7f7ef28e4ac8cf3ac8afc6aaad",
       "pr": 523,
       "date": "2026-12-30T14:20:00Z",
@@ -7380,6 +7399,14 @@
       "date": "2026-12-30T14:25:58Z",
       "status": "pending",
       "runId": "52769695565"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "1ac5d8d652f4291c5368039a644854d51d9bcec9",
+      "pr": 527,
+      "date": "2026-12-30T14:35:02Z",
+      "status": "pending",
+      "runId": "52771303457"
     }
   ],
   "repository": {
