@@ -173,7 +173,9 @@
         "src/_pages/public/home/index.ts",
         "src/_pages/public/home/ui/LoginCard.tsx",
         "src/_pages/auth/login/ui/LoginScreen.tsx",
-        "src/_pages/auth/login/ui/MobileLoginPage.tsx"
+        "src/_pages/auth/login/ui/MobileLoginPage.tsx",
+        "src/_pages/auth/register/ui/MobileRegisterPage.tsx",
+        "src/_pages/auth/register/ui/RegisterScreen.tsx"
       ],
       "decisions": [
         {
@@ -223,6 +225,10 @@
         {
           "task": "P9-30",
           "reason": "PC·모바일 로그인과 반응형 화면을 Login Page에 두고 기존 이동 조건을 유지한다."
+        },
+        {
+          "task": "P9-39",
+          "reason": "모바일 회원가입과 PC 등록 화면의 반응형 조합을 같은 Page에서 제공하고 입력 검증과 요청 조건을 유지한다."
         }
       ],
       "legacy": [
