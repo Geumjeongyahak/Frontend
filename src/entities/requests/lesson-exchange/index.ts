@@ -31,3 +31,4 @@ export type {
   LessonExchangeProposalDto,
   LessonExchangeProposalListResponseDto,
 } from "./api/lessonExchange.dto";
+export { lessonExchangeQueryKeys } from "./api/lessonExchange.queryKeys";

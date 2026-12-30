@@ -316,18 +316,23 @@
       {
         "module": "request",
         "functions": [
+          "getLessonExchangeRequests",
+          "createLessonExchangeRequest",
+          "getLessonExchangeRequestDetail",
+          "approveLessonExchangeRequest",
+          "rejectLessonExchangeRequest"
+        ]
+      },
+      {
+        "module": "src/entities/requests/absence-request/api/request.api.ts",
+        "functions": [
           "getAbsenceRequests",
           "createAbsenceRequest",
           "getAbsenceRequestDetail",
           "updateAbsenceRequest",
           "approveAbsenceRequest",
           "rejectAbsenceRequest",
-          "deleteAbsenceRequest",
-          "getLessonExchangeRequests",
-          "createLessonExchangeRequest",
-          "getLessonExchangeRequestDetail",
-          "approveLessonExchangeRequest",
-          "rejectLessonExchangeRequest"
+          "deleteAbsenceRequest"
         ]
       }
     ],
@@ -422,7 +427,7 @@
     ],
     "B07": [
       {
-        "module": "lessonExchange",
+        "module": "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts",
         "functions": [
           "getLessonExchangeRequests",
           "createLessonExchangeRequest",
@@ -462,7 +467,7 @@
     ],
     "B08": [
       {
-        "module": "request",
+        "module": "src/entities/requests/absence-request/api/request.api.ts",
         "functions": [
           "getAbsenceRequests",
           "createAbsenceRequest",
@@ -1509,119 +1514,6 @@
         }
       }
     },
-    "lessonExchange": {
-      "file": "api/lessonExchange/lessonExchange.api.ts",
-      "functions": {
-        "getLessonExchangeRequests": {
-          "line": 19,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/lesson-exchange-requests\""
-            }
-          ]
-        },
-        "createLessonExchangeRequest": {
-          "line": 30,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/lesson-exchange-requests\""
-            }
-          ]
-        },
-        "getLessonExchangeRequestDetail": {
-          "line": 39,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}`"
-            }
-          ]
-        },
-        "updateLessonExchangeRequest": {
-          "line": 47,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}`"
-            }
-          ]
-        },
-        "rejectLessonExchangeRequest": {
-          "line": 59,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/reject`"
-            }
-          ]
-        },
-        "cancelLessonExchangeRequest": {
-          "line": 71,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/cancel`"
-            }
-          ]
-        },
-        "approveLessonExchangeRequest": {
-          "line": 79,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/approve`"
-            }
-          ]
-        },
-        "getLessonExchangeProposals": {
-          "line": 91,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals`"
-            }
-          ]
-        },
-        "createLessonExchangeProposal": {
-          "line": 99,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals`"
-            }
-          ]
-        },
-        "updateLessonExchangeProposal": {
-          "line": 111,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals/${pathParams.proposalId}`"
-            }
-          ]
-        },
-        "withdrawLessonExchangeProposal": {
-          "line": 123,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals/${pathParams.proposalId}/withdraw`"
-            }
-          ]
-        },
-        "acceptLessonExchangeProposal": {
-          "line": 133,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals/${pathParams.proposalId}/accept`"
-            }
-          ]
-        }
-      }
-    },
     "meetingRecord": {
       "file": "api/meetingRecord/meetingRecord.api.ts",
       "functions": {
@@ -1986,71 +1878,8 @@
     "request": {
       "file": "api/request/request.api.ts",
       "functions": {
-        "getAbsenceRequests": {
-          "line": 33,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/absence-requests\""
-            }
-          ]
-        },
-        "createAbsenceRequest": {
-          "line": 44,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/absence-requests\""
-            }
-          ]
-        },
-        "getAbsenceRequestDetail": {
-          "line": 53,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}`"
-            }
-          ]
-        },
-        "updateAbsenceRequest": {
-          "line": 61,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}`"
-            }
-          ]
-        },
-        "approveAbsenceRequest": {
-          "line": 73,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}/approve`"
-            }
-          ]
-        },
-        "rejectAbsenceRequest": {
-          "line": 81,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}/reject`"
-            }
-          ]
-        },
-        "deleteAbsenceRequest": {
-          "line": 93,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}`"
-            }
-          ]
-        },
         "getPurchaseRequests": {
-          "line": 98,
+          "line": 38,
           "requests": [
             {
               "method": "GET",
@@ -2059,7 +1888,7 @@
           ]
         },
         "createPurchaseRequest": {
-          "line": 109,
+          "line": 49,
           "requests": [
             {
               "method": "POST",
@@ -2068,7 +1897,7 @@
           ]
         },
         "getPurchaseRequestDetail": {
-          "line": 131,
+          "line": 71,
           "requests": [
             {
               "method": "GET",
@@ -2077,7 +1906,7 @@
           ]
         },
         "updatePurchaseRequest": {
-          "line": 139,
+          "line": 79,
           "requests": [
             {
               "method": "PUT",
@@ -2086,7 +1915,7 @@
           ]
         },
         "generatePurchaseRequestDocument": {
-          "line": 157,
+          "line": 97,
           "requests": [
             {
               "method": "POST",
@@ -2095,7 +1924,7 @@
           ]
         },
         "savePurchaseRequestProposal": {
-          "line": 165,
+          "line": 105,
           "requests": [
             {
               "method": "PUT",
@@ -2104,7 +1933,7 @@
           ]
         },
         "saveAdminPurchaseRequestProposal": {
-          "line": 177,
+          "line": 117,
           "requests": [
             {
               "method": "PUT",
@@ -2113,7 +1942,7 @@
           ]
         },
         "attachPurchaseRequestProposalReceipt": {
-          "line": 189,
+          "line": 129,
           "requests": [
             {
               "method": "POST",
@@ -2122,7 +1951,7 @@
           ]
         },
         "attachAdminPurchaseRequestProposalReceipt": {
-          "line": 201,
+          "line": 141,
           "requests": [
             {
               "method": "POST",
@@ -2131,7 +1960,7 @@
           ]
         },
         "deletePurchaseRequestProposalReceipt": {
-          "line": 213,
+          "line": 153,
           "requests": [
             {
               "method": "DELETE",
@@ -2140,7 +1969,7 @@
           ]
         },
         "deleteAdminPurchaseRequestProposalReceipt": {
-          "line": 222,
+          "line": 162,
           "requests": [
             {
               "method": "DELETE",
@@ -2149,7 +1978,7 @@
           ]
         },
         "generatePurchaseRequestProposalDocument": {
-          "line": 231,
+          "line": 171,
           "requests": [
             {
               "method": "POST",
@@ -2159,7 +1988,7 @@
           ]
         },
         "generateAdminPurchaseRequestProposalDocument": {
-          "line": 238,
+          "line": 178,
           "requests": [
             {
               "method": "POST",
@@ -2169,7 +1998,7 @@
           ]
         },
         "generatePurchaseRequestResolutionDocument": {
-          "line": 247,
+          "line": 187,
           "requests": [
             {
               "method": "POST",
@@ -2179,7 +2008,7 @@
           ]
         },
         "generateAdminPurchaseRequestResolutionDocument": {
-          "line": 254,
+          "line": 194,
           "requests": [
             {
               "method": "POST",
@@ -2189,7 +2018,7 @@
           ]
         },
         "approvePurchaseRequest": {
-          "line": 263,
+          "line": 203,
           "requests": [
             {
               "method": "PATCH",
@@ -2198,7 +2027,7 @@
           ]
         },
         "deletePurchaseRequest": {
-          "line": 275,
+          "line": 215,
           "requests": [
             {
               "method": "DELETE",
@@ -2207,7 +2036,7 @@
           ]
         },
         "rejectPurchaseRequest": {
-          "line": 280,
+          "line": 220,
           "requests": [
             {
               "method": "PATCH",
@@ -2216,7 +2045,7 @@
           ]
         },
         "getAllPurchaseRequests": {
-          "line": 292,
+          "line": 232,
           "requests": [
             {
               "method": "GET",
@@ -2225,7 +2054,7 @@
           ]
         },
         "createAdminPurchaseRequest": {
-          "line": 303,
+          "line": 243,
           "requests": [
             {
               "method": "POST",
@@ -2234,7 +2063,7 @@
           ]
         },
         "getAdminPurchaseRequestDetail": {
-          "line": 319,
+          "line": 259,
           "requests": [
             {
               "method": "GET",
@@ -2243,7 +2072,7 @@
           ]
         },
         "deleteAdminPurchaseRequest": {
-          "line": 327,
+          "line": 267,
           "requests": [
             {
               "method": "DELETE",
@@ -2252,7 +2081,7 @@
           ]
         },
         "updateAdminPurchaseRequest": {
-          "line": 332,
+          "line": 272,
           "requests": [
             {
               "method": "PUT",
@@ -2261,7 +2090,7 @@
           ]
         },
         "approveAdminPurchaseRequest": {
-          "line": 351,
+          "line": 291,
           "requests": [
             {
               "method": "PATCH",
@@ -2270,7 +2099,7 @@
           ]
         },
         "rejectAdminPurchaseRequest": {
-          "line": 363,
+          "line": 303,
           "requests": [
             {
               "method": "PATCH",
@@ -2279,7 +2108,7 @@
           ]
         },
         "confirmPurchase": {
-          "line": 375,
+          "line": 315,
           "requests": [
             {
               "method": "PATCH",
@@ -2288,7 +2117,7 @@
           ]
         },
         "generateExpenseDocument": {
-          "line": 383,
+          "line": 323,
           "requests": [
             {
               "method": "POST",
@@ -2297,7 +2126,7 @@
           ]
         },
         "reportPurchase": {
-          "line": 399,
+          "line": 339,
           "requests": [
             {
               "method": "POST",
@@ -2306,7 +2135,7 @@
           ]
         },
         "reportAdminPurchase": {
-          "line": 411,
+          "line": 351,
           "requests": [
             {
               "method": "POST",
@@ -2315,7 +2144,7 @@
           ]
         },
         "updatePurchaseItemReceipts": {
-          "line": 423,
+          "line": 363,
           "requests": [
             {
               "method": "POST",
@@ -2324,7 +2153,7 @@
           ]
         },
         "updateAdminPurchaseItemReceipts": {
-          "line": 435,
+          "line": 375,
           "requests": [
             {
               "method": "PATCH",
@@ -2333,7 +2162,7 @@
           ]
         },
         "requestReconfirmation": {
-          "line": 447,
+          "line": 387,
           "requests": [
             {
               "method": "POST",
@@ -2342,7 +2171,7 @@
           ]
         },
         "getLessonExchangeRequests": {
-          "line": 455,
+          "line": 395,
           "requests": [
             {
               "method": "GET",
@@ -2351,7 +2180,7 @@
           ]
         },
         "createLessonExchangeRequest": {
-          "line": 466,
+          "line": 406,
           "requests": [
             {
               "method": "POST",
@@ -2360,7 +2189,7 @@
           ]
         },
         "getLessonExchangeRequestDetail": {
-          "line": 475,
+          "line": 415,
           "requests": [
             {
               "method": "GET",
@@ -2369,7 +2198,7 @@
           ]
         },
         "approveLessonExchangeRequest": {
-          "line": 483,
+          "line": 423,
           "requests": [
             {
               "method": "PATCH",
@@ -2378,7 +2207,7 @@
           ]
         },
         "rejectLessonExchangeRequest": {
-          "line": 495,
+          "line": 435,
           "requests": [
             {
               "method": "PATCH",
@@ -3173,6 +3002,187 @@
         }
       }
     },
+    "src/entities/requests/absence-request/api/request.api.ts": {
+      "file": "src/entities/requests/absence-request/api/request.api.ts",
+      "functions": {
+        "getAbsenceRequests": {
+          "line": 11,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/absence-requests\""
+            }
+          ]
+        },
+        "createAbsenceRequest": {
+          "line": 19,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/absence-requests\""
+            }
+          ]
+        },
+        "getAbsenceRequestDetail": {
+          "line": 28,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "updateAbsenceRequest": {
+          "line": 36,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "approveAbsenceRequest": {
+          "line": 48,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}/approve`"
+            }
+          ]
+        },
+        "rejectAbsenceRequest": {
+          "line": 56,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}/reject`"
+            }
+          ]
+        },
+        "deleteAbsenceRequest": {
+          "line": 68,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/absence-requests/${pathParams.requestId}`"
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts": {
+      "file": "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts",
+      "functions": {
+        "getLessonExchangeRequests": {
+          "line": 19,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/lesson-exchange-requests\""
+            }
+          ]
+        },
+        "createLessonExchangeRequest": {
+          "line": 30,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/lesson-exchange-requests\""
+            }
+          ]
+        },
+        "getLessonExchangeRequestDetail": {
+          "line": 39,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "updateLessonExchangeRequest": {
+          "line": 47,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}`"
+            }
+          ]
+        },
+        "rejectLessonExchangeRequest": {
+          "line": 59,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/reject`"
+            }
+          ]
+        },
+        "cancelLessonExchangeRequest": {
+          "line": 71,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/cancel`"
+            }
+          ]
+        },
+        "approveLessonExchangeRequest": {
+          "line": 79,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/approve`"
+            }
+          ]
+        },
+        "getLessonExchangeProposals": {
+          "line": 91,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals`"
+            }
+          ]
+        },
+        "createLessonExchangeProposal": {
+          "line": 99,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals`"
+            }
+          ]
+        },
+        "updateLessonExchangeProposal": {
+          "line": 111,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals/${pathParams.proposalId}`"
+            }
+          ]
+        },
+        "withdrawLessonExchangeProposal": {
+          "line": 123,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals/${pathParams.proposalId}/withdraw`"
+            }
+          ]
+        },
+        "acceptLessonExchangeProposal": {
+          "line": 133,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lesson-exchange-requests/${pathParams.requestId}/proposals/${pathParams.proposalId}/accept`"
+            }
+          ]
+        }
+      }
+    },
     "src/features/auth/sign-out/api/auth.api.ts": {
       "file": "src/features/auth/sign-out/api/auth.api.ts",
       "functions": {
@@ -3343,7 +3353,7 @@
         "effects": []
       }
     ],
-    "request.updateAbsenceRequest": [
+    "src/entities/requests/absence-request/api/request.api.ts.updateAbsenceRequest": [
       {
         "file": "app/staff/class-management/absence-request/[postId]/page.tsx",
         "line": 65,
@@ -3352,7 +3362,7 @@
         "effects": []
       }
     ],
-    "request.getAbsenceRequestDetail": [
+    "src/entities/requests/absence-request/api/request.api.ts.getAbsenceRequestDetail": [
       {
         "file": "app/staff/class-management/absence-request/[postId]/page.tsx",
         "line": 79,
@@ -3368,7 +3378,7 @@
         "effects": []
       }
     ],
-    "lessonExchange.getLessonExchangeRequests": [
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeRequests": [
       {
         "file": "app/staff/class-management/exchange-request/ExchangeListPageClient.tsx",
         "line": 52,
@@ -3405,7 +3415,7 @@
         "effects": []
       }
     ],
-    "lessonExchange.getLessonExchangeRequestDetail": [
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeRequestDetail": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
         "line": 92,
@@ -3435,7 +3445,7 @@
         "effects": []
       }
     ],
-    "lessonExchange.getLessonExchangeProposals": [
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeProposals": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
         "line": 99,
@@ -3451,7 +3461,7 @@
         "effects": []
       }
     ],
-    "lessonExchange.createLessonExchangeProposal": [
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.createLessonExchangeProposal": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
         "line": 116,
@@ -3467,7 +3477,7 @@
         "effects": []
       }
     ],
-    "lessonExchange.updateLessonExchangeRequest": [
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.updateLessonExchangeRequest": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
         "line": 133,
@@ -3476,7 +3486,7 @@
         "effects": []
       }
     ],
-    "lessonExchange.acceptLessonExchangeProposal": [
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.acceptLessonExchangeProposal": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
         "line": 152,
@@ -3492,7 +3502,7 @@
         "effects": []
       }
     ],
-    "lessonExchange.updateLessonExchangeProposal": [
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.updateLessonExchangeProposal": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
         "line": 178,
@@ -3508,7 +3518,7 @@
         "effects": []
       }
     ],
-    "lessonExchange.withdrawLessonExchangeProposal": [
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.withdrawLessonExchangeProposal": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
         "line": 198,
@@ -3524,7 +3534,7 @@
         "effects": []
       }
     ],
-    "lessonExchange.cancelLessonExchangeRequest": [
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.cancelLessonExchangeRequest": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
         "line": 217,
@@ -3679,7 +3689,7 @@
         "effects": []
       }
     ],
-    "request.getAbsenceRequests": [
+    "src/entities/requests/absence-request/api/request.api.ts.getAbsenceRequests": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 626,
@@ -4434,7 +4444,7 @@
         "effects": []
       }
     ],
-    "request.approveAbsenceRequest": [
+    "src/entities/requests/absence-request/api/request.api.ts.approveAbsenceRequest": [
       {
         "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
         "line": 64,
@@ -4443,7 +4453,7 @@
         "effects": []
       }
     ],
-    "request.rejectAbsenceRequest": [
+    "src/entities/requests/absence-request/api/request.api.ts.rejectAbsenceRequest": [
       {
         "file": "components/admin/absence-requests/useAdminAbsenceRequests.ts",
         "line": 79,
@@ -4452,7 +4462,7 @@
         "effects": []
       }
     ],
-    "lessonExchange.approveLessonExchangeRequest": [
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.approveLessonExchangeRequest": [
       {
         "file": "components/admin/lesson-exchange/useAdminLessonExchangeRequests.ts",
         "line": 88,
@@ -4461,7 +4471,7 @@
         "effects": []
       }
     ],
-    "lessonExchange.rejectLessonExchangeRequest": [
+    "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.rejectLessonExchangeRequest": [
       {
         "file": "components/admin/lesson-exchange/useAdminLessonExchangeRequests.ts",
         "line": 103,
