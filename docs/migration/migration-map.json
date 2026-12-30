@@ -177,6 +177,10 @@
         {
           "task": "P9-16",
           "reason": "전역 헤더의 화면별 메뉴와 표시 조건을 위젯으로 옮기고 세션과 로그아웃을 주입한다."
+        },
+        {
+          "task": "P8-38",
+          "reason": "계정 인증과 가입·재설정 화면을 이관했다. 홈·헤더 조합은 Phase 9에서 확인한다."
         }
       ],
       "legacy": [
@@ -231,6 +235,10 @@
         {
           "task": "P8-27",
           "reason": "PC·모바일 내 정보 화면과 프로필 처리 함수를 이관하고 세션과 Google 연결은 어댑터로 유지한다."
+        },
+        {
+          "task": "P8-38",
+          "reason": "PC와 모바일 내 정보 조회·수정을 이관했다. 설정 이동은 Phase 9에서 확인한다."
         }
       ],
       "legacy": [
@@ -248,7 +256,7 @@
         "src/_pages/public/school-classes",
         "src/entities/content/site-content"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/content/site-content/api/siteContent.api.ts",
         "src/entities/content/site-content/api/siteContent.dto.ts",
@@ -269,6 +277,10 @@
         {
           "task": "P8-05",
           "reason": "연혁·부서·반 소개의 공개 조회와 관리자 편집 상태를 화면별로 분리하고 기존 세션 진입점을 유지한다."
+        },
+        {
+          "task": "P8-38",
+          "reason": "연혁·부서·반 소개를 이관했다."
         }
       ],
       "legacy": [
@@ -285,7 +297,7 @@
         "src/entities/content/post",
         "src/entities/content/channel"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/content/channel/@x/content/post.ts",
         "src/entities/content/channel/api/channel.api.ts",
@@ -323,6 +335,10 @@
         {
           "task": "P8-14",
           "reason": "행사 목록·상세·작성 화면은 Page, 채널 선택과 행사 게시글 공통 규칙은 각 Entity가 관리한다."
+        },
+        {
+          "task": "P8-38",
+          "reason": "행사 글과 사진·첨부를 이관했다."
         }
       ],
       "legacy": [
@@ -344,7 +360,7 @@
         "src/entities/organization/teacher-application",
         "src/entities/organization/user"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/organization/teacher-application/api/teacherApplication.api.ts",
         "src/entities/organization/teacher-application/api/teacherApplication.dto.ts",
@@ -374,6 +390,10 @@
         {
           "task": "P8-17",
           "reason": "교원 지원 안내·신청·상태 공개 화면은 Page로 옮기고 세션을 기존 경로에서 전달한다."
+        },
+        {
+          "task": "P8-38",
+          "reason": "교원 지원과 관리자 심사를 이관했다."
         }
       ],
       "legacy": [
@@ -393,7 +413,7 @@
         "src/entities/organization/classroom",
         "src/entities/organization/department"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/organization/department/api/department.api.ts",
         "src/entities/organization/department/api/department.dto.ts",
@@ -435,6 +455,10 @@
         {
           "task": "P9-08",
           "reason": "교원 조회·편집·권한 변경과 페이지 이동을 Widget 모델로 옮긴다. 부서와 함께 쓰는 권한 입력과 무효화는 상위에서 연결한다."
+        },
+        {
+          "task": "P8-38",
+          "reason": "교원 관리의 선택·편집·삭제 확인 상태를 대시보드 단위로 격리했다."
         }
       ],
       "legacy": [
@@ -450,7 +474,7 @@
         "src/entities/organization/student",
         "src/entities/organization/classroom"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/organization/classroom/index.ts",
         "src/entities/organization/classroom/api/classroom.api.ts",
@@ -490,6 +514,10 @@
         {
           "task": "P9-13",
           "reason": "분반·학생 조회와 등록·수정·선택 초기화를 위젯에서 처리하고 분반 목록을 대시보드에서 공유한다."
+        },
+        {
+          "task": "P8-38",
+          "reason": "학생 등록과 수정, 소속 관리를 이관했다."
         }
       ],
       "legacy": [
@@ -509,7 +537,7 @@
         "src/entities/organization/classroom",
         "src/entities/organization/user"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/organization/classroom/index.ts",
         "src/entities/organization/classroom/api/classroom.api.ts",
@@ -554,6 +582,10 @@
         {
           "task": "P9-13",
           "reason": "분반·학생 조회와 등록·수정·선택 초기화를 위젯에서 처리하고 분반 목록을 대시보드에서 공유한다."
+        },
+        {
+          "task": "P8-38",
+          "reason": "분반·부서 관리와 권한 입력 화면을 이관했다."
         }
       ],
       "legacy": [
@@ -729,7 +761,7 @@
         "src/entities/learning/event",
         "src/entities/organization/user"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/entities/learning/event/api/event.api.ts",
         "src/entities/learning/event/api/event.dto.ts",
@@ -747,6 +779,10 @@
         {
           "task": "P8-26",
           "reason": "학사일정 Page가 Event 공개 API를 사용하고 기존 세션과 사이드바의 독립 조회를 유지한다."
+        },
+        {
+          "task": "P8-38",
+          "reason": "월별 학사일정과 기관 행사 관리를 이관했다."
         }
       ],
       "legacy": ["api/event/event.api.ts", "components/staff/calendar/StaffCalendarPage.tsx"]

@@ -14,72 +14,90 @@
     "A02": {
       "trigger": "입력 검증 후 로그인 제출 또는 인증 요청의 최초 401",
       "success": "로그인 토큰 저장 후 세션 조회와 이동. 동시 401은 갱신을 공유하고 같은 세션에서 요청별 한 번만 재시도",
-      "failure": "인증 오류 메시지 표시. 갱신 401 또는 AUTH004는 같은 세션의 토큰만 해제하고 네트워크·5xx에는 유지",
+      "failure": "이메일 중복, 이전 비밀번호 거절과 이메일 재인증 상태를 구분한다.",
       "reset": "로그아웃 시 토큰과 세션 제거",
       "refs": [
-        "components/auth/LoginForm.tsx",
-        "src/entities/organization/user/api/session.api.ts",
-        "src/_app/bootstrap/configureAuth.ts",
-        "src/shared/api/http/authClient.ts",
-        "src/shared/api/http/refreshHandler.ts"
+        "src/_pages/auth/login/ui/LoginPage.tsx",
+        "src/_pages/auth/register/ui/RegisterPage.tsx",
+        "src/_pages/auth/google-callback/ui/GoogleCallbackPage.tsx",
+        "src/_pages/auth/email-verification/ui/EmailVerificationPage.tsx",
+        "src/_pages/auth/password-reset/ui/PasswordResetPage.tsx"
       ],
-      "verification": "source-review"
+      "verification": "docs/migration/reports/P8.md"
     },
     "A03": {
       "trigger": "인증된 내 정보 화면과 수정 제출",
       "success": "사용자 응답으로 표시 갱신",
-      "failure": "수정 실패 시 오류 표시",
+      "failure": "수정 실패 시 입력과 재시도 경로를 유지한다.",
       "reset": "로그아웃은 세션 초기화",
-      "refs": ["components/auth/MyPage.tsx"],
-      "verification": "source-review"
+      "refs": [
+        "src/_pages/account/my-page/ui/DesktopMyPage.tsx",
+        "src/_pages/account/my-page/ui/MobileMyPage.tsx"
+      ],
+      "verification": "docs/migration/reports/P8.md"
     },
     "A04": {
       "trigger": "기관 정보 화면 진입 및 편집 제출",
       "success": "변경 후 해당 조회 캐시 무효화",
-      "failure": "편집 오류 표시",
+      "failure": "편집 권한이 없는 사용자에게 관리 기능을 표시하지 않는다.",
       "reset": "편집 종료 시 입력 상태 정리",
-      "refs": ["components/info/history/HistoryPage.tsx"],
-      "verification": "source-review"
+      "refs": [
+        "src/_pages/public/school-history/ui/SchoolHistoryPage.tsx",
+        "src/_pages/public/school-departments/ui/SchoolDepartmentsPage.tsx",
+        "src/_pages/public/school-classes/ui/SchoolClassesPage.tsx"
+      ],
+      "verification": "docs/migration/reports/P8.md"
     },
     "A05": {
       "trigger": "행사 작성·수정 제출과 목록 진입",
       "success": "게시글 저장 후 화면 이동",
-      "failure": "업로드·저장 오류 처리 확인 필요",
+      "failure": "업로드 실패와 본문 저장 실패를 구분한다.",
       "reset": "화면 이동 시 폼 상태 종료",
-      "refs": ["components/info/events/EventFormPageClient.tsx"],
-      "verification": "source-review"
+      "refs": [
+        "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
+        "src/_pages/public/school-events/ui/EventFormPageClient.tsx",
+        "src/_pages/public/school-events/ui/EventListPageClient.tsx"
+      ],
+      "verification": "docs/migration/reports/P8.md"
     },
     "A06": {
       "trigger": "지원 폼 제출과 심사 선택",
       "success": "신청 저장 또는 심사 결과 갱신",
-      "failure": "입력·요청 오류 표시",
+      "failure": "신청 상태에 따라 지원·취소·심사 가능 여부를 표시한다.",
       "reset": "취소·이동 시 폼 종료",
-      "refs": ["components/apply/TeacherApplyFormPage.tsx"],
-      "verification": "source-review"
+      "refs": [
+        "src/_pages/public/teacher-application/ui/TeacherApplyFormPage.tsx",
+        "src/_pages/public/teacher-application/ui/TeacherApplyStatusPage.tsx",
+        "src/widgets/admin/teacher-application-management/ui/AdminTeacherApplicationsSection.tsx"
+      ],
+      "verification": "docs/migration/reports/P8.md"
     },
     "A07": {
       "trigger": "교원 메뉴 선택 및 계정 저장",
       "success": "사용자 목록·상세 캐시 갱신",
-      "failure": "저장 오류를 호출부에서 처리",
+      "failure": "저장 실패 시 입력을 유지하고 다시 시도한다.",
       "reset": "메뉴 전환 시 선택·편집 상태 초기화",
-      "refs": ["components/admin/AdminDashboardPage.tsx"],
-      "verification": "source-review"
+      "refs": ["src/widgets/admin/user-management/ui/AdminUsersSection.tsx"],
+      "verification": "docs/migration/reports/P8.md"
     },
     "A08": {
       "trigger": "분반 선택 후 학생 조회·소속 변경",
       "success": "학생·분반 조회 결과 갱신",
-      "failure": "실패 시 오류 처리 확인 필요",
+      "failure": "학생 상태 변경 입력이 없는 기존 화면을 유지한다.",
       "reset": "선택 분반 변경 시 상세 재조회",
-      "refs": ["components/admin/classes/AdminClassroomsSection.tsx"],
-      "verification": "source-review"
+      "refs": ["src/widgets/admin/classroom-management/ui/AdminClassroomsSection.tsx"],
+      "verification": "docs/migration/reports/P8.md"
     },
     "A09": {
       "trigger": "부서·분반 선택과 저장",
       "success": "부서·분반 목록과 상세 갱신",
-      "failure": "권한·저장 오류 표시 확인 필요",
+      "failure": "권한 거절 시 서버 상태를 유지한다.",
       "reset": "선택 변경 시 상세 상태 교체",
-      "refs": ["components/admin/departments/AdminDepartmentsSection.tsx"],
-      "verification": "source-review"
+      "refs": [
+        "src/widgets/admin/department-management/ui/AdminDepartmentsSection.tsx",
+        "src/widgets/admin/classroom-management/ui/AdminClassroomsSection.tsx"
+      ],
+      "verification": "docs/migration/reports/P8.md"
     },
     "B01": {
       "trigger": "과목 선택 후 이름·일정·교원 저장",
@@ -109,10 +127,10 @@
     "B03": {
       "trigger": "월 이동 또는 행사 폼 제출",
       "success": "행사 목록 갱신",
-      "failure": "저장 실패 표시 확인 필요",
+      "failure": "교원의 관리자 전용 수정 요청은 거절된다.",
       "reset": "월·선택 행사 변경 시 상세 교체",
-      "refs": ["components/staff/calendar/StaffCalendarPage.tsx"],
-      "verification": "source-review"
+      "refs": ["src/_pages/staff/calendar/ui/StaffCalendarPage.tsx"],
+      "verification": "docs/migration/reports/P8.md"
     },
     "B04": {
       "trigger": "교원 홈에서 오늘 수업과 일정을 확인하고 출근·퇴근 슬라이드를 완료하거나 모바일 일지를 제출",
