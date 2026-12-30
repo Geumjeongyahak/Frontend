@@ -2940,6 +2940,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T02:39:19.444Z"
+        },
+        {
+          "id": "1eb533193c51eb2f40f75f6e7e6c06ff196a29a4",
+          "commit": "1eb533193c51eb2f40f75f6e7e6c06ff196a29a4",
+          "date": "2026-12-30T02:27:37Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1eb533193c51eb2f40f75f6e7e6c06ff196a29a4.json",
+          "pr": 360,
+          "title": "[P4-04] 퇴근 실패 뒤 모바일 일지와 출석 저장 상태 확인",
+          "originalTitle": "[P4-04] 퇴근 실패 뒤 모바일 일지와 출석 저장 상태 확인",
+          "runId": "52662967614",
+          "measuredAt": "2026-12-30T02:37:20.503Z",
+          "parent": "ea6b5030141b7a4413e570e64642df79410cac56",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T02:41:12.919Z"
         }
       ],
       "status": "active",
@@ -3027,14 +3054,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "1eb533193c51eb2f40f75f6e7e6c06ff196a29a4",
-      "pr": 360,
-      "date": "2026-12-30T02:27:37Z",
-      "status": "pending",
-      "runId": "52662967614"
     },
     {
       "branch": "migration/fsd",
