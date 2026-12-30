@@ -5,18 +5,20 @@ import { useQuery } from "@tanstack/react-query";
 import dayjs from "dayjs";
 import styled from "styled-components";
 import { IconCalendarMonth } from "@tabler/icons-react";
-import { getClassrooms } from "@/api/classroom/classroom.api";
-import type { ClassroomListItemDto, ClassroomType } from "@/api/classroom/classroom.dto";
-import { getLessons } from "@/api/lesson/lesson.api";
-import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
+import {
+  getClassrooms,
+  type ClassroomListItemDto,
+  type ClassroomType,
+} from "@fsd/entities/organization/classroom";
+import { getLessons } from "@fsd/entities/learning/lesson";
 import { getSubjects } from "@/api/subject/subject.api";
-import { getPeriodSubject, getSubjectsForCell } from "@fsd/entities/learning/subject";
-import type { SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 import {
   filterActiveSubjects,
   formatSubjectDateRange,
-  formatSubjectTeacherName,
-} from "@/components/admin/subjects/shared/subjectDisplay";
+  getPeriodSubject,
+  getSubjectsForCell,
+  type SubjectDetailResponseDto,
+} from "@fsd/entities/learning/subject";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { queryKeys } from "@/lib/queryKeys";
 import { colors, layout, radii, spacing, typography } from "@/styles/tokens";
@@ -33,7 +35,18 @@ import {
   type WeeklyScheduleAttendanceStatus,
   type WeeklyScheduleLessonStatus,
   type WeeklyScheduleOverride,
-} from "./weeklyScheduleState";
+  getClassroomId,
+  isClassroomType,
+  sortClassrooms,
+  formatClassroomTypeLabel,
+  getTeacherName,
+  hasAssignedTeacher,
+  formatSubjectName,
+  formatWeekNavigatorLabel,
+  formatHeaderDate,
+  getLessonTimeRange,
+  getLessonForCell,
+} from "@fsd/widgets/learning/weekly-schedule";
 import { openDatePicker } from "@/utils/datePicker";
 
 const DEFAULT_PERIOD_COLORS: Record<(typeof DISPLAY_PERIODS)[number], string> = {
@@ -80,88 +93,6 @@ type ScheduleTableProps = {
   lessons: Awaited<ReturnType<typeof getLessons>>;
   onSelectCell: (selection: ScheduleCellSelection) => void;
 };
-
-function getClassroomId(classroom: ClassroomListItemDto) {
-  return typeof classroom.id === "number" ? classroom.id : null;
-}
-
-function isClassroomType(classroom: ClassroomListItemDto, type: "WEEKDAY" | "WEEKEND") {
-  return classroom.type === type;
-}
-
-function sortClassrooms(classrooms: ClassroomListItemDto[]) {
-  return [...classrooms].sort((a, b) => {
-    const aId = getClassroomId(a) ?? Number.MAX_SAFE_INTEGER;
-    const bId = getClassroomId(b) ?? Number.MAX_SAFE_INTEGER;
-    return aId - bId;
-  });
-}
-
-function formatClassroomTypeLabel(type?: ClassroomType) {
-  if (type === "WEEKDAY") return "주중";
-  if (type === "WEEKEND") return "주말";
-  return "기타";
-}
-
-function getTeacherName(subjects: SubjectDetailResponseDto[], override?: WeeklyScheduleOverride) {
-  if (override?.teacherName?.trim()) return formatSubjectTeacherName(override.teacherName);
-
-  const teacherName = subjects.find((subject) => subject.teacherName?.trim())?.teacherName;
-  return teacherName ? formatSubjectTeacherName(teacherName) : "담당 교사 미배정";
-}
-
-function hasAssignedTeacher(
-  subjects: SubjectDetailResponseDto[],
-  override?: WeeklyScheduleOverride,
-) {
-  return (
-    Boolean(override?.teacherName?.trim()) ||
-    subjects.some((subject) => subject.teacherName?.trim())
-  );
-}
-
-function formatSubjectName(subject?: SubjectDetailResponseDto, override?: WeeklyScheduleOverride) {
-  if (override?.subjectName?.trim()) return override.subjectName;
-  return subject?.name?.trim() || "미등록";
-}
-
-function formatWeekNavigatorLabel(weekStartDate: string) {
-  const start = dayjs(weekStartDate);
-  const month = start.format("MM");
-  const weekOfMonth = Math.ceil(start.date() / 7);
-  return `${month}월 ${weekOfMonth}주차`;
-}
-
-function formatHeaderDate(weekStartDate: string, isoWeekday: number) {
-  return dayjs(getDateForColumn(weekStartDate, isoWeekday)).format("MM/DD");
-}
-
-function getLessonTimeRange(
-  subject: SubjectDetailResponseDto | undefined,
-  lesson: LessonSummaryResponseDto | undefined,
-) {
-  const startTime = lesson?.startTime ?? subject?.startTime;
-  const endTime = lesson?.endTime ?? subject?.endTime;
-  if (!startTime || !endTime) return null;
-
-  return {
-    startTime: startTime.slice(0, 5),
-    endTime: endTime.slice(0, 5),
-  };
-}
-
-function getLessonForCell(
-  lessons: LessonSummaryResponseDto[],
-  classroomId: number | null,
-  date: string,
-  period: number,
-) {
-  if (classroomId == null) return undefined;
-  return lessons.find(
-    (lesson) =>
-      lesson.classroomId === classroomId && lesson.date === date && lesson.period === period,
-  );
-}
 
 function ScheduleTable({
   title,

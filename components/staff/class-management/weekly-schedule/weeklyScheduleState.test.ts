@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
+import type { LessonSummaryResponseDto } from "@fsd/entities/learning/lesson";
 import {
   getPeriodSubject,
   getSubjectsForCell,
@@ -10,7 +10,7 @@ import {
   buildScheduleOverrides,
   formatTeacherAttendanceTime,
   getWeekRange,
-} from "./weeklyScheduleState";
+} from "@fsd/widgets/learning/weekly-schedule";
 
 const BASE_SUBJECTS: SubjectDetailResponseDto[] = [
   {

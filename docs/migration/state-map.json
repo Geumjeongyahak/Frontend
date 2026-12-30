@@ -99,7 +99,9 @@
         "src/entities/learning/subject/model/selectSubjects.ts",
         "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
         "components/admin/lesson-management/lessonScheduleCopy.ts",
-        "pwa/components/MobileWeeklySchedulePage.tsx"
+        "pwa/components/MobileWeeklySchedulePage.tsx",
+        "src/widgets/learning/weekly-schedule/model/weeklyScheduleState.ts",
+        "src/widgets/learning/weekly-schedule/model/weeklyDisplay.ts"
       ],
       "verification": "source-review"
     },

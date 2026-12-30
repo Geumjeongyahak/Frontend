@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import isoWeek from "dayjs/plugin/isoWeek";
-import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
+import type { LessonSummaryResponseDto } from "@fsd/entities/learning/lesson";
 import {
   getPeriodSubject,
   type SubjectDayOfWeek,

@@ -3614,7 +3614,7 @@
       },
       {
         "file": "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
-        "line": 324,
+        "line": 255,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3642,7 +3642,7 @@
       },
       {
         "file": "pwa/components/MobileWeeklySchedulePage.tsx",
-        "line": 332,
+        "line": 262,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4488,14 +4488,14 @@
       },
       {
         "file": "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
-        "line": 330,
+        "line": 261,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "pwa/components/MobileWeeklySchedulePage.tsx",
-        "line": 339,
+        "line": 269,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5895,14 +5895,14 @@
     "src/entities/learning/lesson/api/lesson.api.ts.getLessons": [
       {
         "file": "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx",
-        "line": 336,
+        "line": 267,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
         "file": "pwa/components/MobileWeeklySchedulePage.tsx",
-        "line": 346,
+        "line": 276,
         "context": "callback",
         "conditions": [],
         "effects": []
