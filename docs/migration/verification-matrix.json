@@ -2418,11 +2418,11 @@
       "role": "교원·관리자",
       "level": "integration",
       "expected": "충전 실패 시 잔액이 변경된 것으로 표시하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 거래처 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "0원 충전 거절 후 서버 잔액을 재조회하고 관리자 메뉴를 다시 열어 거래처별 0원·50원 표시를 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P6-28.md", "tools/quality/verification/purchases.pw.ts"]
     },
     {
       "id": "D01-normal",
