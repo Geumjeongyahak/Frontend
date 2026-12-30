@@ -5345,6 +5345,33 @@
           "metadataPartial": false,
           "prTotal": 10,
           "metadataCheckedAt": "2026-12-30T10:08:34.655Z"
+        },
+        {
+          "id": "dc02a299014167dc72dd54f78ae0be15bd879b61",
+          "commit": "dc02a299014167dc72dd54f78ae0be15bd879b61",
+          "date": "2026-12-30T09:55:45Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/dc02a299014167dc72dd54f78ae0be15bd879b61.json",
+          "pr": 451,
+          "title": "[P7-07] 자료실 세 유형의 작성·첨부·댓글·페이지 이동 검증",
+          "originalTitle": "[P7-07] 자료실 세 유형의 작성·첨부·댓글·페이지 이동 검증",
+          "runId": "52725685395",
+          "measuredAt": "2026-12-30T10:05:11.517Z",
+          "parent": "5a2bbd0c09c8e2fee8fa3933d6d68e60fd8f189c",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T10:09:51.036Z"
         }
       ],
       "status": "active",
@@ -5451,14 +5478,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "dc02a299014167dc72dd54f78ae0be15bd879b61",
-      "pr": 451,
-      "date": "2026-12-30T09:55:45Z",
-      "status": "pending",
-      "runId": "52725685395"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "e28cecb19b61ca0869514dba4c84b8ce8c6bc88b",
       "pr": 453,
       "date": "2026-12-30T09:57:10Z",
@@ -5480,6 +5499,13 @@
       "date": "2026-12-30T10:07:35Z",
       "status": "pending",
       "runId": "52727597951"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "f4123d2139ca096f79820b5b3f521b6eb7b4eec7",
+      "pr": 456,
+      "date": "2026-12-30T10:09:49Z",
+      "status": "missing"
     }
   ],
   "repository": {
