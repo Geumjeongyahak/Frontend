@@ -236,3 +236,166 @@ test("purchase review and confirmation persist vendor balance and history", asyn
     await context.close();
   }
 });
+test("teacher purchase receipt upload failure can be retried and persisted", async ({
+  browser,
+}) => {
+  verifyStack();
+  const admin = await login("admin@example.test");
+  const email = "purchase-receipt-" + randomUUID() + "@example.test";
+  await write("POST", "users", admin, {
+    email,
+    password: "BrowserOnly1!",
+    name: "증빙검증교원",
+    birthDate: "1990-01-01",
+    role: "VOLUNTEER",
+  });
+  const teacher = await login(email);
+  const students = await read<{ name: string; classrooms: { id: number; name: string }[] }[]>(
+    "students",
+    admin,
+  );
+  const classroomId = students
+    .find((s) => s.name === "테스트학생")
+    ?.classrooms.find((c) => c.name === "테스트분반")?.id;
+  requireIsolation(Number.isSafeInteger(classroomId));
+  const vendor = await write("POST", "admin/vendors", admin, {
+    name: "증빙검증거래처-" + randomUUID(),
+  });
+  const title = "증빙 재시도 검증 " + randomUUID();
+  const names = ["검증 노트", "검증 펜"];
+  const purchase = await write("POST", requests, teacher, {
+    title,
+    content: "합성 증빙 검증",
+    classroomId,
+    paymentType: "ACTUAL",
+    items: names.map((name) => ({ name, quantity: 1, reason: "수업 검증" })),
+  });
+  const path = requests + "/" + purchase.id;
+  expect(
+    (await write("PATCH", "admin/" + path + "/approve", admin, { note: "검증 승인" })).status,
+  ).toBe("APPROVED");
+  type Detail = {
+    status: string;
+    items: { id: number; name: string }[];
+    transactions: {
+      vendorId: number;
+      amount: number;
+      itemNames: string[];
+      receiptFileId?: string | null;
+    }[];
+    proposal?: { receipts: { fileId: string }[] } | null;
+  };
+  const initial = await read<Detail>(path, teacher);
+  expect(initial.status).toBe("APPROVED");
+  const itemIds = names.map((name) => initial.items.find((item) => item.name === name)?.id);
+  expect(itemIds.every((id) => Number.isSafeInteger(id))).toBe(true);
+  const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=",
+    "base64",
+  );
+  const context = await browser.newContext({
+    locale: "ko-KR",
+    timezoneId: "Asia/Seoul",
+    serviceWorkers: "block",
+  });
+  await context.route("**/*", (route) =>
+    [site, api].includes(new URL(route.request().url()).origin) ? route.continue() : route.abort(),
+  );
+  try {
+    const page = await context.newPage();
+    await page.routeWebSocket("**/*", (ws) => ws.close());
+    await page.addInitScript(
+      ({ site, token }) => {
+        if (location.origin === site) localStorage.setItem("geumjeongyahak.accessToken", token);
+      },
+      { site, token: teacher },
+    );
+    await page.setViewportSize({ width: 1440, height: 960 });
+    let failUploads = true;
+    let failedUploads = 0;
+    let reportWrites = 0;
+    page.on("request", (request) => {
+      const url = new URL(request.url());
+      if (
+        url.origin === api &&
+        request.method() === "POST" &&
+        url.pathname.endsWith("/" + path + "/report")
+      ) {
+        reportWrites += 1;
+      }
+    });
+    await page.route(
+      (url) => url.origin === api && url.pathname === "/api/v1/files/images/purchase-items",
+      async (route) => {
+        if (failUploads && route.request().method() === "POST") {
+          failedUploads += 1;
+          await route.fulfill({
+            status: 503,
+            headers: { "access-control-allow-origin": site },
+            json: { message: "합성 증빙 업로드 실패" },
+          });
+        } else {
+          await route.fallback();
+        }
+      },
+    );
+    await page.goto(site + "/staff/finance-management/" + purchase.id, {
+      waitUntil: "networkidle",
+    });
+    await expect(page.getByText(title, { exact: true }).first()).toBeVisible();
+    for (const [index, id] of itemIds.entries()) {
+      await page.locator("#vendor-" + id).selectOption(String(vendor.id));
+      await page.locator("#price-" + id).fill(index === 0 ? "20" : "10");
+      await page.locator("#receipt-" + id).setInputFiles({
+        name: "synthetic-receipt-" + index + ".png",
+        mimeType: "image/png",
+        buffer: png,
+      });
+    }
+    const submit = page.getByRole("button", { name: "구매 완료 보고하기", exact: true });
+    await submit.click();
+    await expect.poll(() => failedUploads).toBe(2);
+    await expect(page.getByText("합성 증빙 업로드 실패", { exact: true }).first()).toBeVisible();
+    await expect(submit).toBeEnabled();
+    await expect(page.getByText("승인 완료", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("구매 완료", { exact: true })).toHaveCount(0);
+    expect(reportWrites).toBe(0);
+    const failed = await read<Detail>(path, teacher);
+    expect(failed.status).toBe("APPROVED");
+    expect(failed.transactions ?? []).toHaveLength(0);
+    expect(failed.proposal?.receipts ?? []).toHaveLength(0);
+
+    failUploads = false;
+    const reported = page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" &&
+        response.url() === api + "/api/v1/" + path + "/report",
+    );
+    await submit.click();
+    expect((await reported).ok()).toBe(true);
+    await expect
+      .poll(async () => (await read<Detail>(path, teacher)).proposal?.receipts?.length ?? 0)
+      .toBe(2);
+    const saved = await read<Detail>(path, teacher);
+    expect(saved.status).toBe("PURCHASED");
+    expect(saved.transactions).toHaveLength(2);
+    const fileIds = names.map((name, index) => {
+      const transaction = saved.transactions.find((item) => item.itemNames.includes(name));
+      expect(transaction).toMatchObject({ vendorId: vendor.id, amount: index === 0 ? 20 : 10 });
+      expect(transaction?.receiptFileId).toEqual(expect.any(String));
+      return transaction?.receiptFileId;
+    });
+    expect(new Set(fileIds).size).toBe(2);
+    expect(saved.proposal?.receipts.map((receipt) => receipt.fileId).sort()).toEqual(
+      [...fileIds].sort(),
+    );
+    expect(reportWrites).toBe(1);
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(page.getByText(title, { exact: true }).first()).toBeVisible();
+    for (const name of names)
+      await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
+    await expect(submit).toHaveCount(0);
+  } finally {
+    await context.close();
+  }
+});
