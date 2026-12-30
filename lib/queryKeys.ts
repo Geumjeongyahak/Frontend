@@ -1,3 +1,4 @@
+import { userQueryKeys } from "@fsd/entities/organization/user";
 import { lessonQueryKeys } from "@fsd/entities/learning/lesson";
 import { subjectQueryKeys } from "@fsd/entities/learning/subject";
 import { classroomQueryKeys } from "@fsd/entities/organization/classroom";
@@ -28,9 +29,7 @@ export const queryKeys = {
     monthly: (from: string, to: string) => ["events", "monthly", { from, to }] as const,
     weekly: (from: string, to: string) => ["events", "weekly", { from, to }] as const,
   },
-  user: {
-    me: () => ["users", "me"] as const,
-  },
+  user: userQueryKeys.user,
   classrooms: classroomQueryKeys,
   vendors: {
     list: () => ["vendors", "list"] as const,
@@ -79,10 +78,10 @@ export const queryKeys = {
     classes: () => ["site-content", "classes"] as const,
   },
   admin: {
-    users: (page = 0, size = 20) => ["admin", "users", { page, size }] as const,
-    userDetail: (userId: number) => ["admin", "users", "detail", userId] as const,
-    userPermissions: (userId: number) => ["admin", "users", "permissions", userId] as const,
-    permissionRegistry: () => ["admin", "permission-registry"] as const,
+    users: userQueryKeys.admin.users,
+    userDetail: userQueryKeys.admin.userDetail,
+    userPermissions: userQueryKeys.admin.userPermissions,
+    permissionRegistry: userQueryKeys.admin.permissionRegistry,
     channels: () => ["admin", "channels"] as const,
     channelDetail: (channelId: number) => ["admin", "channels", "detail", channelId] as const,
     posts: (page = 0, size = 20) => ["admin", "posts", { page, size }] as const,
@@ -95,7 +94,7 @@ export const queryKeys = {
     classroomDetail: (classroomId: number) =>
       ["admin", "classrooms", "detail", classroomId] as const,
     subjects: subjectQueryKeys.admin.subjects,
-    activeAssignableTeachers: () => ["admin", "users", "active-assignable-teachers"] as const,
+    activeAssignableTeachers: userQueryKeys.admin.activeAssignableTeachers,
     purchaseRequests: (
       params?:
         | string

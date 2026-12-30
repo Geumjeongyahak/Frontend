@@ -261,7 +261,12 @@
         "src/entities/learning/subject/api/subject.dto.ts",
         "src/entities/learning/subject/lib/subjectDisplay.ts",
         "src/entities/learning/subject/api/subject.api.ts",
-        "src/entities/learning/subject/api/query-keys.ts"
+        "src/entities/learning/subject/api/query-keys.ts",
+        "src/entities/organization/user/index.ts",
+        "src/entities/organization/user/api/user.api.ts",
+        "src/entities/organization/user/api/user.dto.ts",
+        "src/entities/organization/user/api/user.queryKeys.ts",
+        "src/entities/organization/user/model/teacherAssignmentRoles.ts"
       ],
       "decisions": [
         {
@@ -275,6 +280,10 @@
         {
           "task": "P3-12",
           "reason": "과목 요청과 기존 관리자 과목 키를 주간·월간 화면이 같은 공개 경로로 참조하도록 제공한다."
+        },
+        {
+          "task": "P3-23",
+          "reason": "담당 교원 조회와 역할 판정을 사용자 Entity가 소유한다. 분반 종류와 과목 요일은 사용자 응답 타입에서만 전용 @x 경로로 참조한다."
         }
       ],
       "legacy": [
