@@ -3,7 +3,8 @@ import "@/test/setup";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HttpResponse, http } from "msw";
 import { flushSync } from "react-dom";
-import { createRoot, type Root } from "react-dom/client";
+import { createRoot, hydrateRoot, type Root } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { setAccessToken } from "@fsd/shared/api/http";
 import { useAuthSession } from "@fsd/_app/session";
@@ -213,4 +214,123 @@ it("keeps the post title filter across menu changes and requests the first page"
   click(button("게시글 관리"));
   expect(titleSearch().value).toBe("가상공고");
   expect(container.querySelector('[aria-label="게시글 상세/수정"]')).toBeNull();
+});
+
+it("ignores a stored menu on direct navigation", async () => {
+  window.sessionStorage.setItem("admin-active-menu", "users");
+  flushSync(() => root.unmount());
+  root = createRoot(container);
+  flushSync(() =>
+    root.render(
+      <QueryClientProvider client={client}>
+        <AdminDashboardPage />
+      </QueryClientProvider>,
+    ),
+  );
+  await vi.waitFor(() => expect(container.querySelector("h1")?.textContent).toBe("대시보드"));
+  expect(container.querySelector('input[placeholder="이름 검색"]')).toBeNull();
+});
+
+it("does not request protected data while restoring a menu without access", async () => {
+  flushSync(() => root.unmount());
+  client.clear();
+  userQueries.length = 0;
+  window.sessionStorage.setItem("admin-active-menu", "users");
+  class ReloadNavigation {
+    type = "reload";
+  }
+  vi.stubGlobal("PerformanceNavigationTiming", ReloadNavigation);
+  Object.defineProperty(window.performance, "getEntriesByType", {
+    configurable: true,
+    value: () => [new ReloadNavigation()],
+  });
+  vi.mocked(useAuthSession).mockReturnValue({
+    status: "loading",
+    user: null,
+    refreshSession: vi.fn(),
+    signOut: vi.fn(),
+  });
+  root = createRoot(container);
+  flushSync(() =>
+    root.render(
+      <QueryClientProvider client={client}>
+        <AdminDashboardPage />
+      </QueryClientProvider>,
+    ),
+  );
+  await vi.waitFor(() => expect(container.textContent).not.toContain("사용자 검색"));
+  expect(userQueries).toHaveLength(0);
+  expect(container.querySelector("h1")).toBeNull();
+  vi.mocked(useAuthSession).mockReturnValue({
+    status: "authenticated",
+    user: { role: "TEACHER", permissions: [] },
+    refreshSession: vi.fn(),
+    signOut: vi.fn(),
+  });
+  flushSync(() =>
+    root.render(
+      <QueryClientProvider client={client}>
+        <AdminDashboardPage />
+      </QueryClientProvider>,
+    ),
+  );
+  expect(container.querySelector("h1")).toBeNull();
+  expect(userQueries).toHaveLength(0);
+});
+
+it("hydrates the server dashboard before restoring the reload menu", async () => {
+  flushSync(() => root.unmount());
+  window.sessionStorage.setItem("admin-active-menu", "users");
+  class ReloadNavigation {
+    type = "reload";
+  }
+  vi.stubGlobal("PerformanceNavigationTiming", ReloadNavigation);
+  Object.defineProperty(window.performance, "getEntriesByType", {
+    configurable: true,
+    value: () => [new ReloadNavigation()],
+  });
+  client.clear();
+  const app = (
+    <QueryClientProvider client={client}>
+      <AdminDashboardPage />
+    </QueryClientProvider>
+  );
+  container.innerHTML = renderToString(app);
+  expect(container.querySelector("h1")?.textContent).toBe("대시보드");
+  const errors: unknown[] = [];
+  root = hydrateRoot(container, app, { onRecoverableError: (error) => errors.push(error) });
+  await vi.waitFor(() => expect(container.querySelector("h1")?.textContent).toBe("사용자 관리"));
+  expect(errors).toEqual([]);
+});
+it("does not restore a second time after storage changes", async () => {
+  flushSync(() => root.unmount());
+  window.sessionStorage.setItem("admin-active-menu", "users");
+  class ReloadNavigation {
+    type = "reload";
+  }
+  vi.stubGlobal("PerformanceNavigationTiming", ReloadNavigation);
+  Object.defineProperty(window.performance, "getEntriesByType", {
+    configurable: true,
+    value: () => [new ReloadNavigation()],
+  });
+  root = createRoot(container);
+  const app = (
+    <QueryClientProvider client={client}>
+      <AdminDashboardPage />
+    </QueryClientProvider>
+  );
+  flushSync(() => root.render(app));
+  await vi.waitFor(() => expect(container.querySelector("h1")?.textContent).toBe("사용자 관리"));
+  window.sessionStorage.setItem("admin-active-menu", "departments");
+  flushSync(() => {
+    window.dispatchEvent(
+      new StorageEvent("storage", { key: "admin-active-menu", newValue: "departments" }),
+    );
+    root.render(
+      <QueryClientProvider client={client}>
+        <AdminDashboardPage />
+      </QueryClientProvider>,
+    );
+  });
+  expect(container.querySelector("h1")?.textContent).toBe("사용자 관리");
 });
