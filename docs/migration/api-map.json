@@ -27,7 +27,11 @@
     ],
     "A02": [
       {
-        "module": "auth",
+        "module": "src/entities/organization/user/api/session.api.ts",
+        "functions": ["refreshSession"]
+      },
+      {
+        "module": "src/features/auth/auth-by-email/api/auth.api.ts",
         "functions": [
           "signup",
           "confirmEmailVerification",
@@ -35,8 +39,12 @@
           "requestPasswordReset",
           "confirmPasswordReset",
           "login",
-          "adminLogin",
-          "logoutAllDevices",
+          "adminLogin"
+        ]
+      },
+      {
+        "module": "src/features/auth/auth-by-google/api/auth.api.ts",
+        "functions": [
           "googleSignup",
           "googleLogin",
           "connectLocalAccount",
@@ -44,12 +52,8 @@
         ]
       },
       {
-        "module": "src/entities/organization/user/api/session.api.ts",
-        "functions": ["refreshSession"]
-      },
-      {
         "module": "src/features/auth/sign-out/api/auth.api.ts",
-        "functions": ["logout"]
+        "functions": ["logout", "logoutAllDevices"]
       }
     ],
     "A03": [
@@ -58,12 +62,12 @@
         "functions": ["getCurrentUser", "updateCurrentUser"]
       },
       {
-        "module": "auth",
-        "functions": ["logoutAllDevices", "connectLocalAccount", "connectGoogleToLocalAccount"]
+        "module": "src/features/auth/auth-by-google/api/auth.api.ts",
+        "functions": ["connectLocalAccount", "connectGoogleToLocalAccount"]
       },
       {
         "module": "src/features/auth/sign-out/api/auth.api.ts",
-        "functions": ["logout"]
+        "functions": ["logout", "logoutAllDevices"]
       },
       {
         "module": "file",
@@ -914,12 +918,12 @@
     ],
     "E04": [
       {
-        "module": "auth",
-        "functions": ["adminLogin", "logoutAllDevices"]
+        "module": "src/features/auth/auth-by-email/api/auth.api.ts",
+        "functions": ["adminLogin"]
       },
       {
         "module": "src/features/auth/sign-out/api/auth.api.ts",
-        "functions": ["logout"]
+        "functions": ["logout", "logoutAllDevices"]
       },
       {
         "module": "src/entities/organization/user/api/user.api.ts",
@@ -929,12 +933,8 @@
     "F01": [],
     "F02": [
       {
-        "module": "auth",
-        "functions": ["logoutAllDevices"]
-      },
-      {
         "module": "src/features/auth/sign-out/api/auth.api.ts",
-        "functions": ["logout"]
+        "functions": ["logout", "logoutAllDevices"]
       },
       {
         "module": "src/entities/organization/user/api/user.api.ts",
@@ -943,119 +943,6 @@
     ]
   },
   "modules": {
-    "auth": {
-      "file": "api/auth/auth.api.ts",
-      "functions": {
-        "signup": {
-          "line": 22,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/signup\""
-            }
-          ]
-        },
-        "confirmEmailVerification": {
-          "line": 28,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/email-verification/confirm\""
-            }
-          ]
-        },
-        "resendEmailVerification": {
-          "line": 37,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/email-verification/resend\""
-            }
-          ]
-        },
-        "requestPasswordReset": {
-          "line": 46,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/password-reset/request\""
-            }
-          ]
-        },
-        "confirmPasswordReset": {
-          "line": 55,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/password-reset/confirm\""
-            }
-          ]
-        },
-        "login": {
-          "line": 64,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/login\""
-            }
-          ]
-        },
-        "adminLogin": {
-          "line": 71,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/admin/login\""
-            }
-          ]
-        },
-        "logoutAllDevices": {
-          "line": 84,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/logout-all\""
-            }
-          ]
-        },
-        "googleSignup": {
-          "line": 90,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/google/signup\""
-            }
-          ]
-        },
-        "googleLogin": {
-          "line": 96,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/google/login\""
-            }
-          ]
-        },
-        "connectLocalAccount": {
-          "line": 102,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/google/connect\""
-            }
-          ]
-        },
-        "connectGoogleToLocalAccount": {
-          "line": 109,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/auth/google/connect\""
-            }
-          ]
-        }
-      }
-    },
     "classroom": {
       "file": "api/classroom/classroom.api.ts",
       "functions": {
@@ -3043,6 +2930,115 @@
         }
       }
     },
+    "src/features/auth/auth-by-email/api/auth.api.ts": {
+      "file": "src/features/auth/auth-by-email/api/auth.api.ts",
+      "functions": {
+        "signup": {
+          "line": 14,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/signup\""
+            }
+          ]
+        },
+        "confirmEmailVerification": {
+          "line": 19,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/email-verification/confirm\""
+            }
+          ]
+        },
+        "resendEmailVerification": {
+          "line": 27,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/email-verification/resend\""
+            }
+          ]
+        },
+        "requestPasswordReset": {
+          "line": 35,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/password-reset/request\""
+            }
+          ]
+        },
+        "confirmPasswordReset": {
+          "line": 43,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/password-reset/confirm\""
+            }
+          ]
+        },
+        "login": {
+          "line": 51,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/login\""
+            }
+          ]
+        },
+        "adminLogin": {
+          "line": 57,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/admin/login\""
+            }
+          ]
+        }
+      }
+    },
+    "src/features/auth/auth-by-google/api/auth.api.ts": {
+      "file": "src/features/auth/auth-by-google/api/auth.api.ts",
+      "functions": {
+        "googleSignup": {
+          "line": 5,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/google/signup\""
+            }
+          ]
+        },
+        "googleLogin": {
+          "line": 11,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/google/login\""
+            }
+          ]
+        },
+        "connectLocalAccount": {
+          "line": 17,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/google/connect\""
+            }
+          ]
+        },
+        "connectGoogleToLocalAccount": {
+          "line": 23,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/google/connect\""
+            }
+          ]
+        }
+      }
+    },
     "src/features/auth/sign-out/api/auth.api.ts": {
       "file": "src/features/auth/sign-out/api/auth.api.ts",
       "functions": {
@@ -3052,6 +3048,15 @@
             {
               "method": "POST",
               "endpoint": "\"/api/v1/auth/logout\""
+            }
+          ]
+        },
+        "logoutAllDevices": {
+          "line": 14,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/auth/logout-all\""
             }
           ]
         }
@@ -4371,7 +4376,7 @@
         "effects": []
       }
     ],
-    "auth.confirmEmailVerification": [
+    "src/features/auth/auth-by-email/api/auth.api.ts.confirmEmailVerification": [
       {
         "file": "components/auth/EmailVerificationForm.tsx",
         "line": 100,
@@ -4393,7 +4398,7 @@
         ]
       }
     ],
-    "auth.resendEmailVerification": [
+    "src/features/auth/auth-by-email/api/auth.api.ts.resendEmailVerification": [
       {
         "file": "components/auth/EmailVerificationForm.tsx",
         "line": 123,
@@ -4423,7 +4428,7 @@
         ]
       }
     ],
-    "auth.connectLocalAccount": [
+    "src/features/auth/auth-by-google/api/auth.api.ts.connectLocalAccount": [
       {
         "file": "components/auth/GoogleCallbackPage.tsx",
         "line": 83,
@@ -4489,7 +4494,7 @@
         ]
       }
     ],
-    "auth.googleLogin": [
+    "src/features/auth/auth-by-google/api/auth.api.ts.googleLogin": [
       {
         "file": "components/auth/GoogleCallbackPage.tsx",
         "line": 90,
@@ -4555,7 +4560,7 @@
         ]
       }
     ],
-    "auth.connectGoogleToLocalAccount": [
+    "src/features/auth/auth-by-google/api/auth.api.ts.connectGoogleToLocalAccount": [
       {
         "file": "components/auth/GoogleCallbackPage.tsx",
         "line": 109,
@@ -4601,7 +4606,7 @@
         ]
       }
     ],
-    "auth.googleSignup": [
+    "src/features/auth/auth-by-google/api/auth.api.ts.googleSignup": [
       {
         "file": "components/auth/GoogleSignupForm.tsx",
         "line": 67,
@@ -4643,7 +4648,7 @@
         ]
       }
     ],
-    "auth.login": [
+    "src/features/auth/auth-by-email/api/auth.api.ts.login": [
       {
         "file": "components/auth/LoginForm.tsx",
         "line": 61,
@@ -4795,7 +4800,7 @@
         ]
       }
     ],
-    "auth.confirmPasswordReset": [
+    "src/features/auth/auth-by-email/api/auth.api.ts.confirmPasswordReset": [
       {
         "file": "components/auth/PasswordResetForm.tsx",
         "line": 80,
@@ -4857,7 +4862,7 @@
         ]
       }
     ],
-    "auth.requestPasswordReset": [
+    "src/features/auth/auth-by-email/api/auth.api.ts.requestPasswordReset": [
       {
         "file": "components/auth/PasswordResetRequestForm.tsx",
         "line": 45,
@@ -4903,7 +4908,7 @@
         ]
       }
     ],
-    "auth.signup": [
+    "src/features/auth/auth-by-email/api/auth.api.ts.signup": [
       {
         "file": "components/auth/RegisterForm.tsx",
         "line": 77,
@@ -6487,12 +6492,12 @@
     "src/entities/organization/user/api/session.api.ts.refreshSession": [
       {
         "file": "api/auth/auth.api.ts",
-        "line": 79,
+        "line": 26,
         "context": "refreshToken",
         "conditions": [],
         "effects": [
           {
-            "line": 80,
+            "line": 27,
             "action": "setTokens"
           }
         ]
