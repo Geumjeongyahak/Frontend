@@ -12,7 +12,7 @@ import {
   deleteAbsenceRequest,
   approveAbsenceRequest,
   rejectAbsenceRequest,
-} from "@/api/request/request.api";
+} from "@fsd/entities/requests/absence-request";
 
 const path = { requestId: 17 };
 const input = { lessonDate: "2099-06-08", title: "결강 신청", reason: "사유" };

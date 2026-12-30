@@ -148,7 +148,7 @@ export function useAdminLessonExchangeRequests() {
   };
 
   const selectLessonExchangeRequest = (item: LessonExchangeRequestListItemDto) => {
-    setSelectedRequestId(item.id);
+    setSelectedRequestId(item.id ?? null);
     setRejectNote("");
   };
 

@@ -136,7 +136,10 @@
       "name": "수업 교환",
       "role": "교원·관리자",
       "scope": "신청·조회·수정·취소, 제안·수정·철회·수락, 관리자 심사",
-      "sourceRefs": ["api/request/request.api.ts", "api/lessonExchange/lessonExchange.api.ts"],
+      "sourceRefs": [
+        "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts",
+        "api/lessonExchange/lessonExchange.api.ts"
+      ],
       "scenarioIds": ["B07-normal", "B07-boundary", "EXCHANGE-ACCEPT-001"]
     },
     {
@@ -144,7 +147,7 @@
       "name": "수업 결강",
       "role": "교원·관리자",
       "scope": "신청·조회·수정·삭제, 승인·반려",
-      "sourceRefs": ["api/request/request.api.ts"],
+      "sourceRefs": ["src/entities/requests/absence-request/api/request.api.ts"],
       "scenarioIds": ["B08-normal", "B08-boundary"]
     },
     {
@@ -152,7 +155,7 @@
       "name": "결제 신청",
       "role": "교원",
       "scope": "신청서 작성·조회, 권한별 수정·삭제, 선결제·실결제 구분",
-      "sourceRefs": ["api/request/request.api.ts"],
+      "sourceRefs": ["src/entities/requests/purchase-request/api/request.api.ts"],
       "scenarioIds": ["C01-normal", "C01-boundary"]
     },
     {
@@ -160,7 +163,10 @@
       "name": "결제 심사",
       "role": "관리자",
       "scope": "승인·반려·구매 확정, 선결제 잔액 확인",
-      "sourceRefs": ["api/request/request.api.ts", "api/vendor/vendor.api.ts"],
+      "sourceRefs": [
+        "src/entities/requests/purchase-request/api/request.api.ts",
+        "api/vendor/vendor.api.ts"
+      ],
       "scenarioIds": ["C02-normal", "C02-boundary", "PURCHASE-RETRY-001"]
     },
     {
@@ -168,7 +174,10 @@
       "name": "구매·증빙",
       "role": "교원",
       "scope": "구매 보고와 품목별 영수증 등록·수정",
-      "sourceRefs": ["api/request/request.api.ts", "api/file/file.api.ts"],
+      "sourceRefs": [
+        "src/entities/requests/purchase-request/api/request.api.ts",
+        "api/file/file.api.ts"
+      ],
       "scenarioIds": ["C03-normal", "C03-boundary"]
     },
     {
@@ -176,7 +185,7 @@
       "name": "재무 문서",
       "role": "교원·관리자",
       "scope": "기안서 작성·저장, 영수증 교체, 권한별 기안서·지출결의서 생성과 다운로드",
-      "sourceRefs": ["api/request/request.api.ts"],
+      "sourceRefs": ["src/entities/requests/purchase-request/api/request.api.ts"],
       "scenarioIds": ["C04-normal", "C04-boundary", "FINANCE-RECEIPT-001"]
     },
     {
@@ -1399,8 +1408,8 @@
       "businessIds": ["B08", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/absence-request/[postId]/page.tsx",
-        "api/request/request.api.ts",
-        "api/request/request.dto.ts",
+        "src/entities/requests/absence-request/api/request.api.ts",
+        "src/entities/requests/absence-request/api/absenceRequest.dto.ts",
         "components/common/VariantButton.tsx",
         "src/shared/ui/request-status/DesktopRequestStatusBadge.tsx",
         "styles/tokens.ts",
@@ -1752,7 +1761,7 @@
       "sourceRefs": [
         "app/staff/finance-management/page.tsx",
         "components/staff/finance-management/FinanceRequestListPage.tsx",
-        "api/request/request.dto.ts"
+        "src/entities/requests/purchase-request/api/request.dto.ts"
       ],
       "params": [],
       "query": ["page", "keyword", "paymentType"],
