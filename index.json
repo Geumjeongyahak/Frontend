@@ -7750,6 +7750,34 @@
           "metadataPartial": false,
           "prTotal": 9,
           "metadataCheckedAt": "2026-12-30T15:44:15.645Z"
+        },
+        {
+          "id": "ebacbc1b69954f3438c797ce8b94ed3e6d328ba4",
+          "commit": "ebacbc1b69954f3438c797ce8b94ed3e6d328ba4",
+          "date": "2026-12-30T15:28:49Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/ebacbc1b69954f3438c797ce8b94ed3e6d328ba4.json",
+          "pr": 542,
+          "title": "[P9-35] 대시보드 첫 화면에서 현재 탐색의 자료 수신만 검증",
+          "originalTitle": "[P9-35] 대시보드 첫 화면에서 현재 탐색의 자료 수신만 검증",
+          "runId": "52780986078",
+          "measuredAt": "2026-12-30T15:41:10.124Z",
+          "gapBefore": true,
+          "parent": "f32afbb2ee11f9ba5c5469a74e13a95d07e32a63",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T15:46:13.860Z"
         }
       ],
       "status": "active",
@@ -7877,14 +7905,6 @@
       "date": "2026-12-30T15:28:32Z",
       "status": "pending",
       "runId": "52780935349"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "ebacbc1b69954f3438c797ce8b94ed3e6d328ba4",
-      "pr": 542,
-      "date": "2026-12-30T15:28:49Z",
-      "status": "pending",
-      "runId": "52780986078"
     },
     {
       "branch": "migration/fsd",
