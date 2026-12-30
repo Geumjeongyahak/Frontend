@@ -504,7 +504,7 @@
         ]
       },
       {
-        "module": "vendor",
+        "module": "src/entities/vendor/api/vendor.api.ts",
         "functions": ["getVendors", "getVendor", "getVendorHistories"]
       },
       {
@@ -554,7 +554,7 @@
         ]
       },
       {
-        "module": "vendor",
+        "module": "src/entities/vendor/api/vendor.api.ts",
         "functions": ["getVendors", "getVendor", "chargeVendor", "getVendorHistories"]
       }
     ],
@@ -602,7 +602,7 @@
     ],
     "C05": [
       {
-        "module": "vendor",
+        "module": "src/entities/vendor/api/vendor.api.ts",
         "functions": [
           "getVendors",
           "createVendor",
@@ -2410,74 +2410,6 @@
         }
       }
     },
-    "vendor": {
-      "file": "api/vendor/vendor.api.ts",
-      "functions": {
-        "getVendors": {
-          "line": 13,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/admin/vendors\""
-            }
-          ]
-        },
-        "createVendor": {
-          "line": 21,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/admin/vendors\""
-            }
-          ]
-        },
-        "getVendor": {
-          "line": 27,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}`"
-            }
-          ]
-        },
-        "updateVendor": {
-          "line": 35,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}`"
-            }
-          ]
-        },
-        "deleteVendor": {
-          "line": 47,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}`"
-            }
-          ]
-        },
-        "chargeVendor": {
-          "line": 52,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}/charges`"
-            }
-          ]
-        },
-        "getVendorHistories": {
-          "line": 64,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}/histories`"
-            }
-          ]
-        }
-      }
-    },
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts": {
       "file": "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
       "functions": {
@@ -3118,6 +3050,74 @@
         }
       }
     },
+    "src/entities/vendor/api/vendor.api.ts": {
+      "file": "src/entities/vendor/api/vendor.api.ts",
+      "functions": {
+        "getVendors": {
+          "line": 13,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/admin/vendors\""
+            }
+          ]
+        },
+        "createVendor": {
+          "line": 21,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/admin/vendors\""
+            }
+          ]
+        },
+        "getVendor": {
+          "line": 27,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}`"
+            }
+          ]
+        },
+        "updateVendor": {
+          "line": 35,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}`"
+            }
+          ]
+        },
+        "deleteVendor": {
+          "line": 44,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}`"
+            }
+          ]
+        },
+        "chargeVendor": {
+          "line": 49,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}/charges`"
+            }
+          ]
+        },
+        "getVendorHistories": {
+          "line": 58,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/admin/vendors/${pathParams.vendorId}/histories`"
+            }
+          ]
+        }
+      }
+    },
     "src/features/auth/sign-out/api/auth.api.ts": {
       "file": "src/features/auth/sign-out/api/auth.api.ts",
       "functions": {
@@ -3591,7 +3591,7 @@
         "effects": []
       }
     ],
-    "vendor.getVendors": [
+    "src/entities/vendor/api/vendor.api.ts.getVendors": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 751,
@@ -4283,7 +4283,7 @@
         "effects": []
       }
     ],
-    "vendor.chargeVendor": [
+    "src/entities/vendor/api/vendor.api.ts.chargeVendor": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1528,
@@ -4331,7 +4331,7 @@
         "effects": []
       }
     ],
-    "vendor.createVendor": [
+    "src/entities/vendor/api/vendor.api.ts.createVendor": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1603,
