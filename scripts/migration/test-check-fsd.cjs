@@ -167,16 +167,19 @@ test("default user DTO exceptions permit only the documented type imports", () =
     ...base,
     "src/entities/organization/user/index.ts": "",
     "src/entities/organization/user/api/user.dto.ts": "",
+    "src/entities/organization/classroom/@x/organization/user.ts":
+      "export type ClassroomType = string;",
+    "src/entities/learning/subject/@x/organization/user.ts":
+      "export type SubjectDayOfWeek = string;",
     "src/entities/organization/classroom/@x/user.ts": "export type ClassroomType = string;",
-    "src/entities/learning/subject/@x/user.ts": "export type SubjectDayOfWeek = string;",
   };
   function rules(source, target = file) {
     return check(new Map(Object.entries({ ...fixtures, [target]: source })))
       .map(({ rule }) => rule)
       .sort();
   }
-  const classroom = "@fsd/entities/organization/classroom/@x/user";
-  const subject = "@fsd/entities/learning/subject/@x/user";
+  const classroom = "@fsd/entities/organization/classroom/@x/organization/user";
+  const subject = "@fsd/entities/learning/subject/@x/organization/user";
   assert.deepEqual(
     rules(
       "import type { ClassroomType } from '" +
@@ -211,6 +214,23 @@ test("default user DTO exceptions permit only the documented type imports", () =
       "import type { ClassroomType } from '" + classroom + "';",
       "src/entities/learning/daily-schedule/model/use.ts",
     ),
+    ["entity-exception", "same-layer-slice"],
+  );
+});
+
+test("default exceptions reject the shortened consumer path", () => {
+  const files = new Map(
+    Object.entries({
+      "src/entities/organization/user/api/user.dto.ts":
+        "import type { ClassroomType } from '@fsd/entities/organization/classroom/@x/user';",
+      "src/entities/organization/user/index.ts": "",
+      "src/entities/organization/classroom/@x/user.ts": "export type ClassroomType = string;",
+    }),
+  );
+  assert.deepEqual(
+    check(files)
+      .map(({ rule }) => rule)
+      .sort(),
     ["entity-exception", "same-layer-slice"],
   );
 });

@@ -12,6 +12,7 @@ const defaultEntityExceptions = [
   {
     provider: "src/entities/organization/classroom",
     consumer: "src/entities/organization/user",
+    crossPath: "organization/user",
     sourceFile: userDto,
     typeName: "ClassroomType",
     reason: "User DTO references the classroom-owned classroom type.",
@@ -20,6 +21,7 @@ const defaultEntityExceptions = [
   {
     provider: "src/entities/learning/subject",
     consumer: "src/entities/organization/user",
+    crossPath: "organization/user",
     sourceFile: userDto,
     typeName: "SubjectDayOfWeek",
     reason: "User DTO references the subject-owned day-of-week type.",
@@ -27,7 +29,7 @@ const defaultEntityExceptions = [
   },
 ];
 
-function matchesException(exception, provider, consumer, file, node) {
+function matchesException(exception, provider, consumer, file, node, target) {
   if (
     exception.provider !== provider ||
     exception.consumer !== consumer ||
@@ -36,6 +38,9 @@ function matchesException(exception, provider, consumer, file, node) {
     typeof exception.removalCondition !== "string" ||
     !exception.removalCondition.trim()
   )
+    return false;
+  const cross = provider + "/@x/" + (exception.crossPath ?? path.posix.basename(consumer));
+  if (![cross + ".ts", cross + ".tsx", cross + "/index.ts", cross + "/index.tsx"].includes(target))
     return false;
   if (exception.sourceFile && exception.sourceFile !== file) return false;
   if (!exception.typeName) return true;
@@ -103,9 +108,9 @@ function resolveImport(from, specifier, files) {
 
 function check(files, entityExceptions = defaultEntityExceptions) {
   const errors = [];
-  function hasException(provider, consumer, file, node) {
+  function hasException(provider, consumer, file, node, target) {
     return entityExceptions.some((exception) =>
-      matchesException(exception, provider, consumer, file, node),
+      matchesException(exception, provider, consumer, file, node, target),
     );
   }
   for (const [file, source] of files) {
@@ -155,30 +160,16 @@ function check(files, entityExceptions = defaultEntityExceptions) {
           report("self-public-entry", target, node);
       }
       if (from && fromSlice && toSlice && fromSlice !== toSlice && from.rank === to.rank) {
-        const consumer = path.posix.basename(fromSlice);
-        const cross = toSlice + "/@x/" + consumer;
         const permitted =
-          from.name === "entities" &&
-          (target === cross + ".ts" ||
-            target === cross + ".tsx" ||
-            target === cross + "/index.ts" ||
-            target === cross + "/index.tsx") &&
-          hasException(toSlice, fromSlice, file, node);
+          from.name === "entities" && hasException(toSlice, fromSlice, file, node, target);
         if (!permitted) report("same-layer-slice", target, node);
       }
       if (toSlice && toSlice !== fromSlice) {
         const relative = path.posix.relative(toSlice, target);
         const publicIndex = /^index(?:\.server)?\.tsx?$/.test(relative);
-        const cross =
-          to.name === "entities" && /^@x\/[^/]+(?:\.tsx?|\/index\.tsx?)$/.test(relative);
+        const cross = to.name === "entities" && /^@x\/.+(?:\.tsx?|\/index\.tsx?)$/.test(relative);
         if (!publicIndex && !cross) report("private-slice-entry", target, node);
-        if (
-          cross &&
-          (!fromSlice ||
-            !hasException(toSlice, fromSlice, file, node) ||
-            !relative.match(/^@x\/([^/.]+)/)?.[1] ||
-            relative.match(/^@x\/([^/.]+)/)[1] !== path.posix.basename(fromSlice))
-        )
+        if (cross && (!fromSlice || !hasException(toSlice, fromSlice, file, node, target)))
           report("entity-exception", target, node);
       }
       if (["shared", "_app"].includes(to.name) && from?.name !== to.name) {
