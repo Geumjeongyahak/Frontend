@@ -87,3 +87,50 @@ test("manifest requires all screens and starts pending publication", () => {
   assert.throws(() => makeManifest("bad", "run-1", samples, resolved));
   assert.throws(() => makeManifest("b".repeat(40), "run-1", samples.slice(1), resolved));
 });
+
+test("links each B02 region to the tracked timetable flow and rejects invalid references", () => {
+  const resolved = validateSources(process.cwd(), screens);
+  for (const screen of resolved) {
+    for (const region of screen.regions) {
+      assert.equal(region.links.flowPath, "docs/architecture/flows/timetable.md");
+      assert.equal(region.links.workId, "B02");
+      assert.deepEqual(region.links.stateIds, ["B02"]);
+    }
+  }
+  for (const flowPath of ["../timetable.md", "docs/architecture/flows/missing.md"]) {
+    const invalid = structuredClone(screens);
+    invalid[0].regions[0].links.flowPath = flowPath;
+    assert.throws(() => validateSources(process.cwd(), invalid));
+  }
+});
+
+test("capture names preserve legacy manifests and use the architecture manifest for new output", () => {
+  const { manifestNames } = require("./inspector-metadata.cjs");
+  assert.deepEqual(manifestNames, {
+    current: "architecture-manifest.json",
+    legacy: "manifest.json",
+  });
+});
+
+test("existing legacy or current capture prevents overwriting", (t) => {
+  const fs = require("node:fs");
+  const os = require("node:os");
+  const path = require("node:path");
+  const {
+    assertManifestAvailable,
+    manifestNames,
+    validateFlowPath,
+  } = require("./inspector-metadata.cjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "inspector-test-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  assert.doesNotThrow(() => assertManifestAvailable(dir));
+  for (const name of Object.values(manifestNames)) {
+    const file = path.join(dir, name);
+    fs.writeFileSync(file, "previous capture");
+    assert.throws(() => assertManifestAvailable(dir), /Archive/);
+    fs.unlinkSync(file);
+  }
+  assert.throws(() =>
+    validateFlowPath(process.cwd(), "B99", "docs/architecture/flows/timetable.md"),
+  );
+});

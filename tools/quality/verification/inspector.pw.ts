@@ -5,7 +5,14 @@ import path from "node:path";
 import { test, expect, type Browser, type Page } from "@playwright/test";
 import { apiRequest, login, requireIsolation, verifyStack } from "../browser/isolated-api";
 import { sha } from "./image-checks";
-import { screens, validateBox, validateSources, makeManifest } from "./inspector-metadata.cjs";
+import {
+  assertManifestAvailable,
+  manifestNames,
+  screens,
+  validateBox,
+  validateSources,
+  makeManifest,
+} from "./inspector-metadata.cjs";
 
 const site = "http://127.0.0.1:3000";
 const api = "http://127.0.0.1:18080";
@@ -18,7 +25,10 @@ function revision() {
     execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   const sha = git(["rev-parse", "HEAD"]);
   const sources = screens.flatMap((screen) =>
-    screen.regions.map((region: { source: { path: string } }) => region.source.path),
+    screen.regions.flatMap(
+      (region: { source: { path: string }; links: { flowPath: string | null } }) =>
+        region.links.flowPath ? [region.source.path, region.links.flowPath] : [region.source.path],
+    ),
   );
   git(["diff", "--quiet", "HEAD", "--", ...sources]);
   for (const file of sources) git(["ls-files", "--error-unmatch", "--", file]);
@@ -161,8 +171,7 @@ test("P3-03 isolated inspector capture", async ({ browser }) => {
   verifyStack();
   const resolved = validateSources(process.cwd(), screens);
   const sha256Revision = revision();
-  if (fs.existsSync(path.join(output, "manifest.json")))
-    throw new Error("Archive the previous inspector capture first");
+  assertManifestAvailable(output);
   const admin = await login("admin@example.test");
   await prepareAdmin(admin);
   const email = "inspector-" + randomUUID() + "@example.test";
@@ -197,7 +206,7 @@ test("P3-03 isolated inspector capture", async ({ browser }) => {
   if (revision() !== sha256Revision) throw new Error("Revision changed during capture");
   const manifest = makeManifest(sha256Revision, runId, samples, resolved);
   fs.writeFileSync(
-    path.join(output, "manifest.json"),
+    path.join(output, manifestNames.current),
     JSON.stringify(
       {
         ...manifest,

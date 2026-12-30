@@ -3,12 +3,34 @@ const fs = require("node:fs");
 const path = require("node:path");
 const ts = require("typescript");
 
+const manifestNames = { current: "architecture-manifest.json", legacy: "manifest.json" };
+
+function assertManifestAvailable(output) {
+  if (Object.values(manifestNames).some((name) => fs.existsSync(path.join(output, name)))) {
+    throw new Error("Archive the previous inspector capture first");
+  }
+}
+
+function validateFlowPath(root, workId, flowPath) {
+  if (flowPath === null) return;
+  if (
+    typeof flowPath !== "string" ||
+    !/^docs\/architecture\/flows\/[A-Za-z0-9_-]+\.md$/.test(flowPath) ||
+    !/^[A-Z]\d{2}$/.test(workId)
+  ) {
+    throw new Error("Invalid flow path or work ID");
+  }
+  const text = fs.readFileSync(path.join(root, flowPath), "utf8");
+  if (!new RegExp("\\b" + workId + "\\b").test(text))
+    throw new Error("Flow business reference missing: " + workId);
+}
+
 const links = {
   workId: "B02",
   scenarioIds: ["B02-normal"],
   apiIds: ["subject.getSubjects", "lesson.getLessons"],
   stateIds: ["B02"],
-  flowPath: null,
+  flowPath: "docs/architecture/flows/timetable.md",
 };
 const screens = [
   {
@@ -176,6 +198,14 @@ function validateSources(root, items) {
         )
       )
         throw new Error("Business reference missing: " + region.id);
+      validateFlowPath(root, region.links.workId, region.links.flowPath);
+      if (
+        !region.links.stateIds.every(
+          (id) => id === region.links.workId && Boolean(state.businesses[id]),
+        )
+      ) {
+        throw new Error("State reference missing: " + region.id);
+      }
       const apiIds = region.links.apiIds.map((id) => resolveApiId(id, region.links.workId, api));
       if (new Set(apiIds).size !== apiIds.length)
         throw new Error("Duplicate API reference: " + region.id);
@@ -240,6 +270,9 @@ function makeManifest(revision, runId, samples, resolved) {
 }
 
 module.exports = {
+  manifestNames,
+  assertManifestAvailable,
+  validateFlowPath,
   screens,
   validateBox,
   validateSources,
