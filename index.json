@@ -2183,6 +2183,34 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-29T23:59:32.971Z"
+        },
+        {
+          "id": "ae79c077d345148afe1f107436c645b21fb668f2",
+          "commit": "ae79c077d345148afe1f107436c645b21fb668f2",
+          "date": "2026-12-30T00:20:53Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/ae79c077d345148afe1f107436c645b21fb668f2.json",
+          "pr": 332,
+          "title": "[P3-12] 과목 요청과 관리자 과목 캐시 키를 Entity로 이동",
+          "originalTitle": "[P3-12] 과목 요청과 관리자 과목 캐시 키를 Entity로 이동",
+          "runId": "52644901645",
+          "measuredAt": "2026-12-30T00:28:30.736Z",
+          "gapBefore": true,
+          "parent": "439a52a85b03dd1f784868e13dbb7d15e4f53da2",
+          "changes": {
+            "added": 4,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 12,
+            "measured": 7,
+            "prTotal": 12
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 12,
+          "metadataCheckedAt": "2026-12-30T00:31:58.687Z"
         }
       ],
       "status": "active",
@@ -2270,6 +2298,14 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "0943669b857e02ba13360578bf5cc4e401a75612",
+      "pr": 333,
+      "date": "2026-12-30T00:21:19Z",
+      "status": "pending",
+      "runId": "52644966392"
     }
   ],
   "repository": {
