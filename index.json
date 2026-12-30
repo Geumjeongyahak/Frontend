@@ -5426,6 +5426,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T10:12:47.162Z"
+        },
+        {
+          "id": "b09e70d019e3bc4e889d275cae7142fae88f9e7c",
+          "commit": "b09e70d019e3bc4e889d275cae7142fae88f9e7c",
+          "date": "2026-12-30T10:07:35Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/b09e70d019e3bc4e889d275cae7142fae88f9e7c.json",
+          "pr": 455,
+          "title": "[P7-10] 자료실과 회의록 첨부의 부분 실패·재시도 검증",
+          "originalTitle": "[P7-10] 자료실과 회의록 첨부의 부분 실패·재시도 검증",
+          "runId": "52727597951",
+          "measuredAt": "2026-12-30T10:17:35.494Z",
+          "parent": "0893432004dd8bf05747ecddd235e0f5e9273990",
+          "changes": {
+            "added": 3,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T10:21:33.248Z"
         }
       ],
       "status": "active",
@@ -5529,14 +5556,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "b09e70d019e3bc4e889d275cae7142fae88f9e7c",
-      "pr": 455,
-      "date": "2026-12-30T10:07:35Z",
-      "status": "pending",
-      "runId": "52727597951"
     },
     {
       "branch": "migration/fsd",
