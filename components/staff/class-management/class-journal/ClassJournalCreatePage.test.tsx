@@ -101,6 +101,27 @@ function submit() {
   fireEvent.click(screen.getByRole("button", { name: "수업 일지 제출하기" }));
 }
 
+describe("PC classroom name", () => {
+  it("falls back from a blank detail name to the first matching student classroom without trimming it", async () => {
+    const date = getKstTodayIsoDate();
+    mocks.getMyLessons.mockResolvedValue([
+      { lessonId: 11, classroomId: 3, classroomName: " ", date, period: 1 },
+    ]);
+    mocks.getStudents.mockResolvedValue([
+      { id: 21, name: "학생 A", classrooms: [{ id: 3, name: "  학생반  " }] },
+      { id: 22, name: "학생 B", classrooms: [{ id: 3, name: "다른 이름" }] },
+    ]);
+    mocks.getDailyScheduleDetailIfExists.mockResolvedValue({
+      lessonDate: date,
+      classroomName: "  ",
+      teacherAttendance: { status: "PRESENT" },
+      lessons: [{ lessonId: 11, period: 1 }],
+    });
+    await openForm();
+    expect((screen.getByLabelText("담당 반") as HTMLInputElement).value).toBe("  학생반  ");
+  });
+});
+
 describe("PC journal creation", () => {
   it("submits ordered trimmed notes and enrolled student attendance, then caches and navigates", async () => {
     const invalidate = vi.spyOn(client, "invalidateQueries");

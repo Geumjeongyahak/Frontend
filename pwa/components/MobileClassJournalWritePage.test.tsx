@@ -130,6 +130,27 @@ async function clickAction(label: string) {
   });
 }
 
+describe("mobile classroom name", () => {
+  it("keeps the untrimmed detail name ahead of the student classroom", async () => {
+    vi.mocked(getMyLessons).mockResolvedValue([
+      { lessonId: 11, classroomId: 3, classroomName: " ", date: getKstTodayIsoDate(), period: 1 },
+    ]);
+    mocks.getDailyScheduleDetailIfExists.mockResolvedValue({
+      dailyScheduleId: 31,
+      lessonDate: getKstTodayIsoDate(),
+      classroomName: "  상세반  ",
+      teacherAttendance: { status: "PRESENT", isCheckedOut: false },
+      lessons: [{ lessonId: 11, period: 1, note: "" }],
+      studentAttendances: [],
+    });
+    await renderPage();
+    const label = [...container.querySelectorAll("label")].find(
+      (item) => item.textContent === "담당 반",
+    );
+    expect(label?.parentElement?.textContent).toBe("담당 반  상세반  ");
+  });
+});
+
 describe("JOURNAL-PARTIAL-001 / ATTENDANCE-CHECKOUT-001", () => {
   it("keeps the form open on attendance failure and retries the existing submission sequence", async () => {
     mocks.updateStudentAttendances.mockRejectedValueOnce(new Error("출석 저장 실패"));

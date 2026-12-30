@@ -8,3 +8,4 @@ export type {
   StudentListResponseDto,
 } from "./api/student.dto";
 export { studentQueryKeys } from "./api/student.queryKeys";
+export { resolveClassroomName } from "./model/resolveClassroomName";
