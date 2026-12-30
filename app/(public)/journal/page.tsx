@@ -1,4 +1,4 @@
-import MobileClassJournalListPage from "@/pwa/components/MobileClassJournalListPage";
+import MobileClassJournalListPage from "@fsd/_app/routes/mobile-class-journal-list";
 
 export default function MobileClassJournalListRoute() {
   return <MobileClassJournalListPage />;

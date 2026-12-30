@@ -5,7 +5,7 @@ import { http, HttpResponse } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
-import MobileClassJournalListPage from "@/pwa/components/MobileClassJournalListPage";
+import MobileClassJournalListPage from "@fsd/_app/routes/mobile-class-journal-list";
 import { MobileClassJournalListPage as MobileJournalPage } from "@fsd/_pages/mobile/class-journal";
 
 vi.mock("next/navigation", () => ({

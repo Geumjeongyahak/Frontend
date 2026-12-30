@@ -2,8 +2,8 @@ import "./setup";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import MobileClassRequestsPage from "@/pwa/components/MobileClassRequestsPage";
-import MobileExchangeProposalsPage from "@/pwa/components/MobileExchangeProposalsPage";
+import MobileClassRequestsPage from "@fsd/_app/routes/mobile-class-requests";
+import MobileExchangeProposalsPage from "@fsd/_app/routes/mobile-exchange-proposals";
 import ProposalRoute from "@/app/(public)/requests/class/[requestId]/proposals/page";
 import type { ReactNode } from "react";
 

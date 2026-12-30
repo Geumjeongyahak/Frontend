@@ -6,8 +6,11 @@ import {
 import "./setup";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
-import RequestStatusBadge from "@/pwa/requests/components/RequestStatusBadge";
-import { formatRequestStatus, normalizeRequestStatusTone } from "@fsd/shared/ui/request-status";
+import {
+  RequestStatusBadge,
+  formatRequestStatus,
+  normalizeRequestStatusTone,
+} from "@fsd/shared/ui/request-status";
 
 afterEach(cleanup);
 
