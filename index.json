@@ -4290,6 +4290,33 @@
           "metadataPartial": false,
           "prTotal": 10,
           "metadataCheckedAt": "2026-12-30T07:07:38.110Z"
+        },
+        {
+          "id": "3db7933d5839b0beb7d2d3b94455514c1a3da1d0",
+          "commit": "3db7933d5839b0beb7d2d3b94455514c1a3da1d0",
+          "date": "2026-12-30T07:05:02Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/3db7933d5839b0beb7d2d3b94455514c1a3da1d0.json",
+          "pr": 410,
+          "title": "[P5-24] 교원 신청 작성과 결강 상세 화면 이관",
+          "originalTitle": "[P5-24] 교원 신청 작성과 결강 상세 화면 이관",
+          "runId": "52699911284",
+          "measuredAt": "2026-12-30T07:16:32.982Z",
+          "parent": "0a860bc40bcb3777f117bc5473e0ec5c93677856",
+          "changes": {
+            "added": 5,
+            "modified": 9,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 14,
+            "measured": 8,
+            "prTotal": 14
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 14,
+          "metadataCheckedAt": "2026-12-30T07:21:45.783Z"
         }
       ],
       "status": "active",
@@ -4380,11 +4407,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "3db7933d5839b0beb7d2d3b94455514c1a3da1d0",
-      "pr": 410,
-      "date": "2026-12-30T07:05:02Z",
+      "commit": "0f9ddb718a38963b0e5b5eff5d6675903ac4041d",
+      "pr": 411,
+      "date": "2026-12-30T07:18:26Z",
       "status": "pending",
-      "runId": "52699911284"
+      "runId": "52701827676"
     }
   ],
   "repository": {
