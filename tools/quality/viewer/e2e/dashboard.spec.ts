@@ -14,14 +14,28 @@ test("actual JSON cards and 31-metric matrix; definition navigation", async ({ p
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const completed = new Map<string, Request>();
+  let started = new WeakSet<Request>();
   // Vite can reload the page while optimizing dependencies on its first start.
-  // Only completed requests belonging to the current navigation count.
+  // A previous document's requests may finish after the new navigation.
   page.on("framenavigated", (frame) => {
-    if (frame === page.mainFrame()) completed.clear();
+    if (frame === page.mainFrame()) {
+      completed.clear();
+      started = new WeakSet<Request>();
+    }
+  });
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (
+      url.pathname.startsWith("/data/") &&
+      url.pathname.endsWith(".json") &&
+      request.frame() === page.mainFrame()
+    ) {
+      started.add(request);
+    }
   });
   page.on("requestfinished", (request) => {
     const url = new URL(request.url());
-    if (url.pathname.startsWith("/data/") && url.pathname.endsWith(".json")) {
+    if (started.has(request)) {
       completed.set(url.pathname, request);
     }
   });
