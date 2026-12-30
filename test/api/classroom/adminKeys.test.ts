@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
-import { queryKeys } from "@/lib/queryKeys";
+import { classroomQueryKeys } from "@fsd/entities/organization/classroom";
 
 it("keeps general and administrator classroom caches distinct", () => {
-  expect(queryKeys.classrooms.list()).toEqual(["classrooms", "list"]);
-  expect(queryKeys.admin.classrooms()).toEqual(["admin", "classrooms"]);
-  expect(queryKeys.admin.classroomDetail(0)).toEqual(["admin", "classrooms", "detail", 0]);
+  expect(classroomQueryKeys.list()).toEqual(["classrooms", "list"]);
+  expect(classroomQueryKeys.admin.classrooms()).toEqual(["admin", "classrooms"]);
+  expect(classroomQueryKeys.admin.classroomDetail(0)).toEqual(["admin", "classrooms", "detail", 0]);
 });

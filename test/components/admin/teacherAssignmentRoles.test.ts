@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { queryKeys } from "@/lib/queryKeys";
+import { userQueryKeys } from "@fsd/entities/organization/user";
 import { filterAssignableTeachers } from "@fsd/entities/organization/user";
 
 it("keeps unclassified users and authorized teaching roles in response order", () => {
@@ -16,12 +16,12 @@ it("keeps unclassified users and authorized teaching roles in response order", (
 });
 
 it("keeps user and assignment query identities distinct", () => {
-  expect(queryKeys.admin.users()).toEqual(["admin", "users", { page: 0, size: 20 }]);
-  expect(queryKeys.admin.users(1, 0)).toEqual(["admin", "users", { page: 1, size: 0 }]);
-  expect(queryKeys.admin.activeAssignableTeachers()).toEqual([
+  expect(userQueryKeys.admin.users()).toEqual(["admin", "users", { page: 0, size: 20 }]);
+  expect(userQueryKeys.admin.users(1, 0)).toEqual(["admin", "users", { page: 1, size: 0 }]);
+  expect(userQueryKeys.admin.activeAssignableTeachers()).toEqual([
     "admin",
     "users",
     "active-assignable-teachers",
   ]);
-  expect(queryKeys.user.me()).toEqual(["users", "me"]);
+  expect(userQueryKeys.user.me()).toEqual(["users", "me"]);
 });

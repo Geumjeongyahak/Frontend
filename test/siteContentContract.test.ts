@@ -20,7 +20,7 @@ import {
 } from "@/api/siteContent/siteContent.api";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
-import { queryKeys } from "@/lib/queryKeys";
+
 import { siteContentQueryKeys } from "@fsd/entities/content/site-content";
 
 const history = { title: "개교", historyDate: "2026-03-01", detail: "시작" };
@@ -59,7 +59,6 @@ describe("site content HTTP contracts", () => {
     expect(siteContentQueryKeys.history()).toEqual(["site-content", "history"]);
     expect(siteContentQueryKeys.departments()).toEqual(["site-content", "departments"]);
     expect(siteContentQueryKeys.classes()).toEqual(["site-content", "classes"]);
-    expect(queryKeys.siteContent).toBe(siteContentQueryKeys);
   });
 
   it.each(sections)("$path reads publicly even when a token exists", async ({ path, read }) => {

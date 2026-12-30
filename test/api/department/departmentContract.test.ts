@@ -3,7 +3,7 @@ import {
   departmentQueryKeys,
   getDepartments as entityGetDepartments,
 } from "@fsd/entities/organization/department";
-import { queryKeys } from "@/lib/queryKeys";
+import { siteContentQueryKeys } from "@fsd/entities/content/site-content";
 
 import { HttpResponse, http } from "msw";
 import { expect, it } from "vitest";
@@ -73,9 +73,7 @@ it("권한 변환은 코드 없는 항목을 제외하고 역할별 중복을 �
 
 it("기존 관리자 키와 API는 Entity 공개 경로를 사용한다", () => {
   expect(getDepartments).toBe(entityGetDepartments);
-  expect(queryKeys.admin.departments).toBe(departmentQueryKeys.admin.list);
-  expect(queryKeys.admin.departmentDetail).toBe(departmentQueryKeys.admin.detail);
   expect(departmentQueryKeys.admin.list()).toEqual(["admin", "departments"]);
   expect(departmentQueryKeys.admin.detail(8)).toEqual(["admin", "departments", "detail", 8]);
-  expect(queryKeys.siteContent.departments()).toEqual(["site-content", "departments"]);
+  expect(siteContentQueryKeys.departments()).toEqual(["site-content", "departments"]);
 });

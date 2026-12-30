@@ -1418,7 +1418,7 @@
         "src/shared/config/index.ts",
         "src/_app/session/index.ts",
         "src/shared/api/error/index.ts",
-        "lib/queryKeys.ts",
+        "src/entities/requests/absence-request/api/absenceRequest.queryKeys.ts",
         "src/shared/ui/request-status/index.ts",
         "src/shared/lib/index.ts"
       ],
@@ -1622,7 +1622,7 @@
         "api/lessonExchange/lessonExchange.api.ts",
         "api/user/user.api.ts",
         "src/shared/api/error/index.ts",
-        "lib/queryKeys.ts",
+        "src/entities/requests/lesson-exchange/api/lessonExchange.queryKeys.ts",
         "src/shared/lib/index.ts",
         "src/shared/config/index.ts"
       ],

@@ -4,7 +4,7 @@ import { expect, it, vi } from "vitest";
 import { authClient } from "@fsd/shared/api";
 import { setAccessToken } from "@fsd/shared/api/http";
 import { meetingRecordQueryKeys } from "@fsd/entities/meeting-record";
-import { queryKeys } from "@/lib/queryKeys";
+
 import {
   attachMeetingRecordFile,
   deleteAbsenceReport,
@@ -23,7 +23,6 @@ it("회의록 조회 키는 기존 목록·상세 캐시 형식을 유지한다"
   const params = { page: 0, size: 10, keyword: "교학", mineOnly: true };
   expect(meetingRecordQueryKeys.list(params)).toEqual(["meeting-records", "list", params]);
   expect(meetingRecordQueryKeys.detail(7)).toEqual(["meeting-records", "detail", 7]);
-  expect(queryKeys.meetingRecords).toBe(meetingRecordQueryKeys);
 });
 
 it("회의록 첨부 multipart는 지정한 파일 이름과 내용을 전달한다", async () => {
