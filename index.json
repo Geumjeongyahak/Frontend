@@ -4479,6 +4479,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T07:53:23.257Z"
+        },
+        {
+          "id": "0a00ff7d82635042da6fb7b3f69a601851e1ebff",
+          "commit": "0a00ff7d82635042da6fb7b3f69a601851e1ebff",
+          "date": "2026-12-30T07:44:34Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/0a00ff7d82635042da6fb7b3f69a601851e1ebff.json",
+          "pr": 417,
+          "title": "[P6-03] 실결제 구매 확정 전후 거래처 잔액과 재확정 거절 검증",
+          "originalTitle": "[P6-03] 실결제 구매 확정 전후 거래처 잔액과 재확정 거절 검증",
+          "runId": "52705512363",
+          "measuredAt": "2026-12-30T07:53:23.068Z",
+          "parent": "c38a6635ba3b4578d08893fcf94eeb5d4dfd45f2",
+          "changes": {
+            "added": 3,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T07:56:46.211Z"
         }
       ],
       "status": "active",
@@ -4566,14 +4593,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "0a00ff7d82635042da6fb7b3f69a601851e1ebff",
-      "pr": 417,
-      "date": "2026-12-30T07:44:34Z",
-      "status": "pending",
-      "runId": "52705512363"
     },
     {
       "branch": "migration/fsd",
