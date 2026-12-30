@@ -17,7 +17,7 @@ import {
   updateClassInfo,
   updateDepartmentInfo,
   updateHistory,
-} from "@/api/siteContent/siteContent.api";
+} from "@fsd/entities/content/site-content";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { EventResponseDto } from "@/api/event/event.dto";
+import type { EventResponseDto } from "@fsd/entities/learning/event";
 import type { LessonSummaryResponseDto } from "@fsd/entities/learning/lesson";
 
 vi.mock("@fsd/entities/learning/event", () => ({

@@ -3,8 +3,8 @@ import { http, HttpResponse } from "msw";
 import { it, expect } from "vitest";
 import { server } from "@/mocks/server";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
-import { getAllEvents } from "@/api/event/event.api";
-import { filterEventsInDateRange } from "@/api/event/eventDisplay";
+import { getAllEvents } from "@fsd/entities/learning/event";
+import { filterEventsInDateRange } from "@fsd/entities/learning/event";
 import { eventQueryKeys } from "@fsd/entities/learning/event";
 
 it("collects public event pages in order and preserves the date range", async () => {

@@ -1,6 +1,6 @@
 import { HttpResponse, http, type RequestHandler } from "msw";
 
-import type { CreatePostRequestDto, UpdatePostRequestDto } from "../../api/post/post.dto";
+import type { CreatePostRequestDto, UpdatePostRequestDto } from "@fsd/entities/content/post";
 import { API_BASE_URL, REFRESHED_ACCESS_TOKEN, VALID_ACCESS_TOKEN } from "./auth.handlers";
 
 export const POST_SUMMARY_RESPONSE = {
@@ -151,7 +151,8 @@ export const postHandlers: RequestHandler[] = [
         ...(eventPost ?? EVENT_POSTS_RESPONSE[0]),
         id: postId,
         channelId,
-        contentHtml: "<p>행사 사진과 설명입니다.</p><p><img src=\"/home/event-photo-1.svg\" alt=\"행사\" /></p>",
+        contentHtml:
+          '<p>행사 사진과 설명입니다.</p><p><img src="/home/event-photo-1.svg" alt="행사" /></p>',
         allowComment: true,
       });
     }

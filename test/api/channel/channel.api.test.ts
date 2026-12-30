@@ -8,7 +8,12 @@ import { CHANNEL_LIST_RESPONSE, CHANNEL_RESPONSE } from "@/mocks/handlers/channe
 import { server } from "@/mocks/server";
 import { clearTokens, setAccessToken } from "@fsd/shared/api/http";
 
-import { createChannel, getChannel, getChannels, updateChannel } from "@/api/channel/channel.api";
+import {
+  createChannel,
+  getChannel,
+  getChannels,
+  updateChannel,
+} from "@fsd/entities/content/channel";
 
 describe("channel.api", () => {
   it("returns channels with authorization header when a token exists", async () => {

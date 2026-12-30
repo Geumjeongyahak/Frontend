@@ -4,8 +4,8 @@ import { expect, it } from "vitest";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "../mocks/handlers/auth.handlers";
 import { server } from "../mocks/server";
 import { setAccessToken } from "@fsd/shared/api/http";
-import { deleteChannel } from "../api/channel/channel.api";
-import { updateComment } from "../api/comment/comment.api";
+import { deleteChannel } from "@fsd/entities/content/channel";
+import { updateComment } from "@fsd/entities/content/post";
 import {
   getPublicPosts,
   getPublicPost,
@@ -17,7 +17,7 @@ import {
   pinPost,
   detachPostAttachment,
   deletePost,
-} from "../api/post/post.api";
+} from "@fsd/entities/content/post";
 
 const root = API_BASE_URL + "/api/v1";
 const channel = root + "/channels/17";

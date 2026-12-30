@@ -5,7 +5,7 @@ import { HttpResponse, http } from "msw";
 import { flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import type { StudentResponseDto } from "@/api/student/student.dto";
+import type { StudentResponseDto } from "@fsd/entities/organization/student";
 import { setAccessToken } from "@fsd/shared/api/http";
 import { useAuthSession } from "@fsd/_app/session";
 import { studentQueryKeys } from "@fsd/entities/organization/student";

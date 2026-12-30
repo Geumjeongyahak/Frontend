@@ -22,7 +22,7 @@ import {
   unassignTeacherSchedule,
   updateSubject,
   updateSubjectSchedule,
-} from "@/api/subject/subject.api";
+} from "@fsd/entities/learning/subject";
 
 describe("subject.api", () => {
   it("returns subjects with auth header and classroom query", async () => {

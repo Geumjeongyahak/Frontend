@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect } from "@playwright/test";
 import { verifyStack, apiRequest, login, requireIsolation } from "./isolated-api";
-import type { DailyScheduleDetailResponseDto } from "../../../api/dailySchedule/dailySchedule.dto";
+import type { DailyScheduleDetailResponseDto } from "@fsd/entities/learning/daily-schedule";
 export async function prepareJournal(lessonDate: string, lessonEndDate: string, checkedIn = true) {
   verifyStack();
   const admin = await login("admin@example.test");

@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { apiRequest, login, requireIsolation, verifyStack } from "./isolated-api";
-import type { SubjectDetailResponseDto } from "../../../api/subject/subject.dto";
+import type { SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 
 test.use({ serviceWorkers: "block", timezoneId: "Asia/Seoul", locale: "ko-KR" });
 

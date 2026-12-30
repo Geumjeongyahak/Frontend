@@ -23,7 +23,7 @@ import {
   removeUserPermission,
   updateUser,
   updateCurrentUser,
-} from "@/api/user/user.api";
+} from "@fsd/entities/organization/user";
 
 describe("user.api", () => {
   it("returns users with auth header and pagination params", async () => {

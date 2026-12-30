@@ -3,15 +3,12 @@ import { HttpResponse, http } from "msw";
 import { expect, it } from "vitest";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
-import { getClassrooms } from "@/api/classroom/classroom.api";
+import { getClassrooms } from "@fsd/entities/organization/classroom";
 import { getLessons } from "@fsd/entities/learning/lesson";
 import { setAccessToken } from "@fsd/shared/api/http";
 
-import {
-  classroomQueryKeys,
-  getClassrooms as entityGetClassrooms,
-} from "@fsd/entities/organization/classroom";
-import { getLessons as entityGetLessons, lessonQueryKeys } from "@fsd/entities/learning/lesson";
+import { classroomQueryKeys } from "@fsd/entities/organization/classroom";
+import { lessonQueryKeys } from "@fsd/entities/learning/lesson";
 
 it("preserves classroom and lesson read requests, including omitted classroom filters", async () => {
   setAccessToken(VALID_ACCESS_TOKEN);
@@ -55,8 +52,6 @@ it("preserves classroom and lesson read requests, including omitted classroom fi
 });
 
 it("preserves classroom and lesson cache keys for all variants", () => {
-  expect(entityGetClassrooms).toBe(getClassrooms);
-  expect(entityGetLessons).toBe(getLessons);
   expect(classroomQueryKeys.list()).toEqual(["classrooms", "list"]);
   expect(lessonQueryKeys.monthly("a", "b")).toEqual(["lessons", "monthly", { from: "a", to: "b" }]);
   expect(lessonQueryKeys.weekly("a", "b")).toEqual(["lessons", "weekly", { from: "a", to: "b" }]);
