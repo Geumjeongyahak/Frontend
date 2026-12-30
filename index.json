@@ -3615,6 +3615,33 @@
           "metadataPartial": false,
           "prTotal": 14,
           "metadataCheckedAt": "2026-12-30T04:01:05.499Z"
+        },
+        {
+          "id": "51d0cb22b191a7da1343751b5616c9ff0c882e5c",
+          "commit": "51d0cb22b191a7da1343751b5616c9ff0c882e5c",
+          "date": "2026-12-30T03:51:00Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/51d0cb22b191a7da1343751b5616c9ff0c882e5c.json",
+          "pr": 385,
+          "title": "[P4-25] PC 일지 목록과 검색 이관 및 교시 정렬 통합",
+          "originalTitle": "[P4-25] PC 일지 목록과 검색 이관 및 교시 정렬 통합",
+          "runId": "52674244287",
+          "measuredAt": "2026-12-30T03:59:16.724Z",
+          "parent": "1647f9d63e960a45eba08bb0e0c8cd16b1107fd1",
+          "changes": {
+            "added": 6,
+            "modified": 15,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 21,
+            "measured": 17,
+            "prTotal": 21
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 21,
+          "metadataCheckedAt": "2026-12-30T04:03:02.439Z"
         }
       ],
       "status": "active",
@@ -3702,14 +3729,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "51d0cb22b191a7da1343751b5616c9ff0c882e5c",
-      "pr": 385,
-      "date": "2026-12-30T03:51:00Z",
-      "status": "pending",
-      "runId": "52674244287"
     },
     {
       "branch": "migration/fsd",
