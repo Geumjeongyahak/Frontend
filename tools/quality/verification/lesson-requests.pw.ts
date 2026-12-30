@@ -82,12 +82,77 @@ test("B07 B08 review outcomes and weekly schedule re-entry", async ({ page, cont
       title: "결강 신청",
       reason: "검증 사유",
     });
-  const rejected = await exchange(2);
+  await context.route("**/*", (route) =>
+    [site, api].includes(new URL(route.request().url()).origin) ? route.continue() : route.abort(),
+  );
+  await page.routeWebSocket("**/*", (ws) => ws.close());
+  await page.addInitScript(
+    ({ site, token, admin }) => {
+      if (location.origin === site)
+        localStorage.setItem(
+          "geumjeongyahak.accessToken",
+          location.pathname === "/admin" ? admin : token,
+        );
+    },
+    { site, token: owner.token, admin },
+  );
+
+  const prefix = "/staff/class-management/";
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.clock.setFixedTime(new Date("2099-05-27T12:00:00+09:00"));
+  async function submit(
+    kind: "exchange" | "absence",
+    date: string,
+    endpoint: string,
+    label: string,
+  ) {
+    const url = site + prefix + kind + "-request";
+    await page.goto(url + "/new", { waitUntil: "networkidle" });
+    await page.getByPlaceholder("제목", { exact: true }).fill(label + " 작성 검사");
+    await page.locator('input[type="date"]').first().fill(date, { force: true });
+    await page.getByPlaceholder(label + " 신청 사유").fill("검증 본문");
+    const response = page.waitForResponse(
+      (r) => r.request().method() === "POST" && r.url().endsWith("/" + endpoint),
+      { timeout: 10000 },
+    );
+    await page.getByRole("button", { name: "작성 완료" }).click();
+    const result = await response;
+    expect(result.ok()).toBe(true);
+    const created = (await result.json()) as { id: number; status: string };
+    expect(created.status).toBe("PENDING");
+    await page.waitForURL(url);
+    await page
+      .getByText(label + " 작성 검사", { exact: true })
+      .first()
+      .click();
+    await expect(page).toHaveURL(url + "/" + created.id);
+    await expect(page.getByText("검증 본문", { exact: true }).first()).toBeVisible();
+    return created;
+  }
+  const rejected = await submit("exchange", dates[2], exchanges, "교환");
+
   expect(
     (await change("PATCH", exchanges + "/" + rejected.id + "/reject", admin, { note: "교환 반려" }))
       .status,
   ).toBe("REJECTED");
-  const denied = await absence(3);
+  const denied = await submit("absence", dates[3], absences, "결강");
+
+  for (const name of ["수정", "삭제"])
+    await expect(page.getByRole("button", { name, exact: true })).toBeEnabled();
+  const viewer = await context.newPage();
+  await viewer.routeWebSocket("**/*", (ws) => ws.close());
+  await viewer.addInitScript(
+    ({ site, token }) => {
+      if (location.origin === site) localStorage.setItem("geumjeongyahak.accessToken", token);
+    },
+    { site, token: other.token },
+  );
+  await viewer.goto(site + prefix + "absence-request/" + denied.id, { waitUntil: "networkidle" });
+  await expect(viewer.getByText("검증 본문", { exact: true })).toBeVisible();
+  for (const name of ["수정", "삭제"])
+    await expect(viewer.getByRole("button", { name, exact: true })).toHaveCount(0);
+  await viewer.close();
+
   expect(
     (await change("PATCH", absences + "/" + denied.id + "/reject", admin, { note: "결강 반려" }))
       .status,
@@ -97,11 +162,25 @@ test("B07 B08 review outcomes and weekly schedule re-entry", async ({ page, cont
   expect(request.status).toBe("PENDING");
   const path = exchanges + "/" + request.id;
   expect((await change("PATCH", path + "/approve", admin)).status).toBe("APPROVED");
+  const substitute = await teacher("대체교원", admin);
+  const alternate = await change("POST", path + "/proposals", substitute.token, {
+    content: "대체 제안 검사",
+  });
+  expect(alternate.status).toBe("ACTIVE");
   const proposal = await change("POST", path + "/proposals", other.token, {
     lessonDate: dates[1],
     content: "검증 제안",
   });
   expect(proposal.status).toBe("ACTIVE");
+  const selection = site + prefix + "exchange-request/" + request.id + "/accepted?proposalId=";
+  for (const [selected, shown, hidden] of [
+    [alternate.id, "대체 제안 검사", "검증 제안"],
+    [proposal.id, "검증 제안", "대체 제안 검사"],
+  ] as const) {
+    await page.goto(selection + selected, { waitUntil: "networkidle" });
+    await expect(page.getByText(shown, { exact: true })).toBeVisible();
+    await expect(page.getByText(hidden, { exact: true })).toHaveCount(0);
+  }
   expect(await lessons()).toEqual(baseline);
   expect(
     (await change("PATCH", path + "/proposals/" + proposal.id + "/accept", owner.token)).status,
@@ -120,16 +199,6 @@ test("B07 B08 review outcomes and weekly schedule re-entry", async ({ page, cont
   const final = await lessons();
   expect(final.slice(0, 4)).toEqual(swapped.slice(0, 4));
   expect(final[4]).toMatchObject({ isAbsent: true });
-  await context.route("**/*", (route) =>
-    [site, api].includes(new URL(route.request().url()).origin) ? route.continue() : route.abort(),
-  );
-  await page.routeWebSocket("**/*", (ws) => ws.close());
-  await page.addInitScript(
-    ({ site, token }) => {
-      if (location.origin === site) localStorage.setItem("geumjeongyahak.accessToken", token);
-    },
-    { site, token: owner.token },
-  );
   for (const route of ["/staff/class-management/weekly-schedule", "/schedule"]) {
     await page.setViewportSize(
       route === "/schedule" ? { width: 390, height: 844 } : { width: 1440, height: 960 },
@@ -162,6 +231,16 @@ test("B07 B08 review outcomes and weekly schedule re-entry", async ({ page, cont
     exchangePage + "/" + request.id + "/accepted?proposalId=" + proposal.id,
     "검증 제안",
   );
+
+  const acceptedPath = exchangePage + "/" + request.id + "/accepted?proposalId=";
+  await expect(page.getByText("대체 제안 검사", { exact: true })).toHaveCount(0);
+  for (const id of [String(alternate.id), "0", "bad", "-1", "1.5", "999999"]) {
+    await page.goto(site + acceptedPath + id, { waitUntil: "networkidle" });
+    await expect(page.getByText("등록된 교환 제안이 없습니다.", { exact: true })).toBeVisible();
+    for (const label of ["검증 제안", "대체 제안 검사"])
+      await expect(page.getByText(label, { exact: true })).toHaveCount(0);
+  }
+
   await verifyPage(exchangePage + "/bad", "대기 중", "00.00.00");
   await verifyPage(absencePage, "승인", "거절됨");
   await verifyPage(absencePage + "/new", "결강 신청서 작성하기");
@@ -171,4 +250,44 @@ test("B07 B08 review outcomes and weekly schedule re-entry", async ({ page, cont
   await verifyPage(mobile, "완료", "거절됨");
   await verifyPage(mobile + "/" + request.id + "/proposals", "검증 제안", "검증 신청");
   await verifyPage(mobile + "/bad/proposals", "404");
+
+  await page.goto(site + mobile, { waitUntil: "networkidle" });
+  await page.getByText("결강 신청", { exact: true }).first().click();
+  await expect(page.getByText("승인", { exact: true }).first()).toBeVisible();
+
+  const writes: string[] = [];
+  page.on("request", (r) => {
+    if (
+      !["GET", "OPTIONS", "HEAD"].includes(r.method()) &&
+      /\/(lesson-exchange-requests|absence-requests)/.test(r.url())
+    )
+      writes.push(r.method());
+  });
+  for (const [url, body] of [
+    [exchangePage, "검증 신청"],
+    [absencePage, "검증 사유"],
+  ]) {
+    for (const id of ["bad", "0"]) {
+      await page.goto(site + url + "/" + id, { waitUntil: "networkidle" });
+      await expect(page.getByText(body, { exact: true })).toHaveCount(0);
+      await expect(page.getByText("00.00.00", { exact: true }).first()).toBeVisible();
+    }
+  }
+  expect(writes).toEqual([]);
+
+  await page.setViewportSize({ width: 1440, height: 960 });
+  for (const [label, title, status, detail] of [
+    ["수업 교환 요청 관리", "교환 신청", "완료", "검증 신청"],
+    ["수업 결강 요청 관리", "결강 신청", "승인", "검증 사유"],
+  ] as const) {
+    await page.goto(site + "/admin");
+    await page
+      .getByRole("navigation", { name: "관리자 메뉴" })
+      .getByRole("button", { name: label, exact: true })
+      .click();
+    const row = page.getByRole("row").filter({ hasText: title }).first();
+    await expect(row).toContainText(status);
+    await row.click();
+    await expect(page.getByText(detail, { exact: true }).first()).toBeVisible();
+  }
 });
