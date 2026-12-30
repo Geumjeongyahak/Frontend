@@ -885,6 +885,34 @@
           "metadataCheckedAt": "2026-12-29T19:33:25.320Z"
         },
         {
+          "id": "72811a51ed041119f11dbb45469b1e1a50081048",
+          "commit": "72811a51ed041119f11dbb45469b1e1a50081048",
+          "date": "2026-12-29T19:29:47Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/72811a51ed041119f11dbb45469b1e1a50081048.json",
+          "pr": 274,
+          "title": "[P0-04-structure] 대시보드에 업무별 원본과 목표 및 실제 이관 경로 표시",
+          "originalTitle": "[P0-04-structure] 대시보드에 업무별 원본과 목표 및 실제 이관 경로 표시",
+          "runId": "52596866051",
+          "measuredAt": "2026-12-30T20:36:54.571Z",
+          "gapBefore": true,
+          "parent": "e41795024d34eec8d2b69708963cd242a3745da8",
+          "changes": {
+            "added": 3,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 0,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T20:44:09.977Z"
+        },
+        {
           "id": "673b02b604655a7c550401f83ef65abbcb2e89d3",
           "commit": "673b02b604655a7c550401f83ef65abbcb2e89d3",
           "date": "2026-12-29T19:39:01Z",
@@ -9413,14 +9441,6 @@
       "date": "2026-12-29T19:25:57Z",
       "status": "failed",
       "runId": "52596209550"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "72811a51ed041119f11dbb45469b1e1a50081048",
-      "pr": 274,
-      "date": "2026-12-29T19:29:47Z",
-      "status": "failed",
-      "runId": "52596866051"
     },
     {
       "branch": "migration/fsd",
