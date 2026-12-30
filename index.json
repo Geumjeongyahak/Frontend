@@ -5860,6 +5860,33 @@
           "metadataCheckedAt": "2026-12-30T11:26:35.820Z"
         },
         {
+          "id": "e32b24539540191bca2964cca090e5e587a9a259",
+          "commit": "e32b24539540191bca2964cca090e5e587a9a259",
+          "date": "2026-12-30T11:17:14Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/e32b24539540191bca2964cca090e5e587a9a259.json",
+          "pr": 473,
+          "title": "[P8-07] 이메일 확인·비밀번호 재설정·계정 연결과 내 정보 회귀 검증",
+          "originalTitle": "[P8-07] 이메일 확인·비밀번호 재설정·계정 연결과 내 정보 회귀 검증",
+          "runId": "52738768864",
+          "measuredAt": "2026-12-30T11:28:43.935Z",
+          "parent": "93a4976bdb8ff000a4a9dd3b6672574d16338a61",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T11:33:27.946Z"
+        },
+        {
           "id": "3acca66b24e5e01ce6db943ba269605ee70995e5",
           "commit": "3acca66b24e5e01ce6db943ba269605ee70995e5",
           "date": "2026-12-30T11:18:21Z",
@@ -5869,7 +5896,6 @@
           "originalTitle": "[P7-19] 자료 유형·게시 범위와 글 삭제 후 캐시 처리 이관",
           "runId": "52738945308",
           "measuredAt": "2026-12-30T11:27:56.093Z",
-          "gapBefore": true,
           "parent": "e32b24539540191bca2964cca090e5e587a9a259",
           "changes": {
             "added": 6,
@@ -5989,14 +6015,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "e32b24539540191bca2964cca090e5e587a9a259",
-      "pr": 473,
-      "date": "2026-12-30T11:17:14Z",
-      "status": "pending",
-      "runId": "52738768864"
     },
     {
       "branch": "migration/fsd",
