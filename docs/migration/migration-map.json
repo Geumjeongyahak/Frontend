@@ -380,7 +380,9 @@
         "src/widgets/admin/user-management/model/useUserSelection.ts",
         "src/entities/organization/user/lib/permissionDescription.ts",
         "src/widgets/admin/user-management/model/userFormTypes.ts",
-        "src/widgets/admin/user-management/ui/AdminUsersSection.tsx"
+        "src/widgets/admin/user-management/ui/AdminUsersSection.tsx",
+        "src/widgets/admin/user-management/model/useAdminUserManagement.ts",
+        "src/widgets/admin/user-management/model/userPagination.ts"
       ],
       "decisions": [
         {
@@ -398,6 +400,10 @@
         {
           "task": "P8-35",
           "reason": "교원 관리 화면과 폼 타입을 이관하고 공통 권한 설명을 User Entity에서 제공한다."
+        },
+        {
+          "task": "P9-08",
+          "reason": "교원 조회·편집·권한 변경과 페이지 이동을 Widget 모델로 옮긴다. 부서와 함께 쓰는 권한 입력과 무효화는 상위에서 연결한다."
         }
       ],
       "legacy": [
