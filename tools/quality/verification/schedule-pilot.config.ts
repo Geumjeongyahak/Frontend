@@ -4,7 +4,7 @@ import browser from "../browser/playwright.config";
 export default defineConfig({
   ...browser,
   testDir: ".",
-  testMatch: "schedule-pilot.pw.ts",
+  testMatch: ["schedule-pilot.pw.ts", "staff-sidebar.pw.ts"],
   timeout: 90000,
   reporter: [["list"]],
   outputDir: path.resolve(".quality-results/schedule-pilot"),
