@@ -2039,13 +2039,17 @@
       "actual": [
         "src/entities/notification/index.ts",
         "src/entities/notification/model/notification.selectors.ts",
-        "src/entities/notification/model/notificationStorage.ts",
-        "src/entities/notification/model/useNotificationInbox.ts"
+        "src/entities/notification/model/useNotificationInbox.ts",
+        "src/entities/notification/model/notification.store.ts"
       ],
       "decisions": [
         {
           "task": "P9-07",
           "reason": "기기 내 알림 저장과 읽음 처리, 목록 구독을 Entity 공개 API로 옮기고 기존 저장 형식과 이벤트를 유지한다."
+        },
+        {
+          "task": "P9-11",
+          "reason": "기존 저장 형식과 동기화 규칙을 유지하며 Zustand로 목록을 구독한다."
         }
       ],
       "legacy": [
