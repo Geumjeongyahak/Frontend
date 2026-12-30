@@ -2382,11 +2382,15 @@
       "role": "교원·관리자",
       "level": "integration",
       "expected": "기안서 저장과 권한별 재무 문서 이동을 확인한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 재무 문서 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "신청자가 품의와 증빙을 저장한 뒤 확정된 구매의 품의서와 결의서를 다운로드하고 문서 내용과 영수증 바이트를 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P6-13.md",
+        "docs/migration/tasks/P6-20.md",
+        "tools/quality/verification/prepaid.pw.ts"
+      ]
     },
     {
       "id": "C04-boundary",
@@ -2394,11 +2398,15 @@
       "role": "교원·관리자",
       "level": "integration",
       "expected": "문서 생성 실패 시 다운로드 성공으로 표시하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 재무 문서 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "품의서 출력 요청에 실패 응답을 주고 오류 안내와 다운로드 0건을 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P6-13.md",
+        "docs/migration/tasks/P6-20.md",
+        "tools/quality/verification/prepaid.pw.ts"
+      ]
     },
     {
       "id": "C05-normal",
@@ -3929,11 +3937,15 @@
       "role": "교원",
       "level": "browser",
       "initialState": "기안서에 기존 증빙과 새 파일 두 개가 있음",
-      "input": "두 번째 새 파일 연결 실패",
+      "input": "두 번째 새 영수증 연결만 실패시켰다. 기존 연결 삭제 0건이며 기존 증빙과 첫 번째 새 증빙이 함께 남았다.",
       "expected": "기존 증빙 해제 요청이 0건인지 확인한다.",
-      "status": "NOT RUN",
-      "reason": "#263 모의 첨부 요청과 기존 증빙 해제 순서를 확인했다. 브라우저 검증은 미실행이다.",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 검사를 실행한다."
+      "status": "PASS",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P6-13.md",
+        "docs/migration/tasks/P6-20.md",
+        "tools/quality/verification/prepaid.pw.ts"
+      ]
     },
     {
       "id": "PURCHASE-RETRY-001",
@@ -3941,11 +3953,15 @@
       "role": "관리자",
       "level": "browser",
       "initialState": "선결제 잔액이 있는 거래처와 승인된 신청",
-      "input": "구매 확정 또는 잔액 보정 실패 후 재시도",
+      "input": "선금 확정 요청 한 번을 전송 전에 실패시키고 수동 재시도했다. 충전은 30 한 번이고 잔액은 130이다. 저장 후 재확정 409에서도 동일했다. 현재 응답은 별도 잔액 보정 요청이 없다.",
       "expected": "요청 횟수와 최종 잔액을 재조회해 중복 반영이 없는지 비교한다.",
-      "status": "NOT RUN",
-      "reason": "#270 모의 잔액이 재시도 후 달라졌다. 실제 서버의 보정·멱등성은 미확인이다. 브라우저 검증은 미실행이다.",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 검사를 실행한다."
+      "status": "PASS",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P6-13.md",
+        "docs/migration/tasks/P6-20.md",
+        "tools/quality/verification/prepaid.pw.ts"
+      ]
     },
     {
       "id": "ADMIN-MENU-001",
