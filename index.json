@@ -4533,6 +4533,34 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T07:59:13.029Z"
+        },
+        {
+          "id": "efd95c7857bccbd9dc1d841efa7b2a5fa9fd7e65",
+          "commit": "efd95c7857bccbd9dc1d841efa7b2a5fa9fd7e65",
+          "date": "2026-12-30T07:49:53Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/efd95c7857bccbd9dc1d841efa7b2a5fa9fd7e65.json",
+          "pr": 420,
+          "title": "[P6-08] 거래처 요청과 목록 키를 거래처 Entity로 이관",
+          "originalTitle": "[P6-08] 거래처 요청과 목록 키를 거래처 Entity로 이관",
+          "runId": "52706265345",
+          "measuredAt": "2026-12-30T07:59:25.931Z",
+          "gapBefore": true,
+          "parent": "66583db2d76525aa267ab777928c318408b913cb",
+          "changes": {
+            "added": 5,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 10,
+            "measured": 7,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-30T08:03:17.719Z"
         }
       ],
       "status": "active",
@@ -4631,14 +4659,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "efd95c7857bccbd9dc1d841efa7b2a5fa9fd7e65",
-      "pr": 420,
-      "date": "2026-12-30T07:49:53Z",
-      "status": "pending",
-      "runId": "52706265345"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "170787e9234cc5b147b177dfab3f8db9a518fad5",
       "pr": 421,
       "date": "2026-12-30T07:52:22Z",
@@ -4652,6 +4672,14 @@
       "date": "2026-12-30T07:58:27Z",
       "status": "pending",
       "runId": "52707468794"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "dca2adf010e7a44f08ecbd6de18e3ce0aecd4584",
+      "pr": 423,
+      "date": "2026-12-30T08:01:45Z",
+      "status": "pending",
+      "runId": "52707957897"
     }
   ],
   "repository": {
