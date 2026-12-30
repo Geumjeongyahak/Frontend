@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { http, HttpResponse } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
 import { setAccessToken } from "@/api/client/tokenStorage";
-import { AdminLessonScheduleTables } from "@/components/admin/lesson-management/AdminLessonScheduleTables";
+import { AdminLessonScheduleTables } from "@fsd/widgets/admin/timetable-management";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 import type {

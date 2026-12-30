@@ -97,7 +97,7 @@
       "refs": [
         "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
         "src/entities/learning/subject/model/selectSubjects.ts",
-        "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
+        "src/widgets/admin/timetable-management/ui/AdminLessonScheduleTables.tsx",
         "src/widgets/admin/timetable-management/lib/selectCopySubjects.ts",
         "src/widgets/admin/timetable-management/model/useCopyTimetable.ts",
         "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",

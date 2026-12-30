@@ -7,16 +7,15 @@ import {
   assignSubjectTeacher,
   getSubjects,
   updateSubjectSchedule,
-} from "@/api/subject/subject.api";
-import { copySubjects, type SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
+  copySubjects,
+  type SubjectDetailResponseDto,
+} from "@fsd/entities/learning/subject";
 import { queryKeys } from "@/lib/queryKeys";
-import { AdminLessonScheduleTables } from "./AdminLessonScheduleTables";
+import { AdminLessonScheduleTables } from "@fsd/widgets/admin/timetable-management";
 
 vi.mock(import("@fsd/entities/learning/subject"), async (original) => ({
   ...(await original()),
   copySubjects: vi.fn(),
-}));
-vi.mock("@/api/subject/subject.api", () => ({
   getSubjects: vi.fn(),
   assignSubjectTeacher: vi.fn(),
   createSubject: vi.fn(),
@@ -24,8 +23,14 @@ vi.mock("@/api/subject/subject.api", () => ({
   updateSubject: vi.fn(),
   updateSubjectSchedule: vi.fn(),
 }));
-vi.mock("@/api/classroom/classroom.api", () => ({ getClassrooms: vi.fn() }));
-vi.mock("@/api/user/user.api", () => ({ getUsers: vi.fn() }));
+vi.mock(import("@fsd/entities/organization/classroom"), async (original) => ({
+  ...(await original()),
+  getClassrooms: vi.fn(),
+}));
+vi.mock(import("@fsd/entities/organization/user"), async (original) => ({
+  ...(await original()),
+  getUsers: vi.fn(),
+}));
 vi.mock("react-toastify", () => ({ toast: { success: vi.fn() } }));
 
 const subjects = [
