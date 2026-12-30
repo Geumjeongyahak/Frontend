@@ -14,9 +14,8 @@ import {
 } from "@fsd/entities/organization/user";
 import { extractApiErrorMessage } from "@fsd/shared/api";
 import { absenceRequestQueryKeys } from "@fsd/entities/requests/absence-request";
-import { parseKoreanShortDateToIsoDate } from "@fsd/shared/lib";
+import { openDatePicker, parseKoreanShortDateToIsoDate } from "@fsd/shared/lib";
 import { colors, layout, radii, spacing, typography } from "@fsd/shared/config";
-import { openDatePicker } from "@fsd/shared/lib";
 
 function autoResizeTextarea(element: HTMLTextAreaElement | null) {
   if (!element) return;
