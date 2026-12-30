@@ -5912,6 +5912,33 @@
           "metadataPartial": false,
           "prTotal": 13,
           "metadataCheckedAt": "2026-12-30T11:31:42.288Z"
+        },
+        {
+          "id": "cc52cf92ff874acf5090fd8034529cd7279a83ae",
+          "commit": "cc52cf92ff874acf5090fd8034529cd7279a83ae",
+          "date": "2026-12-30T11:22:31Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/cc52cf92ff874acf5090fd8034529cd7279a83ae.json",
+          "pr": 475,
+          "title": "[P8-08] 교원 지원 API와 조회 키·표시 함수 이관",
+          "originalTitle": "[P8-08] 교원 지원 API와 조회 키·표시 함수 이관",
+          "runId": "52739611540",
+          "measuredAt": "2026-12-30T11:31:57.277Z",
+          "parent": "3acca66b24e5e01ce6db943ba269605ee70995e5",
+          "changes": {
+            "added": 7,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 13,
+            "measured": 9,
+            "prTotal": 13
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 13,
+          "metadataCheckedAt": "2026-12-30T11:35:37.906Z"
         }
       ],
       "status": "active",
@@ -6015,14 +6042,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "cc52cf92ff874acf5090fd8034529cd7279a83ae",
-      "pr": 475,
-      "date": "2026-12-30T11:22:31Z",
-      "status": "pending",
-      "runId": "52739611540"
     },
     {
       "branch": "migration/fsd",
