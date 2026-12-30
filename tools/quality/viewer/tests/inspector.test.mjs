@@ -103,6 +103,30 @@ test("historical captures require an approved first-parent merge and pinned imag
     git("merge", "--no-ff", "-m", "Merge migration into dev", build);
     const devBuild = git("rev-parse", "HEAD");
     assert.equal(readInspector(root, devBuild).status, "available");
+    // After branch deletion only an official dev merge can vouch for this capture.
+    git("update-ref", "-d", "refs/remotes/origin/migration/fsd");
+    const dev = "refs/remotes/origin/dev";
+    const subject = "Merge pull request #2 from Geumjeongyahak/migration/fsd";
+    const devParent = git("rev-parse", devBuild + "^1");
+    const merge = (parents, title = subject) =>
+      git("commit-tree", build + "^{tree}", ...parents.flatMap((p) => ["-p", p]), "-m", title);
+    const official = merge([devParent, build]);
+    assert.equal(readInspector(root, official).status, "unavailable");
+    for (const invalid of [
+      devBuild,
+      merge([devParent, build], subject + "-preview"),
+      merge([devParent, build, prHead]),
+      merge([build, devParent]),
+      merge([devParent, official], "Merge another branch"),
+    ]) {
+      git("update-ref", dev, invalid);
+      assert.equal(readInspector(root, invalid).status, "unavailable");
+    }
+    const later = git("commit-tree", build + "^{tree}", "-p", official, "-m", "later dev change");
+    git("update-ref", dev, later);
+    assert.equal(readInspector(root, devBuild).status, "unavailable");
+    assert.equal(readInspector(root, later).status, "available");
+    git("update-ref", "refs/remotes/origin/migration/fsd", measured);
     // Identical files without the measured history cannot establish provenance.
     const unrelated = git("commit-tree", git("rev-parse", build + "^{tree}"), "-m", "unrelated");
     assert.equal(readInspector(root, unrelated).status, "unavailable");
