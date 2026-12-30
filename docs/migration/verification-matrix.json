@@ -2438,11 +2438,11 @@
       "role": "교원",
       "level": "integration",
       "expected": "회의록 목록과 상세 및 작성 결과를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교학회의록 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "교원 화면에서 안건을 작성하고 상세·서버 응답과 목록을 대조했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "D01-boundary",
@@ -2450,11 +2450,11 @@
       "role": "교원",
       "level": "integration",
       "expected": "mineOnly 조건을 바꾸면 해당 목록만 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교학회의록 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "다른 작성자의 회의록이 내 글 필터에서 제외되는지 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "D02-normal",
@@ -2462,11 +2462,11 @@
       "role": "교원",
       "level": "integration",
       "expected": "불참 사유와 의견 변경을 상세에 반영한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교학회의 불참 사유서 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "불참 사유와 의견을 저장하고 수정 후 서버 상세를 재조회했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "D02-boundary",
@@ -2474,11 +2474,11 @@
       "role": "교원",
       "level": "integration",
       "expected": "저장 실패 시 기존 사유를 유지하고 오류를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교학회의 불참 사유서 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "불참 사유 수정에 503을 주입해 오류와 입력 유지, 서버 원문 보존 및 재시도 결과를 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "D03-normal",
@@ -3226,11 +3226,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "회의록 상세와 불참 사유를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교학회의록 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "회의록 상세의 불참 사유와 회의 후 편집 차단을 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "R40-route",
@@ -3238,11 +3238,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "회의 안건과 논의 내용을 작성한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교학회의록 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "회의 전 안건과 회의 후 논의·결정 사항을 입력하고 저장값을 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "R41-route",
@@ -3250,11 +3250,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "회의록 목록의 mineOnly와 페이지 조건을 반영한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교학회의록 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "내 글 조건으로 교원 본인 글 11건 중 두 번째 페이지의 한 건과 조회 조건을 대조했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": ["docs/migration/tasks/P7-05.md", "tools/quality/verification/meetings.pw.ts"]
     },
     {
       "id": "R42-route",
