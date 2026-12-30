@@ -120,10 +120,10 @@ test("purchase review and confirmation persist vendor balance and history", asyn
     const page = await session(admin);
     await page.setViewportSize({ width: 1440, height: 960 });
     await page.goto(site + "/admin", { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: "결제 요청 관리" }).click();
-    await page.getByRole("row").filter({ hasText: body.title }).click();
+    await page.getByRole("button", { name: "결제 요청 관리", exact: true }).click();
+    await page.getByRole("cell", { name: body.title, exact: true }).click();
     await page.getByRole("button", { name: "결제 확인", exact: true }).click();
-    const dialog = page.getByRole("dialog");
+    const dialog = page.getByRole("dialog", { name: "결제 요청 처리" });
     await expect(dialog).toBeVisible();
     const confirmed = page.waitForResponse(
       (r) => r.request().method() === "PATCH" && r.url().endsWith("/" + purchase.id + "/confirm"),
@@ -151,7 +151,7 @@ test("purchase review and confirmation persist vendor balance and history", asyn
     const deductions = histories.filter((h) => h.purchaseRequestId === purchase.id);
     expect(deductions).toMatchObject([{ type: "DEDUCT", amount: 30, balanceAfter: 70 }]);
     const retry = await apiRequest("PATCH", path + "/confirm", undefined, admin);
-    expect(retry.status).toBeGreaterThanOrEqual(400);
+    expect(retry.status).toBe(409);
     expect((await read<{ balance: number }>("admin/vendors/" + vendor.id, admin)).balance).toBe(70);
     const after = await read<{ purchaseRequestId: number | null }[]>(
       "admin/vendors/" + vendor.id + "/histories",
