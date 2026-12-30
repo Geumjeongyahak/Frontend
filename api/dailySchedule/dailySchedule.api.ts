@@ -1,4 +1,6 @@
-import "../client/authClient";
+import { configureAuth } from "@fsd/_app/bootstrap";
+
+configureAuth();
 
 export {
   getDailySchedules,
