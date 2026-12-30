@@ -4749,6 +4749,34 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-30T08:35:17.080Z"
+        },
+        {
+          "id": "3325b191ba1ac4784a6ad374ec6ee83a2340cb9a",
+          "commit": "3325b191ba1ac4784a6ad374ec6ee83a2340cb9a",
+          "date": "2026-12-30T08:22:40Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/3325b191ba1ac4784a6ad374ec6ee83a2340cb9a.json",
+          "pr": 428,
+          "title": "[P6-16] 구매 품목과 관리자 영수증 업로드 경로 이관",
+          "originalTitle": "[P6-16] 구매 품목과 관리자 영수증 업로드 경로 이관",
+          "runId": "52711089225",
+          "measuredAt": "2026-12-30T08:33:41.289Z",
+          "gapBefore": true,
+          "parent": "2eb7a91d80f44aa3c3286dbcae235ce63b7bc849",
+          "changes": {
+            "added": 3,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 4,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T08:37:39.974Z"
         }
       ],
       "status": "active",
@@ -4847,14 +4875,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "3325b191ba1ac4784a6ad374ec6ee83a2340cb9a",
-      "pr": 428,
-      "date": "2026-12-30T08:22:40Z",
-      "status": "pending",
-      "runId": "52711089225"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "97972a1ff0c8818d871e5672c4fb6b6e00917e5f",
       "pr": 429,
       "date": "2026-12-30T08:27:44Z",
@@ -4868,6 +4888,14 @@
       "date": "2026-12-30T08:34:40Z",
       "status": "pending",
       "runId": "52712927827"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "78c217c3233a5a3daa34a8a9b21142cd047ab60c",
+      "pr": 431,
+      "date": "2026-12-30T08:36:13Z",
+      "status": "pending",
+      "runId": "52713171684"
     }
   ],
   "repository": {
