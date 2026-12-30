@@ -75,7 +75,7 @@ const screens = [
         source: {
           path: "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
           layer: "pages",
-          slice: "weekly-schedule",
+          slice: "staff/weekly-schedule",
           segment: "ui",
         },
         anchor: 'aria-label="주간 시간표 이동"',
