@@ -31,7 +31,10 @@ vi.mock("@fsd/entities/learning/lesson", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@fsd/entities/learning/lesson")>()),
   getMyLessons: mocks.lessons,
 }));
-vi.mock("@/api/event/event.api", () => ({ getAllEvents: mocks.events }));
+vi.mock("@fsd/entities/learning/event", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/learning/event")>()),
+  getAllEvents: mocks.events,
+}));
 vi.mock("@/components/home/useProtectedHomeNavigation", () => ({
   useProtectedHomeNavigation: () => ({
     isAuthenticated: true,

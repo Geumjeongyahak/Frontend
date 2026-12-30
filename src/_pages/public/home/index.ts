@@ -21,3 +21,5 @@ export { DesktopHomePage } from "./ui/DesktopHomePage";
 export { MeetingRecordsCard } from "./ui/MeetingRecordsCard";
 export { HomeWeeklySchedulePanel } from "./ui/HomeWeeklySchedulePanel";
 export { useProtectedHomeNavigation } from "./model/useProtectedHomeNavigation";
+export { useMobileHomeScreen } from "./model/mobile";
+export type { MobileHomeNavigation } from "./model/mobile";

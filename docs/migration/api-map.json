@@ -3751,59 +3751,6 @@
         ]
       }
     ],
-    "src/entities/learning/lesson/api/lesson.api.ts.getMyLessons": [
-      {
-        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 40,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/class-journal/ui/MobileClassJournalWritePage.tsx",
-        "line": 100,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/class-journal/ui/ClassJournalCreatePage.tsx",
-        "line": 74,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
-        "line": 64,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/learning/event/api/event.api.ts.getAllEvents": [
-      {
-        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 47,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
-        "line": 528,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/learning/schedule-summary/ui/WeeklySchedulePanel.tsx",
-        "line": 32,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/entities/organization/user/api/user.api.ts.updateCurrentUser": [
       {
         "file": "src/_pages/account/my-page/ui/DesktopMyPage.tsx",
@@ -4855,6 +4802,36 @@
         "effects": []
       }
     ],
+    "src/entities/learning/lesson/api/lesson.api.ts.getMyLessons": [
+      {
+        "file": "src/_pages/mobile/class-journal/ui/MobileClassJournalWritePage.tsx",
+        "line": 100,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/home/model/mobile/useMobileHomeScreen.ts",
+        "line": 49,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/class-journal/ui/ClassJournalCreatePage.tsx",
+        "line": 74,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
+        "line": 64,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
     "src/entities/learning/subject/api/subject.api.ts.getMyAssignedSubjects": [
       {
         "file": "src/_pages/mobile/class-journal/ui/MobileClassJournalWritePage.tsx",
@@ -5229,6 +5206,29 @@
       {
         "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
         "line": 267,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/event/api/event.api.ts.getAllEvents": [
+      {
+        "file": "src/_pages/public/home/model/mobile/useMobileHomeScreen.ts",
+        "line": 56,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
+        "line": 528,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/learning/schedule-summary/ui/WeeklySchedulePanel.tsx",
+        "line": 32,
         "context": "callback",
         "conditions": [],
         "effects": []
