@@ -7,7 +7,15 @@ import { API_BASE_URL, VALID_ACCESS_TOKEN } from "../../mocks/handlers/auth.hand
 import { server } from "../../mocks/server";
 import { setAccessToken } from "../client/tokenStorage";
 
-import { chargeVendor, createVendor, getVendorHistories, getVendors } from "./vendor.api";
+import {
+  chargeVendor,
+  createVendor,
+  deleteVendor,
+  getVendor,
+  getVendorHistories,
+  getVendors,
+  updateVendor,
+} from "./vendor.api";
 
 describe("vendor.api", () => {
   it("returns vendors with keyword query and authorization header", async () => {
@@ -67,5 +75,58 @@ describe("vendor.api", () => {
     await expect(getVendorHistories({ vendorId: 2 })).resolves.toEqual([
       expect.objectContaining({ type: "CHARGE", amount: 50000 }),
     ]);
+  });
+});
+
+describe("vendor detail and permissions", () => {
+  it("reads, updates and deletes the selected vendor with authorization", async () => {
+    setAccessToken(VALID_ACCESS_TOKEN);
+    const calls: { method: string; auth: string | null; body?: unknown }[] = [];
+    const vendor = { id: 2, name: "거래처", balance: 100, isActive: true };
+    const updated = { ...vendor, name: "변경 거래처", isActive: false };
+    server.use(
+      http.get(`${API_BASE_URL}/api/v1/admin/vendors/2`, ({ request }) => {
+        calls.push({ method: request.method, auth: request.headers.get("authorization") });
+        return HttpResponse.json(vendor);
+      }),
+      http.patch(`${API_BASE_URL}/api/v1/admin/vendors/2`, async ({ request }) => {
+        calls.push({
+          method: request.method,
+          auth: request.headers.get("authorization"),
+          body: await request.json(),
+        });
+        return HttpResponse.json(updated);
+      }),
+      http.delete(`${API_BASE_URL}/api/v1/admin/vendors/2`, ({ request }) => {
+        calls.push({ method: request.method, auth: request.headers.get("authorization") });
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    await expect(getVendor({ vendorId: 2 })).resolves.toEqual(vendor);
+    await expect(
+      updateVendor({ vendorId: 2 }, { name: "변경 거래처", isActive: false }),
+    ).resolves.toEqual(updated);
+    await expect(deleteVendor({ vendorId: 2 })).resolves.toBeUndefined();
+    const auth = `Bearer ${VALID_ACCESS_TOKEN}`;
+    expect(calls).toEqual([
+      { method: "GET", auth },
+      { method: "PATCH", auth, body: { name: "변경 거래처", isActive: false } },
+      { method: "DELETE", auth },
+    ]);
+  });
+
+  it("propagates a forbidden charge without treating it as a balance response", async () => {
+    setAccessToken(VALID_ACCESS_TOKEN);
+    let body: unknown;
+    server.use(
+      http.post(`${API_BASE_URL}/api/v1/admin/vendors/2/charges`, async ({ request }) => {
+        body = await request.json();
+        return HttpResponse.json({ message: "권한 없음" }, { status: 403 });
+      }),
+    );
+    await expect(
+      chargeVendor({ vendorId: 2 }, { amount: 30, memo: "충전", receiptFileId: "file-1" }),
+    ).rejects.toMatchObject({ response: { status: 403 } });
+    expect(body).toEqual({ amount: 30, memo: "충전", receiptFileId: "file-1" });
   });
 });
