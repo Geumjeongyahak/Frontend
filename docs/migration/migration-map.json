@@ -326,7 +326,9 @@
         "src/widgets/learning/weekly-schedule/model/weeklyDisplay.ts",
         "src/widgets/learning/weekly-schedule/model/weeklyScheduleState.ts",
         "src/_pages/staff/weekly-schedule/index.ts",
-        "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx"
+        "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
+        "src/_pages/mobile/weekly-schedule/index.ts",
+        "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx"
       ],
       "decisions": [
         {
@@ -352,6 +354,10 @@
         {
           "task": "P3-21",
           "reason": "교원 화면의 렌더링과 조회를 Pages로 옮기고 기존 인증 훅은 상태만 전달한다. 관리자와 모바일은 기존 경로를 유지한다."
+        },
+        {
+          "task": "P3-22",
+          "reason": "모바일 주간 화면의 렌더링과 조회를 Pages로 이동한다. 기존 진입점은 인증 상태만 전달하고 재시도 설정을 유지한다."
         }
       ],
       "legacy": [

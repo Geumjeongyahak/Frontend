@@ -99,7 +99,7 @@
         "src/entities/learning/subject/model/selectSubjects.ts",
         "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
         "components/admin/lesson-management/lessonScheduleCopy.ts",
-        "pwa/components/MobileWeeklySchedulePage.tsx",
+        "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
         "src/widgets/learning/weekly-schedule/model/weeklyScheduleState.ts",
         "src/widgets/learning/weekly-schedule/model/weeklyDisplay.ts"
       ],

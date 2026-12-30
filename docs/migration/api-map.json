@@ -3634,8 +3634,8 @@
         "effects": []
       },
       {
-        "file": "pwa/components/MobileWeeklySchedulePage.tsx",
-        "line": 262,
+        "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
+        "line": 272,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4487,8 +4487,8 @@
         "effects": []
       },
       {
-        "file": "pwa/components/MobileWeeklySchedulePage.tsx",
-        "line": 269,
+        "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
+        "line": 279,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6214,22 +6214,6 @@
         "effects": []
       }
     ],
-    "src/entities/learning/lesson/api/lesson.api.ts.getLessons": [
-      {
-        "file": "pwa/components/MobileWeeklySchedulePage.tsx",
-        "line": 276,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
-        "line": 267,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "push.getAdminPushConfig": [
       {
         "file": "pwa/lib/pushNotifications.ts",
@@ -6252,6 +6236,22 @@
       {
         "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
         "line": 165,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/lesson/api/lesson.api.ts.getLessons": [
+      {
+        "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
+        "line": 286,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
+        "line": 267,
         "context": "callback",
         "conditions": [],
         "effects": []
