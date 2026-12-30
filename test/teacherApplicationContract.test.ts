@@ -9,8 +9,8 @@ import {
   getMyTeacherApplication,
   getTeacherApplication,
   updateTeacherApplication,
-} from "@/api/teacherApplication/teacherApplication.api";
-import type { UpdateTeacherApplicationRequestDto } from "@/api/teacherApplication/teacherApplication.dto";
+} from "@fsd/entities/organization/teacher-application";
+import type { UpdateTeacherApplicationRequestDto } from "@fsd/entities/organization/teacher-application";
 
 import { teacherApplicationQueryKeys } from "@fsd/entities/organization/teacher-application";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";

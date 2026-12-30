@@ -3,7 +3,7 @@ import "@/test/setup";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getToken, isSupported, onMessage } from "firebase/messaging";
 
-import { getAdminPushConfig, subscribePush } from "@/api/push/push.api";
+import { getAdminPushConfig, subscribePush } from "@fsd/features/notifications/subscribe-push";
 
 import {
   PUSH_TOKEN_STORAGE_KEY,

@@ -20,7 +20,7 @@ import {
   getPost,
   getPosts,
   updatePost,
-} from "@/api/post/post.api";
+} from "@fsd/entities/content/post";
 
 describe("post.api", () => {
   it("returns integrated posts with query params", async () => {

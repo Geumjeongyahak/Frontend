@@ -14,7 +14,7 @@ import {
   subscribePush,
   unsubscribeAdminPush,
   unsubscribePush,
-} from "@/api/push/push.api";
+} from "@fsd/features/notifications/subscribe-push";
 
 describe("push.api", () => {
   it("subscribes push notifications with expected body and auth header", async () => {

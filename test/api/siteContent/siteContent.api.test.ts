@@ -14,7 +14,7 @@ import {
   getDepartmentInfos,
   getHistories,
   updateHistory,
-} from "@/api/siteContent/siteContent.api";
+} from "@fsd/entities/content/site-content";
 
 describe("siteContent.api", () => {
   it("returns public site content sections", async () => {

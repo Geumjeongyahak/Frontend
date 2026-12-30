@@ -23,7 +23,7 @@ import {
   getVolunteerHours,
   updateStudentAttendances,
   updateTeacherAttendance,
-} from "@/api/dailySchedule/dailySchedule.api";
+} from "@fsd/entities/learning/daily-schedule";
 
 const DAILY_SCHEDULE_DETAIL = {
   dailyScheduleId: 1,

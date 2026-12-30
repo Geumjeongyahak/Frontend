@@ -20,7 +20,7 @@ import {
   updateLessonExchangeProposal,
   updateLessonExchangeRequest,
   withdrawLessonExchangeProposal,
-} from "@/api/lessonExchange/lessonExchange.api";
+} from "@fsd/entities/requests/lesson-exchange";
 
 const LESSON_EXCHANGE_DETAIL = {
   id: 1,

@@ -21,7 +21,7 @@ import {
   getDepartments,
   removeDepartmentPermission,
   updateDepartment,
-} from "@/api/department/department.api";
+} from "@fsd/entities/organization/department";
 
 describe("department.api", () => {
   it("returns departments and injects the auth header", async () => {

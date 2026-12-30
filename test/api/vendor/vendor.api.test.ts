@@ -15,7 +15,7 @@ import {
   getVendorHistories,
   getVendors,
   updateVendor,
-} from "@/api/vendor/vendor.api";
+} from "@fsd/entities/vendor";
 
 describe("vendor.api", () => {
   it("returns vendors with keyword query and authorization header", async () => {

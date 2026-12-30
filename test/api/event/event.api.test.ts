@@ -7,7 +7,7 @@ import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers
 import { server } from "@/mocks/server";
 import { setAccessToken } from "@fsd/shared/api/http";
 
-import { createEvent, deleteEvent, getEvents, updateEvent } from "@/api/event/event.api";
+import { createEvent, deleteEvent, getEvents, updateEvent } from "@fsd/entities/learning/event";
 
 describe("event.api", () => {
   it("returns public events with date range query params", async () => {

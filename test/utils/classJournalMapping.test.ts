@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { DailyScheduleDetailResponseDto } from "@/api/dailySchedule/dailySchedule.dto";
+import type { DailyScheduleDetailResponseDto } from "@fsd/entities/learning/daily-schedule";
 import { mapClassJournalListItem } from "@fsd/entities/learning/daily-schedule";
 import { mapClassJournalDetailView } from "@fsd/_pages/staff/class-journal";
 import { buildClassJournalHref } from "@fsd/_pages/staff/class-journal";

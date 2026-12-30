@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { verifyStack, apiRequest, login, requireIsolation } from "./isolated-api";
-import type { DailyScheduleDetailResponseDto } from "../../../api/dailySchedule/dailySchedule.dto";
+import type { DailyScheduleDetailResponseDto } from "@fsd/entities/learning/daily-schedule";
 
 test("JOURNAL-PARTIAL-001 repeated create after failed attendance is rejected without overwriting the journal", async () => {
   verifyStack();
