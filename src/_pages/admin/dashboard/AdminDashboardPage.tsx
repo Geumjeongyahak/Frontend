@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ToastContainer, toast } from "react-toastify";
@@ -78,9 +78,31 @@ function isReloadNavigation() {
   const navigationEntries = window.performance.getEntriesByType("navigation");
   const navigationEntry = navigationEntries[0];
 
-  return navigationEntry instanceof PerformanceNavigationTiming
-    ? navigationEntry.type === "reload"
-    : false;
+  return (
+    typeof PerformanceNavigationTiming !== "undefined" &&
+    navigationEntry instanceof PerformanceNavigationTiming &&
+    navigationEntry.type === "reload"
+  );
+}
+
+// React uses the server snapshot during hydration. Menu changes are owned by this mount.
+function subscribeToAdminMenu() {
+  return () => {};
+}
+
+function getRestoredAdminMenu(): AdminMenu {
+  if (typeof window === "undefined" || !isReloadNavigation()) return "dashboard";
+
+  try {
+    const storedMenu = window.sessionStorage.getItem(ADMIN_ACTIVE_MENU_STORAGE_KEY);
+    return isAdminMenu(storedMenu) ? storedMenu : "dashboard";
+  } catch {
+    return "dashboard";
+  }
+}
+
+function getServerAdminMenu(): AdminMenu {
+  return "dashboard";
 }
 
 function getTotalFromPage(contentLength: number, totalElements?: number) {
@@ -176,7 +198,12 @@ export function AdminDashboardContent({ session }: { session: AdminDashboardSess
     removeStudentMembership,
     updateStudentMutation,
   } = useAdminClassroomManagement({ enabled: hasAdminAccess, user, notifySuccess, notifyError });
-  const [activeMenu, setActiveMenu] = useState<AdminMenu>("dashboard");
+  const [selectedMenu, setSelectedMenu] = useState<AdminMenu>(getRestoredAdminMenu);
+  const activeMenu = useSyncExternalStore(
+    subscribeToAdminMenu,
+    () => selectedMenu,
+    getServerAdminMenu,
+  );
   const purchases = useAdminPurchases({
     enabled: hasAdminAccess,
     invalidateDashboard: () => invalidateDashboard(),
@@ -198,7 +225,7 @@ export function AdminDashboardContent({ session }: { session: AdminDashboardSess
       purchases.resetVendorForm();
     }
     resetTransientPanels();
-    setActiveMenu(menu);
+    setSelectedMenu(menu);
 
     if (typeof window !== "undefined") {
       window.sessionStorage.setItem(ADMIN_ACTIVE_MENU_STORAGE_KEY, menu);
@@ -215,18 +242,6 @@ export function AdminDashboardContent({ session }: { session: AdminDashboardSess
       router.replace("/admin/access-denied");
     }
   }, [hasAdminAccess, router, status]);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !isReloadNavigation()) {
-      return;
-    }
-
-    const storedMenu = window.sessionStorage.getItem(ADMIN_ACTIVE_MENU_STORAGE_KEY);
-
-    if (isAdminMenu(storedMenu)) {
-      setActiveMenu(storedMenu);
-    }
-  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined" || !hasAdminAccess) {
