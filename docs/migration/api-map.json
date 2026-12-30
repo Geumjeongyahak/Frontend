@@ -6127,38 +6127,6 @@
         ]
       }
     ],
-    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailySchedules": [
-      {
-        "file": "pwa/components/MobileClassJournalListPage.tsx",
-        "line": 75,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/class-journal/ui/ClassJournalListPage.tsx",
-        "line": 63,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailySchedule": [
-      {
-        "file": "pwa/components/MobileClassJournalListPage.tsx",
-        "line": 98,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
-        "line": 91,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.updateJournal": [
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
@@ -6208,6 +6176,38 @@
         "line": 102,
         "context": "syncPushSubscription",
         "conditions": ["previousToken !== token"],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailySchedules": [
+      {
+        "file": "src/_pages/mobile/class-journal/ui/MobileClassJournalListPage.tsx",
+        "line": 86,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/class-journal/ui/ClassJournalListPage.tsx",
+        "line": 45,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailySchedule": [
+      {
+        "file": "src/_pages/mobile/class-journal/ui/MobileClassJournalListPage.tsx",
+        "line": 110,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
+        "line": 91,
+        "context": "callback",
+        "conditions": [],
         "effects": []
       }
     ],

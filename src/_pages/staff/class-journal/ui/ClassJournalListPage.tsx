@@ -2,19 +2,14 @@
 
 import Link from "next/link";
 import { IconEdit } from "@tabler/icons-react";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useRouter, useSearchParams } from "next/navigation";
-import { toast } from "react-toastify";
 import styled from "styled-components";
-import {
-  getDailySchedules,
-  getJournalSheetLink,
-  mapClassJournalListItem,
-} from "@fsd/entities/learning/daily-schedule";
+import { getDailySchedules, mapClassJournalListItem } from "@fsd/entities/learning/daily-schedule";
 import type { AuthSessionStatus, UserResponseDto } from "@fsd/entities/organization/user";
 import { FileUploadProgressNotice } from "@fsd/shared/ui";
 import { ClassJournalSearch } from "./ClassJournalSearch";
-import { extractApiErrorMessage } from "@fsd/shared/api";
+import { useJournalSheetLink } from "../api/useJournalSheetLink";
 import { colors, layout, radii, spacing, typography } from "@fsd/shared/config";
 import { buildClassJournalHref } from "../model/classJournalHref";
 
@@ -35,20 +30,7 @@ export function ClassJournalListPage({ authStatus, user }: ClassJournalListPageP
   const canPrintJournal = isAuthenticated && (user?.role === "ADMIN" || user?.role === "MANAGER");
   const requestedPage = Number.isInteger(pageParam) && pageParam >= 1 ? pageParam : 1;
 
-  const journalSheetLinkMutation = useMutation({
-    mutationFn: getJournalSheetLink,
-    onSuccess: ({ url }) => {
-      if (!url) {
-        toast.error("수업 일지 출력 링크를 불러오지 못했습니다.");
-        return;
-      }
-
-      window.open(url, "_blank", "noopener,noreferrer");
-    },
-    onError: (error) => {
-      toast.error(extractApiErrorMessage(error, "수업 일지 출력 링크 조회에 실패했습니다."));
-    },
-  });
+  const journalSheetLinkMutation = useJournalSheetLink();
 
   const { data: schedulePage } = useQuery({
     queryKey: [

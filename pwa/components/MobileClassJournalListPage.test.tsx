@@ -6,6 +6,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 import MobileClassJournalListPage from "./MobileClassJournalListPage";
+import { MobileClassJournalListPage as MobileJournalPage } from "@fsd/_pages/mobile/class-journal";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), back: vi.fn() }),
@@ -81,4 +82,53 @@ it("filters mobile journals and expands read-only student attendance", async () 
   await waitFor(() => expect(requests.at(-1)?.get("mine")).toBe("true"));
   fireEvent.click(screen.getByRole("button", { name: "다음 페이지" }));
   await waitFor(() => expect(requests.at(-1)?.get("page")).toBe("1"));
+});
+
+it("keeps the list locked while refreshing a stored session", async () => {
+  const refreshSession = vi.fn().mockResolvedValue(undefined);
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  clients.push(client);
+  const { rerender } = render(
+    <QueryClientProvider client={client}>
+      <MobileJournalPage
+        status="error"
+        hasStoredToken={() => true}
+        refreshSession={refreshSession}
+      />
+    </QueryClientProvider>,
+  );
+  expect(screen.getByText("로그인 상태를 확인하는 중입니다.")).toBeTruthy();
+  expect(refreshSession).toHaveBeenCalledOnce();
+  rerender(
+    <QueryClientProvider client={client}>
+      <MobileJournalPage
+        status="unauthenticated"
+        hasStoredToken={() => false}
+        refreshSession={refreshSession}
+      />
+    </QueryClientProvider>,
+  );
+  expect(screen.getByRole("link", { name: "로그인하기" }).getAttribute("href")).toBe("/login");
+  expect(screen.queryByRole("textbox", { name: "수업 일지 검색" })).toBeNull();
+  expect(refreshSession).toHaveBeenCalledOnce();
+});
+
+it("reads the token again when the page rerenders independently", () => {
+  const hasStoredToken = vi.fn(() => false);
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  clients.push(client);
+  render(
+    <QueryClientProvider client={client}>
+      <MobileJournalPage
+        status="authenticated"
+        hasStoredToken={hasStoredToken}
+        refreshSession={vi.fn()}
+      />
+    </QueryClientProvider>,
+  );
+  const initialReads = hasStoredToken.mock.calls.length;
+  fireEvent.change(screen.getByRole("textbox", { name: "수업 일지 검색" }), {
+    target: { value: "국어" },
+  });
+  expect(hasStoredToken.mock.calls.length).toBeGreaterThan(initialReads);
 });

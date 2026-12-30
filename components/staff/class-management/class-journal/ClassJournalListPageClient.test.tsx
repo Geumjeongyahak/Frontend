@@ -2,6 +2,8 @@ import "@/test/setup";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { http, HttpResponse } from "msw";
+import { toast } from "react-toastify";
+import { ClassJournalListPage } from "@fsd/_pages/staff/class-journal";
 import { afterEach, expect, it, vi } from "vitest";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
@@ -122,4 +124,86 @@ it("announces spreadsheet loading while the journal output link is pending", asy
     release();
   }
   await waitFor(() => expect(screen.queryByText("스프레드시트 불러오는 중...")).toBeNull());
+});
+
+it("only offers sheet printing to authenticated admins and managers", () => {
+  const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } });
+  clients.push(client);
+  const page = (authStatus: "authenticated" | "unauthenticated", role: string) => (
+    <QueryClientProvider client={client}>
+      <ClassJournalListPage authStatus={authStatus} user={{ role }} />
+    </QueryClientProvider>
+  );
+  const view = render(page("unauthenticated", "ADMIN"));
+  expect(screen.queryByRole("button", { name: "수업 일지 출력" })).toBeNull();
+  view.rerender(page("authenticated", "TEACHER"));
+  expect(screen.queryByRole("button", { name: "수업 일지 출력" })).toBeNull();
+  view.rerender(page("authenticated", "MANAGER"));
+  expect(screen.getByRole("button", { name: "수업 일지 출력" })).toBeTruthy();
+});
+
+it.each([
+  { response: { url: "" }, status: 200, message: "수업 일지 출력 링크를 불러오지 못했습니다." },
+  { response: { message: "출력 서버 오류" }, status: 500, message: "출력 서버 오류" },
+])("shows the existing error for sheet response $status", async ({ response, status, message }) => {
+  server.use(
+    http.get(API_BASE_URL + "/api/v1/daily-schedules/journal-sheet-link", () =>
+      HttpResponse.json(response, { status }),
+    ),
+    http.get(API_BASE_URL + "/api/v1/daily-schedules", () =>
+      HttpResponse.json({ content: [], totalPages: 1 }),
+    ),
+  );
+  const error = vi.spyOn(toast, "error").mockImplementation(() => 0);
+  const open = vi.spyOn(window, "open").mockReturnValue(null);
+  const client = new QueryClient();
+  clients.push(client);
+  render(
+    <QueryClientProvider client={client}>
+      <ClassJournalListPageClient />
+    </QueryClientProvider>,
+  );
+  fireEvent.click(await screen.findByRole("button", { name: "수업 일지 출력" }));
+  await waitFor(() => expect(error).toHaveBeenCalledWith(message));
+  expect(open).not.toHaveBeenCalled();
+});
+
+it("completes an already started sheet request after the role changes", async () => {
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  server.use(
+    http.get(API_BASE_URL + "/api/v1/daily-schedules/journal-sheet-link", async () => {
+      await pending;
+      return HttpResponse.json({ url: "https://example.test/sheet" });
+    }),
+    http.get(API_BASE_URL + "/api/v1/daily-schedules", () =>
+      HttpResponse.json({ content: [], totalPages: 1 }),
+    ),
+  );
+  const open = vi.spyOn(window, "open").mockReturnValue(null);
+  const client = new QueryClient();
+  clients.push(client);
+  const page = (role: string) => (
+    <QueryClientProvider client={client}>
+      <ClassJournalListPage authStatus="authenticated" user={{ role }} />
+    </QueryClientProvider>
+  );
+  const view = render(page("ADMIN"));
+  fireEvent.click(screen.getByRole("button", { name: "수업 일지 출력" }));
+  try {
+    await screen.findByText("스프레드시트 불러오는 중...");
+    view.rerender(page("TEACHER"));
+    expect(screen.queryByRole("button", { name: "수업 일지 출력" })).toBeNull();
+  } finally {
+    release();
+  }
+  await waitFor(() =>
+    expect(open).toHaveBeenCalledWith(
+      "https://example.test/sheet",
+      "_blank",
+      "noopener,noreferrer",
+    ),
+  );
 });
