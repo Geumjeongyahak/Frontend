@@ -6805,6 +6805,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T13:25:08.924Z"
+        },
+        {
+          "id": "51090ebd7d205ff77ab5b208cc0566fa6bbb2d04",
+          "commit": "51090ebd7d205ff77ab5b208cc0566fa6bbb2d04",
+          "date": "2026-12-30T13:11:28Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/51090ebd7d205ff77ab5b208cc0566fa6bbb2d04.json",
+          "pr": 506,
+          "title": "[P8-30] 이메일 인증·재발송 및 비밀번호 재설정 화면 이관",
+          "originalTitle": "[P8-30] 이메일 인증·재발송 및 비밀번호 재설정 화면 이관",
+          "runId": "52757024082",
+          "measuredAt": "2026-12-30T13:21:33.770Z",
+          "parent": "7ce0502ea68ae4a28d8c53e29f07fc73e50e1445",
+          "changes": {
+            "added": 8,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 16,
+            "measured": 13,
+            "prTotal": 16
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 16,
+          "metadataCheckedAt": "2026-12-30T13:26:21.636Z"
         }
       ],
       "status": "active",
@@ -6919,14 +6946,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "51090ebd7d205ff77ab5b208cc0566fa6bbb2d04",
-      "pr": 506,
-      "date": "2026-12-30T13:11:28Z",
-      "status": "pending",
-      "runId": "52757024082"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "b0ec1f70b0540c404f3a65ae3743ae9bea1f93ed",
       "pr": 507,
       "date": "2026-12-30T13:19:27Z",
@@ -6956,6 +6975,14 @@
       "date": "2026-12-30T13:21:44Z",
       "status": "pending",
       "runId": "52758754967"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "a6f25b6545fbcb96d4a8d088a4e2a1ddb3319879",
+      "pr": 512,
+      "date": "2026-12-30T13:26:03Z",
+      "status": "pending",
+      "runId": "52759479779"
     }
   ],
   "repository": {
