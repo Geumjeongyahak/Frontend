@@ -3,10 +3,10 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { IconCalendarMonth } from "@tabler/icons-react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import styled, { css } from "styled-components";
-import { createAbsenceRequest } from "@/api/request/request.api";
+import { useRequestAbsence } from "@fsd/features/lesson-requests/request-absence";
 import { getCurrentUser } from "@/api/user/user.api";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import { queryKeys } from "@/lib/queryKeys";
@@ -45,12 +45,8 @@ export default function AbsenceRequestForm() {
   const className = assignmentClassNames.length === 1 ? assignmentClassNames[0] : "";
   const writerName = currentUser?.name ?? "";
 
-  const createAbsenceMutation = useMutation({
-    mutationFn: createAbsenceRequest,
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.requests.absenceList(),
-      });
+  const createAbsenceMutation = useRequestAbsence({
+    onSuccess: () => {
       queryClient.removeQueries({
         queryKey: queryKeys.requests.absenceList(),
       });
@@ -61,7 +57,6 @@ export default function AbsenceRequestForm() {
       toast.error(extractApiErrorMessage(error, "결강 신청서 생성에 실패했습니다."));
     },
   });
-
 
   const handleDateChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
@@ -133,7 +128,13 @@ export default function AbsenceRequestForm() {
               )}
 
               <FieldLabel htmlFor="writer">작성자</FieldLabel>
-              <InlineInput id="writer" name="writer" placeholder="홍길동" value={writerName} readOnly />
+              <InlineInput
+                id="writer"
+                name="writer"
+                placeholder="홍길동"
+                value={writerName}
+                readOnly
+              />
 
               <FieldLabel htmlFor="lessonDate">수업 일자</FieldLabel>
               <DateRow>

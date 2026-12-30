@@ -16,6 +16,10 @@ const mocks = vi.hoisted(() => ({
   user: { id: 7, role: "TEACHER" },
 }));
 
+vi.mock("@fsd/entities/requests/absence-request", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/absence-request")>()),
+  createAbsenceRequest: mocks.create,
+}));
 vi.mock("next/navigation", () => ({
   useParams: () => mocks.params,
   useRouter: () => ({ push: mocks.push, refresh: mocks.refresh }),
