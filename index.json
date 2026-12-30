@@ -8074,6 +8074,33 @@
           "metadataPartial": false,
           "prTotal": 15,
           "metadataCheckedAt": "2026-12-30T16:52:18.143Z"
+        },
+        {
+          "id": "6000899e69ad6b404bd98a4ecc7dd013a41448aa",
+          "commit": "6000899e69ad6b404bd98a4ecc7dd013a41448aa",
+          "date": "2026-12-30T16:40:38Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/6000899e69ad6b404bd98a4ecc7dd013a41448aa.json",
+          "pr": 547,
+          "title": "[P9-40] 세션 갱신과 실패 후 화면 복원 검증",
+          "originalTitle": "[P9-40] 세션 갱신과 실패 후 화면 복원 검증",
+          "runId": "52794018749",
+          "measuredAt": "2026-12-30T16:54:12.048Z",
+          "parent": "41abfa8147298be7db58495ef576c0ab85afa355",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T16:59:40.369Z"
         }
       ],
       "status": "active",
@@ -8188,11 +8215,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "6000899e69ad6b404bd98a4ecc7dd013a41448aa",
-      "pr": 547,
-      "date": "2026-12-30T16:40:38Z",
+      "commit": "212f23046457f3e61ab4dd55ab8eb421476e5c8d",
+      "pr": 554,
+      "date": "2026-12-30T16:59:11Z",
       "status": "pending",
-      "runId": "52794018749"
+      "runId": "52797322103"
     }
   ],
   "repository": {
