@@ -9235,6 +9235,33 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-30T20:07:26.798Z"
+        },
+        {
+          "id": "a8bec7c020e5b5b08e741166191f37294c63d528",
+          "commit": "a8bec7c020e5b5b08e741166191f37294c63d528",
+          "date": "2026-12-30T19:48:25Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/a8bec7c020e5b5b08e741166191f37294c63d528.json",
+          "pr": 593,
+          "title": "[P10-42] 자료실 분류 설정의 임시 경로 제거",
+          "originalTitle": "[P10-42] 자료실 분류 설정의 임시 경로 제거",
+          "runId": "52826997407",
+          "measuredAt": "2026-12-30T20:03:06.707Z",
+          "parent": "e76edbf653d5ef226858be2719bdbad4047e4d2c",
+          "changes": {
+            "added": 1,
+            "modified": 13,
+            "deleted": 1,
+            "renamed": 0,
+            "total": 15,
+            "measured": 10,
+            "prTotal": 15
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 15,
+          "metadataCheckedAt": "2026-12-30T20:09:16.644Z"
         }
       ],
       "status": "active",
@@ -9346,14 +9373,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "a8bec7c020e5b5b08e741166191f37294c63d528",
-      "pr": 593,
-      "date": "2026-12-30T19:48:25Z",
-      "status": "pending",
-      "runId": "52826997407"
     },
     {
       "branch": "migration/fsd",
