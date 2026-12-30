@@ -503,6 +503,8 @@
       ],
       "status": "in_progress",
       "actual": [
+        "src/_pages/mobile/class-journal/index.ts",
+        "src/_pages/mobile/class-journal/ui/MobileClassJournalListPage.tsx",
         "src/entities/learning/daily-schedule/index.ts",
         "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
         "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts",
@@ -517,6 +519,10 @@
         "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx"
       ],
       "decisions": [
+        {
+          "task": "P4-33",
+          "reason": "모바일 일지 목록에서 학생 출석을 펼쳐 보고 계정 확인 시점을 유지한다."
+        },
         {
           "task": "P4-03",
           "reason": "일일 일정 DTO와 요청을 공통 Entity에 연결하고 기존 경로를 유지한다. 화면과 출결·일지 흐름은 후속 작업에서 이관한다."
@@ -564,6 +570,9 @@
       ],
       "status": "in_progress",
       "actual": [
+        "src/_pages/staff/class-journal/api/useJournalSheetLink.ts",
+        "src/_pages/mobile/class-journal/index.ts",
+        "src/_pages/mobile/class-journal/ui/MobileClassJournalListPage.tsx",
         "src/entities/learning/daily-schedule/index.ts",
         "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
         "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts",
@@ -589,6 +598,14 @@
         "src/entities/learning/daily-schedule/model/orderDailyScheduleLessons.ts"
       ],
       "decisions": [
+        {
+          "task": "P4-35",
+          "reason": "PC 일지 목록에서 출력 요청과 응답 처리를 분리했다."
+        },
+        {
+          "task": "P4-33",
+          "reason": "모바일 일지 목록에서 학생 출석을 펼쳐 보고 계정 확인 시점을 유지한다."
+        },
         {
           "task": "P4-03",
           "reason": "일일 일정 DTO와 요청을 공통 Entity에 연결하고 기존 경로를 유지한다. 화면과 출결·일지 흐름은 후속 작업에서 이관한다."
