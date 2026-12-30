@@ -49,15 +49,15 @@ export function useSlideToConfirm({ disabled, onConfirm }: UseSlideToConfirmOpti
 
   const startDrag = useCallback(
     (event: React.PointerEvent<HTMLButtonElement>) => {
-    if (disabled) {
-      return;
-    }
+      if (disabled) {
+        return;
+      }
 
       event.preventDefault();
       activePointerIdRef.current = event.pointerId;
       event.currentTarget.setPointerCapture(event.pointerId);
       updateProgressFromClientX(event.clientX);
-    setIsDragging(true);
+      setIsDragging(true);
     },
     [disabled, updateProgressFromClientX],
   );

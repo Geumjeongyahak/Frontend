@@ -178,7 +178,9 @@ export function useMobileHomeScreen() {
     },
     onError: (error) => {
       setIsAttendanceResolving(false);
-      toast.error(extractApiErrorMessage(error, "출석 처리에 실패했습니다. 잠시 후 다시 시도해주세요."));
+      toast.error(
+        extractApiErrorMessage(error, "출석 처리에 실패했습니다. 잠시 후 다시 시도해주세요."),
+      );
     },
   });
   const isAttendanceReady =
@@ -204,7 +206,9 @@ export function useMobileHomeScreen() {
     },
     onError: (error) => {
       setIsCheckoutResolving(false);
-      toast.error(extractApiErrorMessage(error, "퇴근 처리에 실패했습니다. 잠시 후 다시 시도해주세요."));
+      toast.error(
+        extractApiErrorMessage(error, "퇴근 처리에 실패했습니다. 잠시 후 다시 시도해주세요."),
+      );
     },
   });
 
@@ -220,17 +224,17 @@ export function useMobileHomeScreen() {
       ? "오늘 진행 예정인 수업이 없습니다."
       : !isAttendanceLocationConfigured()
         ? "환경 변수에 출석 위치가 설정되지 않았습니다."
-      : typeof attendanceQuery.data?.dailyScheduleId !== "number"
+        : typeof attendanceQuery.data?.dailyScheduleId !== "number"
           ? "오늘 수업 일정이 아직 생성되지 않았습니다."
           : !hasLessonStarted
             ? "수업 시작 30분 전부터 출석할 수 있습니다."
-          : hasCheckedOut
-            ? "오늘 수업의 출석과 퇴근을 모두 완료했습니다."
-            : hasCompletedAttendance
-              ? hasWrittenJournal
-                ? "수업 일지가 확인되었습니다. 밀어서 바로 퇴근할 수 있습니다."
-                : "퇴근을 완료하려면 수업 일지를 작성해야 합니다."
-            : `${ATTENDANCE_TARGET_LABEL} 반경 ${ATTENDANCE_TARGET_RADIUS_METERS}m 안에서 출석할 수 있습니다.`;
+            : hasCheckedOut
+              ? "오늘 수업의 출석과 퇴근을 모두 완료했습니다."
+              : hasCompletedAttendance
+                ? hasWrittenJournal
+                  ? "수업 일지가 확인되었습니다. 밀어서 바로 퇴근할 수 있습니다."
+                  : "퇴근을 완료하려면 수업 일지를 작성해야 합니다."
+                : `${ATTENDANCE_TARGET_LABEL} 반경 ${ATTENDANCE_TARGET_RADIUS_METERS}m 안에서 출석할 수 있습니다.`;
 
   useEffect(() => {
     const pendingOverlayVariant = consumePendingAttendanceSuccessOverlay();
@@ -376,8 +380,7 @@ export function useMobileHomeScreen() {
       : "오늘 수업이 없습니다",
     loadingSchedule:
       weeklyEventsQuery.isLoading ||
-      (isAuthenticated &&
-        (myLessonsQuery.isLoading || todayLessonsQuery.isLoading)),
+      (isAuthenticated && (myLessonsQuery.isLoading || todayLessonsQuery.isLoading)),
     completeAttendance,
     completeCheckout,
     openCheckoutJournal,

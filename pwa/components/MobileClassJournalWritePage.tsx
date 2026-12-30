@@ -77,10 +77,12 @@ function buildStudentAttendances(
 }
 
 function buildLessonJournals(
-  lessons: Array<
-    Pick<DailyScheduleLessonResponseDto, "lessonId" | "period"> |
-    Pick<LessonSummaryResponseDto, "lessonId" | "period">
-  > | undefined,
+  lessons:
+    | Array<
+        | Pick<DailyScheduleLessonResponseDto, "lessonId" | "period">
+        | Pick<LessonSummaryResponseDto, "lessonId" | "period">
+      >
+    | undefined,
   notes: string[],
 ): LessonJournalRequestDto[] {
   const orderedLessons = [...(lessons ?? [])]
@@ -144,10 +146,7 @@ function buildInitialAttendanceEntries(
     key: `student-${student.id ?? index}`,
     studentId: student.id,
     name: student.name ?? "",
-    status:
-      typeof student.id === "number"
-        ? (statusMap.get(student.id) ?? "ABSENT")
-        : "ABSENT",
+    status: typeof student.id === "number" ? (statusMap.get(student.id) ?? "ABSENT") : "ABSENT",
   }));
 }
 
@@ -312,21 +311,18 @@ export default function MobileClassJournalWritePage() {
   }, [scheduleDetail?.lessonDate, selectedTodayLesson?.lessonDate]);
 
   const resolvedActivityTime = useMemo(
-    () => formatLessonRange(scheduleDetail?.lessons ?? []) || selectedTodayLesson?.activityTime || "",
+    () =>
+      formatLessonRange(scheduleDetail?.lessons ?? []) || selectedTodayLesson?.activityTime || "",
     [scheduleDetail?.lessons, selectedTodayLesson?.activityTime],
   );
 
   const journalSourceLessons = (
-    scheduleDetail?.lessons?.length ? scheduleDetail.lessons : myTodayLessonsQuery.data ?? []
+    scheduleDetail?.lessons?.length ? scheduleDetail.lessons : (myTodayLessonsQuery.data ?? [])
   ).filter((lesson) => typeof lesson.lessonId === "number");
 
   const resolvedClassroomName = useMemo(
     () =>
-      resolveClassroomName(
-        enrollmentClassroomId,
-        enrolledStudents,
-        scheduleDetail?.classroomName,
-      ),
+      resolveClassroomName(enrollmentClassroomId, enrolledStudents, scheduleDetail?.classroomName),
     [enrollmentClassroomId, enrolledStudents, scheduleDetail?.classroomName],
   );
 
@@ -402,10 +398,7 @@ export default function MobileClassJournalWritePage() {
   }
 
   return (
-    <MobileRequestShell
-      backHref="/"
-      title="수업 일지"
-    >
+    <MobileRequestShell backHref="/" title="수업 일지">
       <Form id="mobile-class-journal-form" onSubmit={handleSubmit}>
         {showNoClassNotice ? (
           <StateCard role="status">오늘은 작성할 수업이 없습니다.</StateCard>
@@ -487,9 +480,7 @@ export default function MobileClassJournalWritePage() {
             disabled={!hasTodayLessons || isAttendanceBlocked || isReadOnlyExistingJournal}
             onChangeName={(entryIndex, name) =>
               setAttendanceEntries((current) =>
-                current.map((entry, index) =>
-                  index === entryIndex ? { ...entry, name } : entry,
-                ),
+                current.map((entry, index) => (index === entryIndex ? { ...entry, name } : entry)),
               )
             }
             onChangeStatus={(entryIndex, status) =>
@@ -523,13 +514,13 @@ export default function MobileClassJournalWritePage() {
           <SubmitButton
             type="button"
             onClick={handlePrimaryAction}
-            disabled={
-              !hasTodayLessons ||
-              isAttendanceBlocked ||
-              submitMutation.isPending
-            }
+            disabled={!hasTodayLessons || isAttendanceBlocked || submitMutation.isPending}
           >
-            {submitMutation.isPending ? "제출 중..." : hasExistingJournal && !isEditMode ? "수정" : "제출"}
+            {submitMutation.isPending
+              ? "제출 중..."
+              : hasExistingJournal && !isEditMode
+                ? "수정"
+                : "제출"}
           </SubmitButton>
         </BottomActions>
       </Form>

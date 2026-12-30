@@ -55,10 +55,7 @@ export default function MobileHomeScreen() {
   }, [screen.isAuthenticated]);
 
   useEffect(() => {
-    if (
-      previousSliderModeRef.current === "attendance" &&
-      screen.sliderMode === "checkout"
-    ) {
+    if (previousSliderModeRef.current === "attendance" && screen.sliderMode === "checkout") {
       slider.reset();
     }
 
@@ -77,9 +74,7 @@ export default function MobileHomeScreen() {
             screen.navigateWhenAuthenticated(screen.isAuthenticated ? "/mypage" : "/login")
           }
           onNotificationClick={() =>
-            screen.navigateWhenAuthenticated(
-              screen.isAuthenticated ? "/notifications" : "/login",
-            )
+            screen.navigateWhenAuthenticated(screen.isAuthenticated ? "/notifications" : "/login")
           }
           onLoginClick={() => router.push("/login")}
         />
