@@ -4,15 +4,7 @@ type SearchParamsLike = {
   get: (key: string) => string | null;
 };
 
-export function getLessonMonthRange(year: number, month: number) {
-  const start = dayjs().year(year).month(month - 1).startOf("month");
-  const end = start.endOf("month");
-
-  return {
-    from: start.format("YYYY-MM-DD"),
-    to: end.format("YYYY-MM-DD"),
-  };
-}
+export { getLessonMonthRange } from "@fsd/widgets/admin/timetable-management";
 
 export function parseLessonMonthFilter(searchParams: SearchParamsLike) {
   const now = dayjs();
@@ -20,9 +12,7 @@ export function parseLessonMonthFilter(searchParams: SearchParamsLike) {
   const monthParam = Number(searchParams.get("month"));
 
   const year =
-    Number.isInteger(yearParam) && yearParam >= 2000 && yearParam <= 2100
-      ? yearParam
-      : now.year();
+    Number.isInteger(yearParam) && yearParam >= 2000 && yearParam <= 2100 ? yearParam : now.year();
   const month =
     Number.isInteger(monthParam) && monthParam >= 1 && monthParam <= 12
       ? monthParam

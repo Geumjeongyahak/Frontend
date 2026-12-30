@@ -29,13 +29,7 @@ export function snapLessonTimeToFiveMinutes(value: string) {
   return `${String(hour).padStart(2, "0")}:${String(snappedMinute).padStart(2, "0")}`;
 }
 
-export function normalizeLessonTimeForApi(value: string) {
-  const trimmed = value.trim();
-  if (!trimmed) return trimmed;
-  if (/^\d{2}:\d{2}:\d{2}$/.test(trimmed)) return trimmed;
-  if (/^\d{2}:\d{2}$/.test(trimmed)) return `${trimmed}:00`;
-  return trimmed;
-}
+export { normalizeLessonTimeForApi } from "@fsd/entities/learning/lesson";
 
 export function resolveLessonCreateErrorMessage(error: unknown) {
   if (isAxiosError(error) && error.response?.status === 409) {
