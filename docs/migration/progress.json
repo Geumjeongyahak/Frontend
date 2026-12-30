@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
-  "phase": 4,
-  "task": "P4-42",
+  "phase": 5,
+  "task": "P5-01",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P4-42",
+  "branch": "work/fsd-P5-01",
   "pr": null,
-  "lastVerifiedCommit": "effb6cbbcaa074c065cb741779e5b8068ce52c34",
+  "lastVerifiedCommit": "7eea5640a9a729e980c7c76bdcca85874403b077",
   "blockedReason": null,
   "resume": "최신 PR과 원격 통합 브랜치를 대조한다. 단계별 미검증 항목은 해당 변경 전에 보완한다. 일지 재제출과 최신 일정 조회 실패 시 퇴근 요청은 P4-12의 결정에 따라 기존 동작을 유지한다.",
-  "next": "Phase 4 보고서 PR의 병합 결과를 확인하고 Phase 5 교환·결강의 기존 동작을 검증한다.",
+  "next": "수업 교환과 결강의 교원·관리자·모바일 화면을 이관하고 시간표 반영 시점 및 폼 복구를 재검증한다.",
   "completed": [
     {
       "task": "P0-00",
@@ -1038,6 +1038,13 @@
       "pr": 392,
       "mergeCommit": "effb6cbbcaa074c065cb741779e5b8068ce52c34",
       "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-42",
+      "pr": 393,
+      "mergeCommit": "7eea5640a9a729e980c7c76bdcca85874403b077",
+      "checks": "browser SUCCESS, verify SUCCESS",
       "review": "Cloud 무응답, 자체 검토"
     }
   ],
