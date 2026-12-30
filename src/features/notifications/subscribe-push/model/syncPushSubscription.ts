@@ -6,7 +6,7 @@ import {
   isFirebaseMessagingSupported,
   onFirebaseMessage,
   type FirebaseMessagePayload,
-} from "@fsd/shared/lib";
+} from "@fsd/shared/lib/firebase";
 import { getAdminPushConfig, subscribePush } from "../api/push.api";
 import type { AdminPushConfigResponseDto } from "../api/push.dto";
 

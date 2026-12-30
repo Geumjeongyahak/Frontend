@@ -16,13 +16,3 @@ export {
 export { formatPhone } from "./formatPhone";
 export { formatPhoneNumber, getPhoneNumberDigits } from "./phoneNumber";
 export { getSafeLoginReturnTo } from "./loginRedirect";
-
-export {
-  getFirebaseApps,
-  initializeFirebaseApp,
-  getFirebaseMessaging,
-  getFirebaseToken,
-  isFirebaseMessagingSupported,
-  onFirebaseMessage,
-} from "./firebase";
-export type { FirebaseMessagePayload } from "./firebase";
