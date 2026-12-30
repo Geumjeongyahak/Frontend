@@ -7,7 +7,7 @@ import { getGoogleOAuthIntent, setGoogleOAuthIntent } from "@fsd/features/auth/a
 import { getAccessToken, setTokens } from "@fsd/shared/api/http";
 import { EmailVerificationPage as EmailVerificationForm } from "@fsd/_pages/auth/email-verification";
 import { GoogleCallbackPage } from "@fsd/_pages/auth/google-callback";
-import MyPage from "@/components/auth/MyPage";
+import MyPage from "@fsd/_app/routes/account-my-page";
 import { PasswordResetPage as PasswordResetForm } from "@fsd/_pages/auth/password-reset";
 import { PasswordResetRequestPage as PasswordResetRequestForm } from "@fsd/_pages/auth/password-reset";
 import {
