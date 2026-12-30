@@ -498,20 +498,14 @@ export function MobileClassRequestsPage({
     absenceForm.reason.trim().length > 0 &&
     !absenceCreateMutation.isPending;
 
-  useEffect(() => {
-    const nextClassName = assignmentClassNames[0] || fallbackClassName;
-
-    if (!nextClassName) {
-      return;
-    }
-
-    setExchangeForm((current) =>
-      current.className ? current : { ...current, className: nextClassName },
-    );
-    setAbsenceForm((current) =>
-      current.className ? current : { ...current, className: nextClassName },
-    );
-  }, [assignmentClassNames, fallbackClassName]);
+  // Retain the first available default until the form is reset or changed.
+  const defaultClassName = assignmentClassNames[0] || fallbackClassName;
+  if (defaultClassName && !exchangeForm.className) {
+    setExchangeForm({ ...exchangeForm, className: defaultClassName });
+  }
+  if (defaultClassName && !absenceForm.className) {
+    setAbsenceForm({ ...absenceForm, className: defaultClassName });
+  }
 
   function handleSelectRequest(type: RequestTab, id?: number) {
     if (typeof id !== "number") {
