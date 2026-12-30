@@ -52,7 +52,12 @@
         "src/_pages/public/home/model/mobile/days.ts",
         "src/_pages/public/home/model/mobile/index.ts",
         "src/_pages/public/home/model/mobile/schedule.ts",
-        "src/_pages/public/home/model/mobile/types.ts"
+        "src/_pages/public/home/model/mobile/types.ts",
+        "src/_pages/public/home/model/sessionActions.ts",
+        "src/_pages/public/home/model/useProtectedHomeNavigation.ts",
+        "src/_pages/public/home/ui/DesktopHomePage.tsx",
+        "src/_pages/public/home/ui/HomeWeeklySchedulePanel.tsx",
+        "src/_pages/public/home/ui/MeetingRecordsCard.tsx"
       ],
       "decisions": [
         {
@@ -86,6 +91,10 @@
         {
           "task": "P9-23",
           "reason": "모바일 홈의 요일·일정 표시와 타입을 공개 홈 모델에서 관리한다."
+        },
+        {
+          "task": "P9-24",
+          "reason": "데스크톱 홈 카드별 세션과 회의록·일정의 보호 이동을 공개 홈 Page에서 조합한다."
         }
       ],
       "legacy": [

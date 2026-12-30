@@ -6,7 +6,7 @@ import styled, { keyframes } from "styled-components";
 import { login } from "@fsd/features/auth/auth-by-email";
 import { GoogleLoginButton, setGoogleOAuthIntent } from "@fsd/features/auth/auth-by-google";
 import { baseURL } from "@fsd/shared/api";
-import { clearLocalSession, logout } from "@fsd/features/auth/sign-out";
+import { sessionActions } from "../model/sessionActions";
 import { Input as AuthInput } from "@fsd/shared/ui/auth-presentation";
 import { LoadingSpinner } from "@fsd/shared/ui/loading-spinner";
 import { HomeCard } from "@fsd/shared/ui/home-card";
@@ -22,8 +22,6 @@ const initialLoginForm: LoginFormState = {
   email: "",
   password: "",
 };
-
-const sessionActions = { clearLocalSession, logout };
 
 export default function LoginCard() {
   const router = useRouter();

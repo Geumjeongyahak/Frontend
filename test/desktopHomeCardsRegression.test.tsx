@@ -9,7 +9,8 @@ import NoticeCard from "@/components/home/NoticeCard";
 import EventPhotoCard from "@/components/home/EventPhotoCard";
 import MeetingRecordsCard from "@/components/home/MeetingRecordsCard";
 import WeeklySchedulePanel from "@/components/home/WeeklySchedulePanel";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { DesktopHomePage } from "@fsd/_pages/public/home";
+import { useAuthSession } from "@fsd/entities/organization/user";
 import { setAccessToken } from "@/api/client/tokenStorage";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
@@ -18,7 +19,10 @@ dayjs.extend(isoWeek);
 const navigation = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn() }));
 const notifications = vi.hoisted(() => ({ info: vi.fn(), refresh: vi.fn(async () => {}) }));
 vi.mock("next/navigation", () => ({ useRouter: () => navigation }));
-vi.mock("@/hooks/useAuthSession", () => ({ useAuthSession: vi.fn() }));
+vi.mock("@fsd/entities/organization/user", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/user")>()),
+  useAuthSession: vi.fn(),
+}));
 vi.mock("react-toastify", () => ({ toast: { info: notifications.info } }));
 
 let client: QueryClient;
@@ -87,6 +91,18 @@ function mount() {
 function card(title: string) {
   return screen.getByRole("heading", { name: title }).closest("section")!;
 }
+
+it("composes desktop cards with independent session hooks", () => {
+  render(
+    <QueryClientProvider client={client}>
+      <DesktopHomePage />
+    </QueryClientProvider>,
+  );
+  for (const title of ["로그인", "주간 일정", "공지사항", "교학회의록"]) {
+    expect(screen.getByRole("heading", { name: title })).toBeTruthy();
+  }
+  expect(useAuthSession).toHaveBeenCalledTimes(3);
+});
 
 it("shows public notice and photo links while guarding meeting and calendar navigation", async () => {
   mount();

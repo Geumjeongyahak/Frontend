@@ -17,3 +17,7 @@ export type {
   MyLessonCardItem,
   WeeklyScheduleListItem,
 } from "./model/mobile";
+export { DesktopHomePage } from "./ui/DesktopHomePage";
+export { MeetingRecordsCard } from "./ui/MeetingRecordsCard";
+export { HomeWeeklySchedulePanel } from "./ui/HomeWeeklySchedulePanel";
+export { useProtectedHomeNavigation } from "./model/useProtectedHomeNavigation";
