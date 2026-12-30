@@ -1,4 +1,4 @@
-import ClassesPage from "@/components/info/classes/ClassesPage";
+import ClassesPage from "@fsd/_app/routes/classes";
 
 export default function Page() {
   return <ClassesPage />;
