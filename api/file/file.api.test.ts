@@ -20,6 +20,7 @@ import {
   uploadAdminPurchaseRequestReceiptImage,
   uploadAdminVendorReceiptImage,
   uploadAttachment,
+  uploadDriveFile,
   uploadPurchaseItemImage,
   uploadSiteContentImage,
 } from "./file.api";
@@ -152,8 +153,9 @@ describe("file.api", () => {
       "/admin/request/purchase/vendors/receipt-images",
       "/admin/request/purchase/purchase-requests/receipt-images",
     ]);
-    expect(observedContentTypes.every((contentType) => contentType.includes("multipart/form-data")))
-      .toBe(true);
+    expect(
+      observedContentTypes.every((contentType) => contentType.includes("multipart/form-data")),
+    ).toBe(true);
   });
 
   it("deletes an attachment through the expected endpoint", async () => {
@@ -172,8 +174,53 @@ describe("file.api", () => {
       fileId: "550e8400-e29b-41d4-a716-446655440000",
     });
 
-    expect(observedPathname).toBe(
-      "/api/v1/files/attachments/550e8400-e29b-41d4-a716-446655440000",
+    expect(observedPathname).toBe("/api/v1/files/attachments/550e8400-e29b-41d4-a716-446655440000");
+  });
+});
+
+describe("file transfer contracts", () => {
+  it("uploads a drive file with scope query and authorization", async () => {
+    setAccessToken(VALID_ACCESS_TOKEN);
+    let observed: unknown;
+    server.use(
+      http.post(`${API_BASE_URL}/api/v1/files/drive/meetingRecords`, async ({ request }) => {
+        observed = {
+          auth: request.headers.get("authorization"),
+          query: Object.fromEntries(new URL(request.url).searchParams),
+          contentType: request.headers.get("content-type"),
+          body: await request.text(),
+        };
+        return HttpResponse.json(FILE_UPLOAD_RESPONSE);
+      }),
     );
+    await expect(
+      uploadDriveFile(
+        { target: "meetingRecords" },
+        new File(["proof"], "record.pdf", { type: "application/pdf" }),
+        { scopeType: "MEETING", scopeId: 7 },
+        "record.pdf",
+      ),
+    ).resolves.toEqual(FILE_UPLOAD_RESPONSE);
+    expect(observed).toMatchObject({
+      auth: `Bearer ${VALID_ACCESS_TOKEN}`,
+      query: { scopeType: "MEETING", scopeId: "7" },
+      contentType: expect.stringMatching(/multipart\/form-data/),
+      body: expect.stringContaining('name="file"'),
+    });
+  });
+
+  it("propagates forbidden attachment deletion without reporting success", async () => {
+    setAccessToken(VALID_ACCESS_TOKEN);
+    let auth: string | null = null;
+    server.use(
+      http.delete(`${API_BASE_URL}/api/v1/files/attachments/file-1`, ({ request }) => {
+        auth = request.headers.get("authorization");
+        return HttpResponse.json({ message: "권한 없음" }, { status: 403 });
+      }),
+    );
+    await expect(deleteAttachment({ fileId: "file-1" })).rejects.toMatchObject({
+      response: { status: 403 },
+    });
+    expect(auth).toBe(`Bearer ${VALID_ACCESS_TOKEN}`);
   });
 });
