@@ -4806,6 +4806,33 @@
           "metadataCheckedAt": "2026-12-30T08:40:47.503Z"
         },
         {
+          "id": "5b45e90ad0696d4c251f9dfbb006792bc9225f9f",
+          "commit": "5b45e90ad0696d4c251f9dfbb006792bc9225f9f",
+          "date": "2026-12-30T08:34:40Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/5b45e90ad0696d4c251f9dfbb006792bc9225f9f.json",
+          "pr": 430,
+          "title": "[P6-19] 관리자 구매 확정과 거래처 잔액 처리를 분리",
+          "originalTitle": "[P6-19] 관리자 구매 확정과 거래처 잔액 처리를 분리",
+          "runId": "52712927827",
+          "measuredAt": "2026-12-30T08:46:46.797Z",
+          "parent": "97972a1ff0c8818d871e5672c4fb6b6e00917e5f",
+          "changes": {
+            "added": 3,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 3,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T08:52:04.287Z"
+        },
+        {
           "id": "78c217c3233a5a3daa34a8a9b21142cd047ab60c",
           "commit": "78c217c3233a5a3daa34a8a9b21142cd047ab60c",
           "date": "2026-12-30T08:36:13Z",
@@ -4815,7 +4842,6 @@
           "originalTitle": "[P6-17] PC와 모바일의 구매 보고 본문 변환 통합",
           "runId": "52713171684",
           "measuredAt": "2026-12-30T08:46:13.265Z",
-          "gapBefore": true,
           "parent": "5b45e90ad0696d4c251f9dfbb006792bc9225f9f",
           "changes": {
             "added": 4,
@@ -4927,14 +4953,6 @@
       "date": "2026-12-30T08:22:13Z",
       "status": "failed",
       "runId": "52711018215"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "5b45e90ad0696d4c251f9dfbb006792bc9225f9f",
-      "pr": 430,
-      "date": "2026-12-30T08:34:40Z",
-      "status": "pending",
-      "runId": "52712927827"
     },
     {
       "branch": "migration/fsd",
