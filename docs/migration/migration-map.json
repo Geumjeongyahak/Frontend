@@ -276,12 +276,19 @@
         "src/entities/organization/teacher-application/api/teacherApplication.dto.ts",
         "src/entities/organization/teacher-application/api/teacherApplication.queryKeys.ts",
         "src/entities/organization/teacher-application/index.ts",
-        "src/entities/organization/teacher-application/lib/teacherApplicationUtils.ts"
+        "src/entities/organization/teacher-application/lib/teacherApplicationUtils.ts",
+        "src/widgets/admin/teacher-application-management/index.ts",
+        "src/widgets/admin/teacher-application-management/model/useTeacherApplicationReview.ts",
+        "src/widgets/admin/teacher-application-management/ui/AdminTeacherApplicationsSection.tsx"
       ],
       "decisions": [
         {
           "task": "P8-08",
           "reason": "교원 지원 API와 DTO, 조회 키 및 표시 함수의 소유권을 교원 지원 Entity로 옮겼다."
+        },
+        {
+          "task": "P8-25",
+          "reason": "관리자 교원 지원 심사 목록과 상세·승인·반려 처리를 Widget에서 관리한다."
         }
       ],
       "legacy": [

@@ -3519,8 +3519,8 @@
         "effects": []
       },
       {
-        "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
-        "line": 78,
+        "file": "src/widgets/admin/teacher-application-management/ui/AdminTeacherApplicationsSection.tsx",
+        "line": 56,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3642,8 +3642,8 @@
         "effects": []
       },
       {
-        "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
-        "line": 117,
+        "file": "src/widgets/admin/teacher-application-management/model/useTeacherApplicationReview.ts",
+        "line": 54,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4075,33 +4075,6 @@
             "action": "failedSubjectIds.push"
           }
         ]
-      }
-    ],
-    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getTeacherApplication": [
-      {
-        "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
-        "line": 86,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.approveTeacherApplication": [
-      {
-        "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
-        "line": 112,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.rejectTeacherApplication": [
-      {
-        "file": "components/admin/teacher-applications/AdminTeacherApplicationsSection.tsx",
-        "line": 140,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
       }
     ],
     "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getMyTeacherApplication": [
@@ -6391,6 +6364,33 @@
       {
         "file": "src/widgets/admin/purchase-management/model/useAdminPurchases.ts",
         "line": 136,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.approveTeacherApplication": [
+      {
+        "file": "src/widgets/admin/teacher-application-management/model/useTeacherApplicationReview.ts",
+        "line": 49,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.rejectTeacherApplication": [
+      {
+        "file": "src/widgets/admin/teacher-application-management/model/useTeacherApplicationReview.ts",
+        "line": 79,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/organization/teacher-application/api/teacherApplication.api.ts.getTeacherApplication": [
+      {
+        "file": "src/widgets/admin/teacher-application-management/ui/AdminTeacherApplicationsSection.tsx",
+        "line": 64,
         "context": "callback",
         "conditions": [],
         "effects": []
