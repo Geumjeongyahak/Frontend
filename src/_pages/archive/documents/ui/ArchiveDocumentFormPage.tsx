@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
@@ -244,10 +244,25 @@ export function ArchiveDocumentFormPage({
   const editChannel = channelsQuery.data?.find((item) => item.id === editChannelId);
   const editChannelName = editChannel?.name ?? postDetailQuery.data?.channelName ?? "";
 
+  const editScopeType = useMemo<ArchiveScopeType>(() => {
+    if (!isHandoverPage) return "CLASSROOM";
+
+    const matchedClassroom = CLASSROOM_SCOPE_ORDER.some((label) => editChannelName.includes(label));
+    if (matchedClassroom) return "CLASSROOM";
+
+    return "DEPARTMENT";
+  }, [editChannelName, isHandoverPage]);
+
+  // Retain the inferred type if this mounted form later returns to create mode.
+  if (isHandoverPage && isEditMode && scopeType !== editScopeType) {
+    setScopeType(editScopeType);
+  }
+  const scopeTypeValue = isEditMode ? editScopeType : scopeType;
+
   const scopeOptions = useMemo<readonly DropdownOption<string>[]>(() => {
     if (!isHandoverPage) return [];
 
-    if (scopeType === "CLASSROOM") {
+    if (scopeTypeValue === "CLASSROOM") {
       const options =
         classroomsQuery.data?.content
           ?.filter((classroom) => typeof classroom.id === "number")
@@ -268,17 +283,8 @@ export function ArchiveDocumentFormPage({
         })) ?? [];
 
     return sortOptionsByReference(options, DEPARTMENT_SCOPE_ORDER);
-  }, [classroomsQuery.data, departmentsQuery.data, isHandoverPage, scopeType]);
+  }, [classroomsQuery.data, departmentsQuery.data, isHandoverPage, scopeTypeValue]);
   const scopeDropdownOptions = scopeOptions.length > 0 ? scopeOptions : [EMPTY_SCOPE_OPTION];
-
-  const editScopeType = useMemo<ArchiveScopeType>(() => {
-    if (!isHandoverPage) return "CLASSROOM";
-
-    const matchedClassroom = CLASSROOM_SCOPE_ORDER.some((label) => editChannelName.includes(label));
-    if (matchedClassroom) return "CLASSROOM";
-
-    return "DEPARTMENT";
-  }, [editChannelName, isHandoverPage]);
 
   const editScopeValue = useMemo(() => {
     if (!isHandoverPage) return "";
@@ -288,28 +294,26 @@ export function ArchiveDocumentFormPage({
     return matchedOption?.value ?? "";
   }, [editChannelName, isHandoverPage, scopeOptions]);
 
-  useEffect(() => {
-    if (!isHandoverPage || !isEditMode) return;
-    setScopeType(editScopeType);
-  }, [editScopeType, isEditMode, isHandoverPage]);
-
-  useEffect(() => {
-    if (!isHandoverPage || isEditMode) return;
-    if (scopeOptions.length === 0) {
-      setScopeValue("");
-      return;
-    }
-
-    if (scopeOptions.some((option) => option.value === scopeValue)) return;
-
-    const firstMatchedOption = scopeOptions.find((option) =>
+  const defaultScopeValue =
+    scopeOptions.find((option) =>
       resolveArchiveChannelByName(channelsQuery.data, `${option.label} ${config.title}`),
-    );
+    )?.value ??
+    scopeOptions[0]?.value ??
+    "";
+  const createScopeValue = scopeOptions.some((option) => option.value === scopeValue)
+    ? scopeValue
+    : defaultScopeValue;
 
-    setScopeValue(firstMatchedOption?.value ?? scopeOptions[0]?.value ?? "");
-  }, [channelsQuery.data, config.title, isEditMode, isHandoverPage, scopeOptions, scopeValue]);
+  // Discard an unavailable selection so it cannot return when options refresh.
+  if (isHandoverPage && !isEditMode && scopeValue !== createScopeValue) {
+    setScopeValue(createScopeValue);
+  }
 
-  const selectedScopeValue = isEditMode ? editScopeValue : scopeValue;
+  const selectedScopeValue = isEditMode
+    ? editScopeValue
+    : isHandoverPage
+      ? createScopeValue
+      : scopeValue;
   const selectedScopeOption = scopeOptions.find((option) => option.value === selectedScopeValue);
   const selectedScopeLabel = selectedScopeOption?.label ?? "";
   const targetChannelName =
@@ -320,8 +324,6 @@ export function ArchiveDocumentFormPage({
   const channelId = isEditMode
     ? editChannelId
     : (channel?.id ?? (!isHandoverPage && channelsQuery.isError ? config.channelId : undefined));
-  const scopeTypeValue = isEditMode ? editScopeType : scopeType;
-
   const currentUserName = user?.name ?? user?.nickname ?? user?.email ?? "";
   const canPinPost = user?.role === "ADMIN";
   const visibleTitle = title ?? postDetailQuery.data?.title ?? "";
