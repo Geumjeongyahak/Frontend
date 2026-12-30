@@ -1895,7 +1895,13 @@
         "src/entities/content/channel/lib/archiveDocumentChannels.ts",
         "src/widgets/admin/post-management/index.ts",
         "src/widgets/admin/post-management/model/useAdminPosts.ts",
-        "src/widgets/admin/post-management/ui/AdminPostsSection.tsx"
+        "src/widgets/admin/post-management/ui/AdminPostsSection.tsx",
+        "src/_pages/staff/board/index.ts",
+        "src/_pages/staff/board/model/boardSession.ts",
+        "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "src/_pages/staff/board/ui/BoardDetailPageClient.tsx",
+        "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "src/_pages/staff/board/ui/BoardShell.tsx"
       ],
       "decisions": [
         {
@@ -1921,6 +1927,10 @@
         {
           "task": "P7-22",
           "reason": "관리자 글 목록·상세·변경과 필터 모델을 게시글 관리 Widget으로 옮기고 메뉴 이동 시 상세만 초기화한다."
+        },
+        {
+          "task": "P7-24",
+          "reason": "교원 게시판의 목록·상세·작성·편집은 Page에서 관리하고 세션과 기존 편집기 연결을 유지한다."
         }
       ],
       "legacy": [

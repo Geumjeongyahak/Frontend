@@ -42,9 +42,13 @@ const target = (v) =>
   !v.includes("//")
     ? v
     : "";
-const approvedEntityCrossReference = "src/entities/content/channel/@x/content/post.ts";
+const approvedEntityCrossReferences = new Set([
+  "src/entities/content/channel/@x/content/post.ts",
+  "src/entities/organization/classroom/@x/organization/user.ts",
+  "src/entities/learning/subject/@x/organization/user.ts",
+]);
 const actual = (v) =>
-  v === approvedEntityCrossReference || (source(v) && target(v.slice(0, v.lastIndexOf("/"))))
+  approvedEntityCrossReferences.has(v) || (source(v) && target(v.slice(0, v.lastIndexOf("/"))))
     ? v
     : "";
 
