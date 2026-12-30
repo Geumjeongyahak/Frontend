@@ -5615,6 +5615,33 @@
           "metadataPartial": false,
           "prTotal": 11,
           "metadataCheckedAt": "2026-12-30T10:58:17.239Z"
+        },
+        {
+          "id": "ec485613171d0c4268050c9cc1a3fa920ab2ba55",
+          "commit": "ec485613171d0c4268050c9cc1a3fa920ab2ba55",
+          "date": "2026-12-30T10:47:47Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/ec485613171d0c4268050c9cc1a3fa920ab2ba55.json",
+          "pr": 461,
+          "title": "[P7-14] 게시판과 자료실의 공통 댓글 위젯 이관",
+          "originalTitle": "[P7-14] 게시판과 자료실의 공통 댓글 위젯 이관",
+          "runId": "52734042569",
+          "measuredAt": "2026-12-30T10:58:01.835Z",
+          "parent": "aa9e683e87e48cbaf569e3b16215fc07809e4b49",
+          "changes": {
+            "added": 4,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 2,
+            "total": 11,
+            "measured": 4,
+            "prTotal": 11
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 11,
+          "metadataCheckedAt": "2026-12-30T11:01:33.709Z"
         }
       ],
       "status": "active",
@@ -5721,14 +5748,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "ec485613171d0c4268050c9cc1a3fa920ab2ba55",
-      "pr": 461,
-      "date": "2026-12-30T10:47:47Z",
-      "status": "pending",
-      "runId": "52734042569"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "485d4920123814208c848c3f73fdc297293024f7",
       "pr": 462,
       "date": "2026-12-30T10:49:51Z",
@@ -5742,6 +5761,22 @@
       "date": "2026-12-30T10:51:10Z",
       "status": "pending",
       "runId": "52734579261"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "288ca3d9e1e02520af0f76ff24216953b85a8bdf",
+      "pr": 467,
+      "date": "2026-12-30T11:00:08Z",
+      "status": "pending",
+      "runId": "52735968721"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "acbdf56e62d048feebc2d8fa7bce772d7f260621",
+      "pr": 464,
+      "date": "2026-12-30T11:00:43Z",
+      "status": "pending",
+      "runId": "52736072308"
     }
   ],
   "repository": {
