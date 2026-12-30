@@ -1,5 +1,4 @@
 "use client";
-import { useUserSelection } from "@fsd/widgets/admin/user-management";
 
 import { useEffect, useMemo, useState } from "react";
 import { isAxiosError } from "axios";
@@ -7,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ToastContainer, toast } from "react-toastify";
 import styled from "styled-components";
-import { canAccessAdmin } from "@fsd/entities/organization/user";
+import { useAdminUserManagement } from "@fsd/widgets/admin/user-management";
+import { canAccessAdmin, getAssignablePermissions } from "@fsd/entities/organization/user";
 import { AdminPurchasesSection, useAdminPurchases } from "@fsd/widgets/admin/purchase-management";
 import {
   AdminMainDashboardSection,
@@ -24,10 +24,7 @@ import { AdminAbsenceRequestsSection } from "@/components/admin/absence-requests
 import { AdminLessonExchangeSection } from "@/components/admin/lesson-exchange/AdminLessonExchangeSection";
 import { AdminTeacherApplicationsSection } from "@/components/admin/teacher-applications/AdminTeacherApplicationsSection";
 import { AdminLessonManagementSection } from "@/components/admin/lesson-management/AdminLessonManagementSection";
-import {
-  ADMIN_USERS_PER_PAGE,
-  AdminUsersSection,
-} from "@/components/admin/users/AdminUsersSection";
+import { AdminUsersSection } from "@/components/admin/users/AdminUsersSection";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import type {
   AdminMenu,
@@ -35,7 +32,6 @@ import type {
   DepartmentFormState,
   PermissionFormState,
   StudentCreateFormState,
-  UserFormState,
 } from "@/components/admin/AdminDashboardTypes";
 import { getChannels } from "@fsd/entities/content/channel";
 import {
@@ -62,28 +58,13 @@ import {
   updateDepartment,
 } from "@/api/department/department.api";
 import { getAbsenceRequests } from "@/api/request/request.api";
-import {
-  addUserPermission,
-  createUser,
-  deleteUser,
-  getAssignablePermissions,
-  getUserDetail,
-  getUserPermissions,
-  getUsers,
-  releaseUserDepartment,
-  removeUserPermission,
-  updateUser,
-} from "@/api/user/user.api";
 import type { PermissionDefinitionDto } from "@/api/user/user.dto";
-import type { UserResponseDto } from "@/api/user/user.dto";
 import { getLessonExchangeRequests } from "@/api/lessonExchange/lessonExchange.api";
 import { getTeacherApplications } from "@/api/teacherApplication/teacherApplication.api";
-import type { UserListItemDto } from "@/api/user/user.dto";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { queryKeys } from "@/lib/queryKeys";
 import { colors, layout, radii, spacing, typography } from "@/styles/tokens";
-import { toBirthDateInputValue } from "@/utils/birthDate";
 
 const ADMIN_ACTIVE_MENU_STORAGE_KEY = "admin-active-menu";
 
@@ -157,19 +138,6 @@ const fallbackPermissions: PermissionDefinitionDto[] = [
   },
 ];
 
-const emptyUserForm: UserFormState = {
-  email: "",
-  nickname: "",
-  password: "",
-  confirmPassword: "",
-  name: "",
-  phoneNumber: "",
-  birthDate: "",
-  role: "VOLUNTEER",
-  departmentId: "",
-  classroomId: "",
-};
-
 const emptyDepartmentForm: DepartmentFormState = {
   name: "",
   description: "",
@@ -194,11 +162,6 @@ const emptyPermissionForm: PermissionFormState = {
   target: "",
 };
 
-function toNumber(value: string) {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : undefined;
-}
-
 function getErrorMessage(error: unknown, fallback: string) {
   return extractApiErrorMessage(error, fallback);
 }
@@ -210,77 +173,6 @@ function getTotalFromPage(contentLength: number, totalElements?: number) {
 function buildPermissionCode(form: PermissionFormState) {
   const target = form.scope === "GLOBAL" ? "*" : form.target.trim();
   return `${form.resourceType}:${form.actionType}:${target}`;
-}
-
-function mapCreateUserFormToPayload(form: UserFormState) {
-  const name = form.name.trim();
-  const email = form.email.trim();
-
-  return {
-    email,
-    password: form.password,
-    name,
-    phoneNumber: form.phoneNumber.trim() || undefined,
-    birthDate: form.birthDate,
-    role: form.role,
-    departmentId: form.departmentId ? (toNumber(form.departmentId) ?? null) : null,
-    classroomId:
-      form.role === "VOLUNTEER" && form.classroomId ? (toNumber(form.classroomId) ?? null) : null,
-  };
-}
-
-function mapUpdateUserFormToPayload(form: UserFormState) {
-  return {
-    email: form.email.trim(),
-    name: form.name.trim(),
-    phoneNumber: form.phoneNumber.trim() || undefined,
-    birthDate: form.birthDate || undefined,
-    role: form.role,
-    departmentId: form.departmentId ? (toNumber(form.departmentId) ?? null) : null,
-  };
-}
-
-function mapUserToFormState(user?: UserResponseDto, fallback?: UserFormState): UserFormState {
-  if (!user) {
-    return {
-      email: fallback?.email ?? "",
-      nickname: fallback?.nickname ?? "",
-      password: "",
-      confirmPassword: "",
-      name: fallback?.name ?? "",
-      phoneNumber: fallback?.phoneNumber ?? "",
-      birthDate: fallback?.birthDate ?? "",
-      role: fallback?.role ?? "VOLUNTEER",
-      departmentId: fallback?.departmentId ?? "",
-      classroomId: fallback?.classroomId ?? "",
-    };
-  }
-
-  return {
-    email: user.email ?? fallback?.email ?? "",
-    nickname: user.nickname ?? fallback?.nickname ?? "",
-    password: "",
-    confirmPassword: "",
-    name: user.name ?? fallback?.name ?? "",
-    phoneNumber: user.phoneNumber ?? fallback?.phoneNumber ?? "",
-    birthDate:
-      toBirthDateInputValue(user.birthDate ?? user.residentRegistrationNumberPrefix) ||
-      fallback?.birthDate ||
-      "",
-    role: user.role ?? fallback?.role ?? "VOLUNTEER",
-    departmentId:
-      user.departmentId !== null && user.departmentId !== undefined
-        ? String(user.departmentId)
-        : typeof user.department?.id === "number"
-          ? String(user.department.id)
-          : "",
-    classroomId:
-      typeof user.classroom?.id === "number"
-        ? String(user.classroom.id)
-        : typeof user.classroomId === "number"
-          ? String(user.classroomId)
-          : "",
-  };
 }
 
 function mapStudentCreateFormToPayload(form: StudentCreateFormState, classroomId: number) {
@@ -306,27 +198,14 @@ export default function AdminDashboardPage() {
     user?.role === "ADMIN" || !!studentPermissions?.includes("student:manage:*");
   const [studentSearch, setStudentSearch] = useState<string | null>(null);
   const [activeMenu, setActiveMenu] = useState<AdminMenu>("dashboard");
-  const {
-    selectedUserId,
-    setSelectedUserId,
-    isUserEditing,
-    setIsUserEditing,
-    isUserDeleteConfirmOpen,
-    setIsUserDeleteConfirmOpen,
-    resetSelection: resetUserSelection,
-  } = useUserSelection();
   const [selectedDepartmentId, setSelectedDepartmentId] = useState<number | null>(null);
   const [selectedClassroomId, setSelectedClassroomId] = useState<number | null>(null);
-  const [userSearch, setUserSearch] = useState("");
-  const [userPage, setUserPage] = useState(1);
   const [departmentSearch, setDepartmentSearch] = useState("");
   const [classroomSearch, setClassroomSearch] = useState("");
-  const [userForm, setUserForm] = useState<UserFormState>(emptyUserForm);
   const [departmentForm, setDepartmentForm] = useState<DepartmentFormState>(emptyDepartmentForm);
   const [classroomForm, setClassroomForm] = useState<ClassroomFormState>(emptyClassroomForm);
   const [studentCreateForm, setStudentCreateForm] =
     useState<StudentCreateFormState>(emptyStudentCreateForm);
-  const [isUserCreateModalOpen, setIsUserCreateModalOpen] = useState(false);
   const [isDepartmentEditing, setIsDepartmentEditing] = useState(false);
   const [isDepartmentCreateModalOpen, setIsDepartmentCreateModalOpen] = useState(false);
   const [isDepartmentDeleteConfirmOpen, setIsDepartmentDeleteConfirmOpen] = useState(false);
@@ -413,25 +292,6 @@ export default function AdminDashboardPage() {
     };
   }, [hasAdminAccess]);
 
-  const usersQuery = useQuery({
-    queryKey: [
-      "admin",
-      "users",
-      {
-        page: userPage - 1,
-        size: ADMIN_USERS_PER_PAGE,
-        name: userSearch.trim() || undefined,
-      },
-    ],
-    queryFn: () =>
-      getUsers({
-        page: userPage - 1,
-        size: ADMIN_USERS_PER_PAGE,
-        name: userSearch.trim() || undefined,
-      }),
-    enabled: hasAdminAccess,
-    placeholderData: (previousData) => previousData,
-  });
   const departmentsQuery = useQuery({
     queryKey: queryKeys.admin.departments(),
     queryFn: getDepartments,
@@ -476,20 +336,6 @@ export default function AdminDashboardPage() {
     queryFn: getAssignablePermissions,
     enabled: hasAdminAccess,
   });
-  const userDetailQuery = useQuery({
-    queryKey: selectedUserId
-      ? queryKeys.admin.userDetail(selectedUserId)
-      : ["admin", "users", "detail", "none"],
-    queryFn: () => getUserDetail({ userId: selectedUserId ?? 0 }),
-    enabled: hasAdminAccess && selectedUserId !== null,
-  });
-  const userPermissionsQuery = useQuery({
-    queryKey: selectedUserId
-      ? queryKeys.admin.userPermissions(selectedUserId)
-      : ["admin", "users", "permissions", "none"],
-    queryFn: () => getUserPermissions({ userId: selectedUserId ?? 0 }),
-    enabled: hasAdminAccess && selectedUserId !== null,
-  });
   const departmentDetailQuery = useQuery({
     queryKey: selectedDepartmentId
       ? queryKeys.admin.departmentDetail(selectedDepartmentId)
@@ -512,20 +358,6 @@ export default function AdminDashboardPage() {
     queryFn: () => getStudents({ classroomId: selectedClassroomId ?? 0 }),
     enabled: hasAdminAccess && selectedClassroomId !== null,
   });
-  const users = useMemo(() => usersQuery.data?.content ?? [], [usersQuery.data?.content]);
-  const filteredUsers = useMemo(() => {
-    const collator = new Intl.Collator(["ko-KR", "en-US"], {
-      numeric: true,
-      sensitivity: "base",
-    });
-
-    return [...users].sort((first, second) =>
-      collator.compare(
-        first.name ?? first.nickname ?? first.email ?? "",
-        second.name ?? second.nickname ?? second.email ?? "",
-      ),
-    );
-  }, [users]);
   const departments = useMemo(
     () => departmentsQuery.data?.departments ?? [],
     [departmentsQuery.data?.departments],
@@ -601,6 +433,42 @@ export default function AdminDashboardPage() {
     selectedPermissionDefinition?.scope !== "GLOBAL_ONLY";
   const generatedPermissionCode = buildPermissionCode(permissionForm);
 
+  const {
+    selectedUserId,
+    setSelectedUserId,
+    isUserEditing,
+    setIsUserEditing,
+    isUserDeleteConfirmOpen,
+    setIsUserDeleteConfirmOpen,
+    resetUserSelection,
+    userSearch,
+    setUserSearch,
+    userPage,
+    setUserPage,
+    userForm,
+    setUserForm,
+    isUserCreateModalOpen,
+    setIsUserCreateModalOpen,
+    usersQuery,
+    userDetailQuery,
+    userPermissionsQuery,
+    users,
+    filteredUsers,
+    selectUser,
+    emptyUserForm,
+    createUserMutation,
+    updateUserMutation,
+    deleteUserMutation,
+    addPermissionMutation,
+    removePermissionMutation,
+  } = useAdminUserManagement({
+    enabled: hasAdminAccess,
+    generatedPermissionCode,
+    notifySuccess,
+    notifyError,
+    invalidateDepartmentMembershipQueries,
+  });
+
   const stats = [
     { label: "사용자", value: getTotalFromPage(users.length, usersQuery.data?.totalElements) },
     { label: "부서", value: departments.length },
@@ -653,30 +521,6 @@ export default function AdminDashboardPage() {
     toast.error(message);
   }
 
-  function selectUser(item: UserListItemDto) {
-    if (!item.id) {
-      return;
-    }
-    setSelectedUserId(item.id);
-    setIsUserEditing(false);
-    setIsUserDeleteConfirmOpen(false);
-    setUserForm(
-      mapUserToFormState(item, {
-        ...emptyUserForm,
-        classroomId:
-          typeof item.teacherAssignments?.find(
-            (assignment) => typeof assignment.classroomId === "number",
-          )?.classroomId === "number"
-            ? String(
-                item.teacherAssignments?.find(
-                  (assignment) => typeof assignment.classroomId === "number",
-                )?.classroomId,
-              )
-            : "",
-      }),
-    );
-  }
-
   function selectDepartment(item: (typeof departments)[number]) {
     if (!item.id) {
       return;
@@ -715,121 +559,6 @@ export default function AdminDashboardPage() {
     queryClient.invalidateQueries({ queryKey: queryKeys.admin.departments() });
     queryClient.invalidateQueries({ queryKey: ["admin", "departments", "detail"] });
   }
-
-  const createUserMutation = useMutation({
-    mutationFn: () => createUser(mapCreateUserFormToPayload(userForm)),
-    onSuccess: () => {
-      notifySuccess("사용자를 생성했습니다.");
-      setIsUserCreateModalOpen(false);
-      setUserForm(emptyUserForm);
-      queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
-      invalidateDepartmentMembershipQueries();
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "사용자 생성에 실패했습니다.")),
-  });
-  const updateUserMutation = useMutation({
-    mutationFn: async () => {
-      const userId = selectedUserId ?? 0;
-      const previousDepartmentId =
-        typeof userDetailQuery.data?.department?.id === "number"
-          ? userDetailQuery.data.department.id
-          : typeof userDetailQuery.data?.departmentId === "number"
-            ? userDetailQuery.data.departmentId
-            : null;
-      const nextDepartmentId = userForm.departmentId
-        ? (toNumber(userForm.departmentId) ?? null)
-        : null;
-      const updatePayload =
-        previousDepartmentId !== null && nextDepartmentId === null
-          ? {
-              ...mapUpdateUserFormToPayload(userForm),
-              departmentId: undefined,
-            }
-          : mapUpdateUserFormToPayload(userForm);
-
-      const updatedUser = await updateUser({ userId }, updatePayload);
-
-      if (previousDepartmentId !== null && nextDepartmentId === null) {
-        await releaseUserDepartment({ userId });
-      }
-
-      return getUserDetail({ userId });
-    },
-    onSuccess: (updatedUser) => {
-      notifySuccess("사용자를 수정했습니다.");
-      setIsUserEditing(false);
-      setUserForm((current) => mapUserToFormState(updatedUser, current));
-      if (selectedUserId) {
-        queryClient.setQueryData(queryKeys.admin.userDetail(selectedUserId), updatedUser);
-      }
-      queryClient.setQueryData(
-        [
-          "admin",
-          "users",
-          {
-            page: userPage - 1,
-            size: ADMIN_USERS_PER_PAGE,
-            name: userSearch.trim() || undefined,
-          },
-        ],
-        (previous: { content?: UserListItemDto[]; [key: string]: unknown } | undefined) =>
-          previous
-            ? {
-                ...previous,
-                content: (previous.content ?? []).map((item) =>
-                  item.id === updatedUser.id ? { ...item, ...updatedUser } : item,
-                ),
-              }
-            : previous,
-      );
-      queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
-      invalidateDepartmentMembershipQueries();
-      if (selectedUserId) {
-        queryClient.invalidateQueries({ queryKey: queryKeys.admin.userDetail(selectedUserId) });
-      }
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "사용자 수정에 실패했습니다.")),
-  });
-  const deleteUserMutation = useMutation({
-    mutationFn: () => deleteUser({ userId: selectedUserId ?? 0 }),
-    onSuccess: () => {
-      notifySuccess("사용자를 삭제했습니다.");
-      resetUserSelection();
-      setUserForm(emptyUserForm);
-      queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
-      invalidateDepartmentMembershipQueries();
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "사용자 삭제에 실패했습니다.")),
-  });
-  const addPermissionMutation = useMutation({
-    mutationFn: () =>
-      addUserPermission(
-        { userId: selectedUserId ?? 0 },
-        { permissionCode: generatedPermissionCode },
-      ),
-    onSuccess: () => {
-      notifySuccess("사용자 권한을 추가했습니다.");
-      if (selectedUserId) {
-        queryClient.invalidateQueries({
-          queryKey: queryKeys.admin.userPermissions(selectedUserId),
-        });
-      }
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "권한 추가에 실패했습니다.")),
-  });
-  const removePermissionMutation = useMutation({
-    mutationFn: (permissionCode: string) =>
-      removeUserPermission({ userId: selectedUserId ?? 0 }, { permissionCode }),
-    onSuccess: () => {
-      notifySuccess("사용자 권한을 제거했습니다.");
-      if (selectedUserId) {
-        queryClient.invalidateQueries({
-          queryKey: queryKeys.admin.userPermissions(selectedUserId),
-        });
-      }
-    },
-    onError: (error) => notifyError(getErrorMessage(error, "권한 제거에 실패했습니다.")),
-  });
 
   const createDepartmentMutation = useMutation({
     mutationFn: () => createDepartment(departmentForm),

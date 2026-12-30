@@ -10,6 +10,7 @@ import type {
   UserListItemDto,
   UserResponseDto,
 } from "@fsd/entities/organization/user";
+import { ADMIN_USERS_PER_PAGE } from "../model/userPagination";
 import type { PermissionFormState, UserFormState } from "../model/userFormTypes";
 import {
   ButtonRow,
@@ -33,8 +34,6 @@ import { toBirthDateInputValue } from "@fsd/entities/organization/user";
 import { openDatePicker } from "@fsd/shared/lib";
 import { formatPhoneNumber } from "@fsd/shared/lib";
 import { getPermissionDescription } from "@fsd/entities/organization/user";
-
-export const ADMIN_USERS_PER_PAGE = 11;
 
 function getUserFormStateFromUser(user?: UserResponseDto, fallback?: UserFormState): UserFormState {
   if (!user) {
