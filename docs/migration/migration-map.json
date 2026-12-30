@@ -199,7 +199,15 @@
         "src/entities/content/post/index.ts",
         "src/features/content/write-post/index.ts",
         "src/features/content/write-post/model/attachmentChanges.ts",
-        "src/features/content/write-post/model/writePost.ts"
+        "src/features/content/write-post/model/writePost.ts",
+        "src/_pages/public/school-events/index.ts",
+        "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
+        "src/_pages/public/school-events/ui/EventDocumentLayout.tsx",
+        "src/_pages/public/school-events/ui/EventFormPageClient.tsx",
+        "src/_pages/public/school-events/ui/EventInfoLayout.tsx",
+        "src/_pages/public/school-events/ui/EventListPageClient.tsx",
+        "src/entities/content/channel/lib/eventChannel.ts",
+        "src/entities/content/post/lib/eventPosts.ts"
       ],
       "decisions": [
         {
@@ -209,6 +217,10 @@
         {
           "task": "P7-16",
           "reason": "화면별 파일 변경과 게시 흐름에서 공통 처리를 재사용하고 업로드 ID 검증과 실패 시 재시도 차이를 보존한다."
+        },
+        {
+          "task": "P8-14",
+          "reason": "행사 목록·상세·작성 화면은 Page, 채널 선택과 행사 게시글 공통 규칙은 각 Entity가 관리한다."
         }
       ],
       "legacy": [
