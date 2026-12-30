@@ -45,3 +45,5 @@ export {
   resolveArchiveChannel,
   resolveArchiveChannelByName,
 } from "./lib/archiveDocumentChannels";
+
+export { EVENT_CHANNEL_TYPE, findEventChannel } from "./lib/eventChannel";

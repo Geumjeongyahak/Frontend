@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import styled from "styled-components";
-import { colors, layout, typography } from "@/styles/tokens";
+import { colors, layout, typography } from "@fsd/shared/config";
 
 const sidebarItems = [
   { label: "연혁", href: "/info/history" },

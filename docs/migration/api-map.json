@@ -3147,20 +3147,6 @@
         "effects": []
       },
       {
-        "file": "components/info/events/EventFormPageClient.tsx",
-        "line": 61,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/info/events/EventListPageClient.tsx",
-        "line": 44,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
         "line": 68,
         "context": "callback",
@@ -3201,6 +3187,20 @@
         "context": "callback",
         "conditions": [],
         "effects": []
+      },
+      {
+        "file": "src/_pages/public/school-events/ui/EventFormPageClient.tsx",
+        "line": 59,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/school-events/ui/EventListPageClient.tsx",
+        "line": 42,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
       }
     ],
     "src/entities/content/post/api/post.api.ts.getPosts": [
@@ -3226,13 +3226,6 @@
       {
         "file": "components/home/EventPhotoCard.tsx",
         "line": 46,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/info/events/EventListPageClient.tsx",
-        "line": 54,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3268,6 +3261,13 @@
       {
         "file": "components/staff/board/BoardListPageClient.tsx",
         "line": 248,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/school-events/ui/EventListPageClient.tsx",
+        "line": 52,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3612,20 +3612,6 @@
         "effects": []
       },
       {
-        "file": "components/info/events/EventDetailPageClient.tsx",
-        "line": 41,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/info/events/EventFormPageClient.tsx",
-        "line": 66,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
         "line": 102,
         "context": "callback",
@@ -3656,6 +3642,20 @@
       {
         "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
         "line": 119,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
+        "line": 47,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/school-events/ui/EventFormPageClient.tsx",
+        "line": 64,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3875,13 +3875,6 @@
         "effects": []
       },
       {
-        "file": "components/info/events/EventDetailPageClient.tsx",
-        "line": 59,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
         "line": 79,
         "context": "callback",
@@ -3898,6 +3891,13 @@
       {
         "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
         "line": 187,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
+        "line": 65,
         "context": "callback",
         "conditions": [],
         "effects": []
