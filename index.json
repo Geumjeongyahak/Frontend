@@ -7752,6 +7752,33 @@
           "metadataCheckedAt": "2026-12-30T15:44:15.645Z"
         },
         {
+          "id": "fbfbed12f6b486ec276a6e0102e4890df25c31cb",
+          "commit": "fbfbed12f6b486ec276a6e0102e4890df25c31cb",
+          "date": "2026-12-30T15:26:13Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/fbfbed12f6b486ec276a6e0102e4890df25c31cb.json",
+          "pr": 543,
+          "title": "[P9-33] 인증 경로 모의 검증과 이메일 결과 문구 오류 기록",
+          "originalTitle": "[P9-33] 인증 경로 모의 검증과 이메일 결과 문구 오류 기록",
+          "runId": "52780520119",
+          "measuredAt": "2026-12-30T15:41:24.851Z",
+          "parent": "389e78266b6a15b2252d986b284c204ca0e26fd3",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T15:48:15.767Z"
+        },
+        {
           "id": "ebacbc1b69954f3438c797ce8b94ed3e6d328ba4",
           "commit": "ebacbc1b69954f3438c797ce8b94ed3e6d328ba4",
           "date": "2026-12-30T15:28:49Z",
@@ -7892,14 +7919,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "fbfbed12f6b486ec276a6e0102e4890df25c31cb",
-      "pr": 543,
-      "date": "2026-12-30T15:26:13Z",
-      "status": "pending",
-      "runId": "52780520119"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "f32afbb2ee11f9ba5c5469a74e13a95d07e32a63",
       "pr": 540,
       "date": "2026-12-30T15:28:32Z",
@@ -7921,6 +7940,14 @@
       "date": "2026-12-30T15:39:12Z",
       "status": "pending",
       "runId": "52782875628"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "7bd9629512702f7788ad4f85d7f772d598d6e767",
+      "pr": 546,
+      "date": "2026-12-30T15:47:43Z",
+      "status": "pending",
+      "runId": "52784406538"
     }
   ],
   "repository": {
