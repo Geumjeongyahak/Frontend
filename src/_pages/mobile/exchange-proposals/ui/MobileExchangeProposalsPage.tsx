@@ -196,12 +196,6 @@ export function MobileExchangeProposalsPage({
   const currentUser = currentUserQuery.data ?? user;
   const assignmentClassNames = getAssignmentClassNames(currentUser?.teacherAssignments);
 
-  useEffect(() => {
-    if (!proposalClassName && assignmentClassNames.length > 0) {
-      setProposalClassName(assignmentClassNames[0]);
-    }
-  }, [assignmentClassNames, proposalClassName]);
-
   const requestDetailQuery = useQuery({
     queryKey: lessonExchangeQueryKeys.detail(requestId),
     queryFn: () => getLessonExchangeRequestDetail({ requestId }),
@@ -209,23 +203,15 @@ export function MobileExchangeProposalsPage({
     retry: false,
   });
 
-  useEffect(() => {
-    if (!proposalClassName && assignmentClassNames.length === 0) {
-      const fallbackClassName =
-        currentUser?.classroom?.name?.trim() ||
-        requestDetailQuery.data?.classroomName?.trim() ||
-        "";
-
-      if (fallbackClassName) {
-        setProposalClassName(fallbackClassName);
-      }
-    }
-  }, [
-    assignmentClassNames,
-    currentUser?.classroom?.name,
-    proposalClassName,
-    requestDetailQuery.data?.classroomName,
-  ]);
+  // Keep the first available default, including a fallback that arrives before assignments.
+  const defaultClassName =
+    assignmentClassNames[0] ||
+    currentUser?.classroom?.name?.trim() ||
+    requestDetailQuery.data?.classroomName?.trim() ||
+    "";
+  if (!proposalClassName && defaultClassName) {
+    setProposalClassName(defaultClassName);
+  }
 
   const proposalsQuery = useQuery({
     queryKey: lessonExchangeQueryKeys.proposals(requestId),

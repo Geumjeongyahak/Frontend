@@ -1,11 +1,12 @@
 import "./setup";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import MobileClassRequestsPage from "@fsd/_app/routes/mobile-class-requests";
 import MobileExchangeProposalsPage from "@fsd/_app/routes/mobile-exchange-proposals";
 import ProposalRoute from "@/app/(public)/requests/class/[requestId]/proposals/page";
 import type { ReactNode } from "react";
+import { userQueryKeys } from "@fsd/entities/organization/user";
 
 const api = vi.hoisted(() => ({
   user: vi.fn(),
@@ -302,4 +303,58 @@ it("미인증 사용자는 목록과 제안을 조회하거나 작성할 수 없
   } finally {
     session.status = "authenticated";
   }
+});
+
+it("신청 기본 분반은 늦게 조회되어도 채우고 목록이 바뀌어도 선택을 유지한다", async () => {
+  const assignments = (names: string[]) => ({
+    ...session.user,
+    teacherAssignments: names.map((classroomName) => ({ classroomName })),
+  });
+  api.user.mockResolvedValue(assignments(["1반", "2반"]));
+  render(<MobileClassRequestsPage />, { wrapper: Wrapper });
+  await screen.findByRole("button", { name: /교환 제목/ });
+  fireEvent.click(screen.getByRole("button", { name: "작성" }));
+  const select = (await screen.findByLabelText("반 이름")) as HTMLSelectElement;
+  await waitFor(() => expect(select.value).toBe("1반"));
+  change(select, "2반");
+  const key = [...userQueryKeys.user.me(), "class-request-mobile"];
+  act(() => client.setQueryData(key, assignments(["1반", "3반"])));
+  await waitFor(() => expect(screen.queryByRole("option", { name: "2반" })).toBeNull());
+  act(() => client.setQueryData(key, assignments(["1반", "2반"])));
+  await waitFor(() => expect(select.value).toBe("2반"));
+  fireEvent.click(screen.getByRole("button", { name: "결강 신청" }));
+  expect((screen.getByLabelText("반 이름") as HTMLSelectElement).value).toBe("1반");
+});
+
+it("제안 기본 분반과 선택은 조회된 분반이 바뀌어도 기존 값을 유지한다", async () => {
+  const assignments = (names: string[]) => ({
+    ...session.user,
+    teacherAssignments: names.map((classroomName) => ({ classroomName })),
+  });
+  api.user.mockResolvedValue(assignments(["1반", "2반"]));
+  api.exchangeDetail.mockResolvedValue({ ...exchange, requestedById: 99 });
+  render(<MobileExchangeProposalsPage requestId={21} />, { wrapper: Wrapper });
+  const select = (await screen.findByRole("combobox")) as HTMLSelectElement;
+  await waitFor(() => expect(select.value).toBe("1반"));
+  change(select, "2반");
+  const key = [...userQueryKeys.user.me(), "exchange-proposal-mobile", 21];
+  act(() => client.setQueryData(key, assignments(["1반", "3반"])));
+  await waitFor(() => expect(screen.queryByRole("option", { name: "2반" })).toBeNull());
+  act(() => client.setQueryData(key, assignments(["1반", "2반"])));
+  await waitFor(() => expect(select.value).toBe("2반"));
+});
+
+it("제안 상세의 반 이름이 먼저 도착하면 나중에 조회된 담당 분반보다 기본값을 유지한다", async () => {
+  api.exchangeDetail.mockResolvedValue({ ...exchange, requestedById: 99 });
+  render(<MobileExchangeProposalsPage requestId={21} />, { wrapper: Wrapper });
+  await screen.findByDisplayValue("1반");
+  const key = [...userQueryKeys.user.me(), "exchange-proposal-mobile", 21];
+  act(() =>
+    client.setQueryData(key, {
+      ...session.user,
+      teacherAssignments: [{ classroomName: "2반" }, { classroomName: "1반" }],
+    }),
+  );
+  const select = (await screen.findByRole("combobox")) as HTMLSelectElement;
+  expect(select.value).toBe("1반");
 });
