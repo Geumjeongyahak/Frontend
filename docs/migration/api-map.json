@@ -21,7 +21,7 @@
         ]
       },
       {
-        "module": "event",
+        "module": "src/entities/learning/event/api/event.api.ts",
         "functions": ["getEvents"]
       }
     ],
@@ -327,7 +327,7 @@
     ],
     "B03": [
       {
-        "module": "event",
+        "module": "src/entities/learning/event/api/event.api.ts",
         "functions": [
           "getEvents",
           "getAllEvents",
@@ -1097,71 +1097,6 @@
         }
       }
     },
-    "event": {
-      "file": "api/event/event.api.ts",
-      "functions": {
-        "getEvents": {
-          "line": 13,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/events\""
-            }
-          ]
-        },
-        "getAllEvents": {
-          "line": 20,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/events\"",
-              "via": "getEvents"
-            },
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/events\"",
-              "via": "getEvents"
-            }
-          ]
-        },
-        "getEvent": {
-          "line": 59,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/events/${pathParams.eventId}`"
-            }
-          ]
-        },
-        "createEvent": {
-          "line": 67,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/admin/events\""
-            }
-          ]
-        },
-        "updateEvent": {
-          "line": 73,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/admin/events/${pathParams.eventId}`"
-            }
-          ]
-        },
-        "deleteEvent": {
-          "line": 85,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/admin/events/${pathParams.eventId}`"
-            }
-          ]
-        }
-      }
-    },
     "file": {
       "file": "api/file/file.api.ts",
       "functions": {
@@ -1894,6 +1829,71 @@
             {
               "method": "PATCH",
               "endpoint": "`/api/v1/daily-schedules/${pathParams.dailyScheduleId}/student-attendances`"
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/learning/event/api/event.api.ts": {
+      "file": "src/entities/learning/event/api/event.api.ts",
+      "functions": {
+        "getEvents": {
+          "line": 12,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/events\""
+            }
+          ]
+        },
+        "getAllEvents": {
+          "line": 19,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/events\"",
+              "via": "getEvents"
+            },
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/events\"",
+              "via": "getEvents"
+            }
+          ]
+        },
+        "getEvent": {
+          "line": 56,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/events/${pathParams.eventId}`"
+            }
+          ]
+        },
+        "createEvent": {
+          "line": 62,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/admin/events\""
+            }
+          ]
+        },
+        "updateEvent": {
+          "line": 68,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/admin/events/${pathParams.eventId}`"
+            }
+          ]
+        },
+        "deleteEvent": {
+          "line": 77,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/admin/events/${pathParams.eventId}`"
             }
           ]
         }
@@ -5017,7 +5017,7 @@
         "effects": []
       }
     ],
-    "event.getAllEvents": [
+    "src/entities/learning/event/api/event.api.ts.getAllEvents": [
       {
         "file": "components/home/WeeklySchedulePanel.tsx",
         "line": 25,
@@ -5049,7 +5049,7 @@
         "effects": []
       }
     ],
-    "event.createEvent": [
+    "src/entities/learning/event/api/event.api.ts.createEvent": [
       {
         "file": "components/staff/calendar/StaffCalendarPage.tsx",
         "line": 547,
@@ -5058,7 +5058,7 @@
         "effects": []
       }
     ],
-    "event.updateEvent": [
+    "src/entities/learning/event/api/event.api.ts.updateEvent": [
       {
         "file": "components/staff/calendar/StaffCalendarPage.tsx",
         "line": 574,
@@ -5067,7 +5067,7 @@
         "effects": []
       }
     ],
-    "event.deleteEvent": [
+    "src/entities/learning/event/api/event.api.ts.deleteEvent": [
       {
         "file": "components/staff/calendar/StaffCalendarPage.tsx",
         "line": 595,

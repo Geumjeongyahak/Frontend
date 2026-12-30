@@ -32,7 +32,12 @@
         "src/entities/content/post/api/post.api.ts",
         "src/entities/content/post/api/post.dto.ts",
         "src/entities/content/post/api/post.queryKeys.ts",
-        "src/entities/content/post/index.ts"
+        "src/entities/content/post/index.ts",
+        "src/entities/learning/event/api/event.api.ts",
+        "src/entities/learning/event/api/event.dto.ts",
+        "src/entities/learning/event/api/event.queryKeys.ts",
+        "src/entities/learning/event/index.ts",
+        "src/entities/learning/event/lib/eventDisplay.ts"
       ],
       "decisions": [
         {
@@ -42,6 +47,10 @@
         {
           "task": "P7-08",
           "reason": "채널 요청과 조회 키를 모은다. 게시글 DTO만 채널 유형을 참조하고 응답에서 채널 유형이 사라지면 전용 타입 경로를 제거한다."
+        },
+        {
+          "task": "P8-19",
+          "reason": "학사일정의 월·주 조회 키, 요청과 DTO, 홈의 일정 표시 규칙을 행사 Entity에서 제공한다."
         }
       ],
       "legacy": [
@@ -518,9 +527,20 @@
         "src/entities/learning/event",
         "src/entities/organization/user"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/learning/event/api/event.api.ts",
+        "src/entities/learning/event/api/event.dto.ts",
+        "src/entities/learning/event/api/event.queryKeys.ts",
+        "src/entities/learning/event/index.ts",
+        "src/entities/learning/event/lib/eventDisplay.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P8-19",
+          "reason": "학사일정의 월·주 조회 키, 요청과 DTO, 홈의 일정 표시 규칙을 행사 Entity에서 제공한다."
+        }
+      ],
       "legacy": ["api/event/event.api.ts", "components/staff/calendar/StaffCalendarPage.tsx"]
     },
     "B04": {
