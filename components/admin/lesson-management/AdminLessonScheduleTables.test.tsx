@@ -3,7 +3,12 @@ import { createRoot, type Root } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AxiosError, AxiosHeaders } from "axios";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { assignSubjectTeacher, copySubjects, getSubjects } from "@/api/subject/subject.api";
+import {
+  assignSubjectTeacher,
+  copySubjects,
+  getSubjects,
+  updateSubjectSchedule,
+} from "@/api/subject/subject.api";
 import type { SubjectDetailResponseDto } from "@fsd/entities/learning/subject";
 import { queryKeys } from "@/lib/queryKeys";
 import { AdminLessonScheduleTables } from "./AdminLessonScheduleTables";
@@ -274,6 +279,120 @@ describe("schedule settings", () => {
     invalidate.mockRestore();
   });
 
+  it("preserves each period's dates and teacher when only its time changes", async () => {
+    const initial = [
+      { ...subjects[0], id: 7 },
+      {
+        ...subjects[0],
+        id: 8,
+        period: 2,
+        name: "영어",
+        teacherId: 5,
+        teacherName: "박교사",
+        startAt: "2026-12-01",
+        startTime: "20:00",
+        endTime: "21:00",
+      },
+    ];
+    await act(async () => {
+      client.setQueryData(queryKeys.admin.subjects(), initial);
+    });
+    const cell = [...container.querySelectorAll<HTMLButtonElement>("button")].find((element) =>
+      element.textContent?.includes("김교사"),
+    )!;
+    await act(async () => cell.click());
+    const dialog = expectDialog("중등반 월요일 시간표");
+    const times = dialog.querySelectorAll<HTMLInputElement>('input[type="time"]');
+    await changeInput(times[2], "20:15");
+    const invalidate = vi.spyOn(client, "invalidateQueries");
+    await click("저장");
+    await flushMutation();
+    expect(updateSubjectSchedule).toHaveBeenCalledTimes(1);
+    expect(updateSubjectSchedule).toHaveBeenCalledWith(
+      { subjectId: 8 },
+      {
+        startAt: "2026-12-01",
+        endAt: "2026-12-31",
+        dayOfWeek: "MONDAY",
+        startTime: "20:15:00",
+        endTime: "21:00:00",
+        period: 2,
+      },
+    );
+    expect(assignSubjectTeacher).not.toHaveBeenCalled();
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.admin.subjects() });
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    invalidate.mockRestore();
+  });
+
+  it("sends edited dates and teacher to each existing period", async () => {
+    const initial = [
+      { ...subjects[0], id: 7 },
+      {
+        ...subjects[0],
+        id: 8,
+        period: 2,
+        name: "영어",
+        teacherId: 5,
+        startAt: "2026-12-01",
+        startTime: "20:00",
+        endTime: "21:00",
+      },
+    ];
+    await act(async () => {
+      client.setQueryData(queryKeys.admin.subjects(), initial);
+      client.setQueryData(queryKeys.admin.activeAssignableTeachers(), {
+        content: [{ id: 4, name: "이교사", role: "VOLUNTEER" }],
+      });
+    });
+    const cell = [...container.querySelectorAll<HTMLButtonElement>("button")].find((element) =>
+      element.textContent?.includes("김교사"),
+    )!;
+    await act(async () => cell.click());
+    const dialog = expectDialog("중등반 월요일 시간표");
+    const dates = dialog.querySelectorAll<HTMLInputElement>('input[type="date"]');
+    await changeInput(dates[0], "2026-12-05");
+    const select = dialog.querySelector<HTMLSelectElement>("select")!;
+    await act(async () => {
+      select.value = "4";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    const invalidate = vi.spyOn(client, "invalidateQueries");
+    await click("저장");
+    await flushMutation();
+    expect(updateSubjectSchedule).toHaveBeenCalledTimes(2);
+    expect(updateSubjectSchedule).toHaveBeenNthCalledWith(
+      1,
+      { subjectId: 7 },
+      {
+        startAt: "2026-12-05",
+        endAt: "2026-12-31",
+        dayOfWeek: "MONDAY",
+        startTime: "19:00:00",
+        endTime: "20:00:00",
+        period: 1,
+      },
+    );
+    expect(updateSubjectSchedule).toHaveBeenNthCalledWith(
+      2,
+      { subjectId: 8 },
+      {
+        startAt: "2026-12-05",
+        endAt: "2026-12-31",
+        dayOfWeek: "MONDAY",
+        startTime: "20:00:00",
+        endTime: "21:00:00",
+        period: 2,
+      },
+    );
+    expect(assignSubjectTeacher).toHaveBeenCalledTimes(2);
+    expect(assignSubjectTeacher).toHaveBeenNthCalledWith(1, { subjectId: 7 }, { teacherId: 4 });
+    expect(assignSubjectTeacher).toHaveBeenNthCalledWith(2, { subjectId: 8 }, { teacherId: 4 });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: queryKeys.admin.subjects() });
+    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    invalidate.mockRestore();
+  });
+
   it("retries only the remaining teacher assignment after a partial period save", async () => {
     const initial = [
       { ...subjects[0], id: 7, period: 1 },
@@ -323,6 +442,8 @@ describe("schedule settings", () => {
     expect(assignSubjectTeacher).toHaveBeenCalledTimes(3);
     expect(assignSubjectTeacher).toHaveBeenNthCalledWith(3, { subjectId: 8 }, { teacherId: 4 });
     expect(saved.map((s) => s.teacherId)).toEqual([4, 4]);
+    expect(invalidate).toHaveBeenCalledTimes(2);
+    expect(getSubjects).toHaveBeenCalledTimes(2);
     expect(container.querySelector('[role="dialog"]')).toBeNull();
     invalidate.mockRestore();
   });
