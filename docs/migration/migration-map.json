@@ -542,7 +542,12 @@
         "src/entities/organization/student/api/student.api.ts",
         "src/entities/organization/student/index.ts",
         "src/features/learning/write-class-journal/index.ts",
-        "src/features/learning/write-class-journal/model/buildUpdateJournalBody.ts"
+        "src/features/learning/write-class-journal/model/buildUpdateJournalBody.ts",
+        "src/features/learning/write-class-journal/model/buildLessonJournals.ts",
+        "src/features/learning/write-class-journal/model/classJournalCreateState.ts",
+        "src/_pages/staff/class-journal/index.ts",
+        "src/_pages/staff/class-journal/model/mapClassJournalDetailView.ts",
+        "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx"
       ],
       "decisions": [
         {
@@ -556,6 +561,14 @@
         {
           "task": "P4-15",
           "reason": "상세 수정은 정렬한 순서와 빈 메모 유지 규칙을 사용한다. 작성 폼의 교시 일치 및 공백 제거와 구분한다."
+        },
+        {
+          "task": "P4-22",
+          "reason": "작성 시 교시 선택과 초기 상태를 PC와 모바일에서 공유한다."
+        },
+        {
+          "task": "P4-24",
+          "reason": "PC 상세 화면과 조회 모델을 Page에 두고 기존 세션을 주입한다."
         }
       ],
       "legacy": [
