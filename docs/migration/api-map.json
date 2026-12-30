@@ -5364,7 +5364,7 @@
       },
       {
         "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 95,
+        "line": 45,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5748,14 +5748,14 @@
       },
       {
         "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 81,
+        "line": 38,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
-        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 88,
+        "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
+        "line": 68,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5777,8 +5777,8 @@
         "effects": []
       },
       {
-        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 121,
+        "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
+        "line": 91,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6195,8 +6195,8 @@
         "effects": []
       },
       {
-        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 200,
+        "file": "src/features/attendance/check-out-teacher/model/useCheckOutTeacher.ts",
+        "line": 14,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6217,15 +6217,6 @@
         "line": 102,
         "context": "syncPushSubscription",
         "conditions": ["previousToken !== token"],
-        "effects": []
-      }
-    ],
-    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.updateTeacherAttendance": [
-      {
-        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 165,
-        "context": "callback",
-        "conditions": [],
         "effects": []
       }
     ],
@@ -6270,6 +6261,15 @@
             "action": "savedPeriods.push"
           }
         ]
+      }
+    ],
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.updateTeacherAttendance": [
+      {
+        "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
+        "line": 118,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
       }
     ],
     "src/entities/organization/user/api/session.api.ts.refreshSession": [
