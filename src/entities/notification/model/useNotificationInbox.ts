@@ -1,42 +1,30 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
+import { useStore } from "zustand";
 import {
-  getNotificationRecords,
   markAllNotificationsAsRead,
+  notificationStore,
+  restoreNotificationStore,
   subscribeNotificationStore,
-  type NotificationRecord,
-} from "./notificationStorage";
-import { getUnreadNotificationCount } from "./notification.selectors";
-
-type NotificationInboxState = {
-  notifications: NotificationRecord[];
-  unreadCount: number;
-};
-
-function readInbox(): NotificationInboxState {
-  return {
-    notifications: getNotificationRecords(),
-    unreadCount: getUnreadNotificationCount(),
-  };
-}
+} from "./notification.store";
 
 export function useNotificationInbox() {
-  const [state, setState] = useState<NotificationInboxState>(() => readInbox());
+  const notifications = useStore(notificationStore, (state) => state.notifications);
 
   useEffect(() => {
-    return subscribeNotificationStore(() => {
-      setState(readInbox());
-    });
+    const unsubscribe = subscribeNotificationStore(restoreNotificationStore);
+    restoreNotificationStore();
+    return unsubscribe;
   }, []);
 
   const markAllAsRead = useCallback(() => {
     markAllNotificationsAsRead();
-    setState(readInbox());
   }, []);
 
   return {
-    ...state,
+    notifications,
+    unreadCount: notifications.filter((record) => !record.read).length,
     markAllAsRead,
   };
 }
