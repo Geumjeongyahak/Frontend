@@ -3428,6 +3428,33 @@
           "metadataCheckedAt": "2026-12-30T03:28:59.593Z"
         },
         {
+          "id": "3684bc41a9a07f3c61b535c59c8fb1667291f1b0",
+          "commit": "3684bc41a9a07f3c61b535c59c8fb1667291f1b0",
+          "date": "2026-12-30T03:23:58Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/3684bc41a9a07f3c61b535c59c8fb1667291f1b0.json",
+          "pr": 378,
+          "title": "[P4-22] 일지 작성 교시 변환과 PC 상세 이관 (P4-24 포함)",
+          "originalTitle": "[P4-22] 일지 작성 교시 변환과 PC 상세 이관 (P4-24 포함)",
+          "runId": "52670603959",
+          "measuredAt": "2026-12-30T03:32:11.467Z",
+          "parent": "c7fab5a59b27115e30f4800ebcb8fcd571a6f750",
+          "changes": {
+            "added": 7,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 2,
+            "total": 17,
+            "measured": 10,
+            "prTotal": 17
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 17,
+          "metadataCheckedAt": "2026-12-30T03:35:48.758Z"
+        },
+        {
           "id": "54aea7764392fe83a617f1606b82068416b64039",
           "commit": "54aea7764392fe83a617f1606b82068416b64039",
           "date": "2026-12-30T03:24:04Z",
@@ -3437,7 +3464,6 @@
           "originalTitle": "[P4-23] 모바일 홈 출퇴근 조건과 위치 검증 이관",
           "runId": "52670619312",
           "measuredAt": "2026-12-30T03:31:58.833Z",
-          "gapBefore": true,
           "parent": "3684bc41a9a07f3c61b535c59c8fb1667291f1b0",
           "changes": {
             "added": 3,
@@ -3541,14 +3567,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "3684bc41a9a07f3c61b535c59c8fb1667291f1b0",
-      "pr": 378,
-      "date": "2026-12-30T03:23:58Z",
-      "status": "pending",
-      "runId": "52670603959"
     },
     {
       "branch": "migration/fsd",
