@@ -4912,6 +4912,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T08:58:47.873Z"
+        },
+        {
+          "id": "2107e9876ba725ed511543311f14176c42654f31",
+          "commit": "2107e9876ba725ed511543311f14176c42654f31",
+          "date": "2026-12-30T08:49:50Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/2107e9876ba725ed511543311f14176c42654f31.json",
+          "pr": 433,
+          "title": "[P6-20] 품의 증빙의 부분 연결과 문서 생성 실패 검증",
+          "originalTitle": "[P6-20] 품의 증빙의 부분 연결과 문서 생성 실패 검증",
+          "runId": "52715228803",
+          "measuredAt": "2026-12-30T08:59:51.702Z",
+          "parent": "3b823e785356f00017f69ab0e234ee15e298755d",
+          "changes": {
+            "added": 1,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T09:03:16.443Z"
         }
       ],
       "status": "active",
@@ -5010,14 +5037,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "2107e9876ba725ed511543311f14176c42654f31",
-      "pr": 433,
-      "date": "2026-12-30T08:49:50Z",
-      "status": "pending",
-      "runId": "52715228803"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "912b0a2900df8eb008c4bf129bd830d6b45ce5b5",
       "pr": 435,
       "date": "2026-12-30T08:50:13Z",
@@ -5031,6 +5050,14 @@
       "date": "2026-12-30T08:59:28Z",
       "status": "pending",
       "runId": "52716668996"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "30dad696f6a907960595160a13198d78de17dfae",
+      "pr": 437,
+      "date": "2026-12-30T08:59:51Z",
+      "status": "pending",
+      "runId": "52716721966"
     }
   ],
   "repository": {
