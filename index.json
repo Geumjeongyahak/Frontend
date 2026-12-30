@@ -5858,6 +5858,34 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T11:26:35.820Z"
+        },
+        {
+          "id": "3acca66b24e5e01ce6db943ba269605ee70995e5",
+          "commit": "3acca66b24e5e01ce6db943ba269605ee70995e5",
+          "date": "2026-12-30T11:18:21Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/3acca66b24e5e01ce6db943ba269605ee70995e5.json",
+          "pr": 474,
+          "title": "[P7-19] 자료 유형·게시 범위와 글 삭제 후 캐시 처리 이관",
+          "originalTitle": "[P7-19] 자료 유형·게시 범위와 글 삭제 후 캐시 처리 이관",
+          "runId": "52738945308",
+          "measuredAt": "2026-12-30T11:27:56.093Z",
+          "gapBefore": true,
+          "parent": "e32b24539540191bca2964cca090e5e587a9a259",
+          "changes": {
+            "added": 6,
+            "modified": 7,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 13,
+            "measured": 10,
+            "prTotal": 13
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 13,
+          "metadataCheckedAt": "2026-12-30T11:31:42.288Z"
         }
       ],
       "status": "active",
@@ -5972,14 +6000,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "3acca66b24e5e01ce6db943ba269605ee70995e5",
-      "pr": 474,
-      "date": "2026-12-30T11:18:21Z",
-      "status": "pending",
-      "runId": "52738945308"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "cc52cf92ff874acf5090fd8034529cd7279a83ae",
       "pr": 475,
       "date": "2026-12-30T11:22:31Z",
@@ -5999,7 +6019,16 @@
       "commit": "87f73fc191a070bcfa7611a539eb96bba2ba1cdc",
       "pr": 466,
       "date": "2026-12-30T11:26:33Z",
-      "status": "missing"
+      "status": "pending",
+      "runId": "52740246227"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "15a9191c8c5f7cc2f5d478d92f33927b099f3f29",
+      "pr": 472,
+      "date": "2026-12-30T11:30:18Z",
+      "status": "pending",
+      "runId": "52740814497"
     }
   ],
   "repository": {
