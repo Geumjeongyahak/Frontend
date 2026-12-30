@@ -2358,11 +2358,16 @@
       "role": "교원",
       "level": "integration",
       "expected": "구매 보고와 품목별 영수증을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 구매·증빙 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "교원 PC와 모바일에서 각 두 품목의 구매를 보고하고 승인 후 저장된 거래별 품목명·금액·영수증 ID를 재조회했다. PC는 품의 연결과 재진입, 모바일은 링크 두 개를 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P6-30.md",
+        "docs/migration/tasks/P6-31.md",
+        "tools/quality/verification/purchases.pw.ts",
+        "tools/quality/verification/mobile-receipts.pw.ts"
+      ]
     },
     {
       "id": "C03-boundary",
@@ -2370,11 +2375,16 @@
       "role": "교원",
       "level": "integration",
       "expected": "업로드 실패 시 저장 성공으로 표시하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 구매·증빙 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "이미지 업로드 503 뒤에 보고 요청 및 저장된 거래가 없고 승인 상태가 유지됐다. 성공으로 표시되지 않았으며 수동 재제출 후 보고는 한 번 저장됐다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P6-30.md",
+        "docs/migration/tasks/P6-31.md",
+        "tools/quality/verification/purchases.pw.ts",
+        "tools/quality/verification/mobile-receipts.pw.ts"
+      ]
     },
     {
       "id": "C04-normal",
