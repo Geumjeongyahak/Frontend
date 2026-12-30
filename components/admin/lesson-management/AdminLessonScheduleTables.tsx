@@ -13,7 +13,13 @@ import {
   IconSettings,
 } from "@tabler/icons-react";
 import { getClassrooms } from "@/api/classroom/classroom.api";
-import type { ClassroomListItemDto, ClassroomType } from "@/api/classroom/classroom.dto";
+import type { ClassroomListItemDto } from "@/api/classroom/classroom.dto";
+import {
+  getClassroomId,
+  isClassroomType,
+  sortClassrooms,
+  formatClassroomTypeLabel,
+} from "@fsd/entities/organization/classroom";
 import {
   assignSubjectTeacher,
   copySubjects,
@@ -116,22 +122,6 @@ type ScheduleCellFormState = {
   periods: PeriodFormState[];
 };
 
-function getClassroomId(classroom: ClassroomListItemDto) {
-  return typeof classroom.id === "number" ? classroom.id : null;
-}
-
-function isClassroomType(classroom: ClassroomListItemDto, type: "WEEKDAY" | "WEEKEND") {
-  return classroom.type === type;
-}
-
-function sortClassrooms(classrooms: ClassroomListItemDto[]) {
-  return [...classrooms].sort((a, b) => {
-    const aId = getClassroomId(a) ?? Number.MAX_SAFE_INTEGER;
-    const bId = getClassroomId(b) ?? Number.MAX_SAFE_INTEGER;
-    return aId - bId;
-  });
-}
-
 function getSubjectId(subject?: SubjectDetailResponseDto) {
   return typeof subject?.id === "number" ? subject.id : null;
 }
@@ -173,12 +163,6 @@ function readStoredPeriodColors() {
   } catch {
     return DEFAULT_PERIOD_COLORS;
   }
-}
-
-function formatClassroomTypeLabel(type?: ClassroomType) {
-  if (type === "WEEKDAY") return "주중";
-  if (type === "WEEKEND") return "주말";
-  return "기타";
 }
 
 function getTeacherLabel(teacher: UserListItemDto) {

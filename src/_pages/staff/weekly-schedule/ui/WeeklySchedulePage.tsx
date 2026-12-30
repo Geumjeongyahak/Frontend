@@ -6,6 +6,10 @@ import dayjs from "dayjs";
 import styled from "styled-components";
 import { IconCalendarMonth } from "@tabler/icons-react";
 import {
+  getClassroomId,
+  isClassroomType,
+  sortClassrooms,
+  formatClassroomTypeLabel,
   classroomQueryKeys,
   getClassrooms,
   type ClassroomListItemDto,
@@ -36,10 +40,6 @@ import {
   type WeeklyScheduleAttendanceStatus,
   type WeeklyScheduleLessonStatus,
   type WeeklyScheduleOverride,
-  getClassroomId,
-  isClassroomType,
-  sortClassrooms,
-  formatClassroomTypeLabel,
   getTeacherName,
   hasAssignedTeacher,
   formatSubjectName,

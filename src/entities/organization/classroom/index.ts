@@ -7,3 +7,9 @@ export type {
   ClassroomListItemDto,
   ClassroomListResponseDto,
 } from "./api/classroom.dto";
+export {
+  getClassroomId,
+  isClassroomType,
+  sortClassrooms,
+  formatClassroomTypeLabel,
+} from "./lib/classroomScheduleDisplay";

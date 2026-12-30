@@ -14,10 +14,6 @@ export {
   buildScheduleOverrides,
 } from "./model/weeklyScheduleState";
 export {
-  getClassroomId,
-  isClassroomType,
-  sortClassrooms,
-  formatClassroomTypeLabel,
   getTeacherName,
   hasAssignedTeacher,
   formatSubjectName,
