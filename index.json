@@ -6540,7 +6540,7 @@
       "commit": "7d1b3e37a8f2d642eece069a8fe74176d0c6d0bb",
       "pr": 494,
       "date": "2026-12-30T12:31:40Z",
-      "status": "pending",
+      "status": "failed",
       "runId": "52750538580"
     },
     {
