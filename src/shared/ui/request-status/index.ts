@@ -4,3 +4,4 @@ export {
   normalizeRequestStatusTone,
   type RequestStatusTone,
 } from "./formatRequestStatus";
+export { DesktopRequestStatusBadge } from "./DesktopRequestStatusBadge";

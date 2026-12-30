@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import styled from "styled-components";
+import { DesktopRequestStatusBadge, type RequestStatusTone } from "@fsd/shared/ui/request-status";
 import type { LessonExchangeRequestStatus } from "@/api/lessonExchange/lessonExchange.dto";
 import { layout, spacing, typography } from "@/styles/tokens";
 import { formatRequestStatus } from "@/utils/formatRequestStatus";
@@ -15,8 +16,6 @@ function autoResizeTextarea(element: HTMLTextAreaElement | null) {
   element.style.height = `${element.scrollHeight}px`;
 }
 
-export type ExchangeStatus = "PENDING" | "APPROVED" | "REJECTED";
-
 interface ExchangeRequestDetailProps {
   page: ReturnType<typeof useExchangePostPage>;
   showExpiresAt?: boolean;
@@ -24,7 +23,7 @@ interface ExchangeRequestDetailProps {
 
 function normalizeRequestStatusTone(
   status: LessonExchangeRequestStatus | undefined,
-): ExchangeStatus {
+): RequestStatusTone {
   if (status === "APPROVED" || status === "COMPLETED") return "APPROVED";
 
   if (status === "REJECTED" || status === "EXPIRED" || status === "CANCELLED") return "REJECTED";
@@ -124,7 +123,9 @@ export function ExchangePostDetail({ page, showExpiresAt = true }: ExchangeReque
 
         <Label>신청 현황</Label>
 
-        <StatusBadge $tone={detailStatusTone}>{detailStatus}</StatusBadge>
+        <DesktopRequestStatusBadge $tone={detailStatusTone}>
+          {detailStatus}
+        </DesktopRequestStatusBadge>
       </PostSection>
     </>
   );
@@ -266,48 +267,6 @@ const ApplicantFieldValue = styled(ValueBox)`
   flex: 1;
 `;
 
-export const StatusBadge = styled.span<{ $tone: ExchangeStatus }>`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  min-width: 3.5rem;
-  padding: 0.75rem 1.125rem;
-  border-radius: 8px;
-  font-size: ${typography.fontSize13};
-  line-height: ${typography.lineHeight130};
-
-  color: ${({ $tone }) => {
-    switch ($tone) {
-      case "APPROVED":
-        return "#3DA75C";
-      case "REJECTED":
-        return "#DA3A30";
-      case "PENDING":
-      default:
-        return "#E5AD34";
-    }
-  }};
-
-  background: ${({ $tone }) => {
-    switch ($tone) {
-      case "APPROVED":
-        return "#DCF4EA";
-      case "REJECTED":
-        return "#FDEBE9";
-      case "PENDING":
-      default:
-        return "#FFF6DB";
-    }
-  }};
-
-  @media (min-width: 120rem) {
-    min-width: 4.5rem;
-    padding: 0.625rem 1.375rem;
-    font-size: ${typography.fontSize20};
-  }
-`;
-
 const ExpiresDateBox = styled(ValueBox)`
   display: inline-flex;
   width: fit-content;
@@ -322,7 +281,7 @@ const EditInput = styled.input`
   border: 1px solid #c0c0c0;
   background: #ffffff;
   outline: none;
- 
+
   font-size: ${typography.fontSize14};
   line-height: ${typography.lineHeight130};
 
