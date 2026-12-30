@@ -1,4 +1,12 @@
-export type StudentStatus = "ENROLLED" | "ON_LEAVE" | "COMPLETED";
+import type { StudentStatus } from "@fsd/entities/organization/student";
+export type {
+  StudentStatus,
+  StudentListQueryParamsDto,
+  StudentClassroomDto,
+  StudentResponseDto,
+  StudentListItemDto,
+  StudentListResponseDto,
+} from "@fsd/entities/organization/student";
 
 export interface StudentPathParamsDto {
   studentId: number;
@@ -6,17 +14,6 @@ export interface StudentPathParamsDto {
 
 export interface StudentClassroomPathParamsDto extends StudentPathParamsDto {
   classroomId: number;
-}
-
-export interface StudentListQueryParamsDto {
-  name?: string;
-  status?: StudentStatus;
-  classroomId?: number;
-}
-
-export interface StudentClassroomDto {
-  id: number;
-  name: string;
 }
 
 export interface CreateStudentRequestDto {
@@ -33,16 +30,3 @@ export interface UpdateStudentRequestDto {
   status?: StudentStatus;
   classroomIds?: number[];
 }
-
-export interface StudentResponseDto {
-  id?: number;
-  name?: string;
-  phoneNumber?: string;
-  description?: string;
-  classrooms?: StudentClassroomDto[];
-  status?: StudentStatus;
-}
-
-export type StudentListItemDto = StudentResponseDto;
-
-export type StudentListResponseDto = StudentListItemDto[];

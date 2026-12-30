@@ -8,16 +8,43 @@ import { HttpResponse, http } from "msw";
 import { describe, expect, it } from "vitest";
 
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "../../mocks/handlers/auth.handlers";
-import {
-  LESSON_DETAIL_RESPONSE,
-  LESSON_LIST_RESPONSE,
-} from "../../mocks/handlers/lesson.handlers";
+import { LESSON_DETAIL_RESPONSE, LESSON_LIST_RESPONSE } from "../../mocks/handlers/lesson.handlers";
 import { server } from "../../mocks/server";
 import { setAccessToken } from "../client/tokenStorage";
 
-import { createLesson, getLessonDetail, getLessons, updateLessonStatus } from "./lesson.api";
+import {
+  createLesson,
+  getLessonDetail,
+  getLessons,
+  getMyLessons,
+  updateLessonStatus,
+} from "./lesson.api";
 
 describe("lesson.api", () => {
+  it("requests my lessons for one teaching day with the current token", async () => {
+    setAccessToken(VALID_ACCESS_TOKEN);
+    let observed: Request | undefined;
+    server.use(
+      http.get(API_BASE_URL + "/api/v1/lessons/me", ({ request }) => {
+        observed = request;
+        return HttpResponse.json(LESSON_LIST_RESPONSE);
+      }),
+    );
+    const range = { from: "2099-06-08", to: "2099-06-08" };
+    expect(await getMyLessons(range)).toEqual(LESSON_LIST_RESPONSE);
+    expect(observed?.headers.get("authorization")).toBe("Bearer " + VALID_ACCESS_TOKEN);
+    expect(Object.fromEntries(new URL(observed!.url).searchParams)).toEqual(range);
+  });
+  it("propagates failures when loading my lessons", async () => {
+    setAccessToken(VALID_ACCESS_TOKEN);
+    server.use(
+      http.get(API_BASE_URL + "/api/v1/lessons/me", () => new HttpResponse(null, { status: 500 })),
+    );
+    await expect(getMyLessons({ from: "2099-06-08", to: "2099-06-08" })).rejects.toMatchObject({
+      response: { status: 500 },
+    });
+  });
+
   it("returns lessons with auth header and date range params", async () => {
     setAccessToken(VALID_ACCESS_TOKEN);
 
