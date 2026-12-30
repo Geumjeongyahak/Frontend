@@ -8587,6 +8587,33 @@
           "metadataPartial": false,
           "prTotal": 21,
           "metadataCheckedAt": "2026-12-30T18:34:47.654Z"
+        },
+        {
+          "id": "46937b96374ca31b0a8ec6475ce1042c43dceb65",
+          "commit": "46937b96374ca31b0a8ec6475ce1042c43dceb65",
+          "date": "2026-12-30T18:18:50Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/46937b96374ca31b0a8ec6475ce1042c43dceb65.json",
+          "pr": 573,
+          "title": "[P10-21] 지원·소개·행사 세션 연결을 App으로 이동",
+          "originalTitle": "[P10-21] 지원·소개·행사 세션 연결을 App으로 이동",
+          "runId": "52811519210",
+          "measuredAt": "2026-12-30T18:30:10.708Z",
+          "parent": "0eeb5bd8509b5a31027c49d020c2f6189dc87c6f",
+          "changes": {
+            "added": 1,
+            "modified": 15,
+            "deleted": 2,
+            "renamed": 9,
+            "total": 27,
+            "measured": 20,
+            "prTotal": 27
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 27,
+          "metadataCheckedAt": "2026-12-30T18:36:30.787Z"
         }
       ],
       "status": "active",
@@ -8698,14 +8725,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "46937b96374ca31b0a8ec6475ce1042c43dceb65",
-      "pr": 573,
-      "date": "2026-12-30T18:18:50Z",
-      "status": "pending",
-      "runId": "52811519210"
     },
     {
       "branch": "migration/fsd",
