@@ -20,12 +20,28 @@
       "actual": [
         "src/entities/organization/classroom/index.ts",
         "src/entities/organization/classroom/lib/classroomAppearance.ts",
-        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx"
+        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx",
+        "src/entities/content/channel/@x/content/post.ts",
+        "src/entities/content/channel/api/channel.api.ts",
+        "src/entities/content/channel/api/channel.dto.ts",
+        "src/entities/content/channel/api/channel.queryKeys.ts",
+        "src/entities/content/channel/index.ts",
+        "src/entities/content/post/api/comment.api.ts",
+        "src/entities/content/post/api/comment.dto.ts",
+        "src/entities/content/post/api/comment.queryKeys.ts",
+        "src/entities/content/post/api/post.api.ts",
+        "src/entities/content/post/api/post.dto.ts",
+        "src/entities/content/post/api/post.queryKeys.ts",
+        "src/entities/content/post/index.ts"
       ],
       "decisions": [
         {
           "task": "P4-18",
           "reason": "모바일 홈 출퇴근과 시간표의 분반 아이콘 및 색상 규칙을 기존 분반 Entity로 이관했다."
+        },
+        {
+          "task": "P7-08",
+          "reason": "채널 요청과 조회 키를 모은다. 게시글 DTO만 채널 유형을 참조하고 응답에서 채널 유형이 사라지면 전용 타입 경로를 제거한다."
         }
       ],
       "legacy": [
@@ -147,9 +163,27 @@
         "src/entities/content/post",
         "src/entities/content/channel"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/content/channel/@x/content/post.ts",
+        "src/entities/content/channel/api/channel.api.ts",
+        "src/entities/content/channel/api/channel.dto.ts",
+        "src/entities/content/channel/api/channel.queryKeys.ts",
+        "src/entities/content/channel/index.ts",
+        "src/entities/content/post/api/comment.api.ts",
+        "src/entities/content/post/api/comment.dto.ts",
+        "src/entities/content/post/api/comment.queryKeys.ts",
+        "src/entities/content/post/api/post.api.ts",
+        "src/entities/content/post/api/post.dto.ts",
+        "src/entities/content/post/api/post.queryKeys.ts",
+        "src/entities/content/post/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P7-08",
+          "reason": "채널 요청과 조회 키를 모은다. 게시글 DTO만 채널 유형을 참조하고 응답에서 채널 유형이 사라지면 전용 타입 경로를 제거한다."
+        }
+      ],
       "legacy": [
         "api/channel/channel.api.ts",
         "api/channel/channel.dto.ts",
@@ -1249,12 +1283,28 @@
         "src/entities/organization/department/api/department.api.ts",
         "src/entities/organization/department/api/department.dto.ts",
         "src/entities/organization/department/api/department.queryKeys.ts",
-        "src/entities/organization/department/index.ts"
+        "src/entities/organization/department/index.ts",
+        "src/entities/content/channel/@x/content/post.ts",
+        "src/entities/content/channel/api/channel.api.ts",
+        "src/entities/content/channel/api/channel.dto.ts",
+        "src/entities/content/channel/api/channel.queryKeys.ts",
+        "src/entities/content/channel/index.ts",
+        "src/entities/content/post/api/comment.api.ts",
+        "src/entities/content/post/api/comment.dto.ts",
+        "src/entities/content/post/api/comment.queryKeys.ts",
+        "src/entities/content/post/api/post.api.ts",
+        "src/entities/content/post/api/post.dto.ts",
+        "src/entities/content/post/api/post.queryKeys.ts",
+        "src/entities/content/post/index.ts"
       ],
       "decisions": [
         {
           "task": "P6-24",
           "reason": "부서 조회·수정과 관리자 키를 부서 Entity에 연결하고 재무 전용 키와 사이트 콘텐츠 키는 유지한다."
+        },
+        {
+          "task": "P7-08",
+          "reason": "채널 요청과 조회 키를 모은다. 게시글 DTO만 채널 유형을 참조하고 응답에서 채널 유형이 사라지면 전용 타입 경로를 제거한다."
         }
       ],
       "legacy": [
@@ -1274,9 +1324,27 @@
         "src/entities/content/post",
         "src/entities/content/channel"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/content/channel/@x/content/post.ts",
+        "src/entities/content/channel/api/channel.api.ts",
+        "src/entities/content/channel/api/channel.dto.ts",
+        "src/entities/content/channel/api/channel.queryKeys.ts",
+        "src/entities/content/channel/index.ts",
+        "src/entities/content/post/api/comment.api.ts",
+        "src/entities/content/post/api/comment.dto.ts",
+        "src/entities/content/post/api/comment.queryKeys.ts",
+        "src/entities/content/post/api/post.api.ts",
+        "src/entities/content/post/api/post.dto.ts",
+        "src/entities/content/post/api/post.queryKeys.ts",
+        "src/entities/content/post/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P7-08",
+          "reason": "채널 요청과 조회 키를 모은다. 게시글 DTO만 채널 유형을 참조하고 응답에서 채널 유형이 사라지면 전용 타입 경로를 제거한다."
+        }
+      ],
       "legacy": [
         "api/comment/comment.api.ts",
         "api/post/post.api.ts",
@@ -1294,9 +1362,27 @@
         "src/entities/content/post",
         "src/entities/content/channel"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/content/channel/@x/content/post.ts",
+        "src/entities/content/channel/api/channel.api.ts",
+        "src/entities/content/channel/api/channel.dto.ts",
+        "src/entities/content/channel/api/channel.queryKeys.ts",
+        "src/entities/content/channel/index.ts",
+        "src/entities/content/post/api/comment.api.ts",
+        "src/entities/content/post/api/comment.dto.ts",
+        "src/entities/content/post/api/comment.queryKeys.ts",
+        "src/entities/content/post/api/post.api.ts",
+        "src/entities/content/post/api/post.dto.ts",
+        "src/entities/content/post/api/post.queryKeys.ts",
+        "src/entities/content/post/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P7-08",
+          "reason": "채널 요청과 조회 키를 모은다. 게시글 DTO만 채널 유형을 참조하고 응답에서 채널 유형이 사라지면 전용 타입 경로를 제거한다."
+        }
+      ],
       "legacy": [
         "api/comment/comment.api.ts",
         "api/post/post.api.ts",
@@ -1312,9 +1398,27 @@
         "src/entities/content/post",
         "src/entities/content/channel"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/content/channel/@x/content/post.ts",
+        "src/entities/content/channel/api/channel.api.ts",
+        "src/entities/content/channel/api/channel.dto.ts",
+        "src/entities/content/channel/api/channel.queryKeys.ts",
+        "src/entities/content/channel/index.ts",
+        "src/entities/content/post/api/comment.api.ts",
+        "src/entities/content/post/api/comment.dto.ts",
+        "src/entities/content/post/api/comment.queryKeys.ts",
+        "src/entities/content/post/api/post.api.ts",
+        "src/entities/content/post/api/post.dto.ts",
+        "src/entities/content/post/api/post.queryKeys.ts",
+        "src/entities/content/post/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P7-08",
+          "reason": "채널 요청과 조회 키를 모은다. 게시글 DTO만 채널 유형을 참조하고 응답에서 채널 유형이 사라지면 전용 타입 경로를 제거한다."
+        }
+      ],
       "legacy": [
         "api/post/post.api.ts",
         "components/staff/archive/school-rules/SchoolRulesEditor.tsx",
@@ -1363,12 +1467,28 @@
         "src/entities/organization/department/api/department.api.ts",
         "src/entities/organization/department/api/department.dto.ts",
         "src/entities/organization/department/api/department.queryKeys.ts",
-        "src/entities/organization/department/index.ts"
+        "src/entities/organization/department/index.ts",
+        "src/entities/content/channel/@x/content/post.ts",
+        "src/entities/content/channel/api/channel.api.ts",
+        "src/entities/content/channel/api/channel.dto.ts",
+        "src/entities/content/channel/api/channel.queryKeys.ts",
+        "src/entities/content/channel/index.ts",
+        "src/entities/content/post/api/comment.api.ts",
+        "src/entities/content/post/api/comment.dto.ts",
+        "src/entities/content/post/api/comment.queryKeys.ts",
+        "src/entities/content/post/api/post.api.ts",
+        "src/entities/content/post/api/post.dto.ts",
+        "src/entities/content/post/api/post.queryKeys.ts",
+        "src/entities/content/post/index.ts"
       ],
       "decisions": [
         {
           "task": "P6-24",
           "reason": "부서 조회·수정과 관리자 키를 부서 Entity에 연결하고 재무 전용 키와 사이트 콘텐츠 키는 유지한다."
+        },
+        {
+          "task": "P7-08",
+          "reason": "채널 요청과 조회 키를 모은다. 게시글 DTO만 채널 유형을 참조하고 응답에서 채널 유형이 사라지면 전용 타입 경로를 제거한다."
         }
       ],
       "legacy": [
@@ -1390,9 +1510,20 @@
         "src/widgets/admin/channel-management",
         "src/entities/content/channel"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/content/channel/@x/content/post.ts",
+        "src/entities/content/channel/api/channel.api.ts",
+        "src/entities/content/channel/api/channel.dto.ts",
+        "src/entities/content/channel/api/channel.queryKeys.ts",
+        "src/entities/content/channel/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P7-08",
+          "reason": "채널 요청과 조회 키를 모은다. 게시글 DTO만 채널 유형을 참조하고 응답에서 채널 유형이 사라지면 전용 타입 경로를 제거한다."
+        }
+      ],
       "legacy": [
         "api/channel/channel.api.ts",
         "components/admin/AdminDashboardPage.tsx",

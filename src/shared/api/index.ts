@@ -9,3 +9,4 @@ export {
 
 export { extractApiErrorMessage } from "./error";
 export { uploadImage } from "./file";
+export type { FileUploadResponseDto } from "./file";
