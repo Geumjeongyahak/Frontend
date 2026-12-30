@@ -19,7 +19,7 @@ flowchart TD
   C -->|조회 실패| X["기존 일지가 캐시에 남으면 퇴근 요청 가능"]
 ```
 
-[홈 훅](../../../pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts)은 세션과 팝업 콜백을 연결한다. [출퇴근 패널](../../../src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts)은 [위치 판정](../../../src/widgets/learning/teacher-attendance-panel/lib/attendanceLocation.ts), 출근 요청과 최신 일정 재조회 조건을 관리한다. [퇴근 Feature](../../../src/features/attendance/check-out-teacher/model/useCheckOut.ts)는 일정 ID로 퇴근을 요청하고 성공 시 패널이 일정을 재조회한다. [성공 표시](../../../src/features/attendance/check-out-teacher/model/attendanceSuccessFlag.ts)는 홈에서 한 번 소비한다.
+[홈 훅](../../../src/_pages/public/home/model/mobile/useMobileHomeScreen.ts)은 세션과 팝업 콜백을 연결한다. [출퇴근 패널](../../../src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts)은 [위치 판정](../../../src/widgets/learning/teacher-attendance-panel/lib/attendanceLocation.ts), 출근 요청과 최신 일정 재조회 조건을 관리한다. [퇴근 Feature](../../../src/features/attendance/check-out-teacher/model/useCheckOut.ts)는 일정 ID로 퇴근을 요청하고 성공 시 패널이 일정을 재조회한다. [성공 표시](../../../src/features/attendance/check-out-teacher/model/attendanceSuccessFlag.ts)는 홈에서 한 번 소비한다.
 
 [#366 결정](../../migration/tasks/P4-12.md)에 따라 최신 조회가 실패해도 이전 일정이 남으면 퇴근 요청이 나갈 수 있는 기존 결함을 유지한다. [P4-01](../../migration/tasks/P4-01.md)의 차단 기대는 예상 실패로 남아 있다. 실제 서버의 퇴근 완료를 입증한 결과는 아니다.
 
