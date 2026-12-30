@@ -6147,7 +6147,7 @@
     "src/entities/content/post/api/comment.api.ts.getComments": [
       {
         "file": "src/widgets/content/post-comments/ui/PostComments.tsx",
-        "line": 40,
+        "line": 67,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6156,7 +6156,7 @@
     "src/entities/content/post/api/comment.api.ts.createComment": [
       {
         "file": "src/widgets/content/post-comments/ui/PostComments.tsx",
-        "line": 51,
+        "line": 78,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6165,7 +6165,7 @@
     "src/entities/content/post/api/comment.api.ts.updateComment": [
       {
         "file": "src/widgets/content/post-comments/ui/PostComments.tsx",
-        "line": 68,
+        "line": 95,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6174,7 +6174,7 @@
     "src/entities/content/post/api/comment.api.ts.deleteComment": [
       {
         "file": "src/widgets/content/post-comments/ui/PostComments.tsx",
-        "line": 80,
+        "line": 107,
         "context": "callback",
         "conditions": [],
         "effects": []
