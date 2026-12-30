@@ -1,6 +1,7 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { createPurchaseRequestWithProposal } from "@fsd/features/purchasing/create-purchase-request";
 import FinanceRequestCreatePage from "@/components/staff/finance-management/FinanceRequestCreatePage";
 import FinanceRequestListPage from "@/components/staff/finance-management/FinanceRequestListPage";
 
@@ -27,17 +28,25 @@ vi.mock("@/api/client/tokenStorage", () => ({
   getRefreshToken: () => null,
 }));
 vi.mock("@/components/staff/common/StaffSidebar", () => ({ default: () => null }));
+vi.mock("@fsd/widgets/navigation/staff-sidebar", () => ({ StaffSidebar: () => null }));
 vi.mock("@/api/classroom/classroom.api", () => ({
   getClassrooms: async () => ({ content: [{ id: 1, name: "1반" }] }),
 }));
 vi.mock("@/api/department/department.api", () => ({
-  getDepartments: async () => ({ departments: [{ id: 2, name: "운영부" }] }),
+  getDepartments: async () => ({
+    departments: [
+      { id: 2, name: "운영부" },
+      { id: 3, name: "교육부" },
+      { id: 4, name: "총무부" },
+    ],
+  }),
 }));
 vi.mock("@/api/vendor/vendor.api", () => ({ getVendors: async () => [] }));
-vi.mock("@/api/file/file.api", () => ({ uploadPurchaseItemImage: mocks.upload }));
-vi.mock("@/api/request/request.api", () => ({
+vi.mock("@fsd/entities/requests/purchase-request", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/purchase-request")>()),
   createPurchaseRequest: mocks.create,
   savePurchaseRequestProposal: mocks.save,
+  uploadPurchaseItemImage: mocks.upload,
   attachPurchaseRequestProposalReceipt: mocks.attach,
   deletePurchaseRequest: mocks.remove,
   getPurchaseRequests: mocks.list,
@@ -249,4 +258,129 @@ it("선금 품의 저장과 영수증 연결이 끝난 뒤 목록 캐시를 제�
   ]);
   expect(remove).toHaveBeenCalledWith({ queryKey: ["purchase-requests"] });
   expect(mocks.remove).not.toHaveBeenCalled();
+});
+
+it("선금 품의 저장 실패 시 정리를 시도하고 최초 오류를 유지한다", async () => {
+  const remove = vi.spyOn(client, "removeQueries");
+  const { container } = mount(<FinanceRequestCreatePage />);
+  await fillCommon();
+  fireEvent.click(screen.getByRole("checkbox", { name: "선금 결제" }));
+  selectOption("교통비");
+  selectOption("무급강사교통비");
+  const file = new File(["receipt"], "receipt.png", { type: "image/png" });
+  fireEvent.change(container.querySelector('input[type="file"]')!, { target: { files: [file] } });
+  mocks.save.mockRejectedValueOnce(new Error("품의 저장 실패"));
+  mocks.remove.mockRejectedValueOnce(new Error("정리 실패"));
+  fireEvent.click(submitButton());
+  await waitFor(() => expect(mocks.error).toHaveBeenCalledWith("품의 저장 실패"));
+  expect(mocks.remove).toHaveBeenCalledWith({ requestId: 12 });
+  expect(mocks.upload).not.toHaveBeenCalled();
+  expect(mocks.attach).not.toHaveBeenCalled();
+  expect(mocks.push).not.toHaveBeenCalled();
+  expect(remove).not.toHaveBeenCalled();
+  expect(screen.getByText("receipt.png")).toBeTruthy();
+});
+
+it("선금 업로드 응답에 파일 ID가 없으면 연결을 중단하고 요청을 정리한다", async () => {
+  const { container } = mount(<FinanceRequestCreatePage />);
+  await fillCommon();
+  fireEvent.click(screen.getByRole("checkbox", { name: "선금 결제" }));
+  selectOption("교통비");
+  selectOption("무급강사교통비");
+  const files = [
+    new File(["first"], "first.png", { type: "image/png" }),
+    new File(["second"], "second.png", { type: "image/png" }),
+  ];
+  fireEvent.change(container.querySelector('input[type="file"]')!, { target: { files } });
+  mocks.upload.mockResolvedValueOnce({});
+  fireEvent.click(submitButton());
+  await waitFor(() =>
+    expect(mocks.error).toHaveBeenCalledWith("영수증 파일 업로드에 실패했습니다."),
+  );
+  expect(mocks.upload).toHaveBeenCalledTimes(1);
+  expect(mocks.attach).not.toHaveBeenCalled();
+  expect(mocks.remove).toHaveBeenCalledWith({ requestId: 12 });
+  expect(mocks.push).not.toHaveBeenCalled();
+});
+
+it("생성된 ID가 있을 때만 품의를 조립하고 조립 실패도 정리한다", async () => {
+  const failure = new Error("품의 조립 실패");
+  const buildProposal = vi.fn(() => {
+    throw failure;
+  });
+  const body = { title: "제목", content: "내용", paymentType: "PREPAID" as const, items: [] };
+  mocks.create.mockResolvedValueOnce({});
+  await expect(
+    createPurchaseRequestWithProposal(body, { buildProposal, receiptFiles: [] }),
+  ).resolves.toEqual({});
+  expect(buildProposal).not.toHaveBeenCalled();
+  expect(mocks.remove).not.toHaveBeenCalled();
+
+  mocks.remove.mockRejectedValueOnce(new Error("정리 실패"));
+  await expect(
+    createPurchaseRequestWithProposal(body, { buildProposal, receiptFiles: [] }),
+  ).rejects.toBe(failure);
+  expect(buildProposal).toHaveBeenCalledTimes(1);
+  expect(mocks.remove).toHaveBeenCalledWith({ requestId: 12 });
+  expect(mocks.save).not.toHaveBeenCalled();
+  expect(mocks.create.mock.invocationCallOrder[1]).toBeLessThan(
+    buildProposal.mock.invocationCallOrder[0],
+  );
+});
+
+it("선금으로 전환할 때 첫 품목만 남기고 수량을 1로 바꾼다", async () => {
+  mount(<FinanceRequestCreatePage />);
+  change(screen.getByPlaceholderText("품목"), "첫 품목");
+  change(screen.getByPlaceholderText("1"), "4");
+  fireEvent.click(screen.getByRole("button", { name: "품목 추가하기" }));
+  change(screen.getAllByPlaceholderText("품목")[1], "둘째 품목");
+  fireEvent.click(screen.getByRole("checkbox", { name: "선금 결제" }));
+  fireEvent.click(screen.getByRole("checkbox", { name: "실 결제" }));
+  expect(screen.getAllByPlaceholderText("품목")).toHaveLength(1);
+  expect(screen.getByPlaceholderText("품목")).toHaveProperty("value", "첫 품목");
+  expect(screen.getByPlaceholderText("1")).toHaveProperty("value", "1");
+  change(screen.getByPlaceholderText("1"), "3");
+  fireEvent.click(screen.getByRole("checkbox", { name: "실 결제" }));
+  expect(screen.getByPlaceholderText("1")).toHaveProperty("value", "3");
+});
+
+it("협조 첫 직위는 부서 이름 변경과 재조회에만 기본값을 적용한다", async () => {
+  const departments = [
+    { id: 2, name: "운영부" },
+    { id: 3, name: "교육부" },
+    { id: 4, name: "총무부" },
+  ];
+  mount(<FinanceRequestCreatePage />);
+  fireEvent.click(screen.getByRole("checkbox", { name: "선금 결제" }));
+  const select = () => screen.getByText("요구 부서").nextElementSibling!.querySelector("select")!;
+  const position = () =>
+    screen
+      .getByText("협조")
+      .closest("tr")!
+      .nextElementSibling!.querySelector<HTMLInputElement>('input[placeholder="직위"]')!;
+  await screen.findByText("교육부", { selector: 'option[value="3"]' });
+  change(select(), "2");
+  expect(position()).toHaveProperty("value", "운영부장");
+  change(position(), "수동 직위");
+  act(() => {
+    client.setQueryData(["departments", "finance-request-create"], {
+      departments: departments.map((d) => (d.id === 3 ? { ...d, name: "교육지원부" } : d)),
+    });
+  });
+  await screen.findByText("교육지원부", { selector: 'option[value="3"]' });
+  expect(position()).toHaveProperty("value", "수동 직위");
+  change(select(), "3");
+  expect(position()).toHaveProperty("value", "교육지원부장");
+  change(select(), "2");
+  expect(position()).toHaveProperty("value", "운영부장");
+  act(() => {
+    client.setQueryData(["departments", "finance-request-create"], {
+      departments: departments.map((d) => (d.id === 2 ? { ...d, name: "지원부" } : d)),
+    });
+  });
+  await waitFor(() => expect(position()).toHaveProperty("value", "지원부장"));
+  change(select(), "4");
+  expect(position()).toHaveProperty("value", "");
+  change(select(), "");
+  expect(position()).toHaveProperty("value", "");
 });
