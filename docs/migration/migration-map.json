@@ -459,7 +459,8 @@
         "src/features/attendance/check-out-teacher/model/useCheckOutTeacher.ts",
         "src/widgets/learning/teacher-attendance-panel/model/useAttendanceSuccessPopup.ts",
         "src/widgets/learning/teacher-attendance-panel/ui/AttendanceSection.tsx",
-        "src/widgets/learning/teacher-attendance-panel/ui/AttendanceSuccessOverlay.tsx"
+        "src/widgets/learning/teacher-attendance-panel/ui/AttendanceSuccessOverlay.tsx",
+        "src/entities/learning/daily-schedule/model/hasWrittenClassJournal.ts"
       ],
       "decisions": [
         {
@@ -485,6 +486,10 @@
         {
           "task": "P4-30",
           "reason": "출퇴근 조작 화면과 성공 안내를 교원 출퇴근 패널에서 제공한다."
+        },
+        {
+          "task": "P4-32",
+          "reason": "홈 퇴근과 모바일 일지 작성에서 공백을 제외한 교시별 내용으로 기존 일지 여부를 확인한다."
         }
       ],
       "legacy": [
@@ -586,7 +591,8 @@
         "src/_pages/staff/class-journal/ui/ClassJournalSearch.tsx",
         "src/entities/learning/daily-schedule/model/dailyStudentAttendance.ts",
         "src/entities/learning/daily-schedule/model/mapClassJournalListItem.ts",
-        "src/entities/learning/daily-schedule/model/orderDailyScheduleLessons.ts"
+        "src/entities/learning/daily-schedule/model/orderDailyScheduleLessons.ts",
+        "src/entities/learning/daily-schedule/model/hasWrittenClassJournal.ts"
       ],
       "decisions": [
         {
@@ -616,6 +622,10 @@
         {
           "task": "P4-25",
           "reason": "PC 목록과 검색을 Page로 옮기고 교시 정렬과 목록 변환을 일일 일정 Entity에서 제공한다."
+        },
+        {
+          "task": "P4-32",
+          "reason": "홈 퇴근과 모바일 일지 작성에서 공백을 제외한 교시별 내용으로 기존 일지 여부를 확인한다."
         }
       ],
       "legacy": [

@@ -55,3 +55,4 @@ export {
 export { orderDailyScheduleLessons } from "./model/orderDailyScheduleLessons";
 export { mapClassJournalListItem } from "./model/mapClassJournalListItem";
 export type { ClassJournalListItem } from "./model/mapClassJournalListItem";
+export { hasWrittenClassJournal } from "./model/hasWrittenClassJournal";

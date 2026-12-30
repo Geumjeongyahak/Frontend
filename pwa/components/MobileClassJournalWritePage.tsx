@@ -1,4 +1,5 @@
 "use client";
+import { hasWrittenClassJournal } from "@fsd/entities/learning/daily-schedule";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -190,9 +191,7 @@ export default function MobileClassJournalWritePage() {
       attendances: UpdateDailyStudentAttendanceItemRequestDto[];
     }) => {
       const dailyScheduleId = dailyScheduleDetailQuery.data?.dailyScheduleId;
-      const hasExistingJournal = Boolean(
-        dailyScheduleDetailQuery.data?.lessons?.some((lesson) => lesson.note?.trim()),
-      );
+      const hasExistingJournal = hasWrittenClassJournal(dailyScheduleDetailQuery.data);
       const hasCheckedOut =
         dailyScheduleDetailQuery.data?.teacherAttendance?.isCheckedOut === true ||
         dailyScheduleDetailQuery.data?.isTeacherCheckedOut === true;
@@ -232,9 +231,7 @@ export default function MobileClassJournalWritePage() {
   const writerName = currentUser?.name ?? "";
   const birthPrefix = currentUser?.residentRegistrationNumberPrefix ?? "";
   const phoneNumber = currentUser?.phoneNumber ?? "";
-  const hasExistingJournal = Boolean(
-    scheduleDetail?.lessons?.some((lesson) => lesson.note?.trim()),
-  );
+  const hasExistingJournal = hasWrittenClassJournal(scheduleDetail);
   const hasCompletedAttendance =
     scheduleDetail?.teacherAttendance?.status === "PRESENT" ||
     scheduleDetail?.teacherAttendanceStatus === "PRESENT";

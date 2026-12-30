@@ -7,16 +7,12 @@ import { toast } from "react-toastify";
 import {
   getDailyScheduleDetailIfExists,
   updateTeacherAttendance,
-  type DailyScheduleDetailResponseDto,
+  hasWrittenClassJournal,
 } from "@fsd/entities/learning/daily-schedule";
 import { getMyLessons, lessonQueryKeys } from "@fsd/entities/learning/lesson";
 import { useCheckOutTeacher } from "@fsd/features/attendance/check-out-teacher";
 import { extractApiErrorMessage } from "@fsd/shared/api";
 import { isWithinAttendanceRange } from "../lib/attendanceLocation";
-
-function hasWrittenClassJournal(schedule?: DailyScheduleDetailResponseDto | null) {
-  return Boolean(schedule?.lessons?.some((lesson) => Boolean(lesson.note?.trim())));
-}
 
 const ATTENDANCE_TARGET_LATITUDE = Number(process.env.NEXT_PUBLIC_ATTENDANCE_TARGET_LATITUDE);
 const ATTENDANCE_TARGET_LONGITUDE = Number(process.env.NEXT_PUBLIC_ATTENDANCE_TARGET_LONGITUDE);
