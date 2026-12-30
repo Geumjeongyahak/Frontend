@@ -97,6 +97,16 @@ test("historical captures require an approved first-parent merge and pinned imag
     assert.equal(result.revision, measured);
     assert.equal(result.buildRevision, build);
     assert.equal(result.screens[0].regions[0].source.endLine, 1);
+    // A dev merge keeps the integration history on its second parent.
+    git("checkout", "--detach", base);
+    git("commit", "--allow-empty", "-m", "dev change");
+    git("merge", "--no-ff", "-m", "Merge migration into dev", build);
+    const devBuild = git("rev-parse", "HEAD");
+    assert.equal(readInspector(root, devBuild).status, "available");
+    // Identical files without the measured history cannot establish provenance.
+    const unrelated = git("commit-tree", git("rev-parse", build + "^{tree}"), "-m", "unrelated");
+    assert.equal(readInspector(root, unrelated).status, "unavailable");
+    git("checkout", "--detach", build);
     for (const change of [
       { revision: prHead },
       { revision: base },

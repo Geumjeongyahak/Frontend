@@ -215,10 +215,12 @@ export function readInspector(root, buildRevision, supplied) {
       return unavailable();
     if (historical) {
       if (revision === buildRevision) return unavailable();
-      const firstParents = new Set(
-        git(root, ["rev-list", "--first-parent", buildRevision]).trim().split(/\r?\n/),
-      );
-      if (!firstParents.has(revision)) return unavailable();
+      // Integration history can be the second parent of a dev merge.
+      // A failed ancestry check is caught below and leaves the capture unavailable.
+      execFileSync("git", ["merge-base", "--is-ancestor", revision, buildRevision], {
+        cwd: root,
+        stdio: "ignore",
+      });
       // PR checkouts can contain their own merge commits. Require the measured
       // merge on the integration branch's first-parent history as well.
       const officialParents = new Set(
