@@ -7129,6 +7129,34 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T14:13:09.288Z"
+        },
+        {
+          "id": "f858f0a9ca94040c204b8662469b9b64c43ae63b",
+          "commit": "f858f0a9ca94040c204b8662469b9b64c43ae63b",
+          "date": "2026-12-30T14:01:10Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/f858f0a9ca94040c204b8662469b9b64c43ae63b.json",
+          "pr": 519,
+          "title": "[P9-09] 홈에서 인증 확인 후 이동하는 기능 이관",
+          "originalTitle": "[P9-09] 홈에서 인증 확인 후 이동하는 기능 이관",
+          "runId": "52765356157",
+          "measuredAt": "2026-12-30T14:11:20.307Z",
+          "gapBefore": true,
+          "parent": "9268990a9ed08c09a8391afa352a9561088f5b52",
+          "changes": {
+            "added": 4,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 3,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T14:15:35.739Z"
         }
       ],
       "status": "active",
@@ -7259,11 +7287,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "f858f0a9ca94040c204b8662469b9b64c43ae63b",
-      "pr": 519,
-      "date": "2026-12-30T14:01:10Z",
+      "commit": "fc4bcc2a44335d7c5732c70231c4313bbe8f4d16",
+      "pr": 521,
+      "date": "2026-12-30T14:13:27Z",
       "status": "pending",
-      "runId": "52765356157"
+      "runId": "52767484677"
     }
   ],
   "repository": {
