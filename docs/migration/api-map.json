@@ -3528,7 +3528,7 @@
       },
       {
         "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
-        "line": 272,
+        "line": 310,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4552,7 +4552,7 @@
       },
       {
         "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 146,
+        "line": 184,
         "context": "MobileExchangeProposalsPage",
         "conditions": [],
         "kind": "reference",
@@ -4595,7 +4595,7 @@
       },
       {
         "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 169,
+        "line": 207,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4634,7 +4634,7 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeProposals": [
       {
         "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 194,
+        "line": 232,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4650,7 +4650,7 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.createLessonExchangeProposal": [
       {
         "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 206,
+        "line": 244,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4666,7 +4666,7 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.acceptLessonExchangeProposal": [
       {
         "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 221,
+        "line": 259,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4682,7 +4682,7 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.updateLessonExchangeProposal": [
       {
         "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 246,
+        "line": 284,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4698,7 +4698,7 @@
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.withdrawLessonExchangeProposal": [
       {
         "file": "src/_pages/mobile/exchange-proposals/ui/MobileExchangeProposalsPage.tsx",
-        "line": 262,
+        "line": 300,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4856,7 +4856,7 @@
     "src/entities/learning/subject/api/subject.api.ts.getSubjects": [
       {
         "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
-        "line": 279,
+        "line": 317,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4879,7 +4879,7 @@
     "src/entities/learning/lesson/api/lesson.api.ts.getLessons": [
       {
         "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
-        "line": 286,
+        "line": 324,
         "context": "callback",
         "conditions": [],
         "effects": []
