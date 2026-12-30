@@ -6967,6 +6967,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T13:44:19.654Z"
+        },
+        {
+          "id": "2f1bddee7f161e9dff62e0baac123beacf4b85b4",
+          "commit": "2f1bddee7f161e9dff62e0baac123beacf4b85b4",
+          "date": "2026-12-30T13:26:50Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/2f1bddee7f161e9dff62e0baac123beacf4b85b4.json",
+          "pr": 511,
+          "title": "[P9-03] 관리자 접근 거부 안내와 홈 이동 경로 이관",
+          "originalTitle": "[P9-03] 관리자 접근 거부 안내와 홈 이동 경로 이관",
+          "runId": "52759613291",
+          "measuredAt": "2026-12-30T13:41:31.926Z",
+          "parent": "a6f25b6545fbcb96d4a8d088a4e2a1ddb3319879",
+          "changes": {
+            "added": 4,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 3,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T13:46:38.779Z"
         }
       ],
       "status": "active",
@@ -7078,14 +7105,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "2f1bddee7f161e9dff62e0baac123beacf4b85b4",
-      "pr": 511,
-      "date": "2026-12-30T13:26:50Z",
-      "status": "pending",
-      "runId": "52759613291"
     },
     {
       "branch": "migration/fsd",
