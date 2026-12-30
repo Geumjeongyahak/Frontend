@@ -3156,6 +3156,33 @@
           "metadataPartial": false,
           "prTotal": 11,
           "metadataCheckedAt": "2026-12-30T02:59:22.170Z"
+        },
+        {
+          "id": "3e0cced5b89351f4fff7dd20979a3ee19a4b5b45",
+          "commit": "3e0cced5b89351f4fff7dd20979a3ee19a4b5b45",
+          "date": "2026-12-30T02:50:52Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/3e0cced5b89351f4fff7dd20979a3ee19a4b5b45.json",
+          "pr": 368,
+          "title": "[P4-08] 본인 수업과 학생 목록 조회를 공통 Entity에서 제공",
+          "originalTitle": "[P4-08] 본인 수업과 학생 목록 조회를 공통 Entity에서 제공",
+          "runId": "52666116419",
+          "measuredAt": "2026-12-30T02:58:23.923Z",
+          "parent": "667867de023cb2fb68651096d25915fbbe451f9a",
+          "changes": {
+            "added": 4,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 12,
+            "measured": 8,
+            "prTotal": 12
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 12,
+          "metadataCheckedAt": "2026-12-30T03:01:32.892Z"
         }
       ],
       "status": "active",
@@ -3246,11 +3273,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "3e0cced5b89351f4fff7dd20979a3ee19a4b5b45",
-      "pr": 368,
-      "date": "2026-12-30T02:50:52Z",
+      "commit": "94645785fc477e28a34a173aaf6f13b5c2a2a2a0",
+      "pr": 369,
+      "date": "2026-12-30T03:01:04Z",
       "status": "pending",
-      "runId": "52666116419"
+      "runId": "52667465887"
     }
   ],
   "repository": {
