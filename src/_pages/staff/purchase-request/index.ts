@@ -9,3 +9,5 @@ export {
   isProposalReceiptImage,
   proposalReceiptImageAccept,
 } from "./model/proposalReceiptFiles";
+export { FinanceRequestCreatePage } from "./ui/FinanceRequestCreatePage";
+export type { FinanceRequestCreatePageProps } from "./ui/FinanceRequestCreatePage";

@@ -29,10 +29,12 @@ vi.mock("@/api/client/tokenStorage", () => ({
 }));
 vi.mock("@/components/staff/common/StaffSidebar", () => ({ default: () => null }));
 vi.mock("@fsd/widgets/navigation/staff-sidebar", () => ({ StaffSidebar: () => null }));
-vi.mock("@/api/classroom/classroom.api", () => ({
+vi.mock("@fsd/entities/organization/classroom", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/classroom")>()),
   getClassrooms: async () => ({ content: [{ id: 1, name: "1반" }] }),
 }));
-vi.mock("@/api/department/department.api", () => ({
+vi.mock("@fsd/entities/organization/department", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/department")>()),
   getDepartments: async () => ({
     departments: [
       { id: 2, name: "운영부" },
@@ -41,7 +43,10 @@ vi.mock("@/api/department/department.api", () => ({
     ],
   }),
 }));
-vi.mock("@/api/vendor/vendor.api", () => ({ getVendors: async () => [] }));
+vi.mock("@fsd/entities/vendor", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/vendor")>()),
+  getVendors: async () => [],
+}));
 vi.mock("@fsd/entities/requests/purchase-request", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@fsd/entities/requests/purchase-request")>()),
   createPurchaseRequest: mocks.create,
