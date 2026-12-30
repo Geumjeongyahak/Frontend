@@ -4614,6 +4614,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T08:07:47.062Z"
+        },
+        {
+          "id": "e6842bb2dfede9f20884f656ba56c7f7023307af",
+          "commit": "e6842bb2dfede9f20884f656ba56c7f7023307af",
+          "date": "2026-12-30T07:58:27Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/e6842bb2dfede9f20884f656ba56c7f7023307af.json",
+          "pr": 422,
+          "title": "[P6-11] 파일 전송과 다운로드 URL을 Shared API로 이관",
+          "originalTitle": "[P6-11] 파일 전송과 다운로드 URL을 Shared API로 이관",
+          "runId": "52707468794",
+          "measuredAt": "2026-12-30T08:10:06.334Z",
+          "parent": "170787e9234cc5b147b177dfab3f8db9a518fad5",
+          "changes": {
+            "added": 4,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 10,
+            "measured": 5,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-30T08:14:17.149Z"
         }
       ],
       "status": "active",
@@ -4701,14 +4728,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "e6842bb2dfede9f20884f656ba56c7f7023307af",
-      "pr": 422,
-      "date": "2026-12-30T07:58:27Z",
-      "status": "pending",
-      "runId": "52707468794"
     },
     {
       "branch": "migration/fsd",
