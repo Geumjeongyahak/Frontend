@@ -24,6 +24,7 @@ import { getMyAssignedSubjects } from "@/api/subject/subject.api";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import { queryKeys } from "@/lib/queryKeys";
+import { orderDailyScheduleLessons } from "@fsd/entities/learning/daily-schedule";
 import { markPendingAttendanceSuccessOverlay } from "@fsd/features/attendance/check-out-teacher";
 import MobileRequestShell from "@/pwa/requests/components/MobileRequestShell";
 import { colors, radii, spacing, typography } from "@/styles/tokens";
@@ -33,7 +34,6 @@ import { formatPhone } from "@/utils/formatPhone";
 import { getKstTodayIsoDate, parseKoreanShortDateToIsoDate } from "@/utils/kstShortDate";
 import {
   buildLessonJournals,
-  orderDailyScheduleLessons,
   buildTodayLessonOptions,
   buildTodayLessonOptionsFromSubjects,
   formatLessonRange,
