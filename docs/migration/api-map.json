@@ -4129,226 +4129,6 @@
         ]
       }
     ],
-    "src/features/auth/auth-by-google/api/auth.api.ts.connectLocalAccount": [
-      {
-        "file": "components/auth/GoogleCallbackPage.tsx",
-        "line": 77,
-        "context": "handleCallback",
-        "conditions": ["intent === \"connect\" && hasStoredToken()"],
-        "effects": [
-          {
-            "line": 41,
-            "action": "setHasError"
-          },
-          {
-            "line": 42,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 48,
-            "action": "setHasError"
-          },
-          {
-            "line": 49,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 56,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 57,
-            "action": "setPendingConnect"
-          },
-          {
-            "line": 68,
-            "action": "router.replace"
-          },
-          {
-            "line": 78,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 80,
-            "action": "router.replace"
-          },
-          {
-            "line": 85,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 87,
-            "action": "router.replace"
-          },
-          {
-            "line": 88,
-            "action": "catch"
-          },
-          {
-            "line": 89,
-            "action": "setHasError"
-          },
-          {
-            "line": 90,
-            "action": "setStatusMessage"
-          }
-        ]
-      }
-    ],
-    "src/features/auth/auth-by-google/api/auth.api.ts.googleLogin": [
-      {
-        "file": "components/auth/GoogleCallbackPage.tsx",
-        "line": 84,
-        "context": "handleCallback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 41,
-            "action": "setHasError"
-          },
-          {
-            "line": 42,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 48,
-            "action": "setHasError"
-          },
-          {
-            "line": 49,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 56,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 57,
-            "action": "setPendingConnect"
-          },
-          {
-            "line": 68,
-            "action": "router.replace"
-          },
-          {
-            "line": 78,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 80,
-            "action": "router.replace"
-          },
-          {
-            "line": 85,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 87,
-            "action": "router.replace"
-          },
-          {
-            "line": 88,
-            "action": "catch"
-          },
-          {
-            "line": 89,
-            "action": "setHasError"
-          },
-          {
-            "line": 90,
-            "action": "setStatusMessage"
-          }
-        ]
-      }
-    ],
-    "src/features/auth/auth-by-google/api/auth.api.ts.connectGoogleToLocalAccount": [
-      {
-        "file": "components/auth/GoogleCallbackPage.tsx",
-        "line": 103,
-        "context": "handleConfirmConnect",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 101,
-            "action": "setIsConnecting"
-          },
-          {
-            "line": 105,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 106,
-            "action": "setPendingConnect"
-          },
-          {
-            "line": 107,
-            "action": "router.replace"
-          },
-          {
-            "line": 108,
-            "action": "catch"
-          },
-          {
-            "line": 109,
-            "action": "setHasError"
-          },
-          {
-            "line": 110,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 111,
-            "action": "setPendingConnect"
-          },
-          {
-            "line": 114,
-            "action": "setIsConnecting"
-          }
-        ]
-      }
-    ],
-    "src/features/auth/auth-by-google/api/auth.api.ts.googleSignup": [
-      {
-        "file": "components/auth/GoogleSignupForm.tsx",
-        "line": 67,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 55,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 63,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 64,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 75,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 76,
-            "action": "router.replace"
-          },
-          {
-            "line": 77,
-            "action": "catch"
-          },
-          {
-            "line": 78,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 80,
-            "action": "setIsSubmitting"
-          }
-        ]
-      }
-    ],
     "src/features/auth/auth-by-email/api/auth.api.ts.login": [
       {
         "file": "components/auth/LoginForm.tsx",
@@ -5166,6 +4946,226 @@
         "context": "callback",
         "conditions": [],
         "effects": []
+      }
+    ],
+    "src/features/auth/auth-by-google/api/auth.api.ts.connectLocalAccount": [
+      {
+        "file": "src/_pages/auth/google-callback/ui/GoogleCallbackPage.tsx",
+        "line": 81,
+        "context": "handleCallback",
+        "conditions": ["intent === \"connect\" && hasStoredToken()"],
+        "effects": [
+          {
+            "line": 45,
+            "action": "setHasError"
+          },
+          {
+            "line": 46,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 52,
+            "action": "setHasError"
+          },
+          {
+            "line": 53,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 60,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 61,
+            "action": "setPendingConnect"
+          },
+          {
+            "line": 72,
+            "action": "router.replace"
+          },
+          {
+            "line": 82,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 84,
+            "action": "router.replace"
+          },
+          {
+            "line": 89,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 91,
+            "action": "router.replace"
+          },
+          {
+            "line": 92,
+            "action": "catch"
+          },
+          {
+            "line": 93,
+            "action": "setHasError"
+          },
+          {
+            "line": 94,
+            "action": "setStatusMessage"
+          }
+        ]
+      }
+    ],
+    "src/features/auth/auth-by-google/api/auth.api.ts.googleLogin": [
+      {
+        "file": "src/_pages/auth/google-callback/ui/GoogleCallbackPage.tsx",
+        "line": 88,
+        "context": "handleCallback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 45,
+            "action": "setHasError"
+          },
+          {
+            "line": 46,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 52,
+            "action": "setHasError"
+          },
+          {
+            "line": 53,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 60,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 61,
+            "action": "setPendingConnect"
+          },
+          {
+            "line": 72,
+            "action": "router.replace"
+          },
+          {
+            "line": 82,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 84,
+            "action": "router.replace"
+          },
+          {
+            "line": 89,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 91,
+            "action": "router.replace"
+          },
+          {
+            "line": 92,
+            "action": "catch"
+          },
+          {
+            "line": 93,
+            "action": "setHasError"
+          },
+          {
+            "line": 94,
+            "action": "setStatusMessage"
+          }
+        ]
+      }
+    ],
+    "src/features/auth/auth-by-google/api/auth.api.ts.connectGoogleToLocalAccount": [
+      {
+        "file": "src/_pages/auth/google-callback/ui/GoogleCallbackPage.tsx",
+        "line": 107,
+        "context": "handleConfirmConnect",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 105,
+            "action": "setIsConnecting"
+          },
+          {
+            "line": 109,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 110,
+            "action": "setPendingConnect"
+          },
+          {
+            "line": 111,
+            "action": "router.replace"
+          },
+          {
+            "line": 112,
+            "action": "catch"
+          },
+          {
+            "line": 113,
+            "action": "setHasError"
+          },
+          {
+            "line": 114,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 115,
+            "action": "setPendingConnect"
+          },
+          {
+            "line": 118,
+            "action": "setIsConnecting"
+          }
+        ]
+      }
+    ],
+    "src/features/auth/auth-by-google/api/auth.api.ts.googleSignup": [
+      {
+        "file": "src/_pages/auth/google-signup/ui/GoogleSignupForm.tsx",
+        "line": 67,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 55,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 63,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 64,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 75,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 76,
+            "action": "router.replace"
+          },
+          {
+            "line": 77,
+            "action": "catch"
+          },
+          {
+            "line": 78,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 80,
+            "action": "setIsSubmitting"
+          }
+        ]
       }
     ],
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailySchedules": [

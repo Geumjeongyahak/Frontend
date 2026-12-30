@@ -15,3 +15,4 @@ export {
 } from "./formatUtcToKstShortDate";
 export { formatPhone } from "./formatPhone";
 export { formatPhoneNumber, getPhoneNumberDigits } from "./phoneNumber";
+export { getSafeLoginReturnTo } from "./loginRedirect";

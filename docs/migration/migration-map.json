@@ -99,7 +99,11 @@
         "src/_pages/account/my-page/model/profile.ts",
         "src/_pages/account/my-page/model/session.ts",
         "src/_pages/account/my-page/ui/DesktopMyPage.tsx",
-        "src/_pages/account/my-page/ui/MobileMyPage.tsx"
+        "src/_pages/account/my-page/ui/MobileMyPage.tsx",
+        "src/_pages/auth/google-callback/index.ts",
+        "src/_pages/auth/google-callback/ui/GoogleCallbackPage.tsx",
+        "src/_pages/auth/google-signup/index.ts",
+        "src/_pages/auth/google-signup/ui/GoogleSignupForm.tsx"
       ],
       "decisions": [
         {
@@ -121,6 +125,10 @@
         {
           "task": "P8-27",
           "reason": "PC·모바일 내 정보 화면과 프로필 처리 함수를 이관하고 세션과 Google 연결은 어댑터로 유지한다."
+        },
+        {
+          "task": "P8-31",
+          "reason": "Google 콜백과 가입 화면을 분리하고 기존 가입 재시도와 안전한 복귀 경로를 유지한다."
         }
       ],
       "legacy": [
