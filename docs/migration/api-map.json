@@ -226,7 +226,7 @@
     ],
     "B01": [
       {
-        "module": "subject",
+        "module": "src/entities/learning/subject/api/subject.api.ts",
         "functions": [
           "getSubjects",
           "getUnassignedSubjects",
@@ -257,7 +257,7 @@
     ],
     "B02": [
       {
-        "module": "subject",
+        "module": "src/entities/learning/subject/api/subject.api.ts",
         "functions": [
           "getSubjects",
           "getUnassignedSubjects",
@@ -403,7 +403,7 @@
         "functions": ["getLessons"]
       },
       {
-        "module": "subject",
+        "module": "src/entities/learning/subject/api/subject.api.ts",
         "functions": [
           "getSubjects",
           "getUnassignedSubjects",
@@ -2708,119 +2708,6 @@
         }
       }
     },
-    "subject": {
-      "file": "api/subject/subject.api.ts",
-      "functions": {
-        "getSubjects": {
-          "line": 17,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/subjects\""
-            }
-          ]
-        },
-        "getUnassignedSubjects": {
-          "line": 25,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/subjects/unassigned\""
-            }
-          ]
-        },
-        "getMyAssignedSubjects": {
-          "line": 31,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/subjects/me\""
-            }
-          ]
-        },
-        "createSubject": {
-          "line": 37,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/subjects\""
-            }
-          ]
-        },
-        "copySubjects": {
-          "line": 43,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/subjects/copy\""
-            }
-          ]
-        },
-        "getSubjectDetail": {
-          "line": 49,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}`"
-            }
-          ]
-        },
-        "updateSubject": {
-          "line": 57,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}`"
-            }
-          ]
-        },
-        "assignSubjectTeacher": {
-          "line": 69,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}/teacher`"
-            }
-          ]
-        },
-        "updateSubjectSchedule": {
-          "line": 81,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}/schedule`"
-            }
-          ]
-        },
-        "assignTeacherToSchedule": {
-          "line": 93,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "\"/api/v1/admin/teacher-schedule-assignments\""
-            }
-          ]
-        },
-        "unassignTeacherSchedule": {
-          "line": 102,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "\"/api/v1/admin/teacher-schedule-assignments\""
-            }
-          ]
-        },
-        "deleteSubject": {
-          "line": 111,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}`"
-            }
-          ]
-        }
-      }
-    },
     "teacherApplication": {
       "file": "api/teacherApplication/teacherApplication.api.ts",
       "functions": {
@@ -3124,6 +3011,119 @@
             {
               "method": "GET",
               "endpoint": "\"/api/v1/lessons\""
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/learning/subject/api/subject.api.ts": {
+      "file": "src/entities/learning/subject/api/subject.api.ts",
+      "functions": {
+        "getSubjects": {
+          "line": 17,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/subjects\""
+            }
+          ]
+        },
+        "getUnassignedSubjects": {
+          "line": 25,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/subjects/unassigned\""
+            }
+          ]
+        },
+        "getMyAssignedSubjects": {
+          "line": 31,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/subjects/me\""
+            }
+          ]
+        },
+        "createSubject": {
+          "line": 37,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/subjects\""
+            }
+          ]
+        },
+        "copySubjects": {
+          "line": 43,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/subjects/copy\""
+            }
+          ]
+        },
+        "getSubjectDetail": {
+          "line": 49,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}`"
+            }
+          ]
+        },
+        "updateSubject": {
+          "line": 57,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}`"
+            }
+          ]
+        },
+        "assignSubjectTeacher": {
+          "line": 69,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}/teacher`"
+            }
+          ]
+        },
+        "updateSubjectSchedule": {
+          "line": 81,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}/schedule`"
+            }
+          ]
+        },
+        "assignTeacherToSchedule": {
+          "line": 93,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "\"/api/v1/admin/teacher-schedule-assignments\""
+            }
+          ]
+        },
+        "unassignTeacherSchedule": {
+          "line": 102,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "\"/api/v1/admin/teacher-schedule-assignments\""
+            }
+          ]
+        },
+        "deleteSubject": {
+          "line": 111,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/subjects/${pathParams.subjectId}`"
             }
           ]
         }
@@ -4449,7 +4449,7 @@
         "effects": []
       }
     ],
-    "subject.getSubjects": [
+    "src/entities/learning/subject/api/subject.api.ts.getSubjects": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
         "line": 364,
@@ -4486,7 +4486,7 @@
         "effects": []
       }
     ],
-    "subject.deleteSubject": [
+    "src/entities/learning/subject/api/subject.api.ts.deleteSubject": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
         "line": 448,
@@ -4511,7 +4511,7 @@
         "effects": []
       }
     ],
-    "subject.createSubject": [
+    "src/entities/learning/subject/api/subject.api.ts.createSubject": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
         "line": 541,
@@ -4529,7 +4529,7 @@
         ]
       }
     ],
-    "subject.updateSubject": [
+    "src/entities/learning/subject/api/subject.api.ts.updateSubject": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
         "line": 550,
@@ -4554,7 +4554,7 @@
         "effects": []
       }
     ],
-    "subject.updateSubjectSchedule": [
+    "src/entities/learning/subject/api/subject.api.ts.updateSubjectSchedule": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
         "line": 552,
@@ -4579,7 +4579,7 @@
         "effects": []
       }
     ],
-    "subject.assignSubjectTeacher": [
+    "src/entities/learning/subject/api/subject.api.ts.assignSubjectTeacher": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
         "line": 555,
@@ -4604,7 +4604,7 @@
         "effects": []
       }
     ],
-    "subject.copySubjects": [
+    "src/entities/learning/subject/api/subject.api.ts.copySubjects": [
       {
         "file": "components/admin/lesson-management/AdminLessonScheduleTables.tsx",
         "line": 651,
