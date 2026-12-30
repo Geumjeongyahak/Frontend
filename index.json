@@ -2670,6 +2670,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T01:17:37.792Z"
+        },
+        {
+          "id": "5519b1aef2bcfb9172478b3d19816ccdee30ce5e",
+          "commit": "5519b1aef2bcfb9172478b3d19816ccdee30ce5e",
+          "date": "2026-12-30T01:07:37Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/5519b1aef2bcfb9172478b3d19816ccdee30ce5e.json",
+          "pr": 350,
+          "title": "[P3-28] 관리자 시간표의 교시 저장 규칙과 분반 캐시 키 분리",
+          "originalTitle": "[P3-28] 관리자 시간표의 교시 저장 규칙과 분반 캐시 키 분리",
+          "runId": "52651806616",
+          "measuredAt": "2026-12-30T01:20:59.716Z",
+          "parent": "0befc801cac4e841e4d27c826bf1506684221be1",
+          "changes": {
+            "added": 2,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 1,
+            "total": 8,
+            "measured": 5,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T01:25:02.842Z"
         }
       ],
       "status": "active",
@@ -2760,11 +2787,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "5519b1aef2bcfb9172478b3d19816ccdee30ce5e",
-      "pr": 350,
-      "date": "2026-12-30T01:07:37Z",
+      "commit": "a897b6f669c71beb9acab495be59d48b0f1e675f",
+      "pr": 351,
+      "date": "2026-12-30T01:18:56Z",
       "status": "pending",
-      "runId": "52651806616"
+      "runId": "52653447444"
     }
   ],
   "repository": {
