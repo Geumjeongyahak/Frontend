@@ -4263,6 +4263,33 @@
           "metadataPartial": false,
           "prTotal": 7,
           "metadataCheckedAt": "2026-12-30T07:05:03.888Z"
+        },
+        {
+          "id": "0a860bc40bcb3777f117bc5473e0ec5c93677856",
+          "commit": "0a860bc40bcb3777f117bc5473e0ec5c93677856",
+          "date": "2026-12-30T06:50:55Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/0a860bc40bcb3777f117bc5473e0ec5c93677856.json",
+          "pr": 409,
+          "title": "[P5-21] 모바일 교환·결강 신청과 제안 화면 이관",
+          "originalTitle": "[P5-21] 모바일 교환·결강 신청과 제안 화면 이관",
+          "runId": "52697981639",
+          "measuredAt": "2026-12-30T07:03:05.292Z",
+          "parent": "a1b6907daf50e484fbb7cf93452964b2cee9f6ec",
+          "changes": {
+            "added": 5,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 10,
+            "measured": 6,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-30T07:07:38.110Z"
         }
       ],
       "status": "active",
@@ -4353,18 +4380,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "0a860bc40bcb3777f117bc5473e0ec5c93677856",
-      "pr": 409,
-      "date": "2026-12-30T06:50:55Z",
-      "status": "pending",
-      "runId": "52697981639"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "3db7933d5839b0beb7d2d3b94455514c1a3da1d0",
       "pr": 410,
       "date": "2026-12-30T07:05:02Z",
-      "status": "missing"
+      "status": "pending",
+      "runId": "52699911284"
     }
   ],
   "repository": {
