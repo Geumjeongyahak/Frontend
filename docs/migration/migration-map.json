@@ -146,9 +146,19 @@
         "src/_pages/public/school-classes",
         "src/entities/content/site-content"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/content/site-content/api/siteContent.api.ts",
+        "src/entities/content/site-content/api/siteContent.dto.ts",
+        "src/entities/content/site-content/api/siteContent.queryKeys.ts",
+        "src/entities/content/site-content/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P8-02",
+          "reason": "연혁·부서·반 소개의 공개 조회와 인증된 쓰기 및 키를 기관 정보 Entity에서 관리한다."
+        }
+      ],
       "legacy": [
         "api/siteContent/siteContent.api.ts",
         "components/info/classes/ClassesPage.tsx",
