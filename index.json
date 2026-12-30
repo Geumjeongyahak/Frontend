@@ -8265,6 +8265,34 @@
           "metadataCheckedAt": "2026-12-30T17:50:32.560Z"
         },
         {
+          "id": "b8fcc86ed3e49f01ad384ef54b8893b7e97c55e2",
+          "commit": "b8fcc86ed3e49f01ad384ef54b8893b7e97c55e2",
+          "date": "2026-12-30T17:39:14Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/b8fcc86ed3e49f01ad384ef54b8893b7e97c55e2.json",
+          "pr": 563,
+          "title": "[P10-09] 회귀 검사를 기존 구현 폴더에서 test로 이동",
+          "originalTitle": "[P10-09] 회귀 검사를 기존 구현 폴더에서 test로 이동",
+          "runId": "52804518145",
+          "measuredAt": "2026-12-30T17:51:01.057Z",
+          "gapBefore": true,
+          "parent": "fdaf8dcc62d5ccc3d504e78945625048e9e1d2c7",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 89,
+            "total": 91,
+            "measured": 0,
+            "prTotal": 91
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 91,
+          "metadataCheckedAt": "2026-12-30T17:56:54.935Z"
+        },
+        {
           "id": "d2de4c49323d5249411e59204c51e3ce13bb3ee5",
           "commit": "d2de4c49323d5249411e59204c51e3ce13bb3ee5",
           "date": "2026-12-30T17:39:54Z",
@@ -8274,7 +8302,6 @@
           "originalTitle": "[P10-06] 관리자 시간표 그리드와 표시 규칙 분리",
           "runId": "52804632756",
           "measuredAt": "2026-12-30T17:50:54.104Z",
-          "gapBefore": true,
           "parent": "b8fcc86ed3e49f01ad384ef54b8893b7e97c55e2",
           "changes": {
             "added": 4,
@@ -8413,14 +8440,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "b8fcc86ed3e49f01ad384ef54b8893b7e97c55e2",
-      "pr": 563,
-      "date": "2026-12-30T17:39:14Z",
-      "status": "pending",
-      "runId": "52804518145"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "daee6ebc29980b8fb6345e06e108fee72703fb5e",
       "pr": 561,
       "date": "2026-12-30T17:40:57Z",
@@ -8456,7 +8475,8 @@
       "commit": "2f2d3c2fff54b583d9d38391f802d65e5d01d0c2",
       "pr": 567,
       "date": "2026-12-30T17:55:25Z",
-      "status": "missing"
+      "status": "pending",
+      "runId": "52807384002"
     }
   ],
   "repository": {
