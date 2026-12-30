@@ -2035,9 +2035,19 @@
         "src/features/notifications/subscribe-push",
         "src/entities/notification"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/notification/index.ts",
+        "src/entities/notification/model/notification.selectors.ts",
+        "src/entities/notification/model/notificationStorage.ts",
+        "src/entities/notification/model/useNotificationInbox.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P9-07",
+          "reason": "기기 내 알림 저장과 읽음 처리, 목록 구독을 Entity 공개 API로 옮기고 기존 저장 형식과 이벤트를 유지한다."
+        }
+      ],
       "legacy": [
         "api/push/push.api.ts",
         "pwa/components/MobileNotificationPage.tsx",
