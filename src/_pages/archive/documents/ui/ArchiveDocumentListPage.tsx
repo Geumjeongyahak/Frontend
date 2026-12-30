@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { IconEdit, IconSearch } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
@@ -145,24 +145,23 @@ export function ArchiveDocumentListPage({
   }, [classroomsQuery.data, departmentsQuery.data, isHandoverPage, scopeType]);
   const scopeDropdownOptions = scopeOptions.length > 0 ? scopeOptions : [EMPTY_SCOPE_OPTION];
 
-  useEffect(() => {
-    if (!isHandoverPage) return;
-    if (scopeOptions.length === 0) {
-      setScopeValue("");
-      return;
-    }
-
-    const currentScopeExists = scopeOptions.some((option) => option.value === scopeValue);
-    if (currentScopeExists) return;
-
-    const firstMatchedOption = scopeOptions.find((option) =>
+  const defaultScopeValue =
+    scopeOptions.find((option) =>
       resolveArchiveChannelByName(channelsQuery.data, `${option.label} ${config.title}`),
-    );
+    )?.value ??
+    scopeOptions[0]?.value ??
+    "";
+  const selectedScopeValue =
+    !isHandoverPage || scopeOptions.some((option) => option.value === scopeValue)
+      ? scopeValue
+      : defaultScopeValue;
 
-    setScopeValue(firstMatchedOption?.value ?? scopeOptions[0]?.value ?? "");
-  }, [channelsQuery.data, config.title, isHandoverPage, scopeOptions, scopeValue]);
+  // Discard an unavailable selection so it cannot return when options refresh.
+  if (isHandoverPage && scopeValue !== selectedScopeValue) {
+    setScopeValue(selectedScopeValue);
+  }
 
-  const selectedScopeOption = scopeOptions.find((option) => option.value === scopeValue);
+  const selectedScopeOption = scopeOptions.find((option) => option.value === selectedScopeValue);
   const targetChannelName =
     isHandoverPage && selectedScopeOption
       ? `${selectedScopeOption.label} ${config.title}`
@@ -184,7 +183,7 @@ export function ArchiveDocumentListPage({
     queryKey: postQueryKeys.boardList({
       page: requestedPage,
       channelType: channelType ?? "RESOURCE",
-      boardScope: `${channelId ?? ""}:${scopeType}:${scopeValue}:${targetChannelName}`,
+      boardScope: `${channelId ?? ""}:${scopeType}:${selectedScopeValue}:${targetChannelName}`,
       searchKeyword,
       mineOnly,
       author: currentAuthor,
@@ -201,7 +200,7 @@ export function ArchiveDocumentListPage({
     enabled:
       isAuthenticated &&
       Boolean(channelId) &&
-      (!isHandoverPage || Boolean(scopeValue && selectedScopeOption)),
+      (!isHandoverPage || Boolean(selectedScopeValue && selectedScopeOption)),
     retry: false,
     placeholderData: (previousData, previousQuery) => {
       if (!previousQuery) {
@@ -223,7 +222,7 @@ export function ArchiveDocumentListPage({
         previousQuery.queryKey[1] === "board" &&
         previousFilters?.channelType === (channelType ?? "RESOURCE") &&
         previousFilters.boardScope ===
-          `${channelId ?? ""}:${scopeType}:${scopeValue}:${targetChannelName}` &&
+          `${channelId ?? ""}:${scopeType}:${selectedScopeValue}:${targetChannelName}` &&
         previousFilters.searchKeyword === searchKeyword &&
         previousFilters.mineOnly === mineOnly &&
         previousFilters.author === currentAuthor &&
@@ -330,7 +329,9 @@ export function ArchiveDocumentListPage({
             <BoardDropdown
               label="인수인계서 분류 선택"
               options={scopeDropdownOptions}
-              value={scopeValue || scopeDropdownOptions[0]?.value || EMPTY_SCOPE_OPTION.value}
+              value={
+                selectedScopeValue || scopeDropdownOptions[0]?.value || EMPTY_SCOPE_OPTION.value
+              }
               disabled={scopeOptions.length === 0}
               isOpen={openDropdown === "scope"}
               onToggle={() =>
