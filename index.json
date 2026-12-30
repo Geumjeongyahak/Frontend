@@ -8911,6 +8911,34 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T19:20:11.405Z"
+        },
+        {
+          "id": "473b16601f8223fa992991dafad20863d5d33b38",
+          "commit": "473b16601f8223fa992991dafad20863d5d33b38",
+          "date": "2026-12-30T19:08:10Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/473b16601f8223fa992991dafad20863d5d33b38.json",
+          "pr": 585,
+          "title": "[P10-20] 인증과 HTTP 클라이언트의 기존 경로 제거",
+          "originalTitle": "[P10-20] 인증과 HTTP 클라이언트의 기존 경로 제거",
+          "runId": "52820101284",
+          "measuredAt": "2026-12-30T19:19:14.789Z",
+          "gapBefore": true,
+          "parent": "d42de77285f2f2d8af97dc7e8d9d5f1e7610b446",
+          "changes": {
+            "added": 1,
+            "modified": 84,
+            "deleted": 6,
+            "renamed": 0,
+            "total": 91,
+            "measured": 13,
+            "prTotal": 91
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 91,
+          "metadataCheckedAt": "2026-12-30T19:23:23.746Z"
         }
       ],
       "status": "active",
@@ -9030,14 +9058,6 @@
       "date": "2026-12-30T19:03:21Z",
       "status": "pending",
       "runId": "52819254132"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "473b16601f8223fa992991dafad20863d5d33b38",
-      "pr": 585,
-      "date": "2026-12-30T19:08:10Z",
-      "status": "pending",
-      "runId": "52820101284"
     },
     {
       "branch": "migration/fsd",
