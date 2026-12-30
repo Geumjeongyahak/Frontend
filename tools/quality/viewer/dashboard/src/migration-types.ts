@@ -11,6 +11,7 @@ export interface PhaseEvidence {
       task: string;
       pr: number;
       commit: string;
+      assignment?: "luna-high" | "astra-medium" | null;
       checks: string | null;
       review: string | null;
     }[];
