@@ -1,4 +1,4 @@
-export { buildUpdateJournalBody, orderDailyScheduleLessons } from "./model/buildUpdateJournalBody";
+export { buildUpdateJournalBody } from "./model/buildUpdateJournalBody";
 export {
   buildTodayLessonOptions,
   buildTodayLessonOptionsFromSubjects,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildUpdateJournalBody, orderDailyScheduleLessons } from "./buildUpdateJournalBody";
+import { orderDailyScheduleLessons } from "@fsd/entities/learning/daily-schedule";
+import { buildUpdateJournalBody } from "./buildUpdateJournalBody";
 import type { DailyScheduleDetailResponseDto } from "@fsd/entities/learning/daily-schedule";
 
 function schedule(

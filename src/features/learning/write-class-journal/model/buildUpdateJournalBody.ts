@@ -1,5 +1,4 @@
 import { orderDailyScheduleLessons } from "@fsd/entities/learning/daily-schedule";
-export { orderDailyScheduleLessons } from "@fsd/entities/learning/daily-schedule";
 import type {
   DailyScheduleDetailResponseDto,
   UpdateDailyScheduleJournalRequestDto,
