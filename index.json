@@ -5453,6 +5453,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T10:21:33.248Z"
+        },
+        {
+          "id": "f4123d2139ca096f79820b5b3f521b6eb7b4eec7",
+          "commit": "f4123d2139ca096f79820b5b3f521b6eb7b4eec7",
+          "date": "2026-12-30T10:09:49Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/f4123d2139ca096f79820b5b3f521b6eb7b4eec7.json",
+          "pr": 456,
+          "title": "[P7-08] 채널·게시글·댓글 API와 조회 키 이관",
+          "originalTitle": "[P7-08] 채널·게시글·댓글 API와 조회 키 이관",
+          "runId": "52727950659",
+          "measuredAt": "2026-12-30T10:21:11.637Z",
+          "parent": "b09e70d019e3bc4e889d275cae7142fae88f9e7c",
+          "changes": {
+            "added": 14,
+            "modified": 12,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 26,
+            "measured": 20,
+            "prTotal": 26
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 26,
+          "metadataCheckedAt": "2026-12-30T10:25:41.087Z"
         }
       ],
       "status": "active",
@@ -5559,11 +5586,11 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "f4123d2139ca096f79820b5b3f521b6eb7b4eec7",
-      "pr": 456,
-      "date": "2026-12-30T10:09:49Z",
+      "commit": "900b007e5025bffe49c222afe3882d45c348ba4d",
+      "pr": 457,
+      "date": "2026-12-30T10:21:50Z",
       "status": "pending",
-      "runId": "52727950659"
+      "runId": "52729905043"
     }
   ],
   "repository": {
