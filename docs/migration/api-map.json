@@ -3770,7 +3770,7 @@
       },
       {
         "file": "src/widgets/admin/classroom-management/ui/AdminClassroomsSection.tsx",
-        "line": 185,
+        "line": 210,
         "context": "callback",
         "conditions": [],
         "effects": []
