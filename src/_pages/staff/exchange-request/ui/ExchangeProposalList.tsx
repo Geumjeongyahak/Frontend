@@ -4,11 +4,11 @@ import { useRef } from "react";
 import Link from "next/link";
 import { IconCalendarMonth } from "@tabler/icons-react";
 import styled from "styled-components";
-import type { LessonExchangeProposalDto } from "@/api/lessonExchange/lessonExchange.dto";
-import { FieldInput, FieldTextarea } from "@/components/common/FormField";
-import { colors, layout, radii, spacing, typography } from "@/styles/tokens";
-import { formatUtcToKstShortDate } from "@/utils/formatUtcToKstShortDate";
-import { openDatePicker } from "@/utils/datePicker";
+import type { LessonExchangeProposalDto } from "@fsd/entities/requests/lesson-exchange";
+import { FieldInput, FieldTextarea } from "@fsd/shared/ui";
+import { colors, layout, radii, spacing, typography } from "@fsd/shared/config";
+import { formatUtcToKstShortDate } from "@fsd/shared/lib";
+import { openDatePicker } from "@fsd/shared/lib";
 
 function getProposalTypeLabel(proposal: LessonExchangeProposalDto) {
   const proposalType = proposal.proposalType?.toUpperCase();
@@ -85,7 +85,6 @@ export function ExchangeProposalList({
   proposalsError,
 }: ExchangeProposalListProps) {
   const lessonDateInputRef = useRef<HTMLInputElement>(null);
-
 
   const handleLessonDateChange = (value: string) => {
     if (!value) return;
@@ -199,7 +198,9 @@ export function ExchangeProposalList({
 
                     <ProposalMetaCell>
                       <MetaLabel>반 이름</MetaLabel>
-                      <MetaValue>{proposal.classroomName?.trim() || proposalClassName || "-"}</MetaValue>
+                      <MetaValue>
+                        {proposal.classroomName?.trim() || proposalClassName || "-"}
+                      </MetaValue>
                     </ProposalMetaCell>
 
                     <ProposalMetaCell>

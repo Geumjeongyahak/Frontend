@@ -1,8 +1,8 @@
 "use client";
 
 import styled from "styled-components";
-import { Button } from "@/components/common/VariantButton";
-import { layout, spacing } from "@/styles/tokens";
+import { Button } from "@fsd/shared/ui";
+import { layout, spacing } from "@fsd/shared/config";
 
 interface ExchangeRequestActionBarProps {
   canDelete: boolean;
