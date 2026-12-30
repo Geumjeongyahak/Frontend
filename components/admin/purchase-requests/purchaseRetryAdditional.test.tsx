@@ -171,6 +171,27 @@ async function confirm() {
   button("확인").click();
 }
 
+async function waitForConfirmedPurchase() {
+  await vi.waitFor(
+    () => {
+      expect(status).toBe("CONFIRMED");
+      expect(client.isMutating()).toBe(0);
+      expect(button("결제 확인").disabled).toBe(true);
+    },
+    { timeout: 5000 },
+  );
+}
+
+async function waitForFailedConfirmation() {
+  await vi.waitFor(
+    () => {
+      expect(client.isMutating()).toBe(0);
+      expect(button("결제 확인").disabled).toBe(false);
+    },
+    { timeout: 5000 },
+  );
+}
+
 async function rereadBalances() {
   return (await getVendors()).map(({ id, balance }) => [id, balance]);
 }
@@ -182,7 +203,7 @@ it("같은 거래처 두 거래는 각각 충전하고 마지막 응답 잔액�
   ];
   await openPurchase();
   await confirm();
-  await vi.waitFor(() => expect(button("결제 확인").disabled).toBe(true), { timeout: 5000 });
+  await waitForConfirmedPurchase();
   expect(charges).toEqual([
     { vendorId: 7, amount: 20, kind: "charge", failed: false },
     { vendorId: 7, amount: 30, kind: "charge", failed: false },
@@ -204,14 +225,14 @@ it("여러 거래처 중 일부 충전 실패 후 재시도 시 성공한 거래
   await openPurchase();
   await confirm();
   await vi.waitFor(() => expect(charges).toHaveLength(2), { timeout: 5000 });
-  await vi.waitFor(() => expect(button("결제 확인").disabled).toBe(false), { timeout: 5000 });
+  await waitForFailedConfirmation();
   expect(confirmations).toBe(0);
   expect(await rereadBalances()).toEqual([
     [7, 120],
     [8, 200],
   ]);
   await confirm();
-  await vi.waitFor(() => expect(button("결제 확인").disabled).toBe(true), { timeout: 5000 });
+  await waitForConfirmedPurchase();
   expect(charges).toEqual([
     { vendorId: 7, amount: 20, kind: "charge", failed: false },
     { vendorId: 8, amount: 30, kind: "charge", failed: true },
@@ -232,14 +253,14 @@ it("첫 충전 실패 후 재시도하면 확인은 한 번만 요청한다", as
   await openPurchase();
   await confirm();
   await vi.waitFor(() => expect(charges).toHaveLength(1), { timeout: 5000 });
-  await vi.waitFor(() => expect(button("결제 확인").disabled).toBe(false), { timeout: 5000 });
+  await waitForFailedConfirmation();
   expect(confirmations).toBe(0);
   expect(await rereadBalances()).toEqual([
     [7, 100],
     [8, 200],
   ]);
   await confirm();
-  await vi.waitFor(() => expect(button("결제 확인").disabled).toBe(true), { timeout: 5000 });
+  await waitForConfirmedPurchase();
   expect(charges).toEqual([
     { vendorId: 7, amount: 30, kind: "charge", failed: true },
     { vendorId: 7, amount: 30, kind: "charge", failed: false },
@@ -256,7 +277,7 @@ it("요청 최상위에만 선금 유형이 있으면 기존 화면은 선행 �
   topLevelOnly = true;
   await openPurchase();
   await confirm();
-  await vi.waitFor(() => expect(button("결제 확인").disabled).toBe(true), { timeout: 5000 });
+  await waitForConfirmedPurchase();
   expect(confirmations).toBe(1);
   expect(charges).toEqual([]);
   expect(await rereadBalances()).toEqual([
