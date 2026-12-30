@@ -8263,6 +8263,34 @@
           "metadataPartial": false,
           "prTotal": 11,
           "metadataCheckedAt": "2026-12-30T17:50:32.560Z"
+        },
+        {
+          "id": "d2de4c49323d5249411e59204c51e3ce13bb3ee5",
+          "commit": "d2de4c49323d5249411e59204c51e3ce13bb3ee5",
+          "date": "2026-12-30T17:39:54Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/d2de4c49323d5249411e59204c51e3ce13bb3ee5.json",
+          "pr": 560,
+          "title": "[P10-06] 관리자 시간표 그리드와 표시 규칙 분리",
+          "originalTitle": "[P10-06] 관리자 시간표 그리드와 표시 규칙 분리",
+          "runId": "52804632756",
+          "measuredAt": "2026-12-30T17:50:54.104Z",
+          "gapBefore": true,
+          "parent": "b8fcc86ed3e49f01ad384ef54b8893b7e97c55e2",
+          "changes": {
+            "added": 4,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 4,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T17:55:27.349Z"
         }
       ],
       "status": "active",
@@ -8393,14 +8421,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "d2de4c49323d5249411e59204c51e3ce13bb3ee5",
-      "pr": 560,
-      "date": "2026-12-30T17:39:54Z",
-      "status": "pending",
-      "runId": "52804632756"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "daee6ebc29980b8fb6345e06e108fee72703fb5e",
       "pr": 561,
       "date": "2026-12-30T17:40:57Z",
@@ -8422,6 +8442,21 @@
       "date": "2026-12-30T17:50:09Z",
       "status": "pending",
       "runId": "52806453897"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "8f590801c3e52a8cf2a3f5722cebf6215d707585",
+      "pr": 566,
+      "date": "2026-12-30T17:52:12Z",
+      "status": "pending",
+      "runId": "52806819791"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "2f2d3c2fff54b583d9d38391f802d65e5d01d0c2",
+      "pr": 567,
+      "date": "2026-12-30T17:55:25Z",
+      "status": "missing"
     }
   ],
   "repository": {
