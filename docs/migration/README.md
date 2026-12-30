@@ -78,3 +78,5 @@ PR을 생성한 뒤 정한 시간 범위 안에서 리뷰 응답을 확인한다
 [Phase 6 결제·재무 이관 결과](reports/P6.md)
 
 [Phase 7 게시판·자료실·교학회의 이관 결과](reports/P7.md)
+
+[Phase 8 계정·조직·기관 정보 이관 결과](reports/P8.md)
