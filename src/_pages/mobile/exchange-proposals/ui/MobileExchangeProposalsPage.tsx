@@ -1,11 +1,50 @@
 "use client";
 
+import {
+  StatePanel,
+  LoadingPanel,
+  LoadingText,
+  StateTitle,
+  StateDescription,
+  Panel,
+  PanelTitle,
+  Form,
+  FieldGroup,
+  FieldLabel,
+  ReadOnlyInput,
+  Select,
+  DateFieldRow,
+  DateDisplayInput,
+  HiddenNativeDateInput,
+  CalendarButton,
+  TextArea,
+  PrimaryButton,
+  EmptyText,
+  DetailGrid,
+  DetailField,
+  DetailLabel,
+  DetailValue,
+  DetailStatusText,
+  DetailBlock,
+  DetailBody,
+  ProposalList,
+  ProposalCard,
+  ProposalDate,
+  ProposalMetaGrid,
+  ProposalMetaField,
+  ProposalEditForm,
+  ProposalFooter,
+  ProposalActionRow,
+  ProposalManageActions,
+  SecondaryButton,
+  ManageButton,
+  AcceptButton,
+} from "./mobileExchangeProposals.styles";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import dayjs from "dayjs";
 import { IconCalendarMonth } from "@tabler/icons-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import styled from "styled-components";
 import {
   getCurrentUser,
   getAssignmentClassNames,
@@ -14,7 +53,6 @@ import {
   type UserResponseDto,
 } from "@fsd/entities/organization/user";
 import { extractApiErrorMessage } from "@fsd/shared/api";
-import { colors, radii, spacing, typography } from "@fsd/shared/config";
 import { openDatePicker } from "@fsd/shared/lib";
 import { AuthStatusSpinner, MobileRequestShell } from "@fsd/shared/ui";
 import { formatRequestStatus } from "@fsd/shared/ui/request-status";
@@ -668,312 +706,3 @@ export function MobileExchangeProposalsPage({
     </MobileRequestShell>
   );
 }
-
-const StatePanel = styled.section`
-  display: grid;
-  gap: ${spacing.space12};
-  padding: 1.5rem;
-  border-radius: 1.5rem;
-  background: ${colors.white};
-  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.06);
-`;
-
-const LoadingPanel = styled(StatePanel)`
-  justify-items: center;
-  align-content: center;
-  min-height: 16rem;
-`;
-
-const LoadingText = styled.p`
-  color: #66725f;
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-  line-height: ${typography.lineHeight150};
-`;
-
-const StateTitle = styled.h2`
-  color: ${colors.text};
-  font-size: ${typography.fontSize18};
-  font-weight: 800;
-`;
-
-const StateDescription = styled.p`
-  color: #66725f;
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-`;
-
-const Panel = styled.section`
-  display: grid;
-  gap: ${spacing.space16};
-  padding: 1.5rem;
-  border-radius: 1.5rem;
-  background: ${colors.white};
-  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.06);
-`;
-
-const PanelTitle = styled.h2`
-  color: ${colors.text};
-  font-size: ${typography.fontSize18};
-  font-weight: 800;
-`;
-
-const Form = styled.form`
-  display: grid;
-  gap: ${spacing.space16};
-`;
-
-const FieldGroup = styled.div`
-  display: grid;
-  gap: ${spacing.space8};
-`;
-
-const FieldLabel = styled.label`
-  color: ${colors.text};
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-`;
-
-const fieldStyle = `
-  width: 100%;
-  min-height: 3rem;
-  padding: 0 1rem;
-  border: 1px solid #d7ddd3;
-  border-radius: ${radii.radius15};
-  background: #fbfcfa;
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  outline: none;
-
-  &:focus {
-    border-color: ${colors.point};
-    box-shadow: 0 0 0 0.1875rem rgba(136, 205, 90, 0.16);
-  }
-`;
-
-const ReadOnlyInput = styled.input`
-  ${fieldStyle}
-  color: #61705b;
-`;
-
-const Select = styled.select`
-  ${fieldStyle}
-  appearance: none;
-`;
-
-const DateInput = styled.input`
-  ${fieldStyle}
-  cursor: pointer;
-`;
-
-const DateFieldRow = styled.div`
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: ${spacing.space8};
-`;
-
-const DateDisplayInput = styled.input`
-  ${fieldStyle}
-  cursor: pointer;
-`;
-
-const HiddenNativeDateInput = styled.input`
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  pointer-events: none; /* 마우스: showPicker 흐름 유지 */
-
-  @media (pointer: coarse), (hover: none) {
-    pointer-events: auto; /* 터치: 날짜 input이 탭을 직접 받음 */
-    z-index: 1;
-    font-size: 16px; /* iOS 포커스 시 자동 확대 방지 */
-  }
-`;
-
-const CalendarButton = styled.button`
-  position: absolute;
-  right: 1rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: ${colors.point};
-  cursor: pointer;
-`;
-
-const TextArea = styled.textarea`
-  width: 100%;
-  min-height: 8rem;
-  padding: 0.875rem 1rem;
-  border: 1px solid #d7ddd3;
-  border-radius: ${radii.radius15};
-  background: #fbfcfa;
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-  outline: none;
-  resize: vertical;
-
-  &:focus {
-    border-color: ${colors.point};
-    box-shadow: 0 0 0 0.1875rem rgba(136, 205, 90, 0.16);
-  }
-`;
-
-const PrimaryButton = styled.button`
-  min-height: 3.125rem;
-  border: 0;
-  border-radius: ${radii.radius999};
-  background: linear-gradient(90deg, #87c25c 0%, #5fc077 100%);
-  color: ${colors.white};
-  font-size: ${typography.fontSize16};
-  font-weight: 800;
-
-  &:disabled {
-    opacity: 0.55;
-  }
-`;
-
-const EmptyText = styled.p`
-  color: #72806a;
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-  text-align: center;
-  padding: ${spacing.space20} 0;
-`;
-
-const DetailGrid = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-`;
-
-const DetailField = styled.div`
-  display: grid;
-  gap: ${spacing.space4};
-`;
-
-const DetailLabel = styled.span`
-  color: #72806a;
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-`;
-
-const DetailValue = styled.span`
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-  word-break: keep-all;
-`;
-
-const DetailStatusText = styled.span<{ $status?: string }>`
-  color: ${({ $status }) =>
-    $status === "APPROVED" || $status === "COMPLETED"
-      ? "#4f8f27"
-      : $status === "REJECTED" || $status === "EXPIRED" || $status === "CANCELLED"
-        ? colors.notice
-        : "#7c866f"};
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-  line-height: ${typography.lineHeight150};
-`;
-
-const DetailBlock = styled.div`
-  display: grid;
-  gap: ${spacing.space4};
-`;
-
-const DetailBody = styled.p`
-  margin: 0;
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-  white-space: pre-wrap;
-`;
-
-const ProposalList = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-`;
-
-const ProposalCard = styled.article`
-  display: grid;
-  gap: ${spacing.space12};
-  padding: 1rem;
-  border: 1px solid #e4e8e1;
-  border-radius: 1rem;
-  background: #fcfdfb;
-`;
-
-const ProposalDate = styled.span`
-  color: #80907a;
-  font-size: ${typography.fontSize13};
-  font-weight: 600;
-`;
-
-const ProposalMetaGrid = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-`;
-
-const ProposalMetaField = styled.div`
-  display: grid;
-  gap: ${spacing.space4};
-`;
-
-const ProposalEditForm = styled.form`
-  display: grid;
-  gap: ${spacing.space12};
-`;
-
-const ProposalFooter = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-`;
-
-const ProposalActionRow = styled.div`
-  display: grid;
-  gap: ${spacing.space8};
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-`;
-
-const ProposalManageActions = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  gap: ${spacing.space8};
-`;
-
-const SecondaryButton = styled.button`
-  min-height: 3.125rem;
-  border: 1px solid #d7ddd3;
-  border-radius: ${radii.radius999};
-  background: ${colors.white};
-  color: ${colors.text};
-  font-size: ${typography.fontSize16};
-  font-weight: 700;
-`;
-
-const ManageButton = styled.button<{ $tone: "edit" | "delete" }>`
-  min-width: 4.5rem;
-  min-height: 2.375rem;
-  border: 1px solid
-    ${({ $tone }) => ($tone === "edit" ? "rgba(135, 194, 92, 0.35)" : "rgba(232, 108, 93, 0.28)")};
-  border-radius: ${radii.radius999};
-  padding: 0 ${spacing.space12};
-  background: ${({ $tone }) => ($tone === "edit" ? "#f3f9ed" : "#fff3f1")};
-  color: ${({ $tone }) => ($tone === "edit" ? colors.point : "#d05b4d")};
-  font-size: ${typography.fontSize13};
-  font-weight: 800;
-`;
-
-const AcceptButton = styled(PrimaryButton)`
-  min-height: 2.875rem;
-`;
