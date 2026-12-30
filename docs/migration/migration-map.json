@@ -1502,7 +1502,12 @@
         "src/entities/content/post/lib/postDeleteCache.ts",
         "src/entities/content/channel/config/archiveDocuments.ts",
         "src/entities/content/channel/config/boardOptions.ts",
-        "src/entities/content/channel/lib/archiveDocumentChannels.ts"
+        "src/entities/content/channel/lib/archiveDocumentChannels.ts",
+        "src/_pages/archive/documents/index.ts",
+        "src/_pages/archive/documents/model/archiveDocumentSession.ts",
+        "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
+        "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
+        "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx"
       ],
       "decisions": [
         {
@@ -1524,6 +1529,10 @@
         {
           "task": "P7-19",
           "reason": "자료 채널 판정과 게시 범위는 채널에, 삭제 후 상태 처리는 게시글에 둔다."
+        },
+        {
+          "task": "P7-23",
+          "reason": "자료실 목록과 상세·편집 화면을 공유하고 반·부서별 범위 및 자료 유형별 채널 판정을 유지한다."
         }
       ],
       "legacy": [
@@ -1566,7 +1575,12 @@
         "src/entities/content/post/lib/postDeleteCache.ts",
         "src/entities/content/channel/config/archiveDocuments.ts",
         "src/entities/content/channel/config/boardOptions.ts",
-        "src/entities/content/channel/lib/archiveDocumentChannels.ts"
+        "src/entities/content/channel/lib/archiveDocumentChannels.ts",
+        "src/_pages/archive/documents/index.ts",
+        "src/_pages/archive/documents/model/archiveDocumentSession.ts",
+        "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
+        "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
+        "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx"
       ],
       "decisions": [
         {
@@ -1584,6 +1598,10 @@
         {
           "task": "P7-19",
           "reason": "자료 채널 판정과 게시 범위는 채널에, 삭제 후 상태 처리는 게시글에 둔다."
+        },
+        {
+          "task": "P7-23",
+          "reason": "자료실 목록과 상세·편집 화면을 공유하고 반·부서별 범위 및 자료 유형별 채널 판정을 유지한다."
         }
       ],
       "legacy": [
@@ -1626,7 +1644,12 @@
         "src/entities/content/post/lib/postDeleteCache.ts",
         "src/entities/content/channel/config/archiveDocuments.ts",
         "src/entities/content/channel/config/boardOptions.ts",
-        "src/entities/content/channel/lib/archiveDocumentChannels.ts"
+        "src/entities/content/channel/lib/archiveDocumentChannels.ts",
+        "src/_pages/archive/documents/index.ts",
+        "src/_pages/archive/documents/model/archiveDocumentSession.ts",
+        "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
+        "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
+        "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx"
       ],
       "decisions": [
         {
@@ -1644,6 +1667,10 @@
         {
           "task": "P7-19",
           "reason": "자료 채널 판정과 게시 범위는 채널에, 삭제 후 상태 처리는 게시글에 둔다."
+        },
+        {
+          "task": "P7-23",
+          "reason": "자료실 목록과 상세·편집 화면을 공유하고 반·부서별 범위 및 자료 유형별 채널 판정을 유지한다."
         }
       ],
       "legacy": [
