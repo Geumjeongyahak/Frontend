@@ -71,3 +71,5 @@ export type {
   ExpenseDocumentItemDto,
   GenerateExpenseDocumentRequestDto,
 } from "./api/request.dto";
+
+export { uploadPurchaseItemImage, uploadAdminPurchaseRequestReceiptImage } from "./api/file.api";
