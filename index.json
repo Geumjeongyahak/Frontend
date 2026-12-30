@@ -2185,6 +2185,34 @@
           "metadataCheckedAt": "2026-12-29T23:59:32.971Z"
         },
         {
+          "id": "3fd19c0a2d310bcead0bdf28f8183034f2823264",
+          "commit": "3fd19c0a2d310bcead0bdf28f8183034f2823264",
+          "date": "2026-12-30T00:00:06Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/3fd19c0a2d310bcead0bdf28f8183034f2823264.json",
+          "pr": 325,
+          "title": "[P3-07] 모바일 공통 화면과 뒤로 가기 동작을 Shared로 이동",
+          "originalTitle": "[P3-07] 모바일 공통 화면과 뒤로 가기 동작을 Shared로 이동",
+          "runId": "52641690218",
+          "measuredAt": "2026-12-30T20:34:42.409Z",
+          "gapBefore": true,
+          "parent": "ff9f593004644227f2cd62c55dba0b5863ae69e6",
+          "changes": {
+            "added": 7,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 12,
+            "measured": 10,
+            "prTotal": 12
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 12,
+          "metadataCheckedAt": "2026-12-30T20:38:55.443Z"
+        },
+        {
           "id": "ae79c077d345148afe1f107436c645b21fb668f2",
           "commit": "ae79c077d345148afe1f107436c645b21fb668f2",
           "date": "2026-12-30T00:20:53Z",
@@ -9387,14 +9415,6 @@
       "date": "2026-12-29T23:56:42Z",
       "status": "failed",
       "runId": "52641207120"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "3fd19c0a2d310bcead0bdf28f8183034f2823264",
-      "pr": 325,
-      "date": "2026-12-30T00:00:06Z",
-      "status": "failed",
-      "runId": "52641690218"
     },
     {
       "branch": "migration/fsd",
