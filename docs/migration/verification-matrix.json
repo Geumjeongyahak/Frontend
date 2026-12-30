@@ -2568,11 +2568,14 @@
       "role": "교원·관리자",
       "level": "integration",
       "expected": "교칙을 조회하고 허용된 편집 결과를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교칙 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "관리자 화면에서 교칙을 최초 저장하고 게시 상태와 본문을 API로 조회한 뒤 브라우저를 새로 고쳐 다시 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-06.md",
+        "tools/quality/verification/school-directory.pw.ts"
+      ]
     },
     {
       "id": "D06-boundary",
@@ -2592,11 +2595,14 @@
       "role": "교원",
       "level": "integration",
       "expected": "선택 분반의 교원·학생 연락망을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 연락망 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "합성 교원과 시드 학생을 같은 분반에서 확인하고 교원 연락망을 펼친 채 학생 목록만 접었다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-06.md",
+        "tools/quality/verification/school-directory.pw.ts"
+      ]
     },
     {
       "id": "D07-boundary",
@@ -3272,11 +3278,14 @@
       "role": "교원",
       "level": "browser",
       "expected": "분반별 연락망을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 연락망 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "교원으로 분반별 교사·학생 연락망을 각각 펼치고 학생 목록을 접어 교사 목록이 유지됨을 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-06.md",
+        "tools/quality/verification/school-directory.pw.ts"
+      ]
     },
     {
       "id": "R43-route",
@@ -3284,11 +3293,14 @@
       "role": "교원·관리자",
       "level": "browser",
       "expected": "교칙 조회와 권한별 편집을 구분한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교칙 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "관리자 편집·저장 뒤 교원 계정으로 같은 교칙을 읽고 편집 버튼이 보이지 않음을 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P7-06.md",
+        "tools/quality/verification/school-directory.pw.ts"
+      ]
     },
     {
       "id": "R44-route",
