@@ -242,12 +242,8 @@
         ]
       },
       {
-        "module": "lesson",
-        "functions": ["getLessonDetail"]
-      },
-      {
         "module": "src/entities/learning/lesson/api/lesson.api.ts",
-        "functions": ["getLessons", "getMyLessons"]
+        "functions": ["getLessons", "getMyLessons", "getLessonDetail"]
       },
       {
         "module": "src/entities/organization/user/api/user.api.ts",
@@ -273,18 +269,16 @@
         ]
       },
       {
-        "module": "lesson",
+        "module": "src/entities/learning/lesson/api/lesson.api.ts",
         "functions": [
+          "getLessons",
+          "getMyLessons",
           "createLesson",
           "getLessonDetail",
           "updateLesson",
           "deleteLesson",
           "updateLessonStatus"
         ]
-      },
-      {
-        "module": "src/entities/learning/lesson/api/lesson.api.ts",
-        "functions": ["getLessons", "getMyLessons"]
       },
       {
         "module": "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
@@ -343,12 +337,8 @@
         ]
       },
       {
-        "module": "lesson",
-        "functions": ["getLessonDetail"]
-      },
-      {
         "module": "src/entities/learning/lesson/api/lesson.api.ts",
-        "functions": ["getLessons", "getMyLessons"]
+        "functions": ["getLessons", "getMyLessons", "getLessonDetail"]
       }
     ],
     "B05": [
@@ -384,12 +374,8 @@
         ]
       },
       {
-        "module": "lesson",
-        "functions": ["getLessonDetail"]
-      },
-      {
         "module": "src/entities/learning/lesson/api/lesson.api.ts",
-        "functions": ["getLessons", "getMyLessons"]
+        "functions": ["getLessons", "getMyLessons", "getLessonDetail"]
       },
       {
         "module": "src/entities/learning/subject/api/subject.api.ts",
@@ -934,56 +920,6 @@
               "method": "POST",
               "endpoint": "\"/admin/request/purchase/vendors/receipt-images\"",
               "via": "uploadImage"
-            }
-          ]
-        }
-      }
-    },
-    "lesson": {
-      "file": "api/lesson/lesson.api.ts",
-      "functions": {
-        "createLesson": {
-          "line": 12,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/lessons\""
-            }
-          ]
-        },
-        "getLessonDetail": {
-          "line": 18,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/lessons/${pathParams.lessonId}`"
-            }
-          ]
-        },
-        "updateLesson": {
-          "line": 26,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/lessons/${pathParams.lessonId}`"
-            }
-          ]
-        },
-        "deleteLesson": {
-          "line": 35,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/lessons/${pathParams.lessonId}`"
-            }
-          ]
-        },
-        "updateLessonStatus": {
-          "line": 40,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/lessons/${pathParams.lessonId}/status`"
             }
           ]
         }
@@ -1602,7 +1538,7 @@
       "file": "src/entities/learning/lesson/api/lesson.api.ts",
       "functions": {
         "getLessons": {
-          "line": 4,
+          "line": 12,
           "requests": [
             {
               "method": "GET",
@@ -1611,11 +1547,56 @@
           ]
         },
         "getMyLessons": {
-          "line": 12,
+          "line": 20,
           "requests": [
             {
               "method": "GET",
               "endpoint": "\"/api/v1/lessons/me\""
+            }
+          ]
+        },
+        "createLesson": {
+          "line": 27,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/lessons\""
+            }
+          ]
+        },
+        "getLessonDetail": {
+          "line": 32,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/lessons/${pathParams.lessonId}`"
+            }
+          ]
+        },
+        "updateLesson": {
+          "line": 39,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lessons/${pathParams.lessonId}`"
+            }
+          ]
+        },
+        "deleteLesson": {
+          "line": 47,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/lessons/${pathParams.lessonId}`"
+            }
+          ]
+        },
+        "updateLessonStatus": {
+          "line": 51,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/lessons/${pathParams.lessonId}/status`"
             }
           ]
         }
