@@ -136,3 +136,81 @@ it("분반 수정 실패는 입력을 유지하고 성공 후 상세를 갱신�
     Array.from({ length: 2 }, () => ({ name: "새 분반", type: "WEEKEND", description: "" })),
   );
 }, 15000);
+
+it("부서 생성·수정·삭제 실패 후 재시도하며 소속 사용자 정보를 유지한다", async () => {
+  let current = { ...department };
+  const calls: Array<{ method: string; body?: unknown }> = [];
+  let creates = 0;
+  let updates = 0;
+  let deletes = 0;
+  server.use(
+    http.get(base + "/departments", () => HttpResponse.json({ departments: [current] })),
+    http.get(base + "/departments/2", () =>
+      HttpResponse.json({
+        ...current,
+        users: [{ id: 7, name: "합성 교원", role: "VOLUNTEER" }],
+        permissions: [],
+      }),
+    ),
+    http.post(base + "/departments", async ({ request }) => {
+      calls.push({ method: "POST", body: await request.json() });
+      return ++creates === 1
+        ? HttpResponse.json({}, { status: 500 })
+        : HttpResponse.json({ id: 9, name: "신규부서", description: "설명" });
+    }),
+    http.put(base + "/departments/2", async ({ request }) => {
+      const body = (await request.json()) as typeof department;
+      calls.push({ method: "PUT", body });
+      if (++updates === 1) return HttpResponse.json({}, { status: 500 });
+      current = { ...current, ...body };
+      return HttpResponse.json(current);
+    }),
+    http.delete(base + "/departments/2", () => {
+      calls.push({ method: "DELETE" });
+      return ++deletes === 1
+        ? HttpResponse.json({}, { status: 500 })
+        : new HttpResponse(null, { status: 204 });
+    }),
+  );
+  render(
+    <QueryClientProvider client={client}>
+      <AdminDashboardPage />
+    </QueryClientProvider>,
+  );
+  fireEvent.click(await screen.findByRole("button", { name: "부서 관리" }));
+  fireEvent.click(await screen.findByRole("button", { name: "신규 개설" }));
+  const create = within(await screen.findByRole("dialog", { name: "부서 생성" }));
+  fireEvent.change(create.getByLabelText("이름"), { target: { value: "신규부서" } });
+  fireEvent.change(create.getByLabelText("설명"), { target: { value: "설명" } });
+  fireEvent.click(create.getByRole("button", { name: "생성" }));
+  await waitFor(() => expect(notices.error).toHaveBeenCalledTimes(1));
+  expect(create.getByLabelText("이름")).toHaveProperty("value", "신규부서");
+  fireEvent.click(create.getByRole("button", { name: "생성" }));
+  await waitFor(() => expect(notices.success).toHaveBeenCalledWith("부서를 생성했습니다."));
+  await waitFor(() => expect(screen.queryByRole("dialog", { name: "부서 생성" })).toBeNull());
+
+  fireEvent.click(await screen.findByRole("row", { name: /교무부/ }));
+  const panel = within(await screen.findByLabelText("부서 상세/수정"));
+  await panel.findByText("합성 교원");
+  expect(panel.getByText("VOLUNTEER")).toBeTruthy();
+  fireEvent.click(panel.getByRole("button", { name: "수정" }));
+  fireEvent.change(panel.getByLabelText("이름"), { target: { value: "수정 부서" } });
+  fireEvent.click(panel.getByRole("button", { name: "저장" }));
+  await waitFor(() => expect(notices.error).toHaveBeenCalledTimes(2));
+  expect(panel.getByLabelText("이름")).toHaveProperty("value", "수정 부서");
+  fireEvent.click(panel.getByRole("button", { name: "저장" }));
+  await waitFor(() => expect(notices.success).toHaveBeenCalledWith("부서를 수정했습니다."));
+  await screen.findByRole("row", { name: /수정 부서/ });
+  fireEvent.click(panel.getByRole("button", { name: "삭제" }));
+  const confirm = within(await screen.findByRole("dialog", { name: "부서 삭제" }));
+  fireEvent.click(confirm.getByRole("button", { name: "확인" }));
+  await waitFor(() => expect(notices.error).toHaveBeenCalledTimes(3));
+  fireEvent.click(confirm.getByRole("button", { name: "확인" }));
+  await waitFor(() => expect(notices.success).toHaveBeenCalledWith("부서를 삭제했습니다."));
+  await waitFor(() => expect(screen.queryByLabelText("부서 상세/수정")).toBeNull());
+  expect(calls).toEqual([
+    ...Array(2).fill({ method: "POST", body: { name: "신규부서", description: "설명" } }),
+    ...Array(2).fill({ method: "PUT", body: { name: "수정 부서", description: "학사" } }),
+    ...Array(2).fill({ method: "DELETE" }),
+  ]);
+}, 15000);
