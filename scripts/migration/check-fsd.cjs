@@ -10,6 +10,15 @@ const segments = new Set(["ui", "model", "api", "lib", "config"]);
 const userDto = "src/entities/organization/user/api/user.dto.ts";
 const defaultEntityExceptions = [
   {
+    provider: "src/entities/content/channel",
+    consumer: "src/entities/content/post",
+    crossPath: "content/post",
+    sourceFile: "src/entities/content/post/api/post.dto.ts",
+    typeName: "ChannelType",
+    reason: "Post DTOs reference the channel-owned channel type.",
+    removalCondition: "Remove when post responses no longer reference ChannelType.",
+  },
+  {
     provider: "src/entities/organization/classroom",
     consumer: "src/entities/organization/user",
     crossPath: "organization/user",

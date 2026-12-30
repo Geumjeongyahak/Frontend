@@ -234,3 +234,44 @@ test("default exceptions reject the shortened consumer path", () => {
     ["entity-exception", "same-layer-slice"],
   );
 });
+
+test("default channel exception permits only ChannelType in the post DTO", () => {
+  const file = "src/entities/content/post/api/post.dto.ts";
+  const target = "@fsd/entities/content/channel/@x/content/post";
+  const fixtures = {
+    ...base,
+    "src/entities/content/channel/index.ts": "",
+    "src/entities/content/channel/@x/content/post.ts":
+      "export type { ChannelType } from '../../api/channel.dto';",
+    "src/entities/content/channel/api/channel.dto.ts": "export type ChannelType = string;",
+    "src/entities/content/post/index.ts": "",
+    [file]: "",
+    "src/entities/content/post/api/other.ts": "",
+    "src/entities/content/other/index.ts": "",
+    "src/entities/content/other/api/other.ts": "",
+  };
+  function rules(source, consumer = file) {
+    return check(new Map(Object.entries({ ...fixtures, [consumer]: source })))
+      .map(({ rule }) => rule)
+      .sort();
+  }
+  assert.deepEqual(rules("import type { ChannelType } from '" + target + "';"), []);
+  for (const source of [
+    "import { ChannelType } from '" + target + "';",
+    "import type { Other } from '" + target + "';",
+    "export type { ChannelType } from '" + target + "';",
+    "const x = import('" + target + "');",
+  ]) {
+    assert.deepEqual(rules(source), ["entity-exception", "same-layer-slice"], source);
+  }
+  for (const consumer of [
+    "src/entities/content/post/api/other.ts",
+    "src/entities/content/other/api/other.ts",
+  ]) {
+    assert.deepEqual(
+      rules("import type { ChannelType } from '" + target + "';", consumer),
+      ["entity-exception", "same-layer-slice"],
+      consumer,
+    );
+  }
+});

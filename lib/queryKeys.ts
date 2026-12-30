@@ -1,3 +1,5 @@
+import { channelQueryKeys } from "@fsd/entities/content/channel";
+import { postQueryKeys, commentQueryKeys } from "@fsd/entities/content/post";
 import { purchaseRequestQueryKeys } from "@fsd/entities/requests/purchase-request";
 import { vendorQueryKeys } from "@fsd/entities/vendor";
 import { lessonExchangeQueryKeys } from "@fsd/entities/requests/lesson-exchange";
@@ -11,25 +13,13 @@ import { departmentQueryKeys } from "@fsd/entities/organization/department";
 
 export const queryKeys = {
   posts: {
-    noticeTop12: () => ["posts", "notice", "top12"] as const,
-    eventChannels: () => ["posts", "event", "channels"] as const,
-    eventHomePhotos: (channelId?: number) => ["posts", "event", "homePhotos", channelId] as const,
-    boardList: (filters: {
-      page: number;
-      channelType: string;
-      boardScope: string;
-      searchKeyword?: string;
-      mineOnly?: boolean;
-      author?: string;
-      refreshNonce?: number;
-    }) => ["posts", "board", filters] as const,
-    boardDetail: (channelId: number, postId: number) =>
-      ["posts", "board", "detail", { channelId, postId }] as const,
+    noticeTop12: postQueryKeys.noticeTop12,
+    eventChannels: postQueryKeys.eventChannels,
+    eventHomePhotos: postQueryKeys.eventHomePhotos,
+    boardList: postQueryKeys.boardList,
+    boardDetail: postQueryKeys.boardDetail,
   },
-  comments: {
-    boardDetail: (channelId: number, postId: number) =>
-      ["comments", "board", "detail", { channelId, postId }] as const,
-  },
+  comments: commentQueryKeys,
   lessons: lessonQueryKeys,
   events: {
     monthly: (from: string, to: string) => ["events", "monthly", { from, to }] as const,
@@ -74,11 +64,10 @@ export const queryKeys = {
     userDetail: userQueryKeys.admin.userDetail,
     userPermissions: userQueryKeys.admin.userPermissions,
     permissionRegistry: userQueryKeys.admin.permissionRegistry,
-    channels: () => ["admin", "channels"] as const,
-    channelDetail: (channelId: number) => ["admin", "channels", "detail", channelId] as const,
-    posts: (page = 0, size = 20) => ["admin", "posts", { page, size }] as const,
-    postDetail: (channelId: number, postId: number) =>
-      ["admin", "posts", "detail", { channelId, postId }] as const,
+    channels: channelQueryKeys.admin.list,
+    channelDetail: channelQueryKeys.admin.detail,
+    posts: postQueryKeys.admin.list,
+    postDetail: postQueryKeys.admin.detail,
     departments: departmentQueryKeys.admin.list,
     departmentDetail: departmentQueryKeys.admin.detail,
     classrooms: classroomQueryKeys.admin.classrooms,
