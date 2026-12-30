@@ -20,7 +20,6 @@ export const MOBILE_HOME_MUTED = "#7A7A7A";
 export const MOBILE_HOME_TEXT_STRONG = "#121212";
 export const MOBILE_HOME_DARK = "#313131";
 export const MOBILE_HOME_DAY_SIZE = "10vw";
-export const MOBILE_HOME_SLIDER_THRESHOLD = 0.82;
 export const MOBILE_HOME_SLIDER_KNOB_SIZE = "12vw";
 export const MOBILE_HOME_STATUS_CARD_MIN_HEIGHT = "30lvh";
 export const MOBILE_HOME_SCHEDULE_CARD_MIN_HEIGHT = "42lvh";

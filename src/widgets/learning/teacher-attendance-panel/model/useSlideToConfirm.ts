@@ -2,7 +2,7 @@
 
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MOBILE_HOME_SLIDER_THRESHOLD } from "@/pwa/pages/mobile-home/constants";
+const MOBILE_HOME_SLIDER_THRESHOLD = 0.82;
 
 type UseSlideToConfirmOptions = {
   disabled: boolean;
@@ -49,15 +49,15 @@ export function useSlideToConfirm({ disabled, onConfirm }: UseSlideToConfirmOpti
 
   const startDrag = useCallback(
     (event: React.PointerEvent<HTMLButtonElement>) => {
-    if (disabled) {
-      return;
-    }
+      if (disabled) {
+        return;
+      }
 
       event.preventDefault();
       activePointerIdRef.current = event.pointerId;
       event.currentTarget.setPointerCapture(event.pointerId);
       updateProgressFromClientX(event.clientX);
-    setIsDragging(true);
+      setIsDragging(true);
     },
     [disabled, updateProgressFromClientX],
   );
