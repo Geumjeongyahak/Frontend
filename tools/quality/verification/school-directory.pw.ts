@@ -128,6 +128,23 @@ test("school rules and class contacts respect staff roles", async ({ browser }) 
     await staff.goto(site + "/staff/archive/school-rules", { waitUntil: "networkidle" });
     await expect(staff.getByText(text, { exact: true })).toBeVisible();
     await expect(staff.getByRole("button", { name: "편집", exact: true })).toHaveCount(0);
+
+    const denied = await apiRequest(
+      "PUT",
+      postsPath + "/" + post.id,
+      { title: "교칙", contentHtml: "<p>격리 교원 수정</p>" },
+      teacher,
+    );
+    expect(denied.status).toBe(403);
+    const unchanged = await read<{ title: string; contentHtml: string; status: string }>(
+      postsPath + "/" + post.id,
+      admin,
+    );
+    expect(unchanged).toMatchObject({
+      title: detail.title,
+      contentHtml: detail.contentHtml,
+      status: detail.status,
+    });
     expect((await apiRequest("GET", "teachers/contact-list", undefined, teacher)).status).toBe(200);
     await staff.goto(site + "/staff/archive/phone-book", { waitUntil: "networkidle" });
     const teachers = staff.getByRole("region", { name: "교사 연락망" });
