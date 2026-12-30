@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ClassJournalCreatePage from "@/components/staff/class-management/class-journal/ClassJournalCreatePage";
-import { getKstTodayIsoDate } from "@/utils/kstShortDate";
+import { getKstTodayIsoDate } from "@fsd/shared/lib";
 
 const mocks = vi.hoisted(() => ({
   push: vi.fn(),

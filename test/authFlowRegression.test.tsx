@@ -5,15 +5,15 @@ import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { getGoogleOAuthIntent, setGoogleOAuthIntent } from "@/api/auth/googleOAuthState";
 import { getAccessToken, setTokens } from "@/api/client/tokenStorage";
-import EmailVerificationForm from "@/components/auth/EmailVerificationForm";
-import GoogleCallbackPage from "@/components/auth/GoogleCallbackPage";
+import { EmailVerificationPage as EmailVerificationForm } from "@fsd/_pages/auth/email-verification";
+import { GoogleCallbackPage } from "@fsd/_pages/auth/google-callback";
 import MyPage from "@/components/auth/MyPage";
-import PasswordResetForm from "@/components/auth/PasswordResetForm";
-import PasswordResetRequestForm from "@/components/auth/PasswordResetRequestForm";
+import { PasswordResetPage as PasswordResetForm } from "@fsd/_pages/auth/password-reset";
+import { PasswordResetRequestPage as PasswordResetRequestForm } from "@fsd/_pages/auth/password-reset";
 import {
   getPendingEmailVerificationEmail,
   setPendingEmailVerificationEmail,
-} from "@/components/auth/emailVerificationSession";
+} from "@fsd/features/auth/auth-by-email";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 

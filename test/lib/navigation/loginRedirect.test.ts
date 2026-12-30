@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getSafeLoginReturnTo } from "@/lib/navigation/loginRedirect";
+import { getSafeLoginReturnTo } from "@fsd/shared/lib";
 
 describe("getSafeLoginReturnTo", () => {
   it("allows only the admin route as a post-login destination", () => {

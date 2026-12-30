@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { queryKeys } from "@/lib/queryKeys";
-import { filterAssignableTeachers } from "@/components/admin/teacherAssignmentRoles";
+import { filterAssignableTeachers } from "@fsd/entities/organization/user";
 
 it("keeps unclassified users and authorized teaching roles in response order", () => {
   const users = [

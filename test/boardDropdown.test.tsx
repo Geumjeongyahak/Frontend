@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import LegacyBoardDropdown from "@/components/staff/board/BoardDropdown";
+import { BoardDropdown as LegacyBoardDropdown } from "@fsd/shared/ui/board-dropdown";
 import { BoardDropdown } from "@fsd/shared/ui/board-dropdown";
 
 afterEach(cleanup);

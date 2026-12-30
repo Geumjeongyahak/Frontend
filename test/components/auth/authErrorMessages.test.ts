@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   getSignupErrorMessage,
   getVerificationStatusMessage,
-} from "@/components/auth/authErrorMessages";
+} from "@fsd/features/auth/auth-by-email";
 
 function axiosLikeError(code: string, detail = "server detail") {
   return {

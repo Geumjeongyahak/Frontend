@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import ListPanel, { type ListPanelRow } from "@/components/staff/common/ListPanel";
+import { ListPanel, type ListPanelRow } from "@fsd/shared/ui";
 
 afterEach(cleanup);
 

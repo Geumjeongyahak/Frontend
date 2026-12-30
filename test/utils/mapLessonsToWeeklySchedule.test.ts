@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapLessonsToWeeklySchedule } from "@/utils/mapLessonsToWeeklySchedule";
+import { mapLessonsToWeeklySchedule } from "@fsd/widgets/learning/schedule-summary";
 
 describe("mapLessonsToWeeklySchedule", () => {
   it("groups institution events and teacher assignments into the same week", () => {

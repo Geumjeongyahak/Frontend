@@ -9,7 +9,7 @@ import {
   getAccessToken,
   getRefreshToken,
 } from "@/api/client/tokenStorage";
-import Header from "@/components/layout/Header";
+import { AppSiteHeader as Header } from "@fsd/_app/navigation";
 import LoginCard from "@/components/home/LoginCard";
 import StaffSidebar from "@fsd/_app/navigation/staff-sidebar";
 import { useAuthSession } from "@fsd/_app/session";

@@ -1,6 +1,6 @@
 import type { SubjectDayOfWeek, SubjectDetailResponseDto } from "@/api/subject/subject.dto";
 import { SUBJECT_DAY_OPTIONS } from "@/components/admin/subjects/shared/subjectCreateForm";
-import { formatUtcToKstShortDate } from "@/utils/formatUtcToKstShortDate";
+import { formatUtcToKstShortDate } from "@fsd/shared/lib";
 
 export {
   filterActiveSubjects,

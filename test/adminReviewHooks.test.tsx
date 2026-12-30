@@ -4,8 +4,8 @@ import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { useAdminLessonExchangeRequests } from "@/components/admin/lesson-exchange/useAdminLessonExchangeRequests";
-import { useAdminAbsenceRequests } from "@/components/admin/absence-requests/useAdminAbsenceRequests";
+import { useAdminLessonExchangeRequests } from "@fsd/widgets/admin/exchange-management";
+import { useAdminAbsenceRequests } from "@fsd/widgets/admin/absence-management";
 
 const api = vi.hoisted(() => ({
   exchangeList: vi.fn(),
