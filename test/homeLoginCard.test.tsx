@@ -2,7 +2,7 @@ import "./setup";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
-import LoginCard from "@/components/home/LoginCard";
+import { LoginCard } from "@fsd/_pages/public/home";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 

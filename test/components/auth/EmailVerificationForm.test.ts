@@ -6,13 +6,6 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn() }),
 }));
 
-vi.mock("@/components/auth/AuthActionCard", () => ({
-  default: () => null,
-  ActionButton: "button",
-  ActionForm: "div",
-  InlineActionButton: "button",
-}));
-
 import { buildEmailVerificationTokenConfirmUrl } from "@fsd/_pages/auth/email-verification";
 
 describe("EmailVerificationForm", () => {
