@@ -193,3 +193,30 @@ it("keeps the detail open when deletion fails", async () => {
   expect(invalidate).not.toHaveBeenCalled();
   expect(mocks.checkout).not.toHaveBeenCalled();
 });
+
+it("preserves attendance beyond the ten editable slots and skips missing IDs in place", async () => {
+  mocks.get.mockResolvedValue({
+    ...schedule,
+    studentAttendances: Array.from({ length: 13 }, (_, index) => ({
+      studentId: index === 1 ? undefined : index === 12 ? 21 : 21 + index,
+      studentName: "학생 " + index,
+      status: index === 10 ? "LATE" : index === 11 ? undefined : "PRESENT",
+    })),
+  });
+  open();
+  await edit();
+  fireEvent.click(screen.getByRole("button", { name: "저장" }));
+  await waitFor(() => expect(alert).toHaveBeenCalledWith("수업 일지가 수정되었습니다."));
+  expect(mocks.attendance).toHaveBeenCalledWith(
+    { dailyScheduleId: 31 },
+    {
+      attendances: [
+        { studentId: 21, status: "LATE" },
+        ...Array.from({ length: 8 }, (_, index) => ({ studentId: 23 + index, status: "PRESENT" })),
+        { studentId: 31, status: "LATE" },
+        { studentId: 32, status: "ABSENT" },
+        { studentId: 21, status: "PRESENT" },
+      ],
+    },
+  );
+});
