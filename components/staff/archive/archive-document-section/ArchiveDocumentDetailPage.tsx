@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import styled, { css } from "styled-components";
 import { getChannels } from "@/api/channel/channel.api";
-import { deletePost, getPost, pinPost, updatePost } from "@/api/post/post.api";
+import { deletePost, getPost } from "@/api/post/post.api";
+import { writePost } from "@fsd/features/content/write-post";
 import type { PostAttachmentInfoDto } from "@/api/post/post.dto";
 import ToastEditorField from "@/components/admin/posts/ToastEditorField";
 import ToastViewerField from "@/components/admin/posts/ToastViewerField";
@@ -30,16 +31,9 @@ import {
   ViewerBox,
 } from "@/components/staff/board/BoardDocument.styles";
 import { useAuthSession } from "@/hooks/useAuthSession";
-import {
-  publishArchivePostWithNewFiles,
-} from "@/components/staff/archive/archive-document-section/archiveDocumentUpload";
 import type { ArchiveDocumentConfig } from "@/config/archiveDocuments";
 import { handlePostDeleteSuccess } from "@/lib/post/postDeleteCache";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
-import {
-  assertAttachmentChangeAllowed,
-  needsDraftForAttachmentChanges,
-} from "@/lib/post/attachmentChanges";
 import { queryKeys } from "@/lib/queryKeys";
 import { colors, radii, spacing, typography } from "@/styles/tokens";
 import { formatUtcToKstShortDate } from "@/utils/formatUtcToKstShortDate";
@@ -139,40 +133,21 @@ export default function ArchiveDocumentDetailPage({
       shouldShowUploadToastRef.current = hasFileUpload;
       setIsUploadingFiles(hasFileUpload);
 
-      // 첨부 변경은 작성자 본인의 초안에서만 가능하다. 초안으로 바꾸기 전에 막는다.
-      assertAttachmentChangeAllowed({
-        isEditMode: true,
-        isAuthor: typeof user?.id === "number" && visiblePost?.authorId === user.id,
-        newFileCount: editFiles.length,
+      return writePost({
+        mode: "update",
+        postId,
+        channelId,
+        body: { title, contentHtml, allowComment: editAllowComment },
+        files: editFiles,
         removedFileIds: removedAttachmentIds,
+        isAuthor: typeof user?.id === "number" && visiblePost?.authorId === user.id,
+        errorLabel: config.title,
+        requireUploadedFileId: true,
+        pinned: editIsPinned,
+        pinChange:
+          (editFiles.length > 0 || removedAttachmentIds.length > 0 || canPinPost) &&
+          editIsPinned !== (visiblePost?.isPinned ?? false),
       });
-
-      if (needsDraftForAttachmentChanges({ newFileCount: editFiles.length, removedFileIds: removedAttachmentIds })) {
-        return publishArchivePostWithNewFiles({
-          mode: "update",
-          postId,
-          channelId,
-          title,
-          contentHtml,
-          allowComment: editAllowComment,
-          isPinned: editIsPinned,
-          files: editFiles,
-          removedFileIds: removedAttachmentIds,
-          errorLabel: config.title,
-          initialPinned: visiblePost?.isPinned ?? false,
-        });
-      }
-
-      const updatedPost = await updatePost(
-        { channelId, postId },
-        { title, contentHtml, status: "PUBLISHED", allowComment: editAllowComment },
-      );
-
-      if (canPinPost && editIsPinned !== (visiblePost?.isPinned ?? false)) {
-        await pinPost({ channelId, postId }, { isPinned: editIsPinned });
-      }
-
-      return updatedPost;
     },
     onSuccess: async (updatedPost) => {
       if (shouldShowUploadToastRef.current) {
@@ -210,7 +185,10 @@ export default function ArchiveDocumentDetailPage({
           : deletePostMutation.isError
             ? `${config.title} 삭제에 실패했습니다.`
             : updatePostMutation.isError
-              ? extractApiErrorMessage(updatePostMutation.error, `${config.title} 수정에 실패했습니다.`)
+              ? extractApiErrorMessage(
+                  updatePostMutation.error,
+                  `${config.title} 수정에 실패했습니다.`,
+                )
               : "";
   const canSubmitEdit =
     isEditing &&

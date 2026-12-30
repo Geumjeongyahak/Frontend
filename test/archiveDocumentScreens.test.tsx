@@ -31,7 +31,8 @@ vi.mock("@/api/post/post.api", () => ({
   updatePost: vi.fn(),
   pinPost: vi.fn(),
 }));
-vi.mock("@/api/comment/comment.api", () => ({
+vi.mock("@fsd/entities/content/post", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/content/post")>()),
   getComments: api.comments,
   createComment: api.comment,
   updateComment: vi.fn(),

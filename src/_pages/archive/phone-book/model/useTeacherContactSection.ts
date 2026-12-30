@@ -2,12 +2,9 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getTeacherContacts } from "@/api/user/user.api";
-import { queryKeys } from "@/lib/queryKeys";
-import type {
-  TeacherClass,
-  TeacherContact,
-} from "@/components/staff/archive/phone-book/PhoneBookPage.types";
+import { getTeacherContacts } from "@fsd/entities/organization/user";
+import { phoneBookQueryKeys } from "./phoneBookQueryKeys";
+import type { TeacherClass, TeacherContact } from "./PhoneBookPage.types";
 
 function getTeacherContactClasses(
   contacts: Awaited<ReturnType<typeof getTeacherContacts>>,
@@ -48,7 +45,7 @@ function getTeacherContactClasses(
 
 export function useTeacherContactSection() {
   const { data: classes = [] } = useQuery({
-    queryKey: queryKeys.teachers.contactList(),
+    queryKey: phoneBookQueryKeys.teacherContacts(),
     queryFn: getTeacherContacts,
     select: getTeacherContactClasses,
   });

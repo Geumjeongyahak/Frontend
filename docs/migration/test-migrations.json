@@ -1,6 +1,12 @@
 {
   "files": [
     {
+      "from": "components/staff/board/boardComments.test.ts",
+      "to": "src/widgets/content/post-comments/lib/boardComments.test.ts",
+      "reason": "댓글 스레드 조합 테스트를 게시글 댓글 위젯으로 이동했다.",
+      "evidence": "docs/migration/tasks/P7-14.md"
+    },
+    {
       "from": "components/staff/class-management/class-journal/classJournalCreateState.test.ts",
       "to": "src/features/learning/write-class-journal/model/classJournalCreateState.test.ts",
       "reason": "#378에서 수업 선택 상태와 해당 테스트를 일지 작성 Feature로 이동했다.",

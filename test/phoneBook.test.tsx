@@ -8,9 +8,18 @@ const api = vi.hoisted(() => ({
   students: vi.fn(),
   teachers: vi.fn(),
 }));
-vi.mock("@/api/classroom/classroom.api", () => ({ getClassrooms: api.classrooms }));
-vi.mock("@/api/student/student.api", () => ({ getStudents: api.students }));
-vi.mock("@/api/user/user.api", () => ({ getTeacherContacts: api.teachers }));
+vi.mock("@fsd/entities/organization/classroom", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/classroom")>()),
+  getClassrooms: api.classrooms,
+}));
+vi.mock("@fsd/entities/organization/student", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/student")>()),
+  getStudents: api.students,
+}));
+vi.mock("@fsd/entities/organization/user", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/user")>()),
+  getTeacherContacts: api.teachers,
+}));
 
 let client: QueryClient;
 beforeEach(() => {

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import styled, { css } from "styled-components";
-import { colors, layout, radii, spacing, typography } from "@/styles/tokens";
+import { colors, layout, radii, spacing, typography } from "@fsd/shared/config";
 
 export const DocumentSection = styled.section`
   min-height: 0;

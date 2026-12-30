@@ -1,3 +1,4 @@
+import { siteContentQueryKeys } from "@fsd/entities/content/site-content";
 import { channelQueryKeys } from "@fsd/entities/content/channel";
 import { postQueryKeys, commentQueryKeys } from "@fsd/entities/content/post";
 import { meetingRecordQueryKeys } from "@fsd/entities/meeting-record";
@@ -51,11 +52,7 @@ export const queryKeys = {
     purchaseList: purchaseRequestQueryKeys.list,
     purchaseDetail: purchaseRequestQueryKeys.detail,
   },
-  siteContent: {
-    history: () => ["site-content", "history"] as const,
-    departments: () => ["site-content", "departments"] as const,
-    classes: () => ["site-content", "classes"] as const,
-  },
+  siteContent: siteContentQueryKeys,
   admin: {
     users: userQueryKeys.admin.users,
     userDetail: userQueryKeys.admin.userDetail,

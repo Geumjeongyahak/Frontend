@@ -6,14 +6,8 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import styled from "styled-components";
 import { getChannels } from "@/api/channel/channel.api";
-import {
-  attachPostAttachment,
-  detachPostAttachment,
-  createPost,
-  getPost,
-  publishPost,
-  updatePost,
-} from "@/api/post/post.api";
+import { getPost } from "@/api/post/post.api";
+import { writePost } from "@fsd/features/content/write-post";
 import type { PostAttachmentInfoDto } from "@/api/post/post.dto";
 import ToastEditorField from "@/components/admin/posts/ToastEditorField";
 import { AttachmentEditorPanel } from "@/components/common/AttachmentField";
@@ -38,11 +32,6 @@ import {
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
 import { queryKeys } from "@/lib/queryKeys";
-import {
-  assertAttachmentChangeAllowed,
-  detachRemovedAttachments,
-  needsDraftForAttachmentChanges,
-} from "@/lib/post/attachmentChanges";
 import { layout, spacing } from "@/styles/tokens";
 
 type EventFormPageClientProps = {
@@ -108,60 +97,15 @@ export default function EventFormPageClient({
       const contentHtml = visibleContentHtml.trim();
       const hasFileUpload = selectedFiles.length > 0;
       shouldShowUploadToastRef.current = hasFileUpload;
-      const publishBody = {
-        title,
-        contentHtml,
-        allowComment: true,
-        thumbnailUrl: thumbnailUrl || undefined,
-      };
-
-      const isPostAuthor =
-        typeof user?.id === "number" && postDetailQuery.data?.authorId === user.id;
-
-      // 첨부 변경은 작성자 본인의 초안에서만 가능하다. 초안으로 바꾸기 전에 막는다.
-      assertAttachmentChangeAllowed({
-        isEditMode,
-        isAuthor: isPostAuthor,
-        newFileCount: selectedFiles.length,
+      return writePost({
+        channelId,
+        body: { title, contentHtml, allowComment: true, thumbnailUrl: thumbnailUrl || undefined },
+        files: selectedFiles,
         removedFileIds: removedAttachmentIds,
+        isAuthor: typeof user?.id === "number" && postDetailQuery.data?.authorId === user.id,
+        errorLabel: "행사 정보",
+        ...(isEditMode ? { mode: "update", postId: editPostId } : { mode: "create" }),
       });
-
-      if (needsDraftForAttachmentChanges({
-        newFileCount: selectedFiles.length,
-        removedFileIds: removedAttachmentIds,
-      })) {
-        const draftPost = isEditMode
-          ? await updatePost({ channelId, postId: editPostId }, { ...publishBody, status: "DRAFT" })
-          : await createPost({ channelId }, { ...publishBody, status: "DRAFT" });
-
-        if (typeof draftPost.id !== "number") {
-          throw new Error("행사 정보 초안을 저장하지 못했습니다.");
-        }
-
-        for (const file of selectedFiles) {
-          await attachPostAttachment(
-            { channelId, postId: draftPost.id },
-            file,
-            file.name,
-          );
-        }
-
-        const draftPostId = draftPost.id;
-        await detachRemovedAttachments(removedAttachmentIds, (fileId) =>
-          detachPostAttachment({ channelId, postId: draftPostId, fileId }),
-        );
-
-        return publishPost({ channelId, postId: draftPost.id }, publishBody);
-      }
-
-      if (isEditMode) {
-        return updatePost(
-          { channelId, postId: editPostId },
-          { ...publishBody, status: "PUBLISHED" },
-        );
-      }
-
-      return createPost({ channelId }, { ...publishBody, status: "PUBLISHED" });
     },
     onSuccess: async (post) => {
       if (shouldShowUploadToastRef.current) {

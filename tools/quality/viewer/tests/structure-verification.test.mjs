@@ -106,3 +106,30 @@ test("the checked-in map retains every recorded business and path", () => {
       assert.deepEqual(item[key], [...new Set(original[key])], item.id + "/" + key);
   }
 });
+
+test("preserves only the approved Entity cross-reference in actual paths", () => {
+  const approved = "src/entities/content/channel/@x/content/post.ts";
+  const invalid = [
+    "src/entities/content/channel/@x/content/../post.ts",
+    "src/entities/content/channel/@x//content/post.ts",
+    "src/entities/content/channel/@x/content/post.ts/extra",
+    "src/entities/content/channel/@x/content/other.ts",
+    "src/entities/content/channel/@other/content/post.ts",
+    "src/features/content/channel/@x/content/post.ts",
+    "src/entities/content/channel/@x/content/post.ts?token=secret",
+  ];
+  const [business] = sanitizeStructure({
+    schemaVersion: 1,
+    businesses: {
+      C01: {
+        status: "migrated",
+        legacy: [approved, ...invalid],
+        targets: [approved, ...invalid],
+        actual: [approved, ...invalid],
+      },
+    },
+  }).businesses;
+  assert.deepEqual(business.legacy, []);
+  assert.deepEqual(business.targets, []);
+  assert.deepEqual(business.actual, [approved]);
+});

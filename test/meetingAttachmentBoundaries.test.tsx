@@ -18,7 +18,8 @@ vi.mock("@/hooks/useAuthSession", () => ({
   useAuthSession: () => ({ status: "authenticated", user: { id: 7, name: "교원" } }),
 }));
 vi.mock("react-toastify", () => ({ toast: { success: api.success, error: api.error } }));
-vi.mock("@/api/meetingRecord/meetingRecord.api", () => ({
+vi.mock("@fsd/entities/meeting-record", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/meeting-record")>()),
   createMeetingRecord: api.create,
   updateMeetingRecord: api.update,
   attachMeetingRecordFile: api.attach,
