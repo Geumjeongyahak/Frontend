@@ -1246,9 +1246,19 @@
         "src/features/auth/require-login",
         "src/entities/meeting-record"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/meeting-record/api/meetingRecord.api.ts",
+        "src/entities/meeting-record/api/meetingRecord.dto.ts",
+        "src/entities/meeting-record/api/meetingRecord.queryKeys.ts",
+        "src/entities/meeting-record/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P7-09",
+          "reason": "회의록과 불참 사유서 요청·응답 및 조회 키를 회의록 Entity에 모으고 기존 인증과 첨부 전송 계약을 유지한다."
+        }
+      ],
       "legacy": [
         "api/meetingRecord/meetingRecord.api.ts",
         "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx",
@@ -1258,9 +1268,19 @@
     },
     "D02": {
       "targets": ["src/_pages/archive/meeting-records", "src/entities/meeting-record"],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/meeting-record/api/meetingRecord.api.ts",
+        "src/entities/meeting-record/api/meetingRecord.dto.ts",
+        "src/entities/meeting-record/api/meetingRecord.queryKeys.ts",
+        "src/entities/meeting-record/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P7-09",
+          "reason": "회의록과 불참 사유서 요청·응답 및 조회 키를 회의록 Entity에 모으고 기존 인증과 첨부 전송 계약을 유지한다."
+        }
+      ],
       "legacy": [
         "api/meetingRecord/meetingRecord.api.ts",
         "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",

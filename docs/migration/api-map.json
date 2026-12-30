@@ -8,7 +8,7 @@
         "functions": ["getPosts", "getPublicPosts", "getPublicPost"]
       },
       {
-        "module": "meetingRecord",
+        "module": "src/entities/meeting-record/api/meetingRecord.api.ts",
         "functions": ["getMeetingRecords"]
       },
       {
@@ -619,7 +619,7 @@
     ],
     "D01": [
       {
-        "module": "meetingRecord",
+        "module": "src/entities/meeting-record/api/meetingRecord.api.ts",
         "functions": [
           "getMeetingRecords",
           "createMeetingRecord",
@@ -651,7 +651,7 @@
     ],
     "D02": [
       {
-        "module": "meetingRecord",
+        "module": "src/entities/meeting-record/api/meetingRecord.api.ts",
         "functions": ["createAbsenceReport", "updateAbsenceReport", "deleteAbsenceReport"]
       }
     ],
@@ -1281,110 +1281,6 @@
             {
               "method": "PATCH",
               "endpoint": "`/api/v1/lessons/${pathParams.lessonId}/status`"
-            }
-          ]
-        }
-      }
-    },
-    "meetingRecord": {
-      "file": "api/meetingRecord/meetingRecord.api.ts",
-      "functions": {
-        "getMeetingRecords": {
-          "line": 18,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/meeting-records\""
-            }
-          ]
-        },
-        "createMeetingRecord": {
-          "line": 27,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/meeting-records\""
-            }
-          ]
-        },
-        "getMeetingRecord": {
-          "line": 36,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}`"
-            }
-          ]
-        },
-        "updateMeetingRecord": {
-          "line": 44,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}`"
-            }
-          ]
-        },
-        "deleteMeetingRecord": {
-          "line": 56,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}`"
-            }
-          ]
-        },
-        "createAbsenceReport": {
-          "line": 61,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/absence-reports`"
-            }
-          ]
-        },
-        "updateAbsenceReport": {
-          "line": 73,
-          "requests": [
-            {
-              "method": "PATCH",
-              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/absence-reports/${pathParams.absenceReportId}`"
-            }
-          ]
-        },
-        "deleteAbsenceReport": {
-          "line": 85,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/absence-reports/${pathParams.absenceReportId}`"
-            }
-          ]
-        },
-        "attachMeetingRecordFile": {
-          "line": 92,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/attachments`"
-            }
-          ]
-        },
-        "linkMeetingRecordAttachment": {
-          "line": 108,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/attachments`"
-            }
-          ]
-        },
-        "deleteMeetingRecordAttachment": {
-          "line": 120,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/attachments/${pathParams.fileId}`"
             }
           ]
         }
@@ -2259,6 +2155,110 @@
             {
               "method": "DELETE",
               "endpoint": "`/api/v1/subjects/${pathParams.subjectId}`"
+            }
+          ]
+        }
+      }
+    },
+    "src/entities/meeting-record/api/meetingRecord.api.ts": {
+      "file": "src/entities/meeting-record/api/meetingRecord.api.ts",
+      "functions": {
+        "getMeetingRecords": {
+          "line": 18,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/meeting-records\""
+            }
+          ]
+        },
+        "createMeetingRecord": {
+          "line": 26,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/meeting-records\""
+            }
+          ]
+        },
+        "getMeetingRecord": {
+          "line": 35,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}`"
+            }
+          ]
+        },
+        "updateMeetingRecord": {
+          "line": 43,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}`"
+            }
+          ]
+        },
+        "deleteMeetingRecord": {
+          "line": 55,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}`"
+            }
+          ]
+        },
+        "createAbsenceReport": {
+          "line": 60,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/absence-reports`"
+            }
+          ]
+        },
+        "updateAbsenceReport": {
+          "line": 72,
+          "requests": [
+            {
+              "method": "PATCH",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/absence-reports/${pathParams.absenceReportId}`"
+            }
+          ]
+        },
+        "deleteAbsenceReport": {
+          "line": 84,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/absence-reports/${pathParams.absenceReportId}`"
+            }
+          ]
+        },
+        "attachMeetingRecordFile": {
+          "line": 91,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/attachments`"
+            }
+          ]
+        },
+        "linkMeetingRecordAttachment": {
+          "line": 107,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/attachments`"
+            }
+          ]
+        },
+        "deleteMeetingRecordAttachment": {
+          "line": 119,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/meeting-records/${pathParams.recordId}/attachments/${pathParams.fileId}`"
             }
           ]
         }
@@ -5168,7 +5168,7 @@
         ]
       }
     ],
-    "meetingRecord.getMeetingRecords": [
+    "src/entities/meeting-record/api/meetingRecord.api.ts.getMeetingRecords": [
       {
         "file": "components/home/MeetingRecordsCard.tsx",
         "line": 22,
@@ -5429,7 +5429,7 @@
         "effects": []
       }
     ],
-    "meetingRecord.createAbsenceReport": [
+    "src/entities/meeting-record/api/meetingRecord.api.ts.createAbsenceReport": [
       {
         "file": "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
         "line": 68,
@@ -5438,7 +5438,7 @@
         "effects": []
       }
     ],
-    "meetingRecord.updateAbsenceReport": [
+    "src/entities/meeting-record/api/meetingRecord.api.ts.updateAbsenceReport": [
       {
         "file": "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
         "line": 87,
@@ -5447,7 +5447,7 @@
         "effects": []
       }
     ],
-    "meetingRecord.deleteAbsenceReport": [
+    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteAbsenceReport": [
       {
         "file": "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
         "line": 107,
@@ -5456,7 +5456,7 @@
         "effects": []
       }
     ],
-    "meetingRecord.getMeetingRecord": [
+    "src/entities/meeting-record/api/meetingRecord.api.ts.getMeetingRecord": [
       {
         "file": "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx",
         "line": 51,
@@ -5465,7 +5465,7 @@
         "effects": []
       }
     ],
-    "meetingRecord.deleteMeetingRecord": [
+    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteMeetingRecord": [
       {
         "file": "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx",
         "line": 56,
@@ -5474,7 +5474,7 @@
         "effects": []
       }
     ],
-    "meetingRecord.updateMeetingRecord": [
+    "src/entities/meeting-record/api/meetingRecord.api.ts.updateMeetingRecord": [
       {
         "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
         "line": 135,
@@ -5493,7 +5493,7 @@
         "effects": []
       }
     ],
-    "meetingRecord.createMeetingRecord": [
+    "src/entities/meeting-record/api/meetingRecord.api.ts.createMeetingRecord": [
       {
         "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
         "line": 146,
@@ -5502,7 +5502,7 @@
         "effects": []
       }
     ],
-    "meetingRecord.attachMeetingRecordFile": [
+    "src/entities/meeting-record/api/meetingRecord.api.ts.attachMeetingRecordFile": [
       {
         "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
         "line": 170,
@@ -5511,7 +5511,7 @@
         "effects": []
       }
     ],
-    "meetingRecord.deleteMeetingRecordAttachment": [
+    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteMeetingRecordAttachment": [
       {
         "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
         "line": 241,
