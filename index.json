@@ -9181,6 +9181,33 @@
           "metadataPartial": false,
           "prTotal": 5,
           "metadataCheckedAt": "2026-12-30T20:02:03.068Z"
+        },
+        {
+          "id": "46e4de6c0b0faa26eed712530e63e8cb3b58e6d6",
+          "commit": "46e4de6c0b0faa26eed712530e63e8cb3b58e6d6",
+          "date": "2026-12-30T19:45:02Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/46e4de6c0b0faa26eed712530e63e8cb3b58e6d6.json",
+          "pr": 595,
+          "title": "[P10-38] 자료실 범위 선택 동기화 정리",
+          "originalTitle": "[P10-38] 자료실 범위 선택 동기화 정리",
+          "runId": "52826424719",
+          "measuredAt": "2026-12-30T19:58:16.556Z",
+          "parent": "c2ecfb65604beda9959caf8d8f6afb192f803368",
+          "changes": {
+            "added": 2,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 2,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-30T20:04:17.844Z"
         }
       ],
       "status": "active",
@@ -9292,14 +9319,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "46e4de6c0b0faa26eed712530e63e8cb3b58e6d6",
-      "pr": 595,
-      "date": "2026-12-30T19:45:02Z",
-      "status": "pending",
-      "runId": "52826424719"
     },
     {
       "branch": "migration/fsd",
