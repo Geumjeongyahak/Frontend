@@ -33,7 +33,7 @@ flowchart TD
 
 ## 범위와 근거
 
-- [신청자와 다른 교원](../../migration/tasks/P5-16.md)이 대기 중인 결강을 열었을 때 수정·삭제 버튼 표시가 달랐다. 서버의 권한 거부 여부는 별도 검증 대상이다.
+- [신청자와 다른 교원](../../migration/tasks/P5-16.md)이 대기 중인 결강을 열었을 때 수정·삭제 버튼 표시가 달랐다. [격리 서버 검사](../../migration/tasks/P10-46.md)에서 다른 교원의 수정과 삭제 모두 403을 반환했다.
 - [관리자 심사 검사](../../../test/adminReviewHooks.test.tsx)는 실제 QueryClient와 모의 API를 쓴다. 두 심사 화면에서 시간표 키를 직접 무효화하지 않는다.
-- [교환 API](../../../src/entities/requests/lesson-exchange/index.ts)의 관리자 승인 요청은 본문 없이 실행할 수 있다. 기존 공통 요청 경로는 승인 본문을 필수로 받는다. [계약 검사](../../../api/request/lessonExchangeContract.test.ts)가 요청 본문과 응답 필드를 대조한다.
+- [교환 API](../../../src/entities/requests/lesson-exchange/index.ts)의 관리자 승인 요청은 본문 없이 실행할 수 있다. 기존 공통 요청 경로는 승인 본문을 필수로 받는다. [계약 검사](../../../test/api/request/lessonExchangeContract.test.ts)가 요청 본문과 응답 필드를 대조한다.
 - [검증표](../../migration/verification-matrix.json)와 [상태 지도](../../migration/state-map.json)에 시나리오별 결과 및 실제 호출 위치를 기록한다.

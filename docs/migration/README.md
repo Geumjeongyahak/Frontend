@@ -84,3 +84,5 @@ PR을 생성한 뒤 정한 시간 범위 안에서 리뷰 응답을 확인한다
 [Phase 9 홈·관리자·모바일 이관 결과](reports/P9.md)
 
 [Phase 10 임시 경로 제거와 통합 검증](reports/P10.md)
+
+[Phase 11 최종 이관 보고서](reports/P11.md)

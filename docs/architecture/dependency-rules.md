@@ -6,7 +6,7 @@
 
 상위 계층은 모든 하위 계층을 참조할 수 있다. 하위에서 상위를 참조하거나 같은 계층의 서로 다른 Slice를 직접 참조하지 않는다. 같은 Slice의 Segment는 서로 참조할 수 있다. App과 Shared의 Segment 간 참조는 허용한다.
 
-Entity 간 불가피한 참조는 제공 Entity의 `@x` 공개 API로 제한한다. 예를 들어 `entities/learning/lesson/@x/daily-schedule`은 해당 소비 Entity만 사용한다. 예외 사유와 제거 조건을 기록한다.
+Entity 간 불가피한 참조는 제공 Entity의 `@x` 공개 API로 제한한다. 예를 들어 [게시물 DTO](../../src/entities/content/post/api/post.dto.ts)는 `@fsd/entities/content/channel/@x/content/post`에서 ChannelType만 가져온다. 예외 사유와 제거 조건을 기록한다.
 
 ## 공개 API
 
