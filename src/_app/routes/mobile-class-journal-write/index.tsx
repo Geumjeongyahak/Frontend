@@ -1,7 +1,7 @@
 "use client";
 
 import { MobileClassJournalWritePage } from "@fsd/_pages/mobile/class-journal";
-import { useAuthSession } from "@fsd/_app/session";
+import { useAuthSession } from "../../session";
 
 export default function MobileClassJournalWritePageClient() {
   const { status, user } = useAuthSession();

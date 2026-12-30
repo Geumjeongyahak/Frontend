@@ -11,13 +11,14 @@ vi.mock("@fsd/entities/learning/event", () => ({
     typeof event.title === "string" ? event.title : "기관 일정",
 }));
 
-let toAllScheduleItems: typeof import("@/pwa/pages/mobile-home/utils").toAllScheduleItems;
-let hasWrittenClassJournal: typeof import("@/pwa/pages/mobile-home/utils").hasWrittenClassJournal;
-let getClassIconSrc: typeof import("@/pwa/pages/mobile-home/utils").getClassIconSrc;
+let toAllScheduleItems: typeof import("@fsd/_pages/public/home").toAllScheduleItems;
+let hasWrittenClassJournal: typeof import("@fsd/entities/learning/daily-schedule").hasWrittenClassJournal;
+let getClassIconSrc: typeof import("@fsd/entities/organization/classroom").getClassIconSrc;
 
 beforeEach(async () => {
-  ({ toAllScheduleItems, hasWrittenClassJournal, getClassIconSrc } =
-    await import("@/pwa/pages/mobile-home/utils"));
+  ({ toAllScheduleItems } = await import("@fsd/_pages/public/home"));
+  ({ hasWrittenClassJournal } = await import("@fsd/entities/learning/daily-schedule"));
+  ({ getClassIconSrc } = await import("@fsd/entities/organization/classroom"));
 });
 
 describe("mobile-home utils", () => {

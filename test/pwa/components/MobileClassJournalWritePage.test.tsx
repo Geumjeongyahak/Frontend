@@ -2,7 +2,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import MobileClassJournalWritePage from "@/pwa/components/MobileClassJournalWritePage";
+import MobileClassJournalWritePage from "@fsd/_app/routes/mobile-class-journal-write";
 import { getKstTodayIsoDate } from "@fsd/shared/lib";
 
 const mocks = vi.hoisted(() => ({

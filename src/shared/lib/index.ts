@@ -16,3 +16,4 @@ export {
 export { formatPhone } from "./formatPhone";
 export { formatPhoneNumber, getPhoneNumberDigits } from "./phoneNumber";
 export { getSafeLoginReturnTo } from "./loginRedirect";
+export { formatCompactDateTime } from "./formatCompactDateTime";

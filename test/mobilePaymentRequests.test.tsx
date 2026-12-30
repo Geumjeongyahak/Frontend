@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
-import MobilePaymentRequestsPage from "@/pwa/components/MobilePaymentRequestsPage";
+import MobilePaymentRequestsPage from "@fsd/_app/routes/mobile-payment-requests";
 
 const api = vi.hoisted(() => ({
   list: vi.fn(),

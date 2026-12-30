@@ -614,7 +614,7 @@
       "businessIds": ["B05", "B06", "F02"],
       "sourceRefs": [
         "app/(public)/journal/page.tsx",
-        "pwa/components/MobileClassJournalListPage.tsx"
+        "src/_app/routes/mobile-class-journal-list/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -637,7 +637,7 @@
       "businessIds": ["B04", "B05", "B06", "F02"],
       "sourceRefs": [
         "app/(public)/journal/write/page.tsx",
-        "pwa/components/MobileClassJournalWritePage.tsx"
+        "src/_app/routes/mobile-class-journal-write/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -664,7 +664,7 @@
       "sourceRefs": [
         "app/(public)/login/page.tsx",
         "components/auth/LoginForm.tsx",
-        "pwa/components/MobileLoginPage.tsx",
+        "src/_pages/auth/login/ui/MobileLoginPage.tsx",
         "src/shared/config/index.ts"
       ],
       "params": [],
@@ -761,7 +761,7 @@
       "sourceRefs": [
         "app/(public)/register/page.tsx",
         "components/auth/RegisterForm.tsx",
-        "pwa/components/MobileRegisterPage.tsx",
+        "src/_pages/auth/register/ui/MobileRegisterPage.tsx",
         "src/shared/config/index.ts"
       ],
       "params": [],
@@ -783,7 +783,7 @@
       "businessIds": ["B07", "F02"],
       "sourceRefs": [
         "app/(public)/requests/class/[requestId]/proposals/page.tsx",
-        "pwa/components/MobileExchangeProposalsPage.tsx"
+        "src/_app/routes/mobile-exchange-proposals/index.tsx"
       ],
       "params": ["requestId"],
       "query": [],
@@ -805,7 +805,7 @@
       "businessIds": ["B07", "B08", "F02"],
       "sourceRefs": [
         "app/(public)/requests/class/page.tsx",
-        "pwa/components/MobileClassRequestsPage.tsx"
+        "src/_app/routes/mobile-class-requests/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -828,7 +828,7 @@
       "businessIds": ["C01", "C03", "C05", "F02"],
       "sourceRefs": [
         "app/(public)/requests/payment/page.tsx",
-        "pwa/components/MobilePaymentRequestsPage.tsx"
+        "src/_app/routes/mobile-payment-requests/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -852,7 +852,7 @@
       "businessIds": ["B02", "F02"],
       "sourceRefs": [
         "app/(public)/schedule/page.tsx",
-        "pwa/components/MobileWeeklySchedulePage.tsx"
+        "src/_app/routes/mobile-weekly-schedule/index.tsx"
       ],
       "params": [],
       "query": [],

@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { HttpResponse, http } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
 import { RegisterScreen } from "@fsd/_pages/auth/register";
-import MobileRegisterPage from "@/pwa/components/MobileRegisterPage";
+import { MobileRegisterPage } from "@fsd/_pages/auth/register";
 import { getPendingEmailVerificationEmail } from "@fsd/features/auth/auth-by-email";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";

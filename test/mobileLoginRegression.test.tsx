@@ -2,7 +2,7 @@ import "./setup";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
-import MobileLoginPage from "@/pwa/components/MobileLoginPage";
+import { MobileLoginPage } from "@fsd/_pages/auth/login";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 import { getAccessToken } from "@fsd/shared/api/http";

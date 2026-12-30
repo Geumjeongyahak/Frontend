@@ -1,8 +1,8 @@
 "use client";
 
 import { MobileClassRequestsPage } from "@fsd/_pages/mobile/class-requests";
-import { useAuthSession } from "@fsd/_app/session";
-import { getAccessToken, getRefreshToken } from "@fsd/shared/api/http";
+import { useAuthSession } from "../../session";
+import { getAccessToken, getRefreshToken } from "@fsd/shared/api";
 
 function hasStoredToken() {
   return Boolean(getAccessToken() || getRefreshToken());
