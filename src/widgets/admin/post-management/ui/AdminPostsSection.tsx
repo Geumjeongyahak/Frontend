@@ -3,15 +3,15 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Dispatch, MouseEvent, SetStateAction } from "react";
 import styled from "styled-components";
-import type { ChannelListItemDto } from "@/api/channel/channel.dto";
-import type { ClassroomListItemDto } from "@/api/classroom/classroom.dto";
-import type { DepartmentListItemDto } from "@/api/department/department.dto";
+import type { ChannelListItemDto } from "@fsd/entities/content/channel";
+import type { ClassroomListItemDto } from "@fsd/entities/organization/classroom";
+import type { DepartmentListItemDto } from "@fsd/entities/organization/department";
 import type {
   PostDetailResponseDto,
   PostStatus,
   PostSummaryResponseDto,
-} from "@/api/post/post.dto";
-import type { PostCreateState, PostEditState } from "@/components/admin/AdminDashboardTypes";
+} from "@fsd/entities/content/post";
+import type { PostCreateState, PostEditState } from "../model/useAdminPosts";
 import {
   ButtonRow,
   CheckLabel,
@@ -29,16 +29,12 @@ import {
   Table,
   TablePaddingRows,
   TextInput,
-} from "@/components/admin/AdminDashboardSectionParts";
-import ToastEditorField from "@/components/admin/posts/ToastEditorField";
-import ToastViewerField from "@/components/admin/posts/ToastViewerField";
-import {
-  archiveDocumentConfigs,
-  type ArchiveDocumentCategory,
-} from "@/config/archiveDocuments";
-import { colors, layout, radii, spacing, typography } from "@/styles/tokens";
+} from "@fsd/shared/ui/admin-controls";
+import { ToastEditorField, ToastViewerField } from "@fsd/shared/ui/rich-text";
+import { archiveDocumentConfigs } from "@fsd/entities/content/channel";
+import { colors, layout, radii, spacing, typography } from "@fsd/shared/config";
 
-export const ADMIN_POSTS_PER_PAGE = 11;
+import { ADMIN_POSTS_PER_PAGE, mapPostToEditState } from "../model/useAdminPosts";
 type PostPrimaryFilter = "all" | "board" | "handover" | "exam" | "forms" | "event";
 type PostBoardOrHandoverFilter = "all" | "NOTICE" | "CLASSROOM" | "DEPARTMENT";
 
@@ -133,7 +129,8 @@ export function AdminPostsSection({
   const handoverConfig = archiveDocumentConfigs.handover;
   const isBoardFilterActive = postCategoryFilter === "board";
   const isHandoverFilterActive = postCategoryFilter === "handover";
-  const normalizedBoardOrHandoverFilter = (postChannelTypeFilter || "all") as PostBoardOrHandoverFilter;
+  const normalizedBoardOrHandoverFilter = (postChannelTypeFilter ||
+    "all") as PostBoardOrHandoverFilter;
   const noticeChannelId =
     channels.find((channel) => channel.channelType === "NOTICE" && typeof channel.id === "number")
       ?.id ?? "";
@@ -270,7 +267,11 @@ export function AdminPostsSection({
         ]
       : [{ value: "all", label: "전체" }];
   const postScopeOptions = isHandoverFilterActive ? handoverScopeOptions : boardScopeOptions;
-  const isPostSecondaryDisabled = postCategoryFilter === "all" || postCategoryFilter === "exam" || postCategoryFilter === "forms" || postCategoryFilter === "event";
+  const isPostSecondaryDisabled =
+    postCategoryFilter === "all" ||
+    postCategoryFilter === "exam" ||
+    postCategoryFilter === "forms" ||
+    postCategoryFilter === "event";
   const isPostScopeDisabled =
     isPostSecondaryDisabled ||
     normalizedBoardOrHandoverFilter === "all" ||
@@ -349,7 +350,7 @@ export function AdminPostsSection({
     postScopeFilter,
     posts,
   ]);
-  const postView = postDetailQuery.data ? mapPostDetailToEditState(postDetailQuery.data) : postEdit;
+  const postView = postDetailQuery.data ? mapPostToEditState(postDetailQuery.data) : postEdit;
   const filteredTotalPages = Math.max(1, Math.ceil(visiblePosts.length / ADMIN_POSTS_PER_PAGE));
   const effectiveTotalPages = useClientPostFiltering ? filteredTotalPages : totalPages;
   const safeCurrentPage = Math.min(currentPage, effectiveTotalPages);
@@ -430,167 +431,167 @@ export function AdminPostsSection({
                 createPostMutation.mutate();
               }}
             >
-          <Label>
-            채널 구분
-            <PostSelect
-              value={postCreate.channelScope}
-              onChange={(event) =>
-                setPostCreate((current) => {
-                  const channelScope = event.target.value as PostCreateState["channelScope"];
+              <Label>
+                채널 구분
+                <PostSelect
+                  value={postCreate.channelScope}
+                  onChange={(event) =>
+                    setPostCreate((current) => {
+                      const channelScope = event.target.value as PostCreateState["channelScope"];
 
-                  return {
-                    ...current,
-                    channelScope,
-                    channelTargetId: "",
-                    channelId: channelScope === "NOTICE" ? String(noticeChannelId) : "",
-                  };
-                })
-              }
-            >
-              <option value="">채널 선택</option>
-              <option value="NOTICE">공지</option>
-              <option value="CLASSROOM">반별</option>
-              <option value="DEPARTMENT">부서별</option>
-            </PostSelect>
-          </Label>
+                      return {
+                        ...current,
+                        channelScope,
+                        channelTargetId: "",
+                        channelId: channelScope === "NOTICE" ? String(noticeChannelId) : "",
+                      };
+                    })
+                  }
+                >
+                  <option value="">채널 선택</option>
+                  <option value="NOTICE">공지</option>
+                  <option value="CLASSROOM">반별</option>
+                  <option value="DEPARTMENT">부서별</option>
+                </PostSelect>
+              </Label>
 
-          {postCreate.channelScope === "CLASSROOM" ? (
-            <Label>
-              반/부서 선택
-              <PostSelect
-                value={postCreate.channelTargetId}
-                onChange={(event) => {
-                  const selectedOption = classroomChannelOptions.find(
-                    (option) => option.targetId === event.target.value,
-                  );
+              {postCreate.channelScope === "CLASSROOM" ? (
+                <Label>
+                  반/부서 선택
+                  <PostSelect
+                    value={postCreate.channelTargetId}
+                    onChange={(event) => {
+                      const selectedOption = classroomChannelOptions.find(
+                        (option) => option.targetId === event.target.value,
+                      );
 
-                  setPostCreate((current) => ({
-                    ...current,
-                    channelTargetId: event.target.value,
-                    channelId: selectedOption?.channelId ?? "",
-                  }));
-                }}
-              >
-                <option value="">반 선택</option>
-                {classroomChannelOptions.map((option) => (
-                  <option key={option.targetId} value={option.targetId}>
-                    {option.label}
-                  </option>
-                ))}
-              </PostSelect>
-            </Label>
-          ) : null}
+                      setPostCreate((current) => ({
+                        ...current,
+                        channelTargetId: event.target.value,
+                        channelId: selectedOption?.channelId ?? "",
+                      }));
+                    }}
+                  >
+                    <option value="">반 선택</option>
+                    {classroomChannelOptions.map((option) => (
+                      <option key={option.targetId} value={option.targetId}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </PostSelect>
+                </Label>
+              ) : null}
 
-          {postCreate.channelScope === "DEPARTMENT" ? (
-            <Label>
-              반/부서 선택
-              <PostSelect
-                value={postCreate.channelTargetId}
-                onChange={(event) => {
-                  const selectedOption = departmentChannelOptions.find(
-                    (option) => option.targetId === event.target.value,
-                  );
+              {postCreate.channelScope === "DEPARTMENT" ? (
+                <Label>
+                  반/부서 선택
+                  <PostSelect
+                    value={postCreate.channelTargetId}
+                    onChange={(event) => {
+                      const selectedOption = departmentChannelOptions.find(
+                        (option) => option.targetId === event.target.value,
+                      );
 
-                  setPostCreate((current) => ({
-                    ...current,
-                    channelTargetId: event.target.value,
-                    channelId: selectedOption?.channelId ?? "",
-                  }));
-                }}
-              >
-                <option value="">부서 선택</option>
-                {departmentChannelOptions.map((option) => (
-                  <option key={option.targetId} value={option.targetId}>
-                    {option.label}
-                  </option>
-                ))}
-              </PostSelect>
-            </Label>
-          ) : null}
+                      setPostCreate((current) => ({
+                        ...current,
+                        channelTargetId: event.target.value,
+                        channelId: selectedOption?.channelId ?? "",
+                      }));
+                    }}
+                  >
+                    <option value="">부서 선택</option>
+                    {departmentChannelOptions.map((option) => (
+                      <option key={option.targetId} value={option.targetId}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </PostSelect>
+                </Label>
+              ) : null}
 
-          <Label>
-            제목
-            <TextInput
-              value={postCreate.title}
-              onChange={(event) =>
-                setPostCreate((current) => ({
-                  ...current,
-                  title: event.target.value,
-                }))
-              }
-              required
-            />
-          </Label>
+              <Label>
+                제목
+                <TextInput
+                  value={postCreate.title}
+                  onChange={(event) =>
+                    setPostCreate((current) => ({
+                      ...current,
+                      title: event.target.value,
+                    }))
+                  }
+                  required
+                />
+              </Label>
 
-          <Label>
-            상태
-            <PostSelect
-              value={postCreate.status}
-              onChange={(event) =>
-                setPostCreate((current) => ({
-                  ...current,
-                  status: event.target.value as PostStatus,
-                }))
-              }
-            >
-              <option value="PUBLISHED">PUBLISHED</option>
-              <option value="DRAFT">DRAFT</option>
-            </PostSelect>
-          </Label>
+              <Label>
+                상태
+                <PostSelect
+                  value={postCreate.status}
+                  onChange={(event) =>
+                    setPostCreate((current) => ({
+                      ...current,
+                      status: event.target.value as PostStatus,
+                    }))
+                  }
+                >
+                  <option value="PUBLISHED">PUBLISHED</option>
+                  <option value="DRAFT">DRAFT</option>
+                </PostSelect>
+              </Label>
 
-          <Label>
-            썸네일 URL
-            <TextInput
-              value={postCreate.thumbnailUrl}
-              onChange={(event) =>
-                setPostCreate((current) => ({
-                  ...current,
-                  thumbnailUrl: event.target.value,
-                }))
-              }
-            />
-          </Label>
+              <Label>
+                썸네일 URL
+                <TextInput
+                  value={postCreate.thumbnailUrl}
+                  onChange={(event) =>
+                    setPostCreate((current) => ({
+                      ...current,
+                      thumbnailUrl: event.target.value,
+                    }))
+                  }
+                />
+              </Label>
 
-          <CheckLabel>
-            <input
-              type="checkbox"
-              checked={postCreate.allowComment}
-              onChange={(event) =>
-                setPostCreate((current) => ({
-                  ...current,
-                  allowComment: event.target.checked,
-                }))
-              }
-            />
-            댓글 허용
-          </CheckLabel>
+              <CheckLabel>
+                <input
+                  type="checkbox"
+                  checked={postCreate.allowComment}
+                  onChange={(event) =>
+                    setPostCreate((current) => ({
+                      ...current,
+                      allowComment: event.target.checked,
+                    }))
+                  }
+                />
+                댓글 허용
+              </CheckLabel>
 
-          <CheckLabel>
-            <input
-              type="checkbox"
-              checked={postCreate.isPinned}
-              onChange={(event) =>
-                setPostCreate((current) => ({
-                  ...current,
-                  isPinned: event.target.checked,
-                }))
-              }
-            />
-            상단 고정
-          </CheckLabel>
+              <CheckLabel>
+                <input
+                  type="checkbox"
+                  checked={postCreate.isPinned}
+                  onChange={(event) =>
+                    setPostCreate((current) => ({
+                      ...current,
+                      isPinned: event.target.checked,
+                    }))
+                  }
+                />
+                상단 고정
+              </CheckLabel>
 
-          <EditorField>
-            <EditorFieldTitle>본문</EditorFieldTitle>
-            <ToastEditorField
-              initialValue={postCreate.contentHtml}
-              onChange={(contentHtml) =>
-                setPostCreate((current) => ({
-                  ...current,
-                  contentHtml,
-                }))
-              }
-            />
-          </EditorField>
+              <EditorField>
+                <EditorFieldTitle>본문</EditorFieldTitle>
+                <ToastEditorField
+                  initialValue={postCreate.contentHtml}
+                  onChange={(contentHtml) =>
+                    setPostCreate((current) => ({
+                      ...current,
+                      contentHtml,
+                    }))
+                  }
+                />
+              </EditorField>
 
               <ButtonRow>
                 <PostActionButton
@@ -701,7 +702,7 @@ export function AdminPostsSection({
               <tbody>
                 {pagedPosts.map((item) => (
                   <tr key={item.id} onClick={() => selectPost(item)}>
-                  <td>{item.title}</td>
+                    <td>{item.title}</td>
                     <td>{item.channelName ?? item.channelId}</td>
                     <td>{item.authorName ?? "-"}</td>
                     <td>{item.status}</td>
@@ -993,17 +994,6 @@ export function AdminPostsSection({
       ) : null}
     </>
   );
-}
-
-function mapPostDetailToEditState(post?: PostDetailResponseDto): PostEditState {
-  return {
-    title: post?.title ?? "",
-    status: post?.status ?? "PUBLISHED",
-    allowComment: post?.allowComment ?? true,
-    isPinned: post?.isPinned ?? false,
-    thumbnailUrl: post?.thumbnailUrl ?? "",
-    contentHtml: post?.contentHtml ?? "",
-  };
 }
 
 const PostListSection = styled(SectionCard)<{ $isPanelOpen: boolean }>`

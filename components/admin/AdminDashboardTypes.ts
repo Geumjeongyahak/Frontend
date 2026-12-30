@@ -1,5 +1,4 @@
 import type { ClassroomType } from "@/api/classroom/classroom.dto";
-import type { PostStatus } from "@/api/post/post.dto";
 import type { UserRole } from "@/api/user/user.dto";
 
 export type AdminMenu =
@@ -43,27 +42,6 @@ export type StudentCreateFormState = {
   name: string;
   phoneNumber: string;
   description: string;
-};
-
-export type PostEditState = {
-  title: string;
-  status: PostStatus;
-  allowComment: boolean;
-  isPinned: boolean;
-  thumbnailUrl: string;
-  contentHtml: string;
-};
-
-export type PostCreateState = {
-  channelScope: "" | "NOTICE" | "CLASSROOM" | "DEPARTMENT" | "CUSTOM";
-  channelTargetId: string;
-  channelId: string;
-  title: string;
-  status: PostStatus;
-  allowComment: boolean;
-  isPinned: boolean;
-  thumbnailUrl: string;
-  contentHtml: string;
 };
 
 export type PermissionFormState = {
