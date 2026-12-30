@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { EventResponseDto } from "@/api/event/event.dto";
 import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
 
-vi.mock("@/api/event/eventDisplay", () => ({
+vi.mock("@fsd/entities/learning/event", () => ({
   getEventDisplayDate: (event: EventResponseDto & Record<string, unknown>) =>
     typeof event.eventDate === "string" ? event.eventDate : undefined,
   getEventDisplayId: (event: EventResponseDto & Record<string, unknown>, fallbackIndex = 0) =>
