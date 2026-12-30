@@ -49,7 +49,10 @@
         "src/entities/organization/user/model/authSessionStatus.ts",
         "src/entities/organization/user/model/canAccessAdmin.ts",
         "src/entities/organization/user/api/session.api.ts",
-        "src/entities/organization/user/api/session.dto.ts"
+        "src/entities/organization/user/api/session.dto.ts",
+        "src/features/auth/sign-out/index.ts",
+        "src/features/auth/sign-out/api/auth.api.ts",
+        "src/features/auth/sign-out/api/auth.dto.ts"
       ],
       "decisions": [
         {
@@ -59,6 +62,10 @@
         {
           "task": "P2-15",
           "reason": "갱신 요청과 응답 계약은 사용자 Entity가 소유한다. 앱이 갱신 함수를 등록하고 Shared가 동시 요청을 조율한다."
+        },
+        {
+          "task": "P3-13",
+          "reason": "단일 로그아웃의 요청과 토큰 정리를 분리한다. 기존 세션 상태 판정과 요청 실패 시 정리 순서를 유지한다."
         }
       ],
       "legacy": [
@@ -86,9 +93,18 @@
         "src/features/auth/sign-out",
         "src/entities/organization/user"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/features/auth/sign-out/index.ts",
+        "src/features/auth/sign-out/api/auth.api.ts",
+        "src/features/auth/sign-out/api/auth.dto.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P3-13",
+          "reason": "단일 로그아웃의 요청과 토큰 정리를 분리한다. 기존 세션 상태 판정과 요청 실패 시 정리 순서를 유지한다."
+        }
+      ],
       "legacy": [
         "api/user/user.api.ts",
         "components/auth/MyPage.tsx",
@@ -759,12 +775,19 @@
       "actual": [
         "src/entities/organization/user/index.ts",
         "src/entities/organization/user/model/authSessionStatus.ts",
-        "src/entities/organization/user/model/canAccessAdmin.ts"
+        "src/entities/organization/user/model/canAccessAdmin.ts",
+        "src/features/auth/sign-out/index.ts",
+        "src/features/auth/sign-out/api/auth.api.ts",
+        "src/features/auth/sign-out/api/auth.dto.ts"
       ],
       "decisions": [
         {
           "task": "P2-13",
           "reason": "관리자 접근 판정을 사용자 Entity로 연결한다. 학생 권한과 화면 동작은 유지한다."
+        },
+        {
+          "task": "P3-13",
+          "reason": "단일 로그아웃의 요청과 토큰 정리를 분리한다. 기존 세션 상태 판정과 요청 실패 시 정리 순서를 유지한다."
         }
       ],
       "legacy": [

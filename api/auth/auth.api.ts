@@ -1,4 +1,5 @@
 import { refreshSession } from "@fsd/entities/organization/user";
+export { logout } from "@fsd/features/auth/sign-out";
 import authClient from "../client/authClient";
 import publicClient from "../client/publicClient";
 import { clearTokens, setTokens } from "../client/tokenStorage";
@@ -10,7 +11,6 @@ import type {
   GoogleLoginRequestDto,
   GoogleSignupRequestDto,
   LoginRequestDto,
-  LogoutRequestDto,
   PasswordResetConfirmRequestDto,
   PasswordResetRequestDto,
   RefreshTokenRequestDto,
@@ -79,13 +79,6 @@ export async function refreshToken(body: RefreshTokenRequestDto) {
   const tokens = await refreshSession(body);
   setTokens(tokens.accessToken, tokens.refreshToken);
   return tokens;
-}
-
-// 현재 인증 상태를 종료하고 저장된 토큰을 정리하는 요청
-export async function logout(body: LogoutRequestDto) {
-  const response = await authClient.post<AuthMessageResponseDto>("/api/v1/auth/logout", body);
-  clearTokens();
-  return response.data;
 }
 
 export async function logoutAllDevices() {

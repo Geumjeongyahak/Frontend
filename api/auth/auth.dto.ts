@@ -1,4 +1,5 @@
 export type { RefreshTokenRequestDto, TokenResponseDto } from "@fsd/entities/organization/user";
+export type { LogoutRequestDto } from "@fsd/features/auth/sign-out";
 
 export interface SignupRequestDto {
   password: string;
@@ -11,10 +12,6 @@ export interface SignupRequestDto {
 export interface LoginRequestDto {
   email: string;
   password: string;
-}
-
-export interface LogoutRequestDto {
-  refreshToken: string;
 }
 
 export interface AuthMessageResponseDto {
