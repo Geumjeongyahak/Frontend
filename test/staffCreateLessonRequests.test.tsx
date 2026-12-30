@@ -25,16 +25,9 @@ vi.mock("@fsd/entities/requests/lesson-exchange", async (importOriginal) => ({
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mocks.push, refresh: mocks.refresh }),
 }));
-vi.mock("@/api/lessonExchange/lessonExchange.api", () => ({
-  createLessonExchangeRequest: mocks.exchange,
-}));
-vi.mock("@/api/request/request.api", () => ({ createAbsenceRequest: mocks.absence }));
 vi.mock("@fsd/entities/organization/user", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@fsd/entities/organization/user")>()),
   getCurrentUser: mocks.user,
-}));
-vi.mock("@/api/user/user.api", () => ({
-  getCurrentUser: async () => ({ name: "교원", teacherAssignments: [] }),
 }));
 vi.mock("react-toastify", () => ({ toast: { error: mocks.toastError } }));
 

@@ -813,6 +813,7 @@
       ],
       "status": "in_progress",
       "actual": [
+        "src/_pages/staff/absence-request/ui/AbsenceRequestDetailPage.tsx",
         "src/features/lesson-requests/request-absence/index.ts",
         "src/features/lesson-requests/request-absence/model/useRequestAbsence.ts",
         "src/widgets/admin/absence-management/index.ts",
@@ -834,6 +835,10 @@
         "src/_pages/staff/absence-request/ui/AbsenceRequestCreatePage.tsx"
       ],
       "decisions": [
+        {
+          "task": "P5-26",
+          "reason": "교원 결강 상세에서 세션을 주입받아 수정과 삭제의 기존 권한 및 상태를 유지한다."
+        },
         {
           "task": "P5-17",
           "reason": "신청 생성과 목록 갱신은 공유하고 후속 처리와 오류 표시는 각 화면에 남긴다."

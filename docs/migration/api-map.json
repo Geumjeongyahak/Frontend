@@ -3288,47 +3288,6 @@
         "effects": []
       }
     ],
-    "src/entities/requests/absence-request/api/request.api.ts.deleteAbsenceRequest": [
-      {
-        "file": "app/staff/class-management/absence-request/[postId]/page.tsx",
-        "line": 54,
-        "context": "AbsencePostPage",
-        "conditions": [],
-        "kind": "reference",
-        "callback": "mutationFn",
-        "effects": [
-          {
-            "line": 56,
-            "action": "router.push"
-          }
-        ]
-      }
-    ],
-    "src/entities/requests/absence-request/api/request.api.ts.updateAbsenceRequest": [
-      {
-        "file": "app/staff/class-management/absence-request/[postId]/page.tsx",
-        "line": 65,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/requests/absence-request/api/request.api.ts.getAbsenceRequestDetail": [
-      {
-        "file": "app/staff/class-management/absence-request/[postId]/page.tsx",
-        "line": 79,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
-        "line": 338,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "src/entities/requests/lesson-exchange/api/lessonExchange.api.ts.getLessonExchangeRequestDetail": [
       {
         "file": "app/staff/class-management/exchange-request/[postId]/useExchangePostPage.ts",
@@ -6426,6 +6385,22 @@
         "effects": []
       }
     ],
+    "src/entities/requests/absence-request/api/request.api.ts.getAbsenceRequestDetail": [
+      {
+        "file": "src/_pages/mobile/class-requests/ui/MobileClassRequestsPage.tsx",
+        "line": 338,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/absence-request/ui/AbsenceRequestDetailPage.tsx",
+        "line": 83,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
     "src/entities/learning/lesson/api/lesson.api.ts.getLessons": [
       {
         "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
@@ -6437,6 +6412,31 @@
       {
         "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
         "line": 267,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/requests/absence-request/api/request.api.ts.deleteAbsenceRequest": [
+      {
+        "file": "src/_pages/staff/absence-request/ui/AbsenceRequestDetailPage.tsx",
+        "line": 58,
+        "context": "AbsenceRequestDetailPage",
+        "conditions": [],
+        "kind": "reference",
+        "callback": "mutationFn",
+        "effects": [
+          {
+            "line": 60,
+            "action": "router.push"
+          }
+        ]
+      }
+    ],
+    "src/entities/requests/absence-request/api/request.api.ts.updateAbsenceRequest": [
+      {
+        "file": "src/_pages/staff/absence-request/ui/AbsenceRequestDetailPage.tsx",
+        "line": 69,
         "context": "callback",
         "conditions": [],
         "effects": []
