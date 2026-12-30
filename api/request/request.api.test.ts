@@ -38,6 +38,10 @@ import {
   deletePurchaseRequestProposalReceipt,
   generateAdminPurchaseRequestResolutionDocument,
   savePurchaseRequestProposal,
+  saveAdminPurchaseRequestProposal,
+  generatePurchaseRequestProposalDocument,
+  generateAdminPurchaseRequestProposalDocument,
+  generatePurchaseRequestResolutionDocument,
 } from "./request.api";
 
 describe("request.api", () => {
@@ -239,7 +243,9 @@ describe("request.api", () => {
     expect(response.content).toEqual([{ id: 21, title: "교재 결제 신청", status: "PENDING" }]);
     expect(observedQueryString).toContain("mine=true");
     expect(observedQueryString).toContain("paymentType=PREPAID");
-    expect(observedQueryString).toContain("departmentName=%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EB%B6%80");
+    expect(observedQueryString).toContain(
+      "departmentName=%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EB%B6%80",
+    );
     expect(observedQueryString).toContain("keyword=%EA%B5%90%EC%9E%AC");
     expect(observedQueryString).toContain("page=0");
     expect(observedQueryString).toContain("size=10");
@@ -543,10 +549,13 @@ describe("request.api", () => {
           return HttpResponse.json({ id: 1, receipts: [{ id: 9, fileId: "file-1" }] });
         },
       ),
-      http.delete(`${API_BASE_URL}/api/v1/purchase-requests/4/proposal/receipts/9`, ({ request }) => {
-        deletedPathname = new URL(request.url).pathname;
-        return new HttpResponse(null, { status: 200 });
-      }),
+      http.delete(
+        `${API_BASE_URL}/api/v1/purchase-requests/4/proposal/receipts/9`,
+        ({ request }) => {
+          deletedPathname = new URL(request.url).pathname;
+          return new HttpResponse(null, { status: 200 });
+        },
+      ),
     );
 
     const response = await attachPurchaseRequestProposalReceipt(
@@ -609,14 +618,15 @@ describe("request.api", () => {
     setAccessToken(VALID_ACCESS_TOKEN);
 
     server.use(
-      http.post(`${API_BASE_URL}/api/v1/admin/purchase-requests/4/resolution-document`, () =>
-        new HttpResponse(new Blob(["docx-content"]), { status: 200 }),
+      http.post(
+        `${API_BASE_URL}/api/v1/admin/purchase-requests/4/resolution-document`,
+        () => new HttpResponse(new Blob(["docx-content"]), { status: 200 }),
       ),
     );
 
-    await expect(generateAdminPurchaseRequestResolutionDocument({ requestId: 4 })).resolves.toBeInstanceOf(
-      Blob,
-    );
+    await expect(
+      generateAdminPurchaseRequestResolutionDocument({ requestId: 4 }),
+    ).resolves.toBeInstanceOf(Blob);
   });
 
   it("updates purchase item receipts through the requester endpoint", async () => {
@@ -626,14 +636,11 @@ describe("request.api", () => {
     let observedBody: unknown;
 
     server.use(
-      http.post(
-        `${API_BASE_URL}/api/v1/purchase-requests/4/item-receipts`,
-        async ({ request }) => {
-          observedPathname = new URL(request.url).pathname;
-          observedBody = await request.json();
-          return HttpResponse.json({ id: 4, status: "PURCHASED" });
-        },
-      ),
+      http.post(`${API_BASE_URL}/api/v1/purchase-requests/4/item-receipts`, async ({ request }) => {
+        observedPathname = new URL(request.url).pathname;
+        observedBody = await request.json();
+        return HttpResponse.json({ id: 4, status: "PURCHASED" });
+      }),
     );
 
     await updatePurchaseItemReceipts(
@@ -667,10 +674,13 @@ describe("request.api", () => {
     let observedPathname = "";
 
     server.use(
-      http.patch(`${API_BASE_URL}/api/v1/admin/purchase-requests/4/item-receipts`, ({ request }) => {
-        observedPathname = new URL(request.url).pathname;
-        return HttpResponse.json({ id: 4, status: "PURCHASED" });
-      }),
+      http.patch(
+        `${API_BASE_URL}/api/v1/admin/purchase-requests/4/item-receipts`,
+        ({ request }) => {
+          observedPathname = new URL(request.url).pathname;
+          return HttpResponse.json({ id: 4, status: "PURCHASED" });
+        },
+      ),
     );
 
     await updateAdminPurchaseItemReceipts(
@@ -703,5 +713,80 @@ describe("request.api", () => {
     ).rejects.toMatchObject({
       response: { status: 404 },
     });
+  });
+});
+
+describe("finance permission-specific contracts", () => {
+  it("saves the admin proposal through its own endpoint and returns the saved proposal", async () => {
+    setAccessToken(VALID_ACCESS_TOKEN);
+    const body = {
+      proposalTitle: "품의 제목",
+      resolutionTitle: "결의 제목",
+      proposalAmount: 30,
+      items: [],
+    };
+    const response = { id: 8, ...body, receipts: [{ id: 9, fileId: "file-1" }] };
+    let observed: unknown;
+    server.use(
+      http.put(`${API_BASE_URL}/api/v1/admin/purchase-requests/4/proposal`, async ({ request }) => {
+        observed = { auth: request.headers.get("authorization"), body: await request.json() };
+        return HttpResponse.json(response);
+      }),
+    );
+    await expect(saveAdminPurchaseRequestProposal({ requestId: 4 }, body)).resolves.toEqual(
+      response,
+    );
+    expect(observed).toEqual({ auth: `Bearer ${VALID_ACCESS_TOKEN}`, body });
+  });
+
+  it.each([
+    ["purchase-requests/4/proposal-document", generatePurchaseRequestProposalDocument],
+    ["admin/purchase-requests/4/proposal-document", generateAdminPurchaseRequestProposalDocument],
+    ["purchase-requests/4/resolution-document", generatePurchaseRequestResolutionDocument],
+    [
+      "admin/purchase-requests/4/resolution-document",
+      generateAdminPurchaseRequestResolutionDocument,
+    ],
+  ] as const)("downloads %s with authorization and no body", async (path, generate) => {
+    setAccessToken(VALID_ACCESS_TOKEN);
+    let observed: unknown;
+    server.use(
+      http.post(`${API_BASE_URL}/api/v1/${path}`, async ({ request }) => {
+        observed = { auth: request.headers.get("authorization"), body: await request.text() };
+        return new HttpResponse("docx-content", {
+          headers: {
+            "Content-Type":
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          },
+        });
+      }),
+    );
+    const result = await generate({ requestId: 4 });
+    expect(result).toBeInstanceOf(Blob);
+    expect(result.size).toBeGreaterThan(0);
+    expect(observed).toEqual({ auth: `Bearer ${VALID_ACCESS_TOKEN}`, body: "" });
+  });
+
+  it("sends admin item receipts using PATCH with the full transaction body", async () => {
+    setAccessToken(VALID_ACCESS_TOKEN);
+    const body = {
+      departmentId: 7,
+      transactions: [{ vendorId: 2, itemNames: ["교재"], amount: 30, receiptFileId: "file-1" }],
+    };
+    let observed: unknown;
+    server.use(
+      http.patch(
+        `${API_BASE_URL}/api/v1/admin/purchase-requests/4/item-receipts`,
+        async ({ request }) => {
+          observed = { auth: request.headers.get("authorization"), body: await request.json() };
+          return HttpResponse.json({ id: 4, status: "PURCHASED" });
+        },
+      ),
+    );
+    await expect(updateAdminPurchaseItemReceipts({ requestId: 4 }, body)).resolves.toEqual({
+      id: 4,
+      status: "PURCHASED",
+    });
+    expect(observed).toEqual({ auth: `Bearer ${VALID_ACCESS_TOKEN}`, body });
   });
 });
