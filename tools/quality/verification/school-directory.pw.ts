@@ -233,8 +233,8 @@ test("D07 empty contact queries show an empty state", async ({ browser }) => {
       await expect(teachers.getByRole("button")).toHaveCount(0);
       await expect(students.getByRole("button")).toHaveCount(0);
       // Empty-state messages are required even when both result lists are empty.
-      await expect(teachers.getByText(/연락망.*없/)).toBeVisible();
-      await expect(students.getByText(/연락망.*없/)).toBeVisible();
+      await expect.soft(teachers.getByText(/연락망.*없/)).toBeVisible();
+      await expect.soft(students.getByText(/연락망.*없/)).toBeVisible();
     } finally {
       await context.close();
     }
