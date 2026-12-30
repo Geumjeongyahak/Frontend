@@ -106,7 +106,7 @@ for (const width of [390, 769]) {
 
 for (const [id, from, to] of [
   ["R14", "/info", "/info/history"],
-  ["R28", "/admin/login", "/login?returnTo=/admin"],
+  ["R28", "/admin/login", "/login?returnTo=%2Fadmin"],
   ["R58", "/staff/class-management", "/staff/class-management/weekly-schedule"],
   ["R63", "/staff", "/staff/class-management/weekly-schedule"],
 ]) {
@@ -115,5 +115,6 @@ for (const [id, from, to] of [
     await isolate(context);
     await page.goto(site + from + "?source=synthetic&view=weekly");
     await expect(page).toHaveURL(site + to);
+    if (id === "R28") expect(new URL(page.url()).searchParams.get("returnTo")).toBe("/admin");
   });
 }
