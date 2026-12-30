@@ -17,3 +17,10 @@ export type {
   PasswordResetRequestDto,
   PasswordResetConfirmRequestDto,
 } from "./api/auth.dto";
+
+export { getSignupErrorMessage, getVerificationStatusMessage } from "./model/authErrorMessages";
+export {
+  getPendingEmailVerificationEmail,
+  setPendingEmailVerificationEmail,
+  clearPendingEmailVerificationEmail,
+} from "./model/emailVerificationSession";
