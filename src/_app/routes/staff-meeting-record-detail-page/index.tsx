@@ -2,7 +2,7 @@
 
 import type { ComponentProps } from "react";
 import { MeetingRecordDetailPage } from "@fsd/_pages/archive/meeting-records";
-import MeetingRecordAdapter from "./MeetingRecordAdapter";
+import MeetingRecordAdapter from "../staff-meeting-record-adapter";
 
 export default function MeetingRecordDetailPageAdapter(
   props: ComponentProps<typeof MeetingRecordDetailPage>,
