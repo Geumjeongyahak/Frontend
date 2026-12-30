@@ -16,7 +16,8 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: mocks.replace }
 vi.mock("@/hooks/useAuthSession", () => ({
   useAuthSession: () => ({ status: mocks.status, user: { id: 7, name: "교원" } }),
 }));
-vi.mock("@/api/meetingRecord/meetingRecord.api", () => ({
+vi.mock("@fsd/entities/meeting-record", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/meeting-record")>()),
   getMeetingRecords: mocks.list,
   createAbsenceReport: mocks.create,
   updateAbsenceReport: mocks.update,
