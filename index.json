@@ -2751,6 +2751,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T01:36:18.523Z"
+        },
+        {
+          "id": "245cc17a376aa57532b28596ceeee46a0d0b0cde",
+          "commit": "245cc17a376aa57532b28596ceeee46a0d0b0cde",
+          "date": "2026-12-30T01:30:19Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/245cc17a376aa57532b28596ceeee46a0d0b0cde.json",
+          "pr": 353,
+          "title": "[P3-33] 시간표 복사 대상 선택과 요청 및 충돌 안내 분리",
+          "originalTitle": "[P3-33] 시간표 복사 대상 선택과 요청 및 충돌 안내 분리",
+          "runId": "52655046063",
+          "measuredAt": "2026-12-30T01:39:20.401Z",
+          "parent": "722e1c7175c74fae021e5e6d1608edd7434f4ebf",
+          "changes": {
+            "added": 4,
+            "modified": 9,
+            "deleted": 1,
+            "renamed": 0,
+            "total": 14,
+            "measured": 7,
+            "prTotal": 14
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 14,
+          "metadataCheckedAt": "2026-12-30T01:43:17.563Z"
         }
       ],
       "status": "active",
@@ -2838,14 +2865,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "245cc17a376aa57532b28596ceeee46a0d0b0cde",
-      "pr": 353,
-      "date": "2026-12-30T01:30:19Z",
-      "status": "pending",
-      "runId": "52655046063"
     }
   ],
   "repository": {
