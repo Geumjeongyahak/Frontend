@@ -3939,6 +3939,33 @@
           "metadataPartial": false,
           "prTotal": 7,
           "metadataCheckedAt": "2026-12-30T05:47:11.885Z"
+        },
+        {
+          "id": "97eac90f24f9f35700ecebcff6766900c0c7c384",
+          "commit": "97eac90f24f9f35700ecebcff6766900c0c7c384",
+          "date": "2026-12-30T05:38:17Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/97eac90f24f9f35700ecebcff6766900c0c7c384.json",
+          "pr": 397,
+          "title": "[P5-06] 모바일 교환·결강 탭과 제안 상태 검증",
+          "originalTitle": "[P5-06] 모바일 교환·결강 탭과 제안 상태 검증",
+          "runId": "52688269339",
+          "measuredAt": "2026-12-30T05:46:11.408Z",
+          "parent": "2b175d45f152d4e1f4e8b223686d3680de9c935f",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T05:49:36.014Z"
         }
       ],
       "status": "active",
@@ -4026,14 +4053,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "97eac90f24f9f35700ecebcff6766900c0c7c384",
-      "pr": 397,
-      "date": "2026-12-30T05:38:17Z",
-      "status": "pending",
-      "runId": "52688269339"
     },
     {
       "branch": "migration/fsd",
