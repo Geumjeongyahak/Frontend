@@ -1,6 +1,4 @@
-import type { HeaderDropdownMenu } from "@/types/home";
-
-export const headerMenus: HeaderDropdownMenu[] = [
+export const headerMenus = [
   {
     label: "기관 정보",
     href: "/info/history",
