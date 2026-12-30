@@ -7,6 +7,54 @@ const ts = require("typescript");
 const layers = ["_app", "_pages", "widgets", "features", "entities", "shared"];
 const segments = new Set(["ui", "model", "api", "lib", "config"]);
 
+const userDto = "src/entities/organization/user/api/user.dto.ts";
+const defaultEntityExceptions = [
+  {
+    provider: "src/entities/organization/classroom",
+    consumer: "src/entities/organization/user",
+    sourceFile: userDto,
+    typeName: "ClassroomType",
+    reason: "User DTO references the classroom-owned classroom type.",
+    removalCondition: "Remove when the user DTO no longer references ClassroomType.",
+  },
+  {
+    provider: "src/entities/learning/subject",
+    consumer: "src/entities/organization/user",
+    sourceFile: userDto,
+    typeName: "SubjectDayOfWeek",
+    reason: "User DTO references the subject-owned day-of-week type.",
+    removalCondition: "Remove when the user DTO no longer references SubjectDayOfWeek.",
+  },
+];
+
+function matchesException(exception, provider, consumer, file, node) {
+  if (
+    exception.provider !== provider ||
+    exception.consumer !== consumer ||
+    typeof exception.reason !== "string" ||
+    !exception.reason.trim() ||
+    typeof exception.removalCondition !== "string" ||
+    !exception.removalCondition.trim()
+  )
+    return false;
+  if (exception.sourceFile && exception.sourceFile !== file) return false;
+  if (!exception.typeName) return true;
+  if (!ts.isImportDeclaration(node) || !node.importClause) return false;
+  const clause = node.importClause;
+  const bindings = clause.namedBindings;
+  return (
+    !clause.name &&
+    bindings &&
+    ts.isNamedImports(bindings) &&
+    bindings.elements.length > 0 &&
+    bindings.elements.every(
+      (element) =>
+        (clause.isTypeOnly || element.isTypeOnly) &&
+        (element.propertyName ?? element.name).text === exception.typeName,
+    )
+  );
+}
+
 function layerOf(file) {
   const parts = file.split("/");
   const rank = parts[0] === "src" ? layers.indexOf(parts[1]) : -1;
@@ -53,19 +101,13 @@ function resolveImport(from, specifier, files) {
   return candidates.find((candidate) => files.has(candidate)) ?? null;
 }
 
-function check(files, entityExceptions = []) {
+function check(files, entityExceptions = defaultEntityExceptions) {
   const errors = [];
-  const exceptions = new Set(
-    entityExceptions
-      .filter(
-        (e) =>
-          typeof e.reason === "string" &&
-          e.reason.trim() &&
-          typeof e.removalCondition === "string" &&
-          e.removalCondition.trim(),
-      )
-      .map((e) => JSON.stringify([e.provider, e.consumer])),
-  );
+  function hasException(provider, consumer, file, node) {
+    return entityExceptions.some((exception) =>
+      matchesException(exception, provider, consumer, file, node),
+    );
+  }
   for (const [file, source] of files) {
     const from = layerOf(file);
     const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
@@ -121,7 +163,7 @@ function check(files, entityExceptions = []) {
             target === cross + ".tsx" ||
             target === cross + "/index.ts" ||
             target === cross + "/index.tsx") &&
-          exceptions.has(JSON.stringify([toSlice, fromSlice]));
+          hasException(toSlice, fromSlice, file, node);
         if (!permitted) report("same-layer-slice", target, node);
       }
       if (toSlice && toSlice !== fromSlice) {
@@ -133,7 +175,7 @@ function check(files, entityExceptions = []) {
         if (
           cross &&
           (!fromSlice ||
-            !exceptions.has(JSON.stringify([toSlice, fromSlice])) ||
+            !hasException(toSlice, fromSlice, file, node) ||
             !relative.match(/^@x\/([^/.]+)/)?.[1] ||
             relative.match(/^@x\/([^/.]+)/)[1] !== path.posix.basename(fromSlice))
         )
@@ -201,7 +243,9 @@ if (require.main === module) {
   const args = process.argv.slice(2);
   if (args.length && (args.length !== 2 || args[0] !== "--exceptions"))
     throw new Error("Usage: node scripts/migration/check-fsd.cjs [--exceptions <json-file>]");
-  const exceptions = args.length ? JSON.parse(fs.readFileSync(args[1], "utf8")) : [];
+  const exceptions = args.length
+    ? JSON.parse(fs.readFileSync(args[1], "utf8"))
+    : defaultEntityExceptions;
   if (!Array.isArray(exceptions)) throw new Error("Exceptions must be an array.");
   const errors = check(checkout(path.resolve(__dirname, "../..")), exceptions);
   for (const error of errors)
@@ -210,4 +254,4 @@ if (require.main === module) {
   if (errors.length) process.exitCode = 1;
 }
 
-module.exports = { check, checkout };
+module.exports = { check, checkout, defaultEntityExceptions };

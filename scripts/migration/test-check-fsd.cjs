@@ -160,3 +160,57 @@ test("App and Shared public entries require explicit exports", () => {
     assert.deepEqual(findings(file, "export * from 'some-package';"), ["wildcard-public-export"]);
   }
 });
+
+test("default user DTO exceptions permit only the documented type imports", () => {
+  const file = "src/entities/organization/user/api/user.dto.ts";
+  const fixtures = {
+    ...base,
+    "src/entities/organization/user/index.ts": "",
+    "src/entities/organization/user/api/user.dto.ts": "",
+    "src/entities/organization/classroom/@x/user.ts": "export type ClassroomType = string;",
+    "src/entities/learning/subject/@x/user.ts": "export type SubjectDayOfWeek = string;",
+  };
+  function rules(source, target = file) {
+    return check(new Map(Object.entries({ ...fixtures, [target]: source })))
+      .map(({ rule }) => rule)
+      .sort();
+  }
+  const classroom = "@fsd/entities/organization/classroom/@x/user";
+  const subject = "@fsd/entities/learning/subject/@x/user";
+  assert.deepEqual(
+    rules(
+      "import type { ClassroomType } from '" +
+        classroom +
+        "';\n" +
+        "import { type SubjectDayOfWeek } from '" +
+        subject +
+        "';",
+    ),
+    [],
+  );
+  for (const source of [
+    "import { ClassroomType } from '" + classroom + "';",
+    "import { type ClassroomType, other } from '" + classroom + "';",
+    "import type { Other } from '" + classroom + "';",
+    "export type { ClassroomType } from '" + classroom + "';",
+    "type A = typeof import('" + classroom + "');",
+    "const a = import('" + classroom + "');",
+    "import type * as C from '" + classroom + "';",
+  ]) {
+    assert.deepEqual(rules(source), ["entity-exception", "same-layer-slice"], source);
+  }
+  assert.deepEqual(
+    rules(
+      "import type { ClassroomType } from '" + classroom + "';",
+      "src/entities/organization/user/api/other.ts",
+    ),
+    ["entity-exception", "same-layer-slice"],
+  );
+  assert.deepEqual(
+    rules(
+      "import type { ClassroomType } from '" + classroom + "';",
+      "src/entities/learning/daily-schedule/model/use.ts",
+    ),
+    ["entity-exception", "same-layer-slice"],
+  );
+});
