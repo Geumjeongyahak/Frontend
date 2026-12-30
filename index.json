@@ -7993,6 +7993,34 @@
           "metadataPartial": false,
           "prTotal": 9,
           "metadataCheckedAt": "2026-12-30T16:34:55.879Z"
+        },
+        {
+          "id": "dce8dae0d27fcda0d65518ba452be4256090e59c",
+          "commit": "dce8dae0d27fcda0d65518ba452be4256090e59c",
+          "date": "2026-12-30T16:22:22Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/dce8dae0d27fcda0d65518ba452be4256090e59c.json",
+          "pr": 552,
+          "title": "[P9-42] 대시보드 초기 탐색 실패 원인 기록",
+          "originalTitle": "[P9-42] 대시보드 초기 탐색 실패 원인 기록",
+          "runId": "52790731944",
+          "measuredAt": "2026-12-30T16:34:21.497Z",
+          "gapBefore": true,
+          "parent": "107958cb71956da368f4c4e963b8ecae0d0729ea",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T16:38:50.212Z"
         }
       ],
       "status": "active",
@@ -8112,14 +8140,6 @@
       "date": "2026-12-30T16:22:11Z",
       "status": "pending",
       "runId": "52790698687"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "dce8dae0d27fcda0d65518ba452be4256090e59c",
-      "pr": 552,
-      "date": "2026-12-30T16:22:22Z",
-      "status": "pending",
-      "runId": "52790731944"
     },
     {
       "branch": "migration/fsd",
