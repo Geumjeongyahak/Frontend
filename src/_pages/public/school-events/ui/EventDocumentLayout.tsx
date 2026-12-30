@@ -2,8 +2,8 @@
 
 import type { ReactNode } from "react";
 import styled from "styled-components";
-import { EventInfoSidebar } from "@/components/info/events/EventInfoLayout";
-import { colors, layout } from "@/styles/tokens";
+import { EventInfoSidebar } from "./EventInfoLayout";
+import { colors, layout } from "@fsd/shared/config";
 
 type EventDocumentLayoutProps = {
   children: ReactNode;
