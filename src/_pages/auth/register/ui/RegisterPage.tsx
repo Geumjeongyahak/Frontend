@@ -3,7 +3,11 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import styled from "styled-components";
-import { signup } from "@fsd/features/auth/auth-by-email";
+import {
+  getSignupErrorMessage,
+  setPendingEmailVerificationEmail,
+  signup,
+} from "@fsd/features/auth/auth-by-email";
 import {
   Field,
   FieldGroup,
@@ -15,7 +19,7 @@ import {
 } from "@fsd/shared/ui/auth-presentation";
 import { AuthShell } from "@fsd/shared/ui/auth-presentation";
 import { colors } from "@fsd/shared/config";
-import { openDatePicker } from "@fsd/shared/lib";
+import { formatPhoneNumber, openDatePicker } from "@fsd/shared/lib";
 
 type RegisterFormState = {
   password: string;
@@ -35,17 +39,7 @@ const initialState: RegisterFormState = {
   phoneNumber: "",
 };
 
-export type RegisterPageProps = {
-  onPendingEmail: (email: string) => void;
-  getSignupErrorMessage: (error: unknown) => string;
-  formatPhoneNumber: (value: string) => string;
-};
-
-export function RegisterPage({
-  onPendingEmail,
-  getSignupErrorMessage,
-  formatPhoneNumber,
-}: RegisterPageProps) {
+export function RegisterPage() {
   const router = useRouter();
   const [form, setForm] = useState(initialState);
   const [statusMessage, setStatusMessage] = useState("");
@@ -88,7 +82,7 @@ export function RegisterPage({
         birthDate: form.birthDate,
         phoneNumber: form.phoneNumber.trim() || undefined,
       });
-      onPendingEmail(email);
+      setPendingEmailVerificationEmail(email);
       router.replace("/auth/email-verification");
     } catch (error) {
       setStatusMessage(getSignupErrorMessage(error));

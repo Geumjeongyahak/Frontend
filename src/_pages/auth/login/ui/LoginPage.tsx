@@ -18,6 +18,7 @@ import {
 } from "@fsd/shared/ui/auth-presentation";
 import { AuthShell } from "@fsd/shared/ui/auth-presentation";
 import { colors, spacing, typography } from "@fsd/shared/config";
+import { getSafeLoginReturnTo } from "@fsd/shared/lib";
 
 type LoginFormState = {
   email: string;
@@ -29,12 +30,7 @@ const initialState: LoginFormState = {
   password: "",
 };
 
-export type LoginPageProps = {
-  resolveReturnTo: (value: string | null | undefined) => string;
-  returnTo?: string;
-};
-
-export function LoginPage({ returnTo: requestedReturnTo, resolveReturnTo }: LoginPageProps) {
+export function LoginPage({ returnTo: requestedReturnTo }: { returnTo?: string }) {
   const router = useRouter();
   const [form, setForm] = useState(initialState);
   const [statusMessage, setStatusMessage] = useState("");
@@ -44,7 +40,7 @@ export function LoginPage({ returnTo: requestedReturnTo, resolveReturnTo }: Logi
   const passwordResetHref = form.email.trim()
     ? `/auth/password-reset?email=${encodeURIComponent(form.email.trim())}`
     : "/auth/password-reset";
-  const returnTo = resolveReturnTo(requestedReturnTo);
+  const returnTo = getSafeLoginReturnTo(requestedReturnTo);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
