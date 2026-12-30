@@ -1,4 +1,4 @@
-import BoardListPageClient from "@/components/staff/board/BoardListPageClient";
+import BoardListPageClient from "@fsd/_app/routes/staff-board-list-page";
 import type { BoardType } from "@fsd/entities/content/channel";
 
 type PageProps = {

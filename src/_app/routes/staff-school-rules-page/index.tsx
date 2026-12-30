@@ -1,10 +1,9 @@
 "use client";
 
 import { SchoolRulesPage } from "@fsd/_pages/archive/school-rules";
-import { configureAuth } from "@fsd/_app/bootstrap";
-import { useAuthSession } from "@fsd/_app/session";
-import ToastEditorField from "@/components/admin/posts/ToastEditorField";
-import ToastViewerField from "@/components/admin/posts/ToastViewerField";
+import { configureAuth } from "../../bootstrap";
+import { useAuthSession } from "../../session";
+import { ToastEditorField, ToastViewerField } from "@fsd/shared/ui/rich-text";
 
 configureAuth();
 

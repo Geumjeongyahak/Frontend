@@ -1,17 +1,14 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import BoardCommentSection from "@/components/staff/board/BoardCommentSection";
+import { PostComments } from "@fsd/widgets/content/post-comments";
 
 const api = vi.hoisted(() => ({
   list: vi.fn(),
   create: vi.fn(),
   update: vi.fn(),
   remove: vi.fn(),
-  user: { id: 7, name: "교원", role: "VOLUNTEER" },
-}));
-vi.mock("@fsd/_app/session", () => ({
-  useAuthSession: () => ({ status: "authenticated", user: api.user }),
+  user: { id: 7, name: "교원", role: "VOLUNTEER" as const },
 }));
 vi.mock("@fsd/entities/content/post", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@fsd/entities/content/post")>()),
@@ -41,7 +38,7 @@ afterEach(() => {
 it("댓글 실패 후 입력을 유지하고 답글·수정·삭제에 동일한 캐시를 갱신한다", async () => {
   render(
     <QueryClientProvider client={client}>
-      <BoardCommentSection channelId={10} postId={20} />
+      <PostComments channelId={10} postId={20} authStatus="authenticated" user={api.user} />
     </QueryClientProvider>,
   );
   expect(await screen.findByText("내 댓글")).toBeTruthy();

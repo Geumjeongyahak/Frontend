@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import ArchiveDocumentListPage from "@/components/staff/archive/archive-document-section/ArchiveDocumentListPage";
-import ArchiveDocumentDetailPage from "@/components/staff/archive/archive-document-section/ArchiveDocumentDetailPage";
+import ArchiveDocumentListPage from "@fsd/_app/routes/staff-archive-document-list-page";
+import ArchiveDocumentDetailPage from "@fsd/_app/routes/staff-archive-document-detail-page";
 import { archiveDocumentConfigs } from "@/config/archiveDocuments";
 
 const api = vi.hoisted(() => ({

@@ -5,16 +5,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HttpResponse, http } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
 import { setAccessToken } from "@fsd/shared/api/http";
-import BoardListPageClient from "@/components/staff/board/BoardListPageClient";
-import BoardDetailPageClient from "@/components/staff/board/BoardDetailPageClient";
-import BoardCreatePageClient from "@/components/staff/board/BoardCreatePageClient";
+import BoardListPageClient from "@fsd/_app/routes/staff-board-list-page";
+import BoardDetailPageClient from "@fsd/_app/routes/staff-board-detail-page";
+import BoardCreatePageClient from "@fsd/_app/routes/staff-board-create-page";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 
-vi.mock("@/components/admin/posts/ToastViewerField", () => ({
-  default: ({ value }: { value: string }) => <div>{value}</div>,
-}));
-vi.mock("@/components/admin/posts/ToastEditorField", () => ({ default: () => null }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
   usePathname: () => "/staff/board",
@@ -55,3 +51,8 @@ it.each(["list", "detail", "create"] as const)(
     await waitFor(() => expect(reads).toBe(2));
   },
 );
+
+vi.mock("@fsd/shared/ui/rich-text", () => ({
+  ToastViewerField: ({ value }: { value: string }) => <div>{value}</div>,
+  ToastEditorField: () => null,
+}));

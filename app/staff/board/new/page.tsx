@@ -1,4 +1,4 @@
-import BoardCreatePageClient from "@/components/staff/board/BoardCreatePageClient";
+import BoardCreatePageClient from "@fsd/_app/routes/staff-board-create-page";
 
 type PageProps = {
   searchParams?: Promise<{

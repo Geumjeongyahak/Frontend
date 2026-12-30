@@ -7,8 +7,8 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { setAccessToken } from "@fsd/shared/api/http";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
-import BoardListPageClient from "@/components/staff/board/BoardListPageClient";
-import BoardDetailPageClient from "@/components/staff/board/BoardDetailPageClient";
+import BoardListPageClient from "@fsd/_app/routes/staff-board-list-page";
+import BoardDetailPageClient from "@fsd/_app/routes/staff-board-detail-page";
 
 const session = vi.hoisted(() => ({
   current: { status: "unauthenticated", user: null } as {
@@ -17,9 +17,7 @@ const session = vi.hoisted(() => ({
   },
 }));
 vi.mock("@fsd/_app/session", () => ({ useAuthSession: () => session.current }));
-vi.mock("@/components/admin/posts/ToastViewerField", () => ({
-  default: ({ value }: { value: string }) => <div>{value}</div>,
-}));
+
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
   usePathname: () => "/staff/board",
@@ -93,3 +91,7 @@ it("작성자 상세 삭제 실패 시 본문과 수정 권한을 유지한다",
   expect(screen.getByText("교원 게시글")).toBeTruthy();
   expect(deletes).toBe(1);
 });
+
+vi.mock("@fsd/shared/ui/rich-text", () => ({
+  ToastViewerField: ({ value }: { value: string }) => <div>{value}</div>,
+}));
