@@ -505,7 +505,9 @@
         "src/entities/learning/daily-schedule/model/dailyStudentAttendance.ts",
         "src/entities/organization/student/api/student.queryKeys.ts",
         "src/features/attendance/record-student-attendance/index.ts",
-        "src/features/attendance/record-student-attendance/ui/MobileStudentAttendanceList.tsx"
+        "src/features/attendance/record-student-attendance/ui/MobileStudentAttendanceList.tsx",
+        "src/features/attendance/record-student-attendance/model/buildAttendances.ts",
+        "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx"
       ],
       "decisions": [
         {
@@ -527,6 +529,10 @@
         {
           "task": "P4-27",
           "reason": "모바일 출석 목록의 읽기와 편집 화면을 같은 Feature에서 제공한다."
+        },
+        {
+          "task": "P4-31",
+          "reason": "PC 상세에서 편집한 출석과 원래 출석을 합치고 숫자형 학생 ID가 있는 항목을 순서대로 저장한다."
         }
       ],
       "legacy": [
