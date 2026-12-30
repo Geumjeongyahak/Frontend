@@ -8641,6 +8641,33 @@
           "metadataPartial": false,
           "prTotal": 12,
           "metadataCheckedAt": "2026-12-30T18:38:04.861Z"
+        },
+        {
+          "id": "0107893cded7eb186d57a37998d9ac36217d38c0",
+          "commit": "0107893cded7eb186d57a37998d9ac36217d38c0",
+          "date": "2026-12-30T18:23:32Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/0107893cded7eb186d57a37998d9ac36217d38c0.json",
+          "pr": 574,
+          "title": "[P10-19] 모바일 홈과 알림의 기존 연결 제거",
+          "originalTitle": "[P10-19] 모바일 홈과 알림의 기존 연결 제거",
+          "runId": "52812328815",
+          "measuredAt": "2026-12-30T18:37:12.956Z",
+          "parent": "e425724635eb8fea8b90279a588632919330c9fa",
+          "changes": {
+            "added": 1,
+            "modified": 14,
+            "deleted": 18,
+            "renamed": 0,
+            "total": 33,
+            "measured": 18,
+            "prTotal": 33
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 33,
+          "metadataCheckedAt": "2026-12-30T18:41:35.739Z"
         }
       ],
       "status": "active",
@@ -8755,14 +8782,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "0107893cded7eb186d57a37998d9ac36217d38c0",
-      "pr": 574,
-      "date": "2026-12-30T18:23:32Z",
-      "status": "pending",
-      "runId": "52812328815"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "5e7785de14cc36a0455f597f79a7978ce0fb0cae",
       "pr": 575,
       "date": "2026-12-30T18:30:50Z",
@@ -8784,6 +8803,22 @@
       "date": "2026-12-30T18:36:45Z",
       "status": "pending",
       "runId": "52814667068"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "eb1e07eb8d40aa26bc3a028c8766d28e63aeb64c",
+      "pr": 579,
+      "date": "2026-12-30T18:38:46Z",
+      "status": "pending",
+      "runId": "52815019993"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "666f6775bd3b1248a713de917239bbef0ca8bbca",
+      "pr": 580,
+      "date": "2026-12-30T18:40:04Z",
+      "status": "pending",
+      "runId": "52815239444"
     }
   ],
   "repository": {
