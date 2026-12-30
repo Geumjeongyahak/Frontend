@@ -177,10 +177,6 @@
         {
           "task": "P9-16",
           "reason": "전역 헤더의 화면별 메뉴와 표시 조건을 위젯으로 옮기고 세션과 로그아웃을 주입한다."
-        },
-        {
-          "task": "P8-38",
-          "reason": "계정 인증과 가입·재설정 화면을 이관했다. 홈·헤더 조합은 Phase 9에서 확인한다."
         }
       ],
       "legacy": [
@@ -235,10 +231,6 @@
         {
           "task": "P8-27",
           "reason": "PC·모바일 내 정보 화면과 프로필 처리 함수를 이관하고 세션과 Google 연결은 어댑터로 유지한다."
-        },
-        {
-          "task": "P8-38",
-          "reason": "PC와 모바일 내 정보 조회·수정을 이관했다. 설정 이동은 Phase 9에서 확인한다."
         }
       ],
       "legacy": [
@@ -537,7 +529,7 @@
         "src/entities/organization/classroom",
         "src/entities/organization/user"
       ],
-      "status": "migrated",
+      "status": "in_progress",
       "actual": [
         "src/entities/organization/classroom/index.ts",
         "src/entities/organization/classroom/api/classroom.api.ts",
@@ -582,10 +574,6 @@
         {
           "task": "P9-13",
           "reason": "분반·학생 조회와 등록·수정·선택 초기화를 위젯에서 처리하고 분반 목록을 대시보드에서 공유한다."
-        },
-        {
-          "task": "P8-38",
-          "reason": "분반·부서 관리와 권한 입력 화면을 이관했다."
         }
       ],
       "legacy": [
