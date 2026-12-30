@@ -973,7 +973,7 @@
       "businessIds": ["D05", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/document-forms/[postId]/page.tsx",
-        "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
+        "src/_app/routes/staff-archive-document-detail-page/index.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": ["postId"],
@@ -997,7 +997,7 @@
       "businessIds": ["D05", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/document-forms/new/page.tsx",
-        "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "src/_app/routes/staff-archive-document-form-page/index.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": [],
@@ -1020,7 +1020,7 @@
       "businessIds": ["D05", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/document-forms/page.tsx",
-        "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
+        "src/_app/routes/staff-archive-document-list-page/index.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": [],
@@ -1048,7 +1048,7 @@
       "businessIds": ["D04", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/exam-materials/[postId]/page.tsx",
-        "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
+        "src/_app/routes/staff-archive-document-detail-page/index.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": ["postId"],
@@ -1072,7 +1072,7 @@
       "businessIds": ["D04", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/exam-materials/new/page.tsx",
-        "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "src/_app/routes/staff-archive-document-form-page/index.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": [],
@@ -1095,7 +1095,7 @@
       "businessIds": ["D04", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/exam-materials/page.tsx",
-        "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
+        "src/_app/routes/staff-archive-document-list-page/index.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": [],
@@ -1123,7 +1123,7 @@
       "businessIds": ["D03", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/handover-documents/[postId]/page.tsx",
-        "components/staff/archive/archive-document-section/ArchiveDocumentDetailPage.tsx",
+        "src/_app/routes/staff-archive-document-detail-page/index.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": ["postId"],
@@ -1147,7 +1147,7 @@
       "businessIds": ["D03", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/handover-documents/new/page.tsx",
-        "components/staff/archive/archive-document-section/ArchiveDocumentFormPage.tsx",
+        "src/_app/routes/staff-archive-document-form-page/index.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": [],
@@ -1170,7 +1170,7 @@
       "businessIds": ["D03", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/handover-documents/page.tsx",
-        "components/staff/archive/archive-document-section/ArchiveDocumentListPage.tsx",
+        "src/_app/routes/staff-archive-document-list-page/index.tsx",
         "config/archiveDocuments.ts"
       ],
       "params": [],
@@ -1198,7 +1198,7 @@
       "businessIds": ["D01", "D02", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/meeting-records/[postId]/page.tsx",
-        "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx"
+        "src/_app/routes/staff-meeting-record-detail-page/index.tsx"
       ],
       "params": ["postId"],
       "query": [],
@@ -1223,7 +1223,7 @@
       "businessIds": ["D01", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/meeting-records/new/page.tsx",
-        "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx"
+        "src/_app/routes/staff-meeting-record-form-page/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -1245,7 +1245,7 @@
       "businessIds": ["D01", "D02", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/meeting-records/page.tsx",
-        "components/staff/archive/meeting-records/MeetingRecordsPage.tsx"
+        "src/_app/routes/staff-meeting-records-page/index.tsx"
       ],
       "params": [],
       "query": ["page", "mineOnly"],
@@ -1291,7 +1291,7 @@
       "businessIds": ["D06", "F01", "F02"],
       "sourceRefs": [
         "app/staff/archive/school-rules/page.tsx",
-        "components/staff/archive/school-rules/SchoolRulesPage.tsx"
+        "src/_app/routes/staff-school-rules-page/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -1313,7 +1313,7 @@
       "businessIds": ["E01", "F02", "F01"],
       "sourceRefs": [
         "app/staff/board/[postId]/page.tsx",
-        "components/staff/board/BoardDetailPageClient.tsx"
+        "src/_app/routes/staff-board-detail-page/index.tsx"
       ],
       "params": ["postId"],
       "query": ["channelId", "public"],
@@ -1337,7 +1337,7 @@
       "businessIds": ["E01", "F02", "F01"],
       "sourceRefs": [
         "app/staff/board/new/page.tsx",
-        "components/staff/board/BoardCreatePageClient.tsx"
+        "src/_app/routes/staff-board-create-page/index.tsx"
       ],
       "params": [],
       "query": ["postId", "channelId"],
@@ -1360,7 +1360,7 @@
       "businessIds": ["E01", "F02", "F01"],
       "sourceRefs": [
         "app/staff/board/page.tsx",
-        "components/staff/board/BoardListPageClient.tsx",
+        "src/_app/routes/staff-board-list-page/index.tsx",
         "src/entities/content/channel/index.ts"
       ],
       "params": [],

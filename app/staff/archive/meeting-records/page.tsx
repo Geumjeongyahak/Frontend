@@ -1,4 +1,4 @@
-import MeetingRecordsPage from "@/components/staff/archive/meeting-records/MeetingRecordsPage";
+import MeetingRecordsPage from "@fsd/_app/routes/staff-meeting-records-page";
 
 type PageProps = {
   searchParams?: Promise<{
@@ -13,10 +13,5 @@ export default async function Page({ searchParams }: PageProps) {
   const parsedPage = rawPage ? Number(rawPage) : 1;
   const mineOnly = resolvedSearchParams?.mineOnly === "1";
 
-  return (
-    <MeetingRecordsPage
-      initialPage={parsedPage}
-      initialMineOnly={mineOnly}
-    />
-  );
+  return <MeetingRecordsPage initialPage={parsedPage} initialMineOnly={mineOnly} />;
 }

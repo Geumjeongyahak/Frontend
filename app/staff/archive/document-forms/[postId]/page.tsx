@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import ArchiveDocumentDetailPage from "@/components/staff/archive/archive-document-section/ArchiveDocumentDetailPage";
+import ArchiveDocumentDetailPage from "@fsd/_app/routes/staff-archive-document-detail-page";
 import { archiveDocumentConfigs } from "@/config/archiveDocuments";
 
 type PageProps = {

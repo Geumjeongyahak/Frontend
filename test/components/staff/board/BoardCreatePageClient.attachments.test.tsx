@@ -11,7 +11,7 @@ import { useAuthSession } from "@fsd/_app/session";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 
-import BoardCreatePageClient from "@/components/staff/board/BoardCreatePageClient";
+import BoardCreatePageClient from "@fsd/_app/routes/staff-board-create-page";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
@@ -19,7 +19,6 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("@fsd/_app/session", () => ({ useAuthSession: vi.fn() }));
-vi.mock("@/components/admin/posts/ToastEditorField", () => ({ default: () => null }));
 
 const channelId = 5;
 const postId = 9;
@@ -142,3 +141,5 @@ it("refuses to change attachments on someone else's post before turning it into 
   );
   expect(calls).toEqual([]);
 });
+
+vi.mock("@fsd/shared/ui/rich-text", () => ({ ToastEditorField: () => null }));

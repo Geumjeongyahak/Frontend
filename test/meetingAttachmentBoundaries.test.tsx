@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import MeetingRecordFormPage from "@/components/staff/archive/meeting-records/MeetingRecordFormPage";
+import MeetingRecordFormPage from "@fsd/_app/routes/staff-meeting-record-form-page";
 import { extractMeetingRecordAttachments } from "@fsd/_pages/archive/meeting-records";
 
 const api = vi.hoisted(() => ({
@@ -24,21 +24,6 @@ vi.mock("@fsd/entities/meeting-record", async (importOriginal) => ({
   updateMeetingRecord: api.update,
   attachMeetingRecordFile: api.attach,
   deleteMeetingRecordAttachment: api.remove,
-}));
-vi.mock("@/components/admin/posts/ToastEditorField", () => ({
-  default: ({
-    initialValue,
-    onChange,
-  }: {
-    initialValue: string;
-    onChange: (value: string) => void;
-  }) => (
-    <textarea
-      aria-label="안건 편집"
-      defaultValue={initialValue}
-      onChange={(event) => onChange(event.target.value)}
-    />
-  ),
 }));
 
 let client: QueryClient;
@@ -150,3 +135,20 @@ it("기존 회의 첨부는 즉시 삭제를 요청하고 완료된 뒤 화면�
   expect(screen.getByText("b.pdf")).toBeTruthy();
   expect(api.update).not.toHaveBeenCalled();
 });
+
+vi.mock("@fsd/shared/ui/rich-text", () => ({
+  ToastViewerField: ({ value }: { value: string }) => <div>{value}</div>,
+  ToastEditorField: ({
+    initialValue,
+    onChange,
+  }: {
+    initialValue: string;
+    onChange: (value: string) => void;
+  }) => (
+    <textarea
+      aria-label="안건 편집"
+      defaultValue={initialValue}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  ),
+}));

@@ -4,7 +4,7 @@ import {
   resolveArchiveChannel,
   resolveArchiveChannelByName,
 } from "@fsd/entities/content/channel";
-import { publishArchivePostWithNewFiles } from "@/components/staff/archive/archive-document-section/archiveDocumentUpload";
+import { writePost } from "@fsd/features/content/write-post";
 import { archiveDocumentConfigs } from "@/config/archiveDocuments";
 
 const api = vi.hoisted(() => ({
@@ -57,10 +57,13 @@ it.each(Object.values(archiveDocumentConfigs))(
 
 const common = {
   channelId: 20,
-  title: "제목",
-  contentHtml: "내용",
-  allowComment: true,
-  isPinned: false,
+  body: { title: "제목", contentHtml: "내용", allowComment: true },
+  isAuthor: true,
+  requireUploadedFileId: true,
+  forceDraft: true,
+  removedFileIds: [],
+  createPinned: false,
+  pinned: false,
   errorLabel: "인수인계서",
 };
 it("첨부 실패 시 발행과 기존 파일 해제를 중단하고 초안은 유지한다", async () => {
@@ -68,11 +71,10 @@ it("첨부 실패 시 발행과 기존 파일 해제를 중단하고 초안은 �
   api.upload.mockResolvedValueOnce({ fileId: "first" }).mockRejectedValueOnce(failure);
   const files = [new File(["a"], "a.pdf"), new File(["b"], "b.pdf")];
   await expect(
-    publishArchivePostWithNewFiles({
+    writePost({
       ...common,
       mode: "update",
       postId: 8,
-      initialPinned: false,
       files,
       removedFileIds: ["old"],
     }),
@@ -98,15 +100,12 @@ it("첨부 ID 누락은 발행하지 않고 성공 시에는 업로드·해제·
     ...common,
     mode: "update" as const,
     postId: 8,
-    initialPinned: false,
     files: [file],
     removedFileIds: ["old"],
   };
-  await expect(publishArchivePostWithNewFiles(params)).rejects.toThrow(
-    "파일 업로드에 실패했습니다.",
-  );
+  await expect(writePost(params)).rejects.toThrow("파일 업로드에 실패했습니다.");
   expect(api.publish).not.toHaveBeenCalled();
-  await expect(publishArchivePostWithNewFiles(params)).resolves.toMatchObject({
+  await expect(writePost(params)).resolves.toMatchObject({
     status: "PUBLISHED",
   });
   expect(api.detach).toHaveBeenCalledWith({ channelId: 20, postId: 8, fileId: "old" });
@@ -118,8 +117,8 @@ it("첨부 ID 누락은 발행하지 않고 성공 시에는 업로드·해제·
   );
 });
 
-it("기존 자료실 발행 진입점은 파일 배열이 비어도 초안으로 발행한다", async () => {
-  await publishArchivePostWithNewFiles({ ...common, mode: "create", files: [] });
+it("자료실은 파일 배열이 비어도 초안으로 발행한다", async () => {
+  await writePost({ ...common, mode: "create", files: [] });
   expect(api.create).toHaveBeenCalledWith(
     { channelId: 20 },
     { title: "제목", contentHtml: "내용", status: "DRAFT", allowComment: true },

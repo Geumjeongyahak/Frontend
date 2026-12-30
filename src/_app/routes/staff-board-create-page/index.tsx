@@ -1,10 +1,10 @@
 "use client";
 
 import { BoardCreatePageClient } from "@fsd/_pages/staff/board";
-import { configureAuth } from "@fsd/_app/bootstrap";
-import StaffSidebar from "@fsd/_app/navigation/staff-sidebar";
-import { useAuthSession } from "@fsd/_app/session";
-import ToastEditorField from "@/components/admin/posts/ToastEditorField";
+import { configureAuth } from "../../bootstrap";
+import StaffSidebar from "../../navigation/staff-sidebar";
+import { useAuthSession } from "../../session";
+import { ToastEditorField } from "@fsd/shared/ui/rich-text";
 
 configureAuth();
 
