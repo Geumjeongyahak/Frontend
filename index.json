@@ -9127,6 +9127,33 @@
           "metadataPartial": false,
           "prTotal": 74,
           "metadataCheckedAt": "2026-12-30T19:46:57.881Z"
+        },
+        {
+          "id": "1749fe82cbe192c06facced25ac455ae2b3d8c54",
+          "commit": "1749fe82cbe192c06facced25ac455ae2b3d8c54",
+          "date": "2026-12-30T19:33:30Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1749fe82cbe192c06facced25ac455ae2b3d8c54.json",
+          "pr": 592,
+          "title": "[P10-41] 모바일 일지의 수업·출석 초안을 독립적으로 초기화",
+          "originalTitle": "[P10-41] 모바일 일지의 수업·출석 초안을 독립적으로 초기화",
+          "runId": "52824473814",
+          "measuredAt": "2026-12-30T19:48:39.819Z",
+          "parent": "950098cc789be930b4ca22d83e365a9793f38cc7",
+          "changes": {
+            "added": 1,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 1,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T19:53:58.654Z"
         }
       ],
       "status": "active",
@@ -9238,14 +9265,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "1749fe82cbe192c06facced25ac455ae2b3d8c54",
-      "pr": 592,
-      "date": "2026-12-30T19:33:30Z",
-      "status": "pending",
-      "runId": "52824473814"
     },
     {
       "branch": "migration/fsd",
