@@ -1,0 +1,246 @@
+import http from "node:http";
+import { randomUUID } from "node:crypto";
+import { expect, test } from "@playwright/test";
+import { apiRequest, login, requireIsolation, verifyStack } from "../browser/isolated-api";
+
+const site = "http://127.0.0.1:3000";
+const api = "http://127.0.0.1:18080";
+// A synthetic one-pixel PNG, kept entirely in memory.
+const png = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR1cAAAAASUVORK5CYII=",
+  "base64",
+);
+
+async function write<T>(method: string, path: string, token: string, body?: object) {
+  const result = await apiRequest(method, path, body, token);
+  expect([200, 201], method + " " + path + " returned " + result.status).toContain(result.status);
+  return result.data as T;
+}
+
+async function read<T>(path: string, token: string) {
+  const result = await apiRequest("GET", path, undefined, token);
+  expect(result.status, "GET " + path).toBe(200);
+  return result.data as T;
+}
+
+// Direct loopback HTTP avoids proxy configuration and redirects.
+function uploadReceipt(token: string): Promise<{ fileId: string; contentType: string }> {
+  const boundary = "----isolated-" + randomUUID();
+  const payload = Buffer.concat([
+    Buffer.from(
+      "--" +
+        boundary +
+        '\r\nContent-Disposition: form-data; name="file"; filename="synthetic.png"\r\nContent-Type: image/png\r\n\r\n',
+    ),
+    png,
+    Buffer.from("\r\n--" + boundary + "--\r\n"),
+  ]);
+  return new Promise((resolve, reject) => {
+    const request = http.request(
+      {
+        hostname: "127.0.0.1",
+        port: 18080,
+        path: "/api/v1/files/images/purchase-items",
+        method: "POST",
+        agent: false,
+        timeout: 10000,
+        headers: {
+          Authorization: "Bearer " + token,
+          "Content-Type": "multipart/form-data; boundary=" + boundary,
+          "Content-Length": payload.length,
+        },
+      },
+      (response) => {
+        const chunks: Buffer[] = [];
+        response.on("data", (chunk: Buffer) => chunks.push(chunk));
+        response.on("end", () => {
+          if (response.statusCode !== 201) {
+            reject(new Error("Synthetic receipt upload returned " + response.statusCode));
+            return;
+          }
+          try {
+            resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));
+          } catch {
+            reject(new Error("Invalid receipt response"));
+          }
+        });
+      },
+    );
+    request.on("timeout", () => request.destroy());
+    request.on("error", () => reject(new Error("Isolated receipt upload unavailable")));
+    request.end(payload);
+  });
+}
+
+test("prepaid confirmation preserves the expected vendor balance", async ({ browser }) => {
+  verifyStack();
+  const admin = await login("admin@example.test");
+  const email = "prepaid-" + randomUUID() + "@example.test";
+  await write("POST", "users", admin, {
+    email,
+    password: "BrowserOnly1!",
+    name: "선금검증교원",
+    birthDate: "1990-01-01",
+    role: "VOLUNTEER",
+  });
+  const teacher = await login(email);
+  const students = await read<{ name: string; classrooms: { id: number; name: string }[] }[]>(
+    "students",
+    admin,
+  );
+  const classroomId = students
+    .find((s) => s.name === "테스트학생")
+    ?.classrooms.find((c) => c.name === "테스트분반")?.id;
+  requireIsolation(Number.isSafeInteger(classroomId));
+  const vendor = await write<{ id: number }>("POST", "admin/vendors", admin, {
+    name: "선금검증-" + randomUUID(),
+  });
+  const vendorPath = "admin/vendors/" + vendor.id;
+  await write("POST", vendorPath + "/charges", admin, { amount: 100, memo: "검증 초기 잔액" });
+  expect((await read<{ balance: number }>(vendorPath, admin)).balance).toBe(100);
+  type History = {
+    id: number;
+    type: string;
+    amount: number;
+    balanceAfter: number;
+    purchaseRequestId: number | null;
+  };
+  const initial = await read<History[]>(vendorPath + "/histories", admin);
+  const title = "선금 검증 " + randomUUID();
+  const purchase = await write<{ id: number; status: string }>(
+    "POST",
+    "purchase-requests",
+    teacher,
+    {
+      title,
+      content: "검증 신청",
+      classroomId,
+      paymentType: "PREPAID",
+      items: [{ name: "검증 노트", quantity: 1, reason: "수업 검증" }],
+    },
+  );
+  const path = "purchase-requests/" + purchase.id;
+  const adminPath = "admin/" + path;
+  const date = new Date().toISOString().slice(0, 10);
+  await write("PUT", path + "/proposal", teacher, {
+    proposalTitle: "선금 검증 품의",
+    resolutionTitle: "선금 검증 결의",
+    completionDate: date,
+    proposalDate: date,
+    proposalAmount: 30,
+    paymentAccount: "NATIONAL_SUBSIDY_04",
+    items: [{ content: "검증 노트", specification: "권", quantity: 1, estimatedUnitPrice: 30 }],
+  });
+  const receipt = await uploadReceipt(teacher);
+  expect(receipt).toMatchObject({ contentType: "image/png", fileId: expect.any(String) });
+  await write("POST", path + "/proposal/receipts", teacher, { fileId: receipt.fileId });
+  expect(
+    (await write<{ status: string }>("PATCH", adminPath + "/approve", admin, { note: "검증 승인" }))
+      .status,
+  ).toBe("APPROVED");
+  expect(
+    (
+      await write<{ status: string }>("POST", path + "/report", teacher, {
+        transactions: [
+          {
+            vendorId: vendor.id,
+            itemNames: ["검증 노트"],
+            amount: 30,
+            paymentMethod: "CARD",
+            receiptFileId: receipt.fileId,
+          },
+        ],
+      })
+    ).status,
+  ).toBe("PURCHASED");
+  type Detail = {
+    status: string;
+    totalPrice: number;
+    paymentType: string;
+    items: { name: string; paymentType?: string }[];
+    transactions: { vendorId: number; amount: number; receiptFileId: string }[];
+    proposal: { proposalAmount: number; receipts: { fileId: string }[] };
+  };
+  const reported = await read<Detail>(adminPath, admin);
+  expect(reported).toMatchObject({ status: "PURCHASED", paymentType: "PREPAID", totalPrice: 30 });
+  expect(reported.proposal).toMatchObject({
+    proposalAmount: 30,
+    receipts: [{ fileId: receipt.fileId }],
+  });
+  expect(reported.transactions).toMatchObject([
+    { vendorId: vendor.id, amount: 30, receiptFileId: receipt.fileId },
+  ]);
+
+  const context = await browser.newContext({
+    locale: "ko-KR",
+    timezoneId: "Asia/Seoul",
+    serviceWorkers: "block",
+  });
+  await context.route("**/*", (route) =>
+    [site, api].includes(new URL(route.request().url()).origin) ? route.continue() : route.abort(),
+  );
+  try {
+    const page = await context.newPage();
+    await page.routeWebSocket("**/*", (ws) => ws.close());
+    await page.addInitScript(
+      ({ site, admin }) => {
+        if (location.origin === site) localStorage.setItem("geumjeongyahak.accessToken", admin);
+      },
+      { site, admin },
+    );
+    const writes: string[] = [];
+    page.on("request", (request) => {
+      const url = new URL(request.url());
+      if (url.origin !== api) return;
+      if (
+        request.method() === "POST" &&
+        url.pathname.endsWith("/vendors/" + vendor.id + "/charges")
+      )
+        writes.push("charge");
+      if (
+        request.method() === "PATCH" &&
+        url.pathname.endsWith("/purchase-requests/" + purchase.id + "/confirm")
+      )
+        writes.push("confirm");
+    });
+    await page.setViewportSize({ width: 1440, height: 960 });
+    await page.goto(site + "/admin", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "결제 요청 관리" }).click();
+    await page.getByRole("row").filter({ hasText: title }).click();
+    await page.getByRole("button", { name: "결제 확인", exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    const confirmed = page.waitForResponse(
+      (r) => r.request().method() === "PATCH" && r.url().endsWith("/" + purchase.id + "/confirm"),
+    );
+    await dialog.getByRole("button", { name: "확인", exact: true }).click();
+    expect((await confirmed).ok()).toBe(true);
+    await expect(page.getByText("구매 요청을 결제 확인했습니다.", { exact: true })).toBeVisible();
+    const final = await read<Detail>(adminPath, admin);
+    const balance = await read<{ balance: number }>(vendorPath, admin);
+    const histories = await read<History[]>(vendorPath + "/histories", admin);
+    const previous = new Set(initial.map((h) => h.id));
+    const added = histories.filter((h) => !previous.has(h.id));
+    console.log(
+      JSON.stringify({
+        expectedBalance: 130,
+        actualBalance: balance.balance,
+        writes,
+        addedCount: added.length,
+        amounts: added.map((h) => h.amount),
+      }),
+    );
+    expect(final.status).toBe("CONFIRMED");
+    expect(balance.balance).toBe(130);
+    expect(added).toHaveLength(1);
+    expect(added[0]).toMatchObject({
+      type: "CHARGE",
+      amount: 30,
+      balanceAfter: 130,
+      purchaseRequestId: purchase.id,
+    });
+    expect(writes).toEqual(["confirm"]);
+  } finally {
+    await context.close();
+  }
+});
