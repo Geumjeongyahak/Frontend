@@ -5020,6 +5020,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T09:15:58.659Z"
+        },
+        {
+          "id": "aebf41f990fedee68a524ca4eb7abad399286915",
+          "commit": "aebf41f990fedee68a524ca4eb7abad399286915",
+          "date": "2026-12-30T09:10:26Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/aebf41f990fedee68a524ca4eb7abad399286915.json",
+          "pr": 438,
+          "title": "[P7-01] 게시글 공개 조회와 인증 작성·첨부 해제 검증",
+          "originalTitle": "[P7-01] 게시글 공개 조회와 인증 작성·첨부 해제 검증",
+          "runId": "52718425567",
+          "measuredAt": "2026-12-30T09:20:32.229Z",
+          "parent": "30dad696f6a907960595160a13198d78de17dfae",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T09:24:03.335Z"
         }
       ],
       "status": "active",
@@ -5118,19 +5145,19 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "aebf41f990fedee68a524ca4eb7abad399286915",
-      "pr": 438,
-      "date": "2026-12-30T09:10:26Z",
-      "status": "pending",
-      "runId": "52718425567"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "9c09006b98ba966d6cf24d84add096cdfc398c5a",
       "pr": 439,
       "date": "2026-12-30T09:10:56Z",
       "status": "pending",
       "runId": "52718507723"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "bb73f4357c6c2cf85de8c533e5ad2dadc96d61f0",
+      "pr": 442,
+      "date": "2026-12-30T09:19:47Z",
+      "status": "pending",
+      "runId": "52719927911"
     }
   ],
   "repository": {
