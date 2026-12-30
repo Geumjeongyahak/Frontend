@@ -9,7 +9,6 @@ import { filterEventsInDateRange } from "@/api/event/eventDisplay";
 import { getMyLessons } from "@/api/lesson/lesson.api";
 import { useNotificationInbox } from "@/pwa/hooks/useNotificationInbox";
 import { consumePendingAttendanceSuccessOverlay } from "@fsd/features/attendance/check-out-teacher";
-import { useAttendanceSuccessPopup } from "@/pwa/pages/mobile-home/hooks/useAttendanceSuccessPopup";
 import type { MobileHomeDayValue, MobileScheduleMode } from "@/pwa/pages/mobile-home/types";
 import {
   getCurrentDayValue,
@@ -18,7 +17,10 @@ import {
 } from "@/pwa/pages/mobile-home/utils";
 import { useProtectedHomeNavigation } from "@/components/home/useProtectedHomeNavigation";
 import { queryKeys } from "@/lib/queryKeys";
-import { useTeacherAttendancePanel } from "@fsd/widgets/learning/teacher-attendance-panel";
+import {
+  useAttendanceSuccessPopup,
+  useTeacherAttendancePanel,
+} from "@fsd/widgets/learning/teacher-attendance-panel";
 
 dayjs.extend(isoWeek);
 
