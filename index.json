@@ -7075,6 +7075,33 @@
           "metadataPartial": false,
           "prTotal": 10,
           "metadataCheckedAt": "2026-12-30T13:59:55.236Z"
+        },
+        {
+          "id": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+          "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+          "date": "2026-12-30T13:50:25Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/bc5d95eef581e8a2e7de339a14a2718c4831425e.json",
+          "pr": 517,
+          "title": "[P8-29] 로그인·회원가입 화면과 Google 로그인 버튼 이관",
+          "originalTitle": "[P8-29] 로그인·회원가입 화면과 Google 로그인 버튼 이관",
+          "runId": "52763557920",
+          "measuredAt": "2026-12-30T14:02:09.027Z",
+          "parent": "34dbab5082e715bcd29aea90bb332b64001f3652",
+          "changes": {
+            "added": 7,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 13,
+            "measured": 9,
+            "prTotal": 13
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 13,
+          "metadataCheckedAt": "2026-12-30T14:06:51.424Z"
         }
       ],
       "status": "active",
@@ -7189,14 +7216,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
-      "pr": 517,
-      "date": "2026-12-30T13:50:25Z",
-      "status": "pending",
-      "runId": "52763557920"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "d88ed67d505e5d6c09076d7d13a37aa1240b2417",
       "pr": 515,
       "date": "2026-12-30T13:58:15Z",
@@ -7210,6 +7229,22 @@
       "date": "2026-12-30T13:59:01Z",
       "status": "pending",
       "runId": "52764977192"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "9268990a9ed08c09a8391afa352a9561088f5b52",
+      "pr": 518,
+      "date": "2026-12-30T14:00:31Z",
+      "status": "pending",
+      "runId": "52765235087"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "f858f0a9ca94040c204b8662469b9b64c43ae63b",
+      "pr": 519,
+      "date": "2026-12-30T14:01:10Z",
+      "status": "pending",
+      "runId": "52765356157"
     }
   ],
   "repository": {
