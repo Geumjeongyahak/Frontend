@@ -21,7 +21,8 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock("@fsd/entities/learning/daily-schedule", () => ({
+vi.mock("@fsd/entities/learning/daily-schedule", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/learning/daily-schedule")>()),
   getDailyScheduleDetailIfExists: mocks.getSchedule,
   updateTeacherAttendance: mocks.updateAttendance,
   checkOutTeacherAttendance: mocks.checkout,

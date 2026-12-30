@@ -1,3 +1,4 @@
+export { hasWrittenClassJournal } from "@fsd/entities/learning/daily-schedule";
 export { getClassIconSrc, getClassTone } from "@fsd/entities/organization/classroom";
 import dayjs from "dayjs";
 import {
@@ -6,7 +7,6 @@ import {
   getEventDisplayTitle,
 } from "../../../api/event/eventDisplay";
 import type { EventResponseDto } from "@/api/event/event.dto";
-import type { DailyScheduleDetailResponseDto } from "@/api/dailySchedule/dailySchedule.dto";
 import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
 import type {
   MobileHomeDayValue,
@@ -40,10 +40,6 @@ export function sortByStartTime<T extends { timeLabel?: string }>(items: T[]) {
   return [...items].sort((left, right) =>
     (left.timeLabel ?? "99:99").localeCompare(right.timeLabel ?? "99:99"),
   );
-}
-
-export function hasWrittenClassJournal(schedule?: DailyScheduleDetailResponseDto | null) {
-  return Boolean(schedule?.lessons?.some((lesson) => Boolean(lesson.note?.trim())));
 }
 
 function getEventEmoji(title?: string) {
