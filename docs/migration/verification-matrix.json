@@ -854,7 +854,10 @@
       "file": "app/(public)/settings/page.tsx",
       "url": "/settings",
       "businessIds": ["A03", "E03", "F02"],
-      "sourceRefs": ["app/(public)/settings/page.tsx", "src/_pages/mobile/settings/ui/MobileSettingsPage.tsx"],
+      "sourceRefs": [
+        "app/(public)/settings/page.tsx",
+        "src/_pages/mobile/settings/ui/MobileSettingsPage.tsx"
+      ],
       "params": [],
       "query": [],
       "redirect": null,
