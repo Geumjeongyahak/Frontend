@@ -18,7 +18,7 @@ import {
   getLessons,
   getMyLessons,
   updateLessonStatus,
-} from "@/api/lesson/lesson.api";
+} from "@fsd/entities/learning/lesson";
 
 describe("lesson.api", () => {
   it("requests my lessons for one teaching day with the current token", async () => {

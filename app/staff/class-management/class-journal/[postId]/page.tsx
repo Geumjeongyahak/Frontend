@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import ClassJournalDetailPageClient from "@/components/staff/class-management/class-journal/ClassJournalDetailPageClient";
+import ClassJournalDetailPageClient from "@fsd/_app/routes/class-journal-detail";
 
 type PageProps = {
   params: Promise<{

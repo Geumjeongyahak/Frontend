@@ -1,7 +1,7 @@
 "use client";
 
 import { AbsenceRequestListPage } from "@fsd/_pages/staff/absence-request";
-import { useAuthSession } from "@fsd/_app/session";
+import { useAuthSession } from "../../session";
 
 export default function AbsenceListPageClient() {
   const { status } = useAuthSession();
