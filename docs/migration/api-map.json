@@ -3941,15 +3941,15 @@
         "effects": []
       },
       {
-        "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
-        "line": 133,
+        "file": "pwa/components/MobileClassJournalWritePage.tsx",
+        "line": 144,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
-        "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 144,
+        "file": "src/_pages/staff/class-journal/ui/ClassJournalCreatePage.tsx",
+        "line": 114,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5731,98 +5731,6 @@
         "effects": []
       }
     ],
-    "src/entities/learning/lesson/api/lesson.api.ts.getMyLessons": [
-      {
-        "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
-        "line": 93,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 109,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
-        "line": 40,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
-        "line": 64,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailyScheduleDetailIfExists": [
-      {
-        "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
-        "line": 150,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 161,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
-        "line": 87,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.createJournal": [
-      {
-        "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
-        "line": 166,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 202,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.updateStudentAttendances": [
-      {
-        "file": "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx",
-        "line": 170,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobileClassJournalWritePage.tsx",
-        "line": 205,
-        "context": "callback",
-        "conditions": ["typeof schedule.dailyScheduleId === \"number\" && attendances.length > 0"],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
-        "line": 117,
-        "context": "callback",
-        "conditions": ["attendances.length > 0"],
-        "effects": []
-      }
-    ],
     "request.createPurchaseRequest": [
       {
         "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
@@ -6127,6 +6035,59 @@
         ]
       }
     ],
+    "src/entities/learning/lesson/api/lesson.api.ts.getMyLessons": [
+      {
+        "file": "pwa/components/MobileClassJournalWritePage.tsx",
+        "line": 109,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "pwa/pages/mobile-home/hooks/useMobileHomeScreen.ts",
+        "line": 40,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/class-journal/ui/ClassJournalCreatePage.tsx",
+        "line": 74,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
+        "line": 64,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailyScheduleDetailIfExists": [
+      {
+        "file": "pwa/components/MobileClassJournalWritePage.tsx",
+        "line": 161,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/class-journal/ui/ClassJournalCreatePage.tsx",
+        "line": 131,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/learning/teacher-attendance-panel/model/useTeacherAttendancePanel.ts",
+        "line": 87,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.updateJournal": [
       {
         "file": "pwa/components/MobileClassJournalWritePage.tsx",
@@ -6136,9 +6097,41 @@
         "effects": []
       },
       {
-        "file": "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
-        "line": 113,
+        "file": "src/features/learning/write-class-journal/model/useSaveJournal.ts",
+        "line": 14,
+        "context": "saveJournal",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.createJournal": [
+      {
+        "file": "pwa/components/MobileClassJournalWritePage.tsx",
+        "line": 202,
         "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/features/learning/write-class-journal/model/useSaveJournal.ts",
+        "line": 15,
+        "context": "saveJournal",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.updateStudentAttendances": [
+      {
+        "file": "pwa/components/MobileClassJournalWritePage.tsx",
+        "line": 205,
+        "context": "callback",
+        "conditions": ["typeof schedule.dailyScheduleId === \"number\" && attendances.length > 0"],
+        "effects": []
+      },
+      {
+        "file": "src/features/attendance/record-student-attendance/model/useSaveAttendances.ts",
+        "line": 11,
+        "context": "saveAttendances",
         "conditions": [],
         "effects": []
       }
@@ -6205,7 +6198,7 @@
       },
       {
         "file": "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
-        "line": 91,
+        "line": 92,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -6230,7 +6223,7 @@
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.deleteJournal": [
       {
         "file": "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
-        "line": 97,
+        "line": 98,
         "context": "callback",
         "conditions": [],
         "effects": []

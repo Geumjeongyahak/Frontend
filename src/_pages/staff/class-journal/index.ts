@@ -6,3 +6,5 @@ export { ClassJournalListPage } from "./ui/ClassJournalListPage";
 export type { ClassJournalListPageProps } from "./ui/ClassJournalListPage";
 export { ClassJournalSearch } from "./ui/ClassJournalSearch";
 export { buildClassJournalHref } from "./model/classJournalHref";
+export { ClassJournalCreatePage } from "./ui/ClassJournalCreatePage";
+export type { ClassJournalCreatePageProps } from "./ui/ClassJournalCreatePage";

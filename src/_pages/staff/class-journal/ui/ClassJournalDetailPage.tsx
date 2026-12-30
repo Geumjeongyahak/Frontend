@@ -8,16 +8,17 @@ import styled from "styled-components";
 import {
   deleteJournal,
   getDailySchedule,
-  updateJournal,
-  updateStudentAttendances,
   dailyStudentAttendanceOptions,
   getDailyStudentAttendanceStatusOrDefault,
   type DailyStudentAttendanceStatus,
   type DailyStudentAttendanceResponseDto,
 } from "@fsd/entities/learning/daily-schedule";
 import type { AuthSessionStatus, UserResponseDto } from "@fsd/entities/organization/user";
-import { buildAttendances } from "@fsd/features/attendance/record-student-attendance";
-import { buildUpdateJournalBody } from "@fsd/features/learning/write-class-journal";
+import {
+  buildAttendances,
+  saveAttendances,
+} from "@fsd/features/attendance/record-student-attendance";
+import { buildUpdateJournalBody, saveJournal } from "@fsd/features/learning/write-class-journal";
 import { colors, layout, spacing, typography, radii } from "@fsd/shared/config";
 import {
   mapClassJournalDetailView,
@@ -110,12 +111,11 @@ export function ClassJournalDetailPage({
       const schedule = scheduleQuery.data;
       if (!schedule) throw new Error("수업 일지 정보를 불러오지 못했습니다.");
 
-      await updateJournal({ dailyScheduleId }, buildUpdateJournalBody(schedule, editableNotes));
+      await saveJournal({ dailyScheduleId, body: buildUpdateJournalBody(schedule, editableNotes) });
 
       const attendances = buildAttendances(schedule.studentAttendances, editableAttendance);
-      if (attendances.length > 0) {
-        await updateStudentAttendances({ dailyScheduleId }, { attendances });
-      }
+      const pending = saveAttendances(dailyScheduleId, attendances);
+      if (pending) await pending;
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
