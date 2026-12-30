@@ -876,7 +876,7 @@
     ],
     "E03": [
       {
-        "module": "push",
+        "module": "src/features/notifications/subscribe-push/api/push.api.ts",
         "functions": [
           "subscribePush",
           "unsubscribePush",
@@ -984,65 +984,6 @@
             {
               "method": "PATCH",
               "endpoint": "`/api/v1/lessons/${pathParams.lessonId}/status`"
-            }
-          ]
-        }
-      }
-    },
-    "push": {
-      "file": "api/push/push.api.ts",
-      "functions": {
-        "subscribePush": {
-          "line": 11,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/push/subscriptions\""
-            }
-          ]
-        },
-        "unsubscribePush": {
-          "line": 21,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/push/subscriptions/${pathParams.subscriptionId}`"
-            }
-          ]
-        },
-        "getAdminPushConfig": {
-          "line": 26,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/admin/push/config\""
-            }
-          ]
-        },
-        "sendAdminPushDiagnostics": {
-          "line": 32,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/admin/push/diagnostics\""
-            }
-          ]
-        },
-        "subscribeAdminPush": {
-          "line": 37,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/admin/push/subscriptions\""
-            }
-          ]
-        },
-        "unsubscribeAdminPush": {
-          "line": 47,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/admin/push/subscriptions/${pathParams.subscriptionId}`"
             }
           ]
         }
@@ -3023,6 +2964,65 @@
         }
       }
     },
+    "src/features/notifications/subscribe-push/api/push.api.ts": {
+      "file": "src/features/notifications/subscribe-push/api/push.api.ts",
+      "functions": {
+        "subscribePush": {
+          "line": 11,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/push/subscriptions\""
+            }
+          ]
+        },
+        "unsubscribePush": {
+          "line": 21,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/push/subscriptions/${pathParams.subscriptionId}`"
+            }
+          ]
+        },
+        "getAdminPushConfig": {
+          "line": 26,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/admin/push/config\""
+            }
+          ]
+        },
+        "sendAdminPushDiagnostics": {
+          "line": 32,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/admin/push/diagnostics\""
+            }
+          ]
+        },
+        "subscribeAdminPush": {
+          "line": 37,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/admin/push/subscriptions\""
+            }
+          ]
+        },
+        "unsubscribeAdminPush": {
+          "line": 47,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/admin/push/subscriptions/${pathParams.subscriptionId}`"
+            }
+          ]
+        }
+      }
+    },
     "src/shared/api/file/file.api.ts": {
       "file": "src/shared/api/file/file.api.ts",
       "functions": {
@@ -4244,24 +4244,6 @@
             "action": "setIsSubmitting"
           }
         ]
-      }
-    ],
-    "push.getAdminPushConfig": [
-      {
-        "file": "pwa/lib/pushNotifications.ts",
-        "line": 70,
-        "context": "syncPushSubscription",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "push.subscribePush": [
-      {
-        "file": "pwa/lib/pushNotifications.ts",
-        "line": 102,
-        "context": "syncPushSubscription",
-        "conditions": ["previousToken !== token"],
-        "effects": []
       }
     ],
     "src/entities/learning/lesson/api/lesson.api.ts.getMyLessons": [
@@ -5982,6 +5964,24 @@
         "line": 74,
         "context": "createLessonExchangeRequest",
         "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/features/notifications/subscribe-push/api/push.api.ts.getAdminPushConfig": [
+      {
+        "file": "src/features/notifications/subscribe-push/model/syncPushSubscription.ts",
+        "line": 76,
+        "context": "syncPushSubscription",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/features/notifications/subscribe-push/api/push.api.ts.subscribePush": [
+      {
+        "file": "src/features/notifications/subscribe-push/model/syncPushSubscription.ts",
+        "line": 110,
+        "context": "syncPushSubscription",
+        "conditions": ["previousToken !== token"],
         "effects": []
       }
     ],
