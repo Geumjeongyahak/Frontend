@@ -58,13 +58,13 @@ for (const checkedOut of [false, true]) {
       });
       await page.routeWebSocket("**/*", (socket) => socket.close());
       await page.clock.setFixedTime(new Date(lessonDate + "T19:45:00+09:00"));
-      await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(site + "/login");
       const form = page.getByRole("form", { name: "로그인 폼" });
       await form.getByLabel("이메일", { exact: true }).fill(email);
       await form.getByLabel("비밀번호", { exact: true }).fill(password);
       await form.getByRole("button", { name: "로그인", exact: true }).click();
       await expect(page).toHaveURL(site + "/");
+      await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(site + "/journal/write");
 
       const note = page.locator("#mobile-journal-lesson-1");

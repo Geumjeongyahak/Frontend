@@ -2918,11 +2918,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "일지 작성 후 학생 출석과 조건부 퇴근을 처리한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 교원 출석 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "미퇴근·기퇴근 교원 각각 일지와 지각을 저장하고 퇴근 요청 수와 홈 이동 및 서버 상태를 비교한다.",
+      "commit": "f93e11d59b80f27397d80500fa06e3d084853869",
+      "evidence": ["docs/migration/tasks/P4-39.md"]
     },
     {
       "id": "R17-route",
@@ -3362,11 +3362,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "일지 목록과 작성·시트 링크를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 학생 출석 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "교원으로 목록과 작성 링크를 확인하고 출력 버튼이 노출되지 않는지 확인한다. 관리자와 매니저의 출력은 컴포넌트에서 검사한다.",
+      "commit": "f93e11d59b80f27397d80500fa06e3d084853869",
+      "evidence": ["docs/migration/tasks/P4-38.md"]
     },
     {
       "id": "R54-route",
@@ -3758,11 +3758,11 @@
       "role": "교원",
       "level": "browser",
       "expected": "postId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 학생 출석 데이터",
-      "input": "잘못된 경로 또는 검색 조건",
-      "reason": "#275에서 문자 ID의 기본 표시와 변경 요청 0건을 확인했다. 실제 상세 데이터가 있는 상태에서 잘못된 데이터가 노출되는지 추가 대조가 필요하다.",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "실제 상세 표시 후 문자와 0으로 접근해 잘못된 상세 표시와 인증 외 변경 요청이 없는지 검사한다.",
+      "commit": "f93e11d59b80f27397d80500fa06e3d084853869",
+      "evidence": ["docs/migration/tasks/P4-38.md"]
     },
     {
       "id": "R54-invalid-id",
