@@ -6778,6 +6778,33 @@
           "metadataPartial": false,
           "prTotal": 10,
           "metadataCheckedAt": "2026-12-30T13:23:07.381Z"
+        },
+        {
+          "id": "7ce0502ea68ae4a28d8c53e29f07fc73e50e1445",
+          "commit": "7ce0502ea68ae4a28d8c53e29f07fc73e50e1445",
+          "date": "2026-12-30T13:09:37Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/7ce0502ea68ae4a28d8c53e29f07fc73e50e1445.json",
+          "pr": 508,
+          "title": "[P8-34] 분반·학생 관리 화면을 관리자 Widget으로 이관",
+          "originalTitle": "[P8-34] 분반·학생 관리 화면을 관리자 Widget으로 이관",
+          "runId": "52756707320",
+          "measuredAt": "2026-12-30T13:20:35.228Z",
+          "parent": "8364ad20598a13957b545f72da77cfd1c25e47ac",
+          "changes": {
+            "added": 4,
+            "modified": 4,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 4,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T13:25:08.924Z"
         }
       ],
       "status": "active",
@@ -6889,14 +6916,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "7ce0502ea68ae4a28d8c53e29f07fc73e50e1445",
-      "pr": 508,
-      "date": "2026-12-30T13:09:37Z",
-      "status": "pending",
-      "runId": "52756707320"
     },
     {
       "branch": "migration/fsd",
