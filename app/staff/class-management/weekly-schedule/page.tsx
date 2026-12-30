@@ -1,4 +1,4 @@
-import WeeklySchedulePageClient from "@/components/staff/class-management/weekly-schedule/WeeklySchedulePageClient";
+import WeeklySchedulePageClient from "@fsd/_app/routes/weekly-schedule";
 
 export default function StaffWeeklySchedulePage() {
   return <WeeklySchedulePageClient />;

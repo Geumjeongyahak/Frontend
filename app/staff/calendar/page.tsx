@@ -1,4 +1,4 @@
-import StaffCalendarPage from "@/components/staff/calendar/StaffCalendarPage";
+import StaffCalendarPage from "@fsd/_app/routes/staff-calendar";
 
 export const dynamic = "force-dynamic";
 

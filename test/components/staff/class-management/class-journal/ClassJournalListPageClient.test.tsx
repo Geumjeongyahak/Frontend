@@ -7,7 +7,7 @@ import { ClassJournalListPage } from "@fsd/_pages/staff/class-journal";
 import { afterEach, expect, it, vi } from "vitest";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
-import ClassJournalListPageClient from "@/components/staff/class-management/class-journal/ClassJournalListPageClient";
+import ClassJournalListPageClient from "@fsd/_app/routes/class-journal-list";
 
 const navigation = vi.hoisted(() => ({ push: vi.fn() }));
 vi.mock("next/navigation", () => ({
