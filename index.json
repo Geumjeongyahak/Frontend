@@ -8047,6 +8047,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T16:38:50.212Z"
+        },
+        {
+          "id": "41abfa8147298be7db58495ef576c0ab85afa355",
+          "commit": "41abfa8147298be7db58495ef576c0ab85afa355",
+          "date": "2026-12-30T16:34:30Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/41abfa8147298be7db58495ef576c0ab85afa355.json",
+          "pr": 553,
+          "title": "[P9-31] 홈 진입점과 반응형 화면 조합 연결",
+          "originalTitle": "[P9-31] 홈 진입점과 반응형 화면 조합 연결",
+          "runId": "52792914674",
+          "measuredAt": "2026-12-30T16:47:00.360Z",
+          "parent": "dce8dae0d27fcda0d65518ba452be4256090e59c",
+          "changes": {
+            "added": 6,
+            "modified": 9,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 15,
+            "measured": 11,
+            "prTotal": 15
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 15,
+          "metadataCheckedAt": "2026-12-30T16:52:18.143Z"
         }
       ],
       "status": "active",
@@ -8158,14 +8185,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "41abfa8147298be7db58495ef576c0ab85afa355",
-      "pr": 553,
-      "date": "2026-12-30T16:34:30Z",
-      "status": "pending",
-      "runId": "52792914674"
     },
     {
       "branch": "migration/fsd",
