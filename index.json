@@ -4317,6 +4317,33 @@
           "metadataPartial": false,
           "prTotal": 14,
           "metadataCheckedAt": "2026-12-30T07:21:45.783Z"
+        },
+        {
+          "id": "0f9ddb718a38963b0e5b5eff5d6675903ac4041d",
+          "commit": "0f9ddb718a38963b0e5b5eff5d6675903ac4041d",
+          "date": "2026-12-30T07:18:26Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/0f9ddb718a38963b0e5b5eff5d6675903ac4041d.json",
+          "pr": 411,
+          "title": "[P5-25] PC 교환 신청 상세와 수락 화면 이관",
+          "originalTitle": "[P5-25] PC 교환 신청 상세와 수락 화면 이관",
+          "runId": "52701827676",
+          "measuredAt": "2026-12-30T07:27:43.277Z",
+          "parent": "3db7933d5839b0beb7d2d3b94455514c1a3da1d0",
+          "changes": {
+            "added": 4,
+            "modified": 10,
+            "deleted": 0,
+            "renamed": 4,
+            "total": 18,
+            "measured": 11,
+            "prTotal": 18
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 18,
+          "metadataCheckedAt": "2026-12-30T07:31:06.958Z"
         }
       ],
       "status": "active",
@@ -4404,14 +4431,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "0f9ddb718a38963b0e5b5eff5d6675903ac4041d",
-      "pr": 411,
-      "date": "2026-12-30T07:18:26Z",
-      "status": "pending",
-      "runId": "52701827676"
     }
   ],
   "repository": {
