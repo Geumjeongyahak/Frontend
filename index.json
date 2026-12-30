@@ -5318,6 +5318,33 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-30T10:04:09.047Z"
+        },
+        {
+          "id": "5a2bbd0c09c8e2fee8fa3933d6d68e60fd8f189c",
+          "commit": "5a2bbd0c09c8e2fee8fa3933d6d68e60fd8f189c",
+          "date": "2026-12-30T09:52:28Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/5a2bbd0c09c8e2fee8fa3933d6d68e60fd8f189c.json",
+          "pr": 450,
+          "title": "[P6-32] 모바일 결제 요청 화면과 구매 보고 상태 이관",
+          "originalTitle": "[P6-32] 모바일 결제 요청 화면과 구매 보고 상태 이관",
+          "runId": "52725161657",
+          "measuredAt": "2026-12-30T10:04:05.613Z",
+          "parent": "d3409d17a8c6881277015e8299db401caf8b5879",
+          "changes": {
+            "added": 5,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 10,
+            "measured": 6,
+            "prTotal": 10
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 10,
+          "metadataCheckedAt": "2026-12-30T10:08:34.655Z"
         }
       ],
       "status": "active",
@@ -5424,14 +5451,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "5a2bbd0c09c8e2fee8fa3933d6d68e60fd8f189c",
-      "pr": 450,
-      "date": "2026-12-30T09:52:28Z",
-      "status": "pending",
-      "runId": "52725161657"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "dc02a299014167dc72dd54f78ae0be15bd879b61",
       "pr": 451,
       "date": "2026-12-30T09:55:45Z",
@@ -5453,6 +5472,14 @@
       "date": "2026-12-30T09:57:43Z",
       "status": "pending",
       "runId": "52725985232"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "b09e70d019e3bc4e889d275cae7142fae88f9e7c",
+      "pr": 455,
+      "date": "2026-12-30T10:07:35Z",
+      "status": "pending",
+      "runId": "52727597951"
     }
   ],
   "repository": {
