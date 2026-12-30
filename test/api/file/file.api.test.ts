@@ -17,13 +17,15 @@ import { setAccessToken } from "@fsd/shared/api/http";
 import {
   deleteAttachment,
   getAttachmentDownloadUrl,
-  uploadAdminPurchaseRequestReceiptImage,
-  uploadAdminVendorReceiptImage,
   uploadAttachment,
   uploadDriveFile,
+} from "@fsd/shared/api/file";
+import {
+  uploadAdminPurchaseRequestReceiptImage,
   uploadPurchaseItemImage,
-  uploadSiteContentImage,
-} from "@/api/file/file.api";
+} from "@fsd/entities/requests/purchase-request";
+import { uploadAdminVendorReceiptImage } from "@fsd/entities/vendor";
+import { uploadSiteContentImage } from "@fsd/entities/content/site-content";
 
 describe("file.api", () => {
   it("uploads a purchase item image as multipart form data", async () => {

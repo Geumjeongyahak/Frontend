@@ -1,5 +1,3 @@
-export * as fileApi from "./file/file.api";
-export * as fileDto from "./file/file.dto";
 
 export * as classroomApi from "./classroom/classroom.api";
 export * as classroomDto from "./classroom/classroom.dto";

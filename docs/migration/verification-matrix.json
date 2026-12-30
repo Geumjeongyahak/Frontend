@@ -184,7 +184,7 @@
       "scope": "구매 보고와 품목별 영수증 등록·수정",
       "sourceRefs": [
         "src/entities/requests/purchase-request/api/request.api.ts",
-        "api/file/file.api.ts"
+        "src/entities/requests/purchase-request/api/file.api.ts"
       ],
       "scenarioIds": ["C03-normal", "C03-boundary"]
     },
@@ -1390,10 +1390,7 @@
       "file": "app/staff/calendar/page.tsx",
       "url": "/staff/calendar",
       "businessIds": ["B03", "F02", "F01"],
-      "sourceRefs": [
-        "app/staff/calendar/page.tsx",
-        "components/staff/calendar/StaffCalendarPage.tsx"
-      ],
+      "sourceRefs": ["app/staff/calendar/page.tsx", "src/_app/routes/staff-calendar/index.tsx"],
       "params": [],
       "query": ["date"],
       "redirect": null,
@@ -1468,7 +1465,7 @@
       "businessIds": ["B08", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/absence-request/page.tsx",
-        "components/staff/class-management/absence-request/AbsenceListPageClient.tsx"
+        "src/_app/routes/absence-list/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -1490,7 +1487,7 @@
       "businessIds": ["B05", "B06", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/class-journal/[postId]/page.tsx",
-        "components/staff/class-management/class-journal/ClassJournalDetailPageClient.tsx"
+        "src/_app/routes/class-journal-detail/index.tsx"
       ],
       "params": ["postId"],
       "query": [],
@@ -1516,7 +1513,7 @@
       "businessIds": ["B04", "B05", "B06", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/class-journal/new/page.tsx",
-        "components/staff/class-management/class-journal/ClassJournalCreatePage.tsx"
+        "src/_app/routes/class-journal-create/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -1544,7 +1541,7 @@
       "businessIds": ["B05", "B06", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/class-journal/page.tsx",
-        "components/staff/class-management/class-journal/ClassJournalListPageClient.tsx"
+        "src/_app/routes/class-journal-list/index.tsx"
       ],
       "params": [],
       "query": [],
@@ -1684,7 +1681,7 @@
       "businessIds": ["B02", "F01", "F02"],
       "sourceRefs": [
         "app/staff/class-management/weekly-schedule/page.tsx",
-        "components/staff/class-management/weekly-schedule/WeeklySchedulePageClient.tsx"
+        "src/_app/routes/weekly-schedule/index.tsx"
       ],
       "params": [],
       "query": [],

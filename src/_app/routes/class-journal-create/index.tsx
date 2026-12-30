@@ -1,7 +1,7 @@
 "use client";
 
 import { ClassJournalCreatePage } from "@fsd/_pages/staff/class-journal";
-import { useAuthSession } from "@fsd/_app/session";
+import { useAuthSession } from "../../session";
 
 export default function ClassJournalCreatePageClient() {
   const { status, user } = useAuthSession();

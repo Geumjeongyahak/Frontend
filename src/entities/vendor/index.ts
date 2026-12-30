@@ -18,3 +18,4 @@ export type {
   VendorBalanceHistoryResponseDto,
 } from "./api/vendor.dto";
 export { vendorQueryKeys } from "./api/vendor.queryKeys";
+export { uploadAdminVendorReceiptImage } from "./api/file.api";
