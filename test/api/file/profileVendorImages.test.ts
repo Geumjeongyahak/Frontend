@@ -1,7 +1,7 @@
 import "@/test/setup";
 import { HttpResponse, http } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 import { uploadProfileImage } from "@fsd/entities/organization/user";
 import { uploadAdminVendorReceiptImage } from "@fsd/entities/vendor";
 import { server } from "@/mocks/server";
