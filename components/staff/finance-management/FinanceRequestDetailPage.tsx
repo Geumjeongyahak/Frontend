@@ -12,6 +12,7 @@ import styled from "styled-components";
 import { getClassrooms } from "@/api/classroom/classroom.api";
 import { getDepartments } from "@/api/department/department.api";
 import { uploadPurchaseItemImage } from "@/api/file/file.api";
+import { buildPurchaseReport } from "@fsd/features/purchasing/report-purchase";
 import {
   attachAdminPurchaseRequestProposalReceipt,
   attachPurchaseRequestProposalReceipt,
@@ -907,35 +908,21 @@ export default function FinanceRequestDetailPage({ requestId }: FinanceRequestDe
         }),
       );
 
-      const reportItems =
-        requestPaymentType === "PREPAID" && !isReportEditing
-          ? activeReportItems.slice(0, 1)
-          : activeReportItems;
-      const prepaidItemNames = (request?.items ?? []).map((item) => item.name ?? "");
-      const body = {
-        transactions: reportItems.map((item, index) => ({
-          vendorId: Number(item.vendorId),
-          itemNames:
-            requestPaymentType === "PREPAID"
-              ? prepaidItemNames
-              : item.name
-                  .split(",")
-                  .map((name) => name.trim())
-                  .filter(Boolean),
-          amount: Number(item.price),
-          ...(requestPaymentType === "PREPAID"
-            ? {
-                paymentMethod:
-                  paymentMethodValueMap[
-                    item.paymentMethod as (typeof paymentMethodOptions)[number]
-                  ],
-              }
-            : {}),
-          ...(uploadedReceiptIds[index] || item.receiptFileId
-            ? { receiptFileId: uploadedReceiptIds[index] ?? item.receiptFileId }
-            : {}),
+      const body = buildPurchaseReport({
+        source: "staff",
+        prepaid: requestPaymentType === "PREPAID",
+        editing: isReportEditing,
+        requestedItemNames: (request?.items ?? []).map((item) => item.name ?? ""),
+        items: activeReportItems.map((item) => ({
+          name: item.name,
+          vendorId: item.vendorId,
+          price: item.price,
+          receiptFileId: item.receiptFileId,
+          paymentMethod:
+            paymentMethodValueMap[item.paymentMethod as (typeof paymentMethodOptions)[number]],
         })),
-      };
+        uploadedReceiptIds,
+      });
 
       const report = isReportEditing
         ? isAdmin
