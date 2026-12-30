@@ -3642,6 +3642,33 @@
           "metadataPartial": false,
           "prTotal": 21,
           "metadataCheckedAt": "2026-12-30T04:03:02.439Z"
+        },
+        {
+          "id": "6b65a3e7a76476144a8d9b83152cd252ce9d9259",
+          "commit": "6b65a3e7a76476144a8d9b83152cd252ce9d9259",
+          "date": "2026-12-30T03:51:49Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/6b65a3e7a76476144a8d9b83152cd252ce9d9259.json",
+          "pr": 386,
+          "title": "[P4-31] 학생 출석 저장 항목 변환과 PC 상세 연결",
+          "originalTitle": "[P4-31] 학생 출석 저장 항목 변환과 PC 상세 연결",
+          "runId": "52674347960",
+          "measuredAt": "2026-12-30T04:01:41.236Z",
+          "parent": "51d0cb22b191a7da1343751b5616c9ff0c882e5c",
+          "changes": {
+            "added": 3,
+            "modified": 5,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 3,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T04:05:29.293Z"
         }
       ],
       "status": "active",
@@ -3729,14 +3756,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "6b65a3e7a76476144a8d9b83152cd252ce9d9259",
-      "pr": 386,
-      "date": "2026-12-30T03:51:49Z",
-      "status": "pending",
-      "runId": "52674347960"
     }
   ],
   "repository": {
