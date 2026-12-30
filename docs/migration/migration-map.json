@@ -297,7 +297,14 @@
         "src/entities/organization/teacher-application/lib/teacherApplicationUtils.ts",
         "src/widgets/admin/teacher-application-management/index.ts",
         "src/widgets/admin/teacher-application-management/model/useTeacherApplicationReview.ts",
-        "src/widgets/admin/teacher-application-management/ui/AdminTeacherApplicationsSection.tsx"
+        "src/widgets/admin/teacher-application-management/ui/AdminTeacherApplicationsSection.tsx",
+        "src/_pages/public/teacher-application/index.ts",
+        "src/_pages/public/teacher-application/ui/ApplyAction.tsx",
+        "src/_pages/public/teacher-application/ui/ApplyLayout.tsx",
+        "src/_pages/public/teacher-application/ui/TeacherApplyFormPage.tsx",
+        "src/_pages/public/teacher-application/ui/TeacherApplyIntroPage.tsx",
+        "src/_pages/public/teacher-application/ui/TeacherApplyStatusPage.tsx",
+        "src/_pages/public/teacher-application/ui/session.ts"
       ],
       "decisions": [
         {
@@ -307,6 +314,10 @@
         {
           "task": "P8-25",
           "reason": "관리자 교원 지원 심사 목록과 상세·승인·반려 처리를 Widget에서 관리한다."
+        },
+        {
+          "task": "P8-17",
+          "reason": "교원 지원 안내·신청·상태 공개 화면은 Page로 옮기고 세션을 기존 경로에서 전달한다."
         }
       ],
       "legacy": [
