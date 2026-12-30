@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
   "phase": 4,
-  "task": "P4-32",
+  "task": "P4-42",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P4-32",
+  "branch": "work/fsd-P4-42",
   "pr": null,
-  "lastVerifiedCommit": "6b65a3e7a76476144a8d9b83152cd252ce9d9259",
+  "lastVerifiedCommit": "effb6cbbcaa074c065cb741779e5b8068ce52c34",
   "blockedReason": null,
   "resume": "최신 PR과 원격 통합 브랜치를 대조한다. 단계별 미검증 항목은 해당 변경 전에 보완한다. 일지 재제출과 최신 일정 조회 실패 시 퇴근 요청은 P4-12의 결정에 따라 기존 동작을 유지한다.",
-  "next": "PC 작성과 모바일 목록·작성을 연결하고 격리 서버에서 저장과 화면을 비교한다.",
+  "next": "Phase 4 보고서 PR의 병합 결과를 확인하고 Phase 5 교환·결강의 기존 동작을 검증한다.",
   "completed": [
     {
       "task": "P0-00",
@@ -996,6 +996,48 @@
       "pr": 386,
       "mergeCommit": "6b65a3e7a76476144a8d9b83152cd252ce9d9259",
       "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-32",
+      "pr": 387,
+      "mergeCommit": "f39a85af250d38d08df7f05f02838a097082c81d",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-33",
+      "pr": 388,
+      "mergeCommit": "f93e11d59b80f27397d80500fa06e3d084853869",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-37",
+      "pr": 389,
+      "mergeCommit": "220671596f39529af5f86e7e17e310b654cd4869",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-36",
+      "pr": 390,
+      "mergeCommit": "00ede5ca905d1adad7f80c01470e5e9b294eb650",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-40",
+      "pr": 391,
+      "mergeCommit": "a567ba8892471d6c6774224cffa019937b061283",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-38",
+      "pr": 392,
+      "mergeCommit": "effb6cbbcaa074c065cb741779e5b8068ce52c34",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
       "review": "Cloud 무응답, 자체 검토"
     }
   ],
