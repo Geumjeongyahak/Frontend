@@ -4,21 +4,14 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import styled from "styled-components";
 import type { GoogleCallbackRedirectQueryParamsDto } from "@/api/auth/auth.dto";
-import {
-  connectGoogleToLocalAccount,
-  connectLocalAccount,
-  googleLogin,
-} from "@/api/auth/auth.api";
+import { connectGoogleToLocalAccount, connectLocalAccount, googleLogin } from "@/api/auth/auth.api";
 import {
   clearGoogleOAuthIntent,
   getGoogleOAuthIntent,
   getGoogleOAuthReturnTo,
 } from "@/api/auth/googleOAuthState";
-import {
-  getAccessToken,
-  getRefreshToken,
-} from "@/api/client/tokenStorage";
-import AuthShell from "@/components/auth/AuthShell";
+import { getAccessToken, getRefreshToken } from "@/api/client/tokenStorage";
+import { AuthShell } from "@fsd/shared/ui/auth-presentation";
 import LoadingSpinner from "@/components/common/LoadingSpinner";
 import { colors, spacing, typography } from "@/styles/tokens";
 import { getSafeLoginReturnTo } from "@/lib/navigation/loginRedirect";
@@ -70,7 +63,8 @@ export default function GoogleCallbackPage({ searchParams }: GoogleCallbackPageP
         const params = new URLSearchParams({ tempToken });
         if (searchParams.name) params.set("name", searchParams.name);
         if (searchParams.email) params.set("email", searchParams.email);
-        if (searchParams.profileImageUrl) params.set("profileImageUrl", searchParams.profileImageUrl);
+        if (searchParams.profileImageUrl)
+          params.set("profileImageUrl", searchParams.profileImageUrl);
         router.replace(`/auth/google/signup?${params.toString()}`);
         return;
       }
@@ -128,7 +122,11 @@ export default function GoogleCallbackPage({ searchParams }: GoogleCallbackPageP
   }
 
   return (
-    <AuthShell switchText="일반 로그인으로 돌아가시겠어요?" switchLabel="로그인" switchHref="/login">
+    <AuthShell
+      switchText="일반 로그인으로 돌아가시겠어요?"
+      switchLabel="로그인"
+      switchHref="/login"
+    >
       <ContentSection aria-live="polite">
         {!hasError && !pendingConnect && <LoadingSpinner label="구글 로그인 처리 중" />}
         <StatusText $tone={hasError ? "error" : "default"}>{statusMessage}</StatusText>

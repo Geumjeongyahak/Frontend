@@ -4,26 +4,20 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { IconAlertTriangle, IconMailCheck } from "@tabler/icons-react";
 import { requestPasswordReset } from "@/api/auth/auth.api";
+import { Field, FieldGroup, Input, Label } from "@fsd/shared/ui/auth-presentation";
 import {
-  Field,
-  FieldGroup,
-  Input,
-  Label,
-} from "@/components/auth/AuthFormParts";
-import AuthActionCard, {
+  AuthActionCard,
   ActionButton,
   ActionForm,
   InlineActionButton,
   type ActionTone,
-} from "@/components/auth/AuthActionCard";
+} from "@fsd/shared/ui/auth-presentation";
 
 type PasswordResetRequestFormProps = {
   initialEmail: string;
 };
 
-export default function PasswordResetRequestForm({
-  initialEmail,
-}: PasswordResetRequestFormProps) {
+export default function PasswordResetRequestForm({ initialEmail }: PasswordResetRequestFormProps) {
   const router = useRouter();
   const [email, setEmail] = useState(initialEmail);
   const [statusMessage, setStatusMessage] = useState("");
