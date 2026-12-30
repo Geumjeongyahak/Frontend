@@ -3966,6 +3966,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T05:49:36.014Z"
+        },
+        {
+          "id": "2c3ab24c5c8c3efd947ec6ed781d63ff75f06409",
+          "commit": "2c3ab24c5c8c3efd947ec6ed781d63ff75f06409",
+          "date": "2026-12-30T05:40:29Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/2c3ab24c5c8c3efd947ec6ed781d63ff75f06409.json",
+          "pr": 398,
+          "title": "[P5-08] 교환·결강 API와 조회 키를 각 Entity로 이관 (P5-07 포함)",
+          "originalTitle": "[P5-08] 교환·결강 API와 조회 키를 각 Entity로 이관 (P5-07 포함)",
+          "runId": "52688550306",
+          "measuredAt": "2026-12-30T05:51:28.788Z",
+          "parent": "97eac90f24f9f35700ecebcff6766900c0c7c384",
+          "changes": {
+            "added": 12,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 20,
+            "measured": 13,
+            "prTotal": 20
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 20,
+          "metadataCheckedAt": "2026-12-30T05:55:34.010Z"
         }
       ],
       "status": "active",
@@ -4053,14 +4080,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "2c3ab24c5c8c3efd947ec6ed781d63ff75f06409",
-      "pr": 398,
-      "date": "2026-12-30T05:40:29Z",
-      "status": "pending",
-      "runId": "52688550306"
     }
   ],
   "repository": {
