@@ -4155,6 +4155,34 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T06:38:53.893Z"
+        },
+        {
+          "id": "d55221017d82c4afa5b053674a22551171775aa0",
+          "commit": "d55221017d82c4afa5b053674a22551171775aa0",
+          "date": "2026-12-30T06:39:48Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/d55221017d82c4afa5b053674a22551171775aa0.json",
+          "pr": 406,
+          "title": "[P5-22] 교환·결강 검증표에 브라우저 결과 14건 연결",
+          "originalTitle": "[P5-22] 교환·결강 검증표에 브라우저 결과 14건 연결",
+          "runId": "52696443594",
+          "measuredAt": "2026-12-30T06:48:35.394Z",
+          "gapBefore": true,
+          "parent": "8b2e746340bd411548503044dc89f7a7ee48f202",
+          "changes": {
+            "added": 1,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T06:51:52.550Z"
         }
       ],
       "status": "active",
@@ -4250,6 +4278,30 @@
       "date": "2026-12-30T06:37:57Z",
       "status": "pending",
       "runId": "52696198546"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "f6f4651ed4260f17c4d7abda044cc8435b1195db",
+      "pr": 407,
+      "date": "2026-12-30T06:47:54Z",
+      "status": "pending",
+      "runId": "52697566946"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "a1b6907daf50e484fbb7cf93452964b2cee9f6ec",
+      "pr": 408,
+      "date": "2026-12-30T06:49:31Z",
+      "status": "pending",
+      "runId": "52697785815"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "0a860bc40bcb3777f117bc5473e0ec5c93677856",
+      "pr": 409,
+      "date": "2026-12-30T06:50:55Z",
+      "status": "pending",
+      "runId": "52697981639"
     }
   ],
   "repository": {
