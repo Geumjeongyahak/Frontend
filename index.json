@@ -7480,6 +7480,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T15:04:57.723Z"
+        },
+        {
+          "id": "20a2d5deefbeff07b42567eeb4640b7643831c1c",
+          "commit": "20a2d5deefbeff07b42567eeb4640b7643831c1c",
+          "date": "2026-12-30T14:52:02Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/20a2d5deefbeff07b42567eeb4640b7643831c1c.json",
+          "pr": 530,
+          "title": "[P9-18] 관리자 대시보드 접근과 메뉴 조합을 Page로 이관",
+          "originalTitle": "[P9-18] 관리자 대시보드 접근과 메뉴 조합을 Page로 이관",
+          "runId": "52774312547",
+          "measuredAt": "2026-12-30T15:03:02.996Z",
+          "parent": "d3d724f9efcb98f256954a587b8ed45451b93ce9",
+          "changes": {
+            "added": 2,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 4,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T15:07:26.246Z"
         }
       ],
       "status": "active",
@@ -7591,14 +7618,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "20a2d5deefbeff07b42567eeb4640b7643831c1c",
-      "pr": 530,
-      "date": "2026-12-30T14:52:02Z",
-      "status": "pending",
-      "runId": "52774312547"
     },
     {
       "branch": "migration/fsd",
