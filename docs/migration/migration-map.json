@@ -99,7 +99,11 @@
         "src/_pages/account/my-page/model/profile.ts",
         "src/_pages/account/my-page/model/session.ts",
         "src/_pages/account/my-page/ui/DesktopMyPage.tsx",
-        "src/_pages/account/my-page/ui/MobileMyPage.tsx"
+        "src/_pages/account/my-page/ui/MobileMyPage.tsx",
+        "src/_pages/auth/google-callback/index.ts",
+        "src/_pages/auth/google-callback/ui/GoogleCallbackPage.tsx",
+        "src/_pages/auth/google-signup/index.ts",
+        "src/_pages/auth/google-signup/ui/GoogleSignupForm.tsx"
       ],
       "decisions": [
         {
@@ -121,6 +125,10 @@
         {
           "task": "P8-27",
           "reason": "PC·모바일 내 정보 화면과 프로필 처리 함수를 이관하고 세션과 Google 연결은 어댑터로 유지한다."
+        },
+        {
+          "task": "P8-31",
+          "reason": "Google 콜백과 가입 화면을 분리하고 기존 가입 재시도와 안전한 복귀 경로를 유지한다."
         }
       ],
       "legacy": [
@@ -441,7 +449,9 @@
         "src/entities/organization/classroom/@x/organization/user.ts",
         "src/entities/organization/classroom/lib/classroomAppearance.ts",
         "src/entities/organization/classroom/lib/classroomScheduleDisplay.ts",
-        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx"
+        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx",
+        "src/widgets/admin/department-management/index.ts",
+        "src/widgets/admin/department-management/ui/AdminDepartmentsSection.tsx"
       ],
       "decisions": [
         {
@@ -455,6 +465,10 @@
         {
           "task": "P8-20",
           "reason": "분반과 학생의 남은 관리 요청 및 DTO를 기존 Entity로 통합하고 기존 인증 초기화와 조회 키를 유지한다."
+        },
+        {
+          "task": "P8-33",
+          "reason": "부서 관리 UI를 분리하고 기존 조회·저장과 권한 표시는 상위에서 연결한다."
         }
       ],
       "legacy": [
@@ -1881,7 +1895,13 @@
         "src/entities/content/channel/lib/archiveDocumentChannels.ts",
         "src/widgets/admin/post-management/index.ts",
         "src/widgets/admin/post-management/model/useAdminPosts.ts",
-        "src/widgets/admin/post-management/ui/AdminPostsSection.tsx"
+        "src/widgets/admin/post-management/ui/AdminPostsSection.tsx",
+        "src/_pages/staff/board/index.ts",
+        "src/_pages/staff/board/model/boardSession.ts",
+        "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "src/_pages/staff/board/ui/BoardDetailPageClient.tsx",
+        "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "src/_pages/staff/board/ui/BoardShell.tsx"
       ],
       "decisions": [
         {
@@ -1907,6 +1927,10 @@
         {
           "task": "P7-22",
           "reason": "관리자 글 목록·상세·변경과 필터 모델을 게시글 관리 Widget으로 옮기고 메뉴 이동 시 상세만 초기화한다."
+        },
+        {
+          "task": "P7-24",
+          "reason": "교원 게시판의 목록·상세·작성·편집은 Page에서 관리하고 세션과 기존 편집기 연결을 유지한다."
         }
       ],
       "legacy": [

@@ -1,17 +1,17 @@
 import type { ReactNode } from "react";
 import styled from "styled-components";
-import StaffSidebar from "@/components/staff/common/StaffSidebar";
-import { colors, layout } from "@/styles/tokens";
+import { colors, layout } from "@fsd/shared/config";
 
 type BoardShellProps = {
   children: ReactNode;
+  sidebar: ReactNode;
 };
 
-export default function BoardShell({ children }: BoardShellProps) {
+export default function BoardShell({ children, sidebar }: BoardShellProps) {
   return (
     <Main>
       <Stage>
-        <StaffSidebar />
+        {sidebar}
         <Content>{children}</Content>
       </Stage>
     </Main>

@@ -3113,20 +3113,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 74,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 152,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
         "line": 70,
         "context": "callback",
@@ -3167,6 +3153,20 @@
         "context": "callback",
         "conditions": [],
         "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "line": 78,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 158,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
       }
     ],
     "src/entities/content/post/api/post.api.ts.getPosts": [
@@ -3190,34 +3190,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 87,
-        "context": "getAllBoardPosts",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 102,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 215,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 248,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
         "line": 194,
         "context": "callback",
@@ -3227,6 +3199,34 @@
       {
         "file": "src/_pages/public/school-events/ui/EventListPageClient.tsx",
         "line": 52,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 91,
+        "context": "getAllBoardPosts",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 106,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 221,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 254,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3287,20 +3287,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 84,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 164,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
         "line": 233,
         "context": "callback",
@@ -3310,6 +3296,20 @@
       {
         "file": "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
         "line": 116,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "line": 88,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 170,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3345,20 +3345,6 @@
         "effects": []
       },
       {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 79,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 158,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
         "line": 227,
         "context": "callback",
@@ -3389,6 +3375,20 @@
       {
         "file": "src/_pages/mobile/weekly-schedule/ui/MobileWeeklySchedulePage.tsx",
         "line": 272,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "line": 83,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 164,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4129,226 +4129,6 @@
         ]
       }
     ],
-    "src/features/auth/auth-by-google/api/auth.api.ts.connectLocalAccount": [
-      {
-        "file": "components/auth/GoogleCallbackPage.tsx",
-        "line": 77,
-        "context": "handleCallback",
-        "conditions": ["intent === \"connect\" && hasStoredToken()"],
-        "effects": [
-          {
-            "line": 41,
-            "action": "setHasError"
-          },
-          {
-            "line": 42,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 48,
-            "action": "setHasError"
-          },
-          {
-            "line": 49,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 56,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 57,
-            "action": "setPendingConnect"
-          },
-          {
-            "line": 68,
-            "action": "router.replace"
-          },
-          {
-            "line": 78,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 80,
-            "action": "router.replace"
-          },
-          {
-            "line": 85,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 87,
-            "action": "router.replace"
-          },
-          {
-            "line": 88,
-            "action": "catch"
-          },
-          {
-            "line": 89,
-            "action": "setHasError"
-          },
-          {
-            "line": 90,
-            "action": "setStatusMessage"
-          }
-        ]
-      }
-    ],
-    "src/features/auth/auth-by-google/api/auth.api.ts.googleLogin": [
-      {
-        "file": "components/auth/GoogleCallbackPage.tsx",
-        "line": 84,
-        "context": "handleCallback",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 41,
-            "action": "setHasError"
-          },
-          {
-            "line": 42,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 48,
-            "action": "setHasError"
-          },
-          {
-            "line": 49,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 56,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 57,
-            "action": "setPendingConnect"
-          },
-          {
-            "line": 68,
-            "action": "router.replace"
-          },
-          {
-            "line": 78,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 80,
-            "action": "router.replace"
-          },
-          {
-            "line": 85,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 87,
-            "action": "router.replace"
-          },
-          {
-            "line": 88,
-            "action": "catch"
-          },
-          {
-            "line": 89,
-            "action": "setHasError"
-          },
-          {
-            "line": 90,
-            "action": "setStatusMessage"
-          }
-        ]
-      }
-    ],
-    "src/features/auth/auth-by-google/api/auth.api.ts.connectGoogleToLocalAccount": [
-      {
-        "file": "components/auth/GoogleCallbackPage.tsx",
-        "line": 103,
-        "context": "handleConfirmConnect",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 101,
-            "action": "setIsConnecting"
-          },
-          {
-            "line": 105,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 106,
-            "action": "setPendingConnect"
-          },
-          {
-            "line": 107,
-            "action": "router.replace"
-          },
-          {
-            "line": 108,
-            "action": "catch"
-          },
-          {
-            "line": 109,
-            "action": "setHasError"
-          },
-          {
-            "line": 110,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 111,
-            "action": "setPendingConnect"
-          },
-          {
-            "line": 114,
-            "action": "setIsConnecting"
-          }
-        ]
-      }
-    ],
-    "src/features/auth/auth-by-google/api/auth.api.ts.googleSignup": [
-      {
-        "file": "components/auth/GoogleSignupForm.tsx",
-        "line": 67,
-        "context": "handleSubmit",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 55,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 63,
-            "action": "setIsSubmitting"
-          },
-          {
-            "line": 64,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 75,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 76,
-            "action": "router.replace"
-          },
-          {
-            "line": 77,
-            "action": "catch"
-          },
-          {
-            "line": 78,
-            "action": "setStatusMessage"
-          },
-          {
-            "line": 80,
-            "action": "setIsSubmitting"
-          }
-        ]
-      }
-    ],
     "src/features/auth/auth-by-email/api/auth.api.ts.login": [
       {
         "file": "components/auth/LoginForm.tsx",
@@ -4666,8 +4446,8 @@
         "effects": []
       },
       {
-        "file": "components/staff/board/BoardListPageClient.tsx",
-        "line": 242,
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 248,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4691,110 +4471,6 @@
       {
         "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
         "line": 528,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/post.api.ts.getPost": [
-      {
-        "file": "components/staff/board/BoardCreatePageClient.tsx",
-        "line": 89,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "components/staff/board/BoardDetailPageClient.tsx",
-        "line": 77,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
-        "line": 104,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
-        "line": 240,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
-        "line": 119,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
-        "line": 47,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/public/school-events/ui/EventFormPageClient.tsx",
-        "line": 64,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/post-management/model/useAdminPosts.ts",
-        "line": 203,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/post.api.ts.deletePost": [
-      {
-        "file": "components/staff/board/BoardDetailPageClient.tsx",
-        "line": 50,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
-        "line": 81,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
-        "line": 187,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
-        "line": 65,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/widgets/admin/post-management/model/useAdminPosts.ts",
-        "line": 282,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/post.api.ts.getPublicPost": [
-      {
-        "file": "components/staff/board/BoardDetailPageClient.tsx",
-        "line": 76,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4986,6 +4662,101 @@
         ]
       }
     ],
+    "src/entities/content/post/api/post.api.ts.deletePost": [
+      {
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
+        "line": 81,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
+        "line": 187,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
+        "line": 65,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardDetailPageClient.tsx",
+        "line": 65,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/post-management/model/useAdminPosts.ts",
+        "line": 282,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/post.api.ts.getPost": [
+      {
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentDetailPage.tsx",
+        "line": 104,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentFormPage.tsx",
+        "line": 240,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
+        "line": 119,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/school-events/ui/EventDetailPageClient.tsx",
+        "line": 47,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/school-events/ui/EventFormPageClient.tsx",
+        "line": 64,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardCreatePageClient.tsx",
+        "line": 93,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardDetailPageClient.tsx",
+        "line": 92,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/widgets/admin/post-management/model/useAdminPosts.ts",
+        "line": 203,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
     "src/entities/meeting-record/api/meetingRecord.api.ts.createAbsenceReport": [
       {
         "file": "src/_pages/archive/meeting-records/ui/MeetingRecordAbsenceSection.tsx",
@@ -5166,6 +4937,226 @@
         "context": "callback",
         "conditions": [],
         "effects": []
+      }
+    ],
+    "src/features/auth/auth-by-google/api/auth.api.ts.connectLocalAccount": [
+      {
+        "file": "src/_pages/auth/google-callback/ui/GoogleCallbackPage.tsx",
+        "line": 81,
+        "context": "handleCallback",
+        "conditions": ["intent === \"connect\" && hasStoredToken()"],
+        "effects": [
+          {
+            "line": 45,
+            "action": "setHasError"
+          },
+          {
+            "line": 46,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 52,
+            "action": "setHasError"
+          },
+          {
+            "line": 53,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 60,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 61,
+            "action": "setPendingConnect"
+          },
+          {
+            "line": 72,
+            "action": "router.replace"
+          },
+          {
+            "line": 82,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 84,
+            "action": "router.replace"
+          },
+          {
+            "line": 89,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 91,
+            "action": "router.replace"
+          },
+          {
+            "line": 92,
+            "action": "catch"
+          },
+          {
+            "line": 93,
+            "action": "setHasError"
+          },
+          {
+            "line": 94,
+            "action": "setStatusMessage"
+          }
+        ]
+      }
+    ],
+    "src/features/auth/auth-by-google/api/auth.api.ts.googleLogin": [
+      {
+        "file": "src/_pages/auth/google-callback/ui/GoogleCallbackPage.tsx",
+        "line": 88,
+        "context": "handleCallback",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 45,
+            "action": "setHasError"
+          },
+          {
+            "line": 46,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 52,
+            "action": "setHasError"
+          },
+          {
+            "line": 53,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 60,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 61,
+            "action": "setPendingConnect"
+          },
+          {
+            "line": 72,
+            "action": "router.replace"
+          },
+          {
+            "line": 82,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 84,
+            "action": "router.replace"
+          },
+          {
+            "line": 89,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 91,
+            "action": "router.replace"
+          },
+          {
+            "line": 92,
+            "action": "catch"
+          },
+          {
+            "line": 93,
+            "action": "setHasError"
+          },
+          {
+            "line": 94,
+            "action": "setStatusMessage"
+          }
+        ]
+      }
+    ],
+    "src/features/auth/auth-by-google/api/auth.api.ts.connectGoogleToLocalAccount": [
+      {
+        "file": "src/_pages/auth/google-callback/ui/GoogleCallbackPage.tsx",
+        "line": 107,
+        "context": "handleConfirmConnect",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 105,
+            "action": "setIsConnecting"
+          },
+          {
+            "line": 109,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 110,
+            "action": "setPendingConnect"
+          },
+          {
+            "line": 111,
+            "action": "router.replace"
+          },
+          {
+            "line": 112,
+            "action": "catch"
+          },
+          {
+            "line": 113,
+            "action": "setHasError"
+          },
+          {
+            "line": 114,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 115,
+            "action": "setPendingConnect"
+          },
+          {
+            "line": 118,
+            "action": "setIsConnecting"
+          }
+        ]
+      }
+    ],
+    "src/features/auth/auth-by-google/api/auth.api.ts.googleSignup": [
+      {
+        "file": "src/_pages/auth/google-signup/ui/GoogleSignupForm.tsx",
+        "line": 67,
+        "context": "handleSubmit",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 55,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 63,
+            "action": "setIsSubmitting"
+          },
+          {
+            "line": 64,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 75,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 76,
+            "action": "router.replace"
+          },
+          {
+            "line": 77,
+            "action": "catch"
+          },
+          {
+            "line": 78,
+            "action": "setStatusMessage"
+          },
+          {
+            "line": 80,
+            "action": "setIsSubmitting"
+          }
+        ]
       }
     ],
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailySchedules": [
@@ -5732,6 +5723,15 @@
       {
         "file": "src/_pages/staff/absence-request/ui/AbsenceRequestDetailPage.tsx",
         "line": 69,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/post.api.ts.getPublicPost": [
+      {
+        "file": "src/_pages/staff/board/ui/BoardDetailPageClient.tsx",
+        "line": 91,
         "context": "callback",
         "conditions": [],
         "effects": []
