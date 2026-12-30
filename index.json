@@ -3669,6 +3669,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T04:05:29.293Z"
+        },
+        {
+          "id": "f39a85af250d38d08df7f05f02838a097082c81d",
+          "commit": "f39a85af250d38d08df7f05f02838a097082c81d",
+          "date": "2026-12-30T04:05:34Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/f39a85af250d38d08df7f05f02838a097082c81d.json",
+          "pr": 387,
+          "title": "[P4-32] 홈과 일지 작성에서 기존 일지 판정 공유",
+          "originalTitle": "[P4-32] 홈과 일지 작성에서 기존 일지 판정 공유",
+          "runId": "52676136928",
+          "measuredAt": "2026-12-30T04:14:31.921Z",
+          "parent": "6b65a3e7a76476144a8d9b83152cd252ce9d9259",
+          "changes": {
+            "added": 3,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 11,
+            "measured": 5,
+            "prTotal": 11
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 11,
+          "metadataCheckedAt": "2026-12-30T04:18:13.870Z"
         }
       ],
       "status": "active",
@@ -3756,6 +3783,14 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "f93e11d59b80f27397d80500fa06e3d084853869",
+      "pr": 388,
+      "date": "2026-12-30T04:11:44Z",
+      "status": "pending",
+      "runId": "52676960185"
     }
   ],
   "repository": {
