@@ -4,9 +4,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HttpResponse, http } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import HistoryPage from "@/components/info/history/HistoryPage";
-import DepartmentsPage from "@/components/info/departments/DepartmentsPage";
-import ClassesPage from "@/components/info/classes/ClassesPage";
+import HistoryPage from "@fsd/_app/routes/history";
+import DepartmentsPage from "@fsd/_app/routes/departments";
+import ClassesPage from "@fsd/_app/routes/classes";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 

@@ -8,7 +8,7 @@ import { setAccessToken } from "@/api/client/tokenStorage";
 import { useAuthSession } from "@fsd/_app/session";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
-import TeacherApplyFormPage from "@/components/apply/TeacherApplyFormPage";
+import TeacherApplyFormPage from "@fsd/_app/routes/teacher-apply-form";
 
 const navigation = vi.hoisted(() => ({ replace: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => navigation }));

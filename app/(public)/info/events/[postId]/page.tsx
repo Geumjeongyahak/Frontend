@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import EventDetailPageClient from "@/components/info/events/EventDetailPageClient";
+import EventDetailPageClient from "@fsd/_app/routes/event-detail";
 
 type PageProps = {
   params: Promise<{

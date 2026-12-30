@@ -1,4 +1,4 @@
-import TeacherApplyFormPage from "@/components/apply/TeacherApplyFormPage";
+import TeacherApplyFormPage from "@fsd/_app/routes/teacher-apply-form";
 
 export default function Page() {
   return <TeacherApplyFormPage />;
