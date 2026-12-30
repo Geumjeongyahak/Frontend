@@ -7372,6 +7372,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T14:52:17.388Z"
+        },
+        {
+          "id": "6ad7d7fa8f4ce6838e7bd1bbf7ee2651f8df0f7d",
+          "commit": "6ad7d7fa8f4ce6838e7bd1bbf7ee2651f8df0f7d",
+          "date": "2026-12-30T14:40:15Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/6ad7d7fa8f4ce6838e7bd1bbf7ee2651f8df0f7d.json",
+          "pr": 526,
+          "title": "[P9-12] 푸시 구독 동기화와 Firebase 진입점 분리",
+          "originalTitle": "[P9-12] 푸시 구독 동기화와 Firebase 진입점 분리",
+          "runId": "52772223121",
+          "measuredAt": "2026-12-30T14:53:05.771Z",
+          "parent": "1ac5d8d652f4291c5368039a644854d51d9bcec9",
+          "changes": {
+            "added": 6,
+            "modified": 6,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 12,
+            "measured": 8,
+            "prTotal": 12
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 12,
+          "metadataCheckedAt": "2026-12-30T14:58:02.158Z"
         }
       ],
       "status": "active",
@@ -7486,14 +7513,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "6ad7d7fa8f4ce6838e7bd1bbf7ee2651f8df0f7d",
-      "pr": 526,
-      "date": "2026-12-30T14:40:15Z",
-      "status": "pending",
-      "runId": "52772223121"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "cf703d9078aa5162408c6cefd2c6acb4296d20df",
       "pr": 529,
       "date": "2026-12-30T14:42:18Z",
@@ -7523,6 +7542,14 @@
       "date": "2026-12-30T14:52:02Z",
       "status": "pending",
       "runId": "52774312547"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "17951ea1d0e4b514daeec411c027d8441145966c",
+      "pr": 532,
+      "date": "2026-12-30T14:54:17Z",
+      "status": "pending",
+      "runId": "52774706497"
     }
   ],
   "repository": {
