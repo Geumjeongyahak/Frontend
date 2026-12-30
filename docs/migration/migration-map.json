@@ -431,7 +431,10 @@
       "status": "planned",
       "actual": [],
       "decisions": [],
-      "legacy": ["api/event/event.api.ts", "components/staff/calendar/StaffCalendarPage.tsx"]
+      "legacy": [
+        "api/event/event.api.ts",
+        "components/staff/calendar/StaffCalendarPage.tsx"
+      ]
     },
     "B04": {
       "targets": [
@@ -500,6 +503,10 @@
         {
           "task": "P4-40",
           "reason": "모바일 작성에서 일지와 학생 출석을 저장하고 직전 응답의 일정 ID로 조건부 퇴근을 요청한다."
+        },
+        {
+          "task": "P4-42",
+          "reason": "교원 출퇴근 패널과 일지 자동 퇴근을 확인했다. 홈 전체 연결은 Phase 9에 남긴다."
         }
       ],
       "legacy": [
@@ -516,7 +523,7 @@
         "src/entities/learning/daily-schedule",
         "src/entities/organization/student"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/_pages/mobile/class-journal/index.ts",
         "src/_pages/mobile/class-journal/ui/MobileClassJournalListPage.tsx",
@@ -578,6 +585,10 @@
         {
           "task": "P4-40",
           "reason": "모바일 작성에서 일지와 학생 출석을 저장하고 직전 응답의 일정 ID로 조건부 퇴근을 요청한다."
+        },
+        {
+          "task": "P4-42",
+          "reason": "PC와 모바일에서 일지 및 학생 출석 저장과 표시를 확인했다. 기존 세션 연결과 임시 경로는 후속 정리 대상이다."
         }
       ],
       "legacy": [
@@ -600,7 +611,7 @@
         "src/entities/learning/subject",
         "src/entities/organization/student"
       ],
-      "status": "in_progress",
+      "status": "migrated",
       "actual": [
         "src/_pages/staff/class-journal/api/useJournalSheetLink.ts",
         "src/_pages/mobile/class-journal/index.ts",
@@ -687,6 +698,10 @@
         {
           "task": "P4-40",
           "reason": "모바일 작성에서 일지와 학생 출석을 저장하고 직전 응답의 일정 ID로 조건부 퇴근을 요청한다."
+        },
+        {
+          "task": "P4-42",
+          "reason": "PC와 모바일에서 일지 및 학생 출석 저장과 표시를 확인했다. 기존 세션 연결과 임시 경로는 후속 정리 대상이다."
         }
       ],
       "legacy": [
@@ -826,7 +841,10 @@
       ]
     },
     "C04": {
-      "targets": ["src/_pages/staff/purchase-request", "src/entities/requests/purchase-request"],
+      "targets": [
+        "src/_pages/staff/purchase-request",
+        "src/entities/requests/purchase-request"
+      ],
       "status": "planned",
       "actual": [],
       "decisions": [],
@@ -879,7 +897,10 @@
       ]
     },
     "D02": {
-      "targets": ["src/_pages/archive/meeting-records", "src/entities/meeting-record"],
+      "targets": [
+        "src/_pages/archive/meeting-records",
+        "src/entities/meeting-record"
+      ],
       "status": "planned",
       "actual": [],
       "decisions": [],
@@ -1089,7 +1110,9 @@
       ]
     },
     "F01": {
-      "targets": ["src/widgets/navigation/staff-sidebar"],
+      "targets": [
+        "src/widgets/navigation/staff-sidebar"
+      ],
       "status": "in_progress",
       "actual": [
         "src/widgets/navigation/staff-sidebar/index.ts",
@@ -1108,11 +1131,17 @@
       ]
     },
     "F02": {
-      "targets": ["src/widgets/navigation/site-header"],
+      "targets": [
+        "src/widgets/navigation/site-header"
+      ],
       "status": "planned",
       "actual": [],
       "decisions": [],
-      "legacy": ["app/layout.tsx", "components/layout/Header.tsx", "config/headerMenus.ts"]
+      "legacy": [
+        "app/layout.tsx",
+        "components/layout/Header.tsx",
+        "config/headerMenus.ts"
+      ]
     }
   }
 }
