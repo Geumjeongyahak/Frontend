@@ -14,11 +14,9 @@ import {
 import type {
   DailyScheduleLessonResponseDto,
   DailyStudentAttendanceResponseDto,
-  LessonJournalRequestDto,
   UpdateDailyStudentAttendanceItemRequestDto,
 } from "@/api/dailySchedule/dailySchedule.dto";
 import { getMyLessons } from "@/api/lesson/lesson.api";
-import type { LessonSummaryResponseDto } from "@/api/lesson/lesson.dto";
 import { getStudents } from "@/api/student/student.api";
 import type { StudentListResponseDto } from "@/api/student/student.dto";
 import { getMyAssignedSubjects } from "@/api/subject/subject.api";
@@ -33,10 +31,12 @@ import { formatUtcToKstShortDate } from "@/utils/formatUtcToKstShortDate";
 import { formatPhone } from "@/utils/formatPhone";
 import { getKstTodayIsoDate, parseKoreanShortDateToIsoDate } from "@/utils/kstShortDate";
 import {
+  buildLessonJournals,
+  orderDailyScheduleLessons,
   buildTodayLessonOptions,
   buildTodayLessonOptionsFromSubjects,
   formatLessonRange,
-} from "@/components/staff/class-management/class-journal/classJournalCreateState";
+} from "@fsd/features/learning/write-class-journal";
 import MobileStudentAttendanceList, {
   type MobileStudentAttendanceEntry,
 } from "@/pwa/components/MobileStudentAttendanceList";
@@ -76,52 +76,8 @@ function buildStudentAttendances(
   });
 }
 
-function buildLessonJournals(
-  lessons:
-    | Array<
-        | Pick<DailyScheduleLessonResponseDto, "lessonId" | "period">
-        | Pick<LessonSummaryResponseDto, "lessonId" | "period">
-      >
-    | undefined,
-  notes: string[],
-): LessonJournalRequestDto[] {
-  const orderedLessons = [...(lessons ?? [])]
-    .map((lesson, index) => ({ lesson, index }))
-    .sort((a, b) => {
-      const periodA = a.lesson.period;
-      const periodB = b.lesson.period;
-      if (typeof periodA === "number" && typeof periodB === "number") {
-        return periodA - periodB;
-      }
-      return a.index - b.index;
-    })
-    .map(({ lesson }) => lesson);
-
-  return lessonPeriods.flatMap((period, index) => {
-    const note = notes[index]?.trim() ?? "";
-    const lesson = orderedLessons.find((item) => item.period === period) ?? orderedLessons[index];
-    const lessonId = lesson?.lessonId;
-
-    if (typeof lessonId !== "number" || !note) {
-      return [];
-    }
-
-    return [{ lessonId, note }];
-  });
-}
-
 function buildInitialLessonNotes(lessons?: DailyScheduleLessonResponseDto[]) {
-  const orderedLessons = [...(lessons ?? [])]
-    .map((lesson, index) => ({ lesson, index }))
-    .sort((a, b) => {
-      const periodA = a.lesson.period;
-      const periodB = b.lesson.period;
-      if (typeof periodA === "number" && typeof periodB === "number") {
-        return periodA - periodB;
-      }
-      return a.index - b.index;
-    })
-    .map(({ lesson }) => lesson);
+  const orderedLessons = orderDailyScheduleLessons(lessons);
 
   return lessonPeriods.map((period, index) => {
     const lesson = orderedLessons.find((item) => item.period === period) ?? orderedLessons[index];
