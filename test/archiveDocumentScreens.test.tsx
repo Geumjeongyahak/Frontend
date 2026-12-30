@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import ArchiveDocumentListPage from "@fsd/_app/routes/staff-archive-document-list-page";
 import ArchiveDocumentDetailPage from "@fsd/_app/routes/staff-archive-document-detail-page";
-import { archiveDocumentConfigs } from "@/config/archiveDocuments";
+import { archiveDocumentConfigs } from "@fsd/entities/content/channel";
 
 const api = vi.hoisted(() => ({
   channels: vi.fn(),

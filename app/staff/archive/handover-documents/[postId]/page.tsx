@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import ArchiveDocumentDetailPage from "@fsd/_app/routes/staff-archive-document-detail-page";
-import { archiveDocumentConfigs } from "@/config/archiveDocuments";
+import { archiveDocumentConfigs } from "@fsd/entities/content/channel";
 
 type PageProps = {
   params: Promise<{

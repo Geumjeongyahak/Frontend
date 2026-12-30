@@ -1,5 +1,5 @@
 import ArchiveDocumentFormPage from "@fsd/_app/routes/staff-archive-document-form-page";
-import { archiveDocumentConfigs } from "@/config/archiveDocuments";
+import { archiveDocumentConfigs } from "@fsd/entities/content/channel";
 
 type PageProps = {
   searchParams?: Promise<{

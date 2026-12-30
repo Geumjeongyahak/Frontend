@@ -5,7 +5,7 @@ import {
   resolveArchiveChannelByName,
 } from "@fsd/entities/content/channel";
 import { writePost } from "@fsd/features/content/write-post";
-import { archiveDocumentConfigs } from "@/config/archiveDocuments";
+import { archiveDocumentConfigs } from "@fsd/entities/content/channel";
 
 const api = vi.hoisted(() => ({
   create: vi.fn(),

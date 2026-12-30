@@ -231,7 +231,7 @@
       "sourceRefs": [
         "api/post/post.api.ts",
         "api/comment/comment.api.ts",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "scenarioIds": ["D03-normal", "D03-boundary"]
     },
@@ -243,7 +243,7 @@
       "sourceRefs": [
         "api/post/post.api.ts",
         "api/comment/comment.api.ts",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "scenarioIds": ["D04-normal", "D04-boundary"]
     },
@@ -255,7 +255,7 @@
       "sourceRefs": [
         "api/post/post.api.ts",
         "api/comment/comment.api.ts",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "scenarioIds": ["D05-normal", "D05-boundary"]
     },
@@ -982,7 +982,7 @@
       "sourceRefs": [
         "app/staff/archive/document-forms/[postId]/page.tsx",
         "src/_app/routes/staff-archive-document-detail-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": ["postId"],
       "query": ["channelId"],
@@ -1006,7 +1006,7 @@
       "sourceRefs": [
         "app/staff/archive/document-forms/new/page.tsx",
         "src/_app/routes/staff-archive-document-form-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": [],
       "query": ["postId", "channelId"],
@@ -1029,7 +1029,7 @@
       "sourceRefs": [
         "app/staff/archive/document-forms/page.tsx",
         "src/_app/routes/staff-archive-document-list-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": [],
       "query": ["page"],
@@ -1057,7 +1057,7 @@
       "sourceRefs": [
         "app/staff/archive/exam-materials/[postId]/page.tsx",
         "src/_app/routes/staff-archive-document-detail-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": ["postId"],
       "query": ["channelId"],
@@ -1081,7 +1081,7 @@
       "sourceRefs": [
         "app/staff/archive/exam-materials/new/page.tsx",
         "src/_app/routes/staff-archive-document-form-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": [],
       "query": ["postId", "channelId"],
@@ -1104,7 +1104,7 @@
       "sourceRefs": [
         "app/staff/archive/exam-materials/page.tsx",
         "src/_app/routes/staff-archive-document-list-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": [],
       "query": ["page"],
@@ -1132,7 +1132,7 @@
       "sourceRefs": [
         "app/staff/archive/handover-documents/[postId]/page.tsx",
         "src/_app/routes/staff-archive-document-detail-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": ["postId"],
       "query": ["channelId"],
@@ -1156,7 +1156,7 @@
       "sourceRefs": [
         "app/staff/archive/handover-documents/new/page.tsx",
         "src/_app/routes/staff-archive-document-form-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": [],
       "query": ["postId", "channelId"],
@@ -1179,7 +1179,7 @@
       "sourceRefs": [
         "app/staff/archive/handover-documents/page.tsx",
         "src/_app/routes/staff-archive-document-list-page/index.tsx",
-        "config/archiveDocuments.ts"
+        "src/entities/content/channel/config/archiveDocuments.ts"
       ],
       "params": [],
       "query": ["page"],
