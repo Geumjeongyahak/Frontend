@@ -1,15 +1,15 @@
 {
   "baseline": "f91ea9b9aba255fe2451c38a3dacd2e613d5daca",
-  "phase": 3,
-  "task": "P3-38",
+  "phase": 4,
+  "task": "P4-20",
   "owner": "Orchestrator",
   "status": "in_progress",
-  "branch": "work/fsd-P3-38",
+  "branch": "work/fsd-P4-20",
   "pr": null,
-  "lastVerifiedCommit": "ab50249b3bd5e7992c9ceeb5ee2f77e8ba991873",
+  "lastVerifiedCommit": "3e0cced5b89351f4fff7dd20979a3ee19a4b5b45",
   "blockedReason": null,
-  "resume": "최신 PR과 원격 통합 브랜치를 대조한다. 일부 업무의 미검증 항목은 해당 변경 전에 보완한다.",
-  "next": "Phase 4 교원 출퇴근, 학생 출석과 수업일지의 기존 동작과 부분 저장 시나리오를 확인한다.",
+  "resume": "최신 PR과 원격 통합 브랜치를 대조한다. 단계별 미검증 항목은 해당 변경 전에 보완한다. 일지 재제출과 최신 일정 조회 실패 시 퇴근 요청은 P4-12의 결정에 따라 기존 동작을 유지한다.",
+  "next": "출퇴근 패널과 공통 저장 규칙을 이관한 뒤 PC 및 모바일 화면을 연결하고 격리 서버에서 재검증한다.",
   "completed": [
     {
       "task": "P0-00",
@@ -787,9 +787,117 @@
       "mergeCommit": "ab50249b3bd5e7992c9ceeb5ee2f77e8ba991873",
       "checks": "browser SUCCESS, verify SUCCESS",
       "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P3-38",
+      "pr": 357,
+      "mergeCommit": "13143c7342274a53ebc5f9d3213e0217b4a43d92",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-01",
+      "pr": 358,
+      "mergeCommit": "8bca78d89c5a3985ae93fd5892eda0fb584d65e9",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-02",
+      "pr": 359,
+      "mergeCommit": "ea6b5030141b7a4413e570e64642df79410cac56",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-04",
+      "pr": 360,
+      "mergeCommit": "1eb533193c51eb2f40f75f6e7e6c06ff196a29a4",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-03",
+      "pr": 361,
+      "mergeCommit": "e7edfd06412fc17860ce494d6ebcdcd3f593ee08",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-07",
+      "pr": 362,
+      "mergeCommit": "61b5d0a46e12c4990e3e740d3ab4bc2dd5fdf27e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-05",
+      "pr": 363,
+      "mergeCommit": "6bf431f47c3ba35524fed16d2572c0d827b5c3da",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-06",
+      "pr": 364,
+      "mergeCommit": "ede3b38e8354d17b95de7984f4860e10d595cd7e",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-09",
+      "pr": 365,
+      "mergeCommit": "1d5eba91462025380c1d40564bb77c8bc964b147",
+      "checks": "browser SUCCESS, verify SUCCESS, dashboard SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-12",
+      "pr": 366,
+      "mergeCommit": "76b7c841aec373d363c10ca1b0efb4f7e11f0d72",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-10",
+      "pr": 367,
+      "mergeCommit": "667867de023cb2fb68651096d25915fbbe451f9a",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
+    },
+    {
+      "task": "P4-08",
+      "pr": 368,
+      "mergeCommit": "3e0cced5b89351f4fff7dd20979a3ee19a4b5b45",
+      "checks": "browser SUCCESS, verify SUCCESS",
+      "review": "Cloud 무응답, 자체 검토"
     }
   ],
   "parallel": [
+    {
+      "task": "P4-16",
+      "branch": "work/fsd-P4-16",
+      "pr": 369,
+      "status": "review"
+    },
+    {
+      "task": "P4-14",
+      "branch": "work/fsd-P4-14",
+      "pr": 370,
+      "status": "review"
+    },
+    {
+      "task": "P4-15",
+      "branch": "work/fsd-P4-15",
+      "pr": 371,
+      "status": "review"
+    },
+    {
+      "task": "P4-11",
+      "branch": "work/fsd-P4-11",
+      "pr": 372,
+      "status": "review"
+    },
     {
       "task": "P0-05-notifications",
       "status": "local_only"
