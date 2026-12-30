@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Response } from "@playwright/test";
 // Browser traffic for these tests is restricted to the local fixture server.
 test.beforeEach(async ({ context }) => {
   await context.route("**/*", (route) => {
@@ -13,7 +13,30 @@ const snapshot = JSON.parse(fs.readFileSync("dashboard/public/data/snapshot.json
 test("actual JSON cards and 31-metric matrix; definition navigation", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  const responses = new Map<string, Response>();
+  page.on("response", (response) => {
+    const url = new URL(response.url());
+    if (url.pathname.startsWith("/data/") && url.pathname.endsWith(".json")) {
+      responses.set(url.pathname, response);
+    }
+  });
+  const indexResponsePromise = page.waitForResponse(
+    (response) => new URL(response.url()).pathname === "/data/index.json",
+  );
   await page.goto("/");
+  const indexResponse = await indexResponsePromise;
+  expect(indexResponse.ok(), "색인 응답 상태").toBeTruthy();
+  expect(await indexResponse.finished(), "색인 응답 완료").toBeNull();
+  const manifest = (await indexResponse.json()) as {
+    branches: { reports: { file: string }[] }[];
+  };
+  const files = new Set(manifest.branches.flatMap((branch) => branch.reports.map((r) => r.file)));
+  for (const file of files) {
+    await expect.poll(() => responses.has("/data/" + file), { message: file + " 응답" }).toBe(true);
+    const response = responses.get("/data/" + file)!;
+    expect(response.ok(), file + " 응답 상태").toBeTruthy();
+    expect(await response.finished(), file + " 응답 완료").toBeNull();
+  }
   await expect(page.getByRole("heading", { name: "프로젝트 전체" })).toBeVisible();
   await expect(page.locator(".metric")).toHaveCount(13);
   await expect(page.locator(".metric").filter({ hasText: "최대 인지 복잡도" })).toContainText("21");
