@@ -13,11 +13,21 @@
         "src/entities/meeting-record",
         "src/entities/organization/user",
         "src/entities/learning/lesson",
-        "src/entities/learning/event"
+        "src/entities/learning/event",
+        "src/entities/organization/classroom"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/organization/classroom/index.ts",
+        "src/entities/organization/classroom/lib/classroomAppearance.ts",
+        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx"
+      ],
+      "decisions": [
+        {
+          "task": "P4-18",
+          "reason": "모바일 홈 출퇴근과 시간표의 분반 아이콘 및 색상 규칙을 기존 분반 Entity로 이관했다."
+        }
+      ],
       "legacy": [
         "api/dailySchedule/dailySchedule.api.ts",
         "api/meetingRecord/meetingRecord.api.ts",
@@ -347,7 +357,9 @@
         "src/widgets/admin/timetable-management/model/lessonScheduleCellSave.ts",
         "src/entities/learning/daily-schedule/index.ts",
         "src/entities/learning/daily-schedule/api/dailySchedule.api.ts",
-        "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts"
+        "src/entities/learning/daily-schedule/api/dailySchedule.dto.ts",
+        "src/entities/organization/classroom/lib/classroomAppearance.ts",
+        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx"
       ],
       "decisions": [
         {
@@ -393,6 +405,10 @@
         {
           "task": "P4-03",
           "reason": "일일 일정 DTO와 요청을 공통 Entity에 연결하고 기존 경로를 유지한다. 화면과 출결·일지 흐름은 후속 작업에서 이관한다."
+        },
+        {
+          "task": "P4-18",
+          "reason": "모바일 홈 출퇴근과 시간표의 분반 아이콘 및 색상 규칙을 기존 분반 Entity로 이관했다."
         }
       ],
       "legacy": [
