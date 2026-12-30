@@ -2185,6 +2185,34 @@
           "metadataCheckedAt": "2026-12-29T23:59:32.971Z"
         },
         {
+          "id": "ff9f593004644227f2cd62c55dba0b5863ae69e6",
+          "commit": "ff9f593004644227f2cd62c55dba0b5863ae69e6",
+          "date": "2026-12-29T23:56:42Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/ff9f593004644227f2cd62c55dba0b5863ae69e6.json",
+          "pr": 330,
+          "title": "[P3-11] 시간표 조회·저장·실패 흐름과 검증 근거 연결",
+          "originalTitle": "[P3-11] 시간표 조회·저장·실패 흐름과 검증 근거 연결",
+          "runId": "52641207120",
+          "measuredAt": "2026-12-30T20:34:36.869Z",
+          "gapBefore": true,
+          "parent": "b24cd89dbe250166fc853b9b9f7c2ecc47e07e9c",
+          "changes": {
+            "added": 2,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T20:40:42.277Z"
+        },
+        {
           "id": "3fd19c0a2d310bcead0bdf28f8183034f2823264",
           "commit": "3fd19c0a2d310bcead0bdf28f8183034f2823264",
           "date": "2026-12-30T00:00:06Z",
@@ -2194,7 +2222,6 @@
           "originalTitle": "[P3-07] 모바일 공통 화면과 뒤로 가기 동작을 Shared로 이동",
           "runId": "52641690218",
           "measuredAt": "2026-12-30T20:34:42.409Z",
-          "gapBefore": true,
           "parent": "ff9f593004644227f2cd62c55dba0b5863ae69e6",
           "changes": {
             "added": 7,
@@ -9407,14 +9434,6 @@
       "date": "2026-12-29T23:56:02Z",
       "status": "failed",
       "runId": "52641112629"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "ff9f593004644227f2cd62c55dba0b5863ae69e6",
-      "pr": 330,
-      "date": "2026-12-29T23:56:42Z",
-      "status": "failed",
-      "runId": "52641207120"
     },
     {
       "branch": "migration/fsd",
