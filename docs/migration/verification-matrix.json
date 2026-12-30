@@ -2708,11 +2708,14 @@
       "role": "회원",
       "level": "integration",
       "expected": "구독 실패 시 구독 성공으로 표시하지 않는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 알림 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "알림 권한 허용 후 구독 설정 조회 503과 오류 안내, 구독 POST 부재 및 토큰 미저장 확인",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": [
+        "docs/migration/tasks/P9-34.md",
+        "tools/quality/verification/mobile-home-settings.pw.ts"
+      ]
     },
     {
       "id": "E04-normal",
@@ -3032,11 +3035,14 @@
       "role": "방문자·회원",
       "level": "browser",
       "expected": "홈의 공지·일정·회의록·출석·알림 요약을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 홈 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "PC 공지·일정·교학회의록·행사 사진과 모바일 오늘 수업·일정 전환·알림 이동 확인",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": [
+        "docs/migration/tasks/P9-34.md",
+        "tools/quality/verification/mobile-home-settings.pw.ts"
+      ]
     },
     {
       "id": "R21-route",
