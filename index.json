@@ -4101,6 +4101,33 @@
           "metadataPartial": false,
           "prTotal": 8,
           "metadataCheckedAt": "2026-12-30T06:32:31.552Z"
+        },
+        {
+          "id": "cfa8e258cbaf6c753fa8737af676262f17a6d5ec",
+          "commit": "cfa8e258cbaf6c753fa8737af676262f17a6d5ec",
+          "date": "2026-12-30T06:24:03Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/cfa8e258cbaf6c753fa8737af676262f17a6d5ec.json",
+          "pr": 404,
+          "title": "[P5-17] 교환·결강 신청 생성과 목록 갱신 통합",
+          "originalTitle": "[P5-17] 교환·결강 신청 생성과 목록 갱신 통합",
+          "runId": "52694305642",
+          "measuredAt": "2026-12-30T06:33:30.565Z",
+          "parent": "f6db4a370d87ad4a168b7e4466727c0e4b3e728a",
+          "changes": {
+            "added": 5,
+            "modified": 8,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 13,
+            "measured": 7,
+            "prTotal": 13
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 13,
+          "metadataCheckedAt": "2026-12-30T06:37:18.296Z"
         }
       ],
       "status": "active",
@@ -4188,14 +4215,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "cfa8e258cbaf6c753fa8737af676262f17a6d5ec",
-      "pr": 404,
-      "date": "2026-12-30T06:24:03Z",
-      "status": "pending",
-      "runId": "52694305642"
     },
     {
       "branch": "migration/fsd",
