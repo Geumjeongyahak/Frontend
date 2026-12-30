@@ -1,5 +1,3 @@
-"use client";
-
 export {
   useAdminAbsenceRequests,
   type AdminAbsenceRequestsViewModel,

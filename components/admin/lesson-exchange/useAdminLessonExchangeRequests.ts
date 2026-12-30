@@ -1,5 +1,3 @@
-"use client";
-
 export {
   useAdminLessonExchangeRequests,
   type AdminLessonExchangeRequestsViewModel,
