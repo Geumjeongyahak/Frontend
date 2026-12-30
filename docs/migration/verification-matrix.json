@@ -308,7 +308,12 @@
       "name": "공통 헤더와 이동",
       "role": "방문자·회원",
       "scope": "PC·모바일 표시, 인증 화면 헤더 숨김, 로그인 전후 메뉴와 뒤로 가기, 리다이렉트",
-      "sourceRefs": ["components/layout/Header.tsx", "config/headerMenus.ts", "app/layout.tsx"],
+      "sourceRefs": [
+        "components/layout/Header.tsx",
+        "src/widgets/navigation/site-header/config/headerMenus.ts",
+        "app/layout.tsx",
+        "src/_app/navigation/AppBackNavigationGuard.tsx"
+      ],
       "scenarioIds": ["F02-normal", "F02-boundary"]
     }
   ],
