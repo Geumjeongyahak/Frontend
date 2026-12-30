@@ -1982,11 +1982,14 @@
       "role": "방문자·작성 권한 회원",
       "level": "integration",
       "expected": "행사 글을 조회하고 작성 결과를 목록에 반영한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 행사 정보 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "관리자 사진·첨부 포함 행사 작성, 목록·상세 조회 및 수정·삭제, 비로그인과 일반 교원 접근 범위 확인",
+      "commit": "6d71d68e07f8501ef63a0192ba35dc8b8c5b0e99",
+      "evidence": [
+        "docs/migration/tasks/P8-11.md",
+        "tools/quality/verification/school-events.pw.ts"
+      ]
     },
     {
       "id": "A05-boundary",
