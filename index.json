@@ -3372,6 +3372,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T03:21:00.430Z"
+        },
+        {
+          "id": "7d158b6be1a1bd675399c560342a3b6109a2a1b9",
+          "commit": "7d158b6be1a1bd675399c560342a3b6109a2a1b9",
+          "date": "2026-12-30T03:10:48Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/7d158b6be1a1bd675399c560342a3b6109a2a1b9.json",
+          "pr": 376,
+          "title": "[P4-18] 모바일 출퇴근과 시간표의 분반 배지 이관",
+          "originalTitle": "[P4-18] 모바일 출퇴근과 시간표의 분반 배지 이관",
+          "runId": "52668800513",
+          "measuredAt": "2026-12-30T03:18:36.736Z",
+          "parent": "67477fa23f890543ba2ecc2d9b53437efe5cacdd",
+          "changes": {
+            "added": 4,
+            "modified": 4,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 8,
+            "measured": 5,
+            "prTotal": 8
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 8,
+          "metadataCheckedAt": "2026-12-30T03:22:04.841Z"
         }
       ],
       "status": "active",
@@ -3459,14 +3486,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "7d158b6be1a1bd675399c560342a3b6109a2a1b9",
-      "pr": 376,
-      "date": "2026-12-30T03:10:48Z",
-      "status": "pending",
-      "runId": "52668800513"
     },
     {
       "branch": "migration/fsd",
