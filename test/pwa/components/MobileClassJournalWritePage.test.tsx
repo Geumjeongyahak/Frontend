@@ -107,7 +107,7 @@ async function renderPage(existingNote = "", expectStudents = true) {
       </QueryClientProvider>,
     );
   });
-  // A loaded textarea can precede the effects that initialize notes and attendance.
+  // Wait for both queries and the initialized form controls.
   await vi.waitFor(async () => {
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
@@ -419,4 +419,42 @@ it("stops before checkout when the attendance response is missing", async () => 
   await vi.waitFor(() => expect(mocks.error).toHaveBeenCalled());
   expect(mocks.checkOutTeacherAttendance).not.toHaveBeenCalled();
   expect(mocks.push).not.toHaveBeenCalled();
+});
+it("resets only the changed part of a draft when schedule data is refreshed", async () => {
+  await renderPage();
+  await enterNote("작성 중인 수업");
+  const key = ["daily-schedules", "detail", 3, getKstTodayIsoDate()];
+  const initial = client.getQueryData<object>(key);
+  expect(initial).toBeDefined();
+  const attendance = [{ studentId: 21, status: "PRESENT" }];
+  await act(async () => {
+    client.setQueryData(key, { ...initial, studentAttendances: attendance });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+  const status = () =>
+    container.querySelector<HTMLSelectElement>('select[aria-label="학생 출석 상태"]')?.value;
+  const note = () =>
+    container.querySelector<HTMLTextAreaElement>("#mobile-journal-lesson-1")?.value;
+  await vi.waitFor(() => expect(status()).toBe("PRESENT"));
+  expect(note()).toBe("작성 중인 수업");
+  act(() => {
+    const select = container.querySelector<HTMLSelectElement>(
+      'select[aria-label="학생 출석 상태"]',
+    )!;
+    select.value = "ABSENT";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  expect(status()).toBe("ABSENT");
+  await act(async () => {
+    client.setQueryData(key, {
+      ...initial,
+      studentAttendances: attendance,
+      lessons: [{ lessonId: 11, period: 1, note: "저장된 내용" }],
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+  await vi.waitFor(() => expect(note()).toBe("저장된 내용"));
+  expect(status()).toBe("ABSENT");
+  expect(mocks.createJournal).not.toHaveBeenCalled();
+  expect(mocks.checkOutTeacherAttendance).not.toHaveBeenCalled();
 });
