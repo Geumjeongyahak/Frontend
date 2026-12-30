@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import AbsenceListPageClient from "../../../../components/staff/class-management/absence-request/AbsenceListPageClient";
+import AbsenceListPageClient from "@/components/staff/class-management/absence-request/AbsenceListPageClient";
 
 export default function Page() {
   return (
