@@ -2805,6 +2805,33 @@
           "metadataPartial": false,
           "prTotal": 10,
           "metadataCheckedAt": "2026-12-30T01:55:00.252Z"
+        },
+        {
+          "id": "6855ac1c83eef6079c178ea4cc596e3e6420239c",
+          "commit": "6855ac1c83eef6079c178ea4cc596e3e6420239c",
+          "date": "2026-12-30T01:58:48Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/6855ac1c83eef6079c178ea4cc596e3e6420239c.json",
+          "pr": 355,
+          "title": "[P3-36] 시간표 흐름도와 Inspector의 실제 선언 위치 갱신",
+          "originalTitle": "[P3-36] 시간표 흐름도와 Inspector의 실제 선언 위치 갱신",
+          "runId": "52658946858",
+          "measuredAt": "2026-12-30T02:05:49.253Z",
+          "parent": "1a73a11ba8edb05d53a9ffbbd0882220bfe77a0d",
+          "changes": {
+            "added": 1,
+            "modified": 2,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T02:08:42.217Z"
         }
       ],
       "status": "active",
@@ -2892,6 +2919,14 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "ab50249b3bd5e7992c9ceeb5ee2f77e8ba991873",
+      "pr": 356,
+      "date": "2026-12-30T02:04:06Z",
+      "status": "pending",
+      "runId": "52659697642"
     }
   ],
   "repository": {
