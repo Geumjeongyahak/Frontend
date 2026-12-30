@@ -8,8 +8,6 @@ import {
   MOBILE_HOME_PAGE_MAX_WIDTH,
   MOBILE_HOME_SURFACE,
 } from "@/pwa/pages/mobile-home/constants";
-import AttendanceSection from "@/pwa/pages/mobile-home/components/AttendanceSection";
-import AttendanceSuccessOverlay from "@/pwa/pages/mobile-home/components/AttendanceSuccessOverlay";
 import ClassJournalShortcutSection from "@/pwa/pages/mobile-home/components/ClassJournalShortcutSection";
 import HomeHeader from "@/pwa/pages/mobile-home/components/HomeHeader";
 import RequestShortcutSection from "@/pwa/pages/mobile-home/components/RequestShortcutSection";
@@ -17,6 +15,8 @@ import TimetableShortcutSection from "@/pwa/pages/mobile-home/components/Timetab
 import WeeklyScheduleSection from "@/pwa/pages/mobile-home/components/WeeklyScheduleSection";
 import { useMobileHomeScreen } from "@/pwa/pages/mobile-home/hooks/useMobileHomeScreen";
 import {
+  AttendanceSection,
+  AttendanceSuccessOverlay,
   AttendanceCheckoutModal,
   useSlideToConfirm,
 } from "@fsd/widgets/learning/teacher-attendance-panel";

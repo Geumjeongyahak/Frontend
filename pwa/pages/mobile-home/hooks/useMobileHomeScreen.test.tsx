@@ -42,7 +42,8 @@ vi.mock("@/components/home/useProtectedHomeNavigation", () => ({
 vi.mock("@/pwa/hooks/useNotificationInbox", () => ({
   useNotificationInbox: () => ({ unreadCount: 0 }),
 }));
-vi.mock("./useAttendanceSuccessPopup", () => ({
+vi.mock("@fsd/widgets/learning/teacher-attendance-panel", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/widgets/learning/teacher-attendance-panel")>()),
   useAttendanceSuccessPopup: () => ({ show: mocks.popup, isVisible: false }),
 }));
 vi.mock("react-toastify", () => ({
