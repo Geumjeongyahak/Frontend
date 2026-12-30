@@ -5177,7 +5177,7 @@
         "effects": []
       },
       {
-        "file": "components/staff/archive/meeting-records/MeetingRecordsPage.tsx",
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordsPage.tsx",
         "line": 54,
         "context": "callback",
         "conditions": [],
@@ -5429,102 +5429,6 @@
         "effects": []
       }
     ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.createAbsenceReport": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
-        "line": 68,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.updateAbsenceReport": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
-        "line": 87,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteAbsenceReport": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordAbsenceSection.tsx",
-        "line": 107,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.getMeetingRecord": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx",
-        "line": 51,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteMeetingRecord": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordDetailPage.tsx",
-        "line": 56,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.updateMeetingRecord": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
-        "line": 135,
-        "context": "callback",
-        "conditions": ["mode === \"edit\" && initialRecord?.id"],
-        "effects": []
-      },
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
-        "line": 152,
-        "context": "callback",
-        "conditions": [
-          "values.status === \"AFTER_MEETING\" && created.id",
-          "mode === \"edit\" && initialRecord?.id"
-        ],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.createMeetingRecord": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
-        "line": 146,
-        "context": "callback",
-        "conditions": ["mode === \"edit\" && initialRecord?.id"],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.attachMeetingRecordFile": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
-        "line": 170,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteMeetingRecordAttachment": [
-      {
-        "file": "components/staff/archive/meeting-records/MeetingRecordFormPage.tsx",
-        "line": 241,
-        "context": "handleRemoveExistingAttachment",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 242,
-            "action": "setAttachments"
-          }
-        ]
-      }
-    ],
     "src/entities/organization/user/api/user.api.ts.getTeacherContacts": [
       {
         "file": "components/staff/archive/phone-book/useTeacherContactSection.ts",
@@ -5706,6 +5610,102 @@
         "context": "callback",
         "conditions": [],
         "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.createAbsenceReport": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordAbsenceSection.tsx",
+        "line": 68,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.updateAbsenceReport": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordAbsenceSection.tsx",
+        "line": 87,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteAbsenceReport": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordAbsenceSection.tsx",
+        "line": 107,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.getMeetingRecord": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordDetailPage.tsx",
+        "line": 47,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteMeetingRecord": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordDetailPage.tsx",
+        "line": 52,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.updateMeetingRecord": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordFormPage.tsx",
+        "line": 138,
+        "context": "callback",
+        "conditions": ["mode === \"edit\" && initialRecord?.id"],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordFormPage.tsx",
+        "line": 155,
+        "context": "callback",
+        "conditions": [
+          "values.status === \"AFTER_MEETING\" && created.id",
+          "mode === \"edit\" && initialRecord?.id"
+        ],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.createMeetingRecord": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordFormPage.tsx",
+        "line": 149,
+        "context": "callback",
+        "conditions": ["mode === \"edit\" && initialRecord?.id"],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.attachMeetingRecordFile": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordFormPage.tsx",
+        "line": 173,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/meeting-record/api/meetingRecord.api.ts.deleteMeetingRecordAttachment": [
+      {
+        "file": "src/_pages/archive/meeting-records/ui/MeetingRecordFormPage.tsx",
+        "line": 244,
+        "context": "handleRemoveExistingAttachment",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 245,
+            "action": "setAttachments"
+          }
+        ]
       }
     ],
     "src/entities/content/post/api/post.api.ts.getChannelPosts": [
