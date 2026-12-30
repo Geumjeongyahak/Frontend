@@ -2,7 +2,7 @@ import type {
   DailyScheduleLessonResponseDto,
   LessonJournalRequestDto,
 } from "@fsd/entities/learning/daily-schedule";
-import { orderDailyScheduleLessons } from "./buildUpdateJournalBody";
+import { orderDailyScheduleLessons } from "@fsd/entities/learning/daily-schedule";
 
 const LESSON_PERIODS = [1, 2, 3] as const;
 

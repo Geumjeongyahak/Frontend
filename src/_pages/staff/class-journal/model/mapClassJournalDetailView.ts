@@ -1,4 +1,4 @@
-import { orderDailyScheduleLessons } from "@fsd/features/learning/write-class-journal";
+import { orderDailyScheduleLessons } from "@fsd/entities/learning/daily-schedule";
 import type { DailyScheduleDetailResponseDto } from "@fsd/entities/learning/daily-schedule";
 import { getDailyStudentAttendanceLabel } from "@fsd/entities/learning/daily-schedule";
 import { formatPhone, formatUtcToKstShortDate } from "@fsd/shared/lib";

@@ -1,22 +1,10 @@
+import { orderDailyScheduleLessons } from "@fsd/entities/learning/daily-schedule";
 import type {
   DailyScheduleDetailResponseDto,
-  DailyScheduleLessonResponseDto,
   UpdateDailyScheduleJournalRequestDto,
 } from "@fsd/entities/learning/daily-schedule";
 
 const LESSON_PERIOD_COUNT = 3;
-
-export function orderDailyScheduleLessons(lessons?: DailyScheduleLessonResponseDto[]) {
-  return [...(lessons ?? [])]
-    .map((lesson, index) => ({ lesson, index }))
-    .sort((a, b) => {
-      const periodA = a.lesson.period;
-      const periodB = b.lesson.period;
-      if (typeof periodA === "number" && typeof periodB === "number") return periodA - periodB;
-      return a.index - b.index;
-    })
-    .map(({ lesson }) => lesson);
-}
 
 export function buildUpdateJournalBody(
   schedule: DailyScheduleDetailResponseDto,

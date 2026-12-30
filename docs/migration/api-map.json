@@ -5823,22 +5823,6 @@
         "effects": []
       }
     ],
-    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailySchedules": [
-      {
-        "file": "components/staff/class-management/class-journal/ClassJournalListPageClient.tsx",
-        "line": 60,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "pwa/components/MobileClassJournalListPage.tsx",
-        "line": 75,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
     "request.createPurchaseRequest": [
       {
         "file": "components/staff/finance-management/FinanceRequestCreatePage.tsx",
@@ -6141,6 +6125,22 @@
             "action": "setState"
           }
         ]
+      }
+    ],
+    "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailySchedules": [
+      {
+        "file": "pwa/components/MobileClassJournalListPage.tsx",
+        "line": 75,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/class-journal/ui/ClassJournalListPage.tsx",
+        "line": 63,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
       }
     ],
     "src/entities/learning/daily-schedule/api/dailySchedule.api.ts.getDailySchedule": [

@@ -574,7 +574,13 @@
         "src/_pages/staff/class-journal/model/mapClassJournalDetailView.ts",
         "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
         "src/entities/organization/student/api/student.queryKeys.ts",
-        "src/entities/organization/student/model/resolveClassroomName.ts"
+        "src/entities/organization/student/model/resolveClassroomName.ts",
+        "src/_pages/staff/class-journal/model/classJournalHref.ts",
+        "src/_pages/staff/class-journal/ui/ClassJournalListPage.tsx",
+        "src/_pages/staff/class-journal/ui/ClassJournalSearch.tsx",
+        "src/entities/learning/daily-schedule/model/dailyStudentAttendance.ts",
+        "src/entities/learning/daily-schedule/model/mapClassJournalListItem.ts",
+        "src/entities/learning/daily-schedule/model/orderDailyScheduleLessons.ts"
       ],
       "decisions": [
         {
@@ -600,6 +606,10 @@
         {
           "task": "P4-28",
           "reason": "작성 화면에서 일정의 분반명을 우선하고 학생 목록의 분반명으로 보완한다."
+        },
+        {
+          "task": "P4-25",
+          "reason": "PC 목록과 검색을 Page로 옮기고 교시 정렬과 목록 변환을 일일 일정 Entity에서 제공한다."
         }
       ],
       "legacy": [
