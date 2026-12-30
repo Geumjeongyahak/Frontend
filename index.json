@@ -9046,6 +9046,33 @@
           "metadataPartial": false,
           "prTotal": 6,
           "metadataCheckedAt": "2026-12-30T19:34:35.116Z"
+        },
+        {
+          "id": "7e8fdea7b2529623b4887417389bc1bd68ac7366",
+          "commit": "7e8fdea7b2529623b4887417389bc1bd68ac7366",
+          "date": "2026-12-30T19:18:52Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/7e8fdea7b2529623b4887417389bc1bd68ac7366.json",
+          "pr": 588,
+          "title": "[P10-36] 관리자 대시보드 셸과 채널 입력 필드 분리",
+          "originalTitle": "[P10-36] 관리자 대시보드 셸과 채널 입력 필드 분리",
+          "runId": "52821955619",
+          "measuredAt": "2026-12-30T19:33:42.374Z",
+          "parent": "1fa82ad7ed52ac65ed252ab6f0877813c0f2e655",
+          "changes": {
+            "added": 4,
+            "modified": 3,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 7,
+            "measured": 5,
+            "prTotal": 7
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 7,
+          "metadataCheckedAt": "2026-12-30T19:39:28.457Z"
         }
       ],
       "status": "active",
@@ -9157,14 +9184,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "7e8fdea7b2529623b4887417389bc1bd68ac7366",
-      "pr": 588,
-      "date": "2026-12-30T19:18:52Z",
-      "status": "pending",
-      "runId": "52821955619"
     },
     {
       "branch": "migration/fsd",
