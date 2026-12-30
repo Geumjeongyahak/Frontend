@@ -9637,6 +9637,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T21:01:04.192Z"
+        },
+        {
+          "id": "96c5fc435710fbb3780519bd64bec382650f795b",
+          "commit": "96c5fc435710fbb3780519bd64bec382650f795b",
+          "date": "2026-12-30T20:45:52Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/96c5fc435710fbb3780519bd64bec382650f795b.json",
+          "pr": 600,
+          "title": "[P10-46] 통합 회귀·성능과 남은 예외 기록",
+          "originalTitle": "[P10-46] 통합 회귀·성능과 남은 예외 기록",
+          "runId": "52836652366",
+          "measuredAt": "2026-12-30T20:59:47.699Z",
+          "parent": "e640a742da1161ec3b954d4fcf87b249bd0ed292",
+          "changes": {
+            "added": 2,
+            "modified": 4,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 6,
+            "measured": 0,
+            "prTotal": 6
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 6,
+          "metadataCheckedAt": "2026-12-30T21:05:28.586Z"
         }
       ],
       "status": "active",
@@ -9660,14 +9687,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "96c5fc435710fbb3780519bd64bec382650f795b",
-      "pr": 600,
-      "date": "2026-12-30T20:45:52Z",
-      "status": "pending",
-      "runId": "52836652366"
     }
   ],
   "repository": {
