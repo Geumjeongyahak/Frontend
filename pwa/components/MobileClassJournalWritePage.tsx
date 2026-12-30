@@ -19,6 +19,7 @@ import type {
 import { getMyLessons } from "@/api/lesson/lesson.api";
 import { getStudents } from "@/api/student/student.api";
 import type { StudentListResponseDto } from "@/api/student/student.dto";
+import { resolveClassroomName } from "@fsd/entities/organization/student";
 import { getMyAssignedSubjects } from "@/api/subject/subject.api";
 import { useAuthSession } from "@/hooks/useAuthSession";
 import { extractApiErrorMessage } from "@/lib/extractApiErrorMessage";
@@ -42,22 +43,6 @@ import MobileStudentAttendanceList, {
 } from "@/pwa/components/MobileStudentAttendanceList";
 
 const lessonPeriods = [1, 2, 3] as const;
-
-function resolveClassroomName(
-  classroomId: number,
-  students: StudentListResponseDto,
-  detailClassroomName?: string,
-) {
-  if (detailClassroomName?.trim()) {
-    return detailClassroomName;
-  }
-
-  const fromStudents = students
-    .flatMap((student) => student.classrooms ?? [])
-    .find((classroom) => classroom.id === classroomId)?.name;
-
-  return fromStudents?.trim() ? fromStudents : "";
-}
 
 function buildStudentAttendances(
   entries: MobileStudentAttendanceEntry[],
