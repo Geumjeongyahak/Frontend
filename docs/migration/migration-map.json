@@ -2119,7 +2119,11 @@
         "src/entities/notification/index.ts",
         "src/entities/notification/model/notification.selectors.ts",
         "src/entities/notification/model/useNotificationInbox.ts",
-        "src/entities/notification/model/notification.store.ts"
+        "src/entities/notification/model/notification.store.ts",
+        "src/features/notifications/subscribe-push/api/push.api.ts",
+        "src/features/notifications/subscribe-push/api/push.dto.ts",
+        "src/features/notifications/subscribe-push/index.ts",
+        "src/features/notifications/subscribe-push/model/syncPushSubscription.ts"
       ],
       "decisions": [
         {
@@ -2129,6 +2133,10 @@
         {
           "task": "P9-11",
           "reason": "기존 저장 형식과 동기화 규칙을 유지하며 Zustand로 목록을 구독한다."
+        },
+        {
+          "task": "P9-12",
+          "reason": "앱 시작과 설정 변경에서 사용하는 푸시 구독 요청과 동기화를 Feature로 이관했다."
         }
       ],
       "legacy": [

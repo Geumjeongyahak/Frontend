@@ -1,12 +1,13 @@
 import "../../test/setup";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { getToken, isSupported, onMessage } from "firebase/messaging";
 
 import { getAdminPushConfig, subscribePush } from "../../api/push/push.api";
 
 import { PUSH_TOKEN_STORAGE_KEY, syncPushSubscription } from "./pushNotifications";
 
-vi.mock("../../api/push/push.api", () => ({
+vi.mock("../../src/features/notifications/subscribe-push/api/push.api", () => ({
   getAdminPushConfig: vi.fn(async () => ({
     enabled: true,
     apiKey: "api-key",
@@ -96,5 +97,78 @@ describe("syncPushSubscription", () => {
     await syncPushSubscription();
 
     expect(subscribePush).not.toHaveBeenCalled();
+  });
+});
+
+describe("push subscription lifecycle", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    setServiceWorker();
+    setNotification("granted");
+    localStorage.clear();
+  });
+
+  it("skips permission and configuration when messaging is unsupported", async () => {
+    const requestPermission = vi.fn();
+    setNotification("default", requestPermission);
+    vi.mocked(isSupported).mockResolvedValueOnce(false);
+
+    await expect(syncPushSubscription({ requestPermission: true })).resolves.toBeUndefined();
+    expect(requestPermission).not.toHaveBeenCalled();
+    expect(getAdminPushConfig).not.toHaveBeenCalled();
+  });
+
+  it("does not subscribe after permission is denied", async () => {
+    const requestPermission = vi.fn(async () => "denied" as NotificationPermission);
+    setNotification("default", requestPermission);
+
+    await syncPushSubscription({ requestPermission: true });
+    expect(requestPermission).toHaveBeenCalledOnce();
+    expect(getAdminPushConfig).not.toHaveBeenCalled();
+    expect(subscribePush).not.toHaveBeenCalled();
+  });
+
+  it("posts configuration to the worker and keeps the foreground unsubscribe", async () => {
+    const postMessage = vi.fn();
+    Object.defineProperty(navigator, "serviceWorker", {
+      configurable: true,
+      value: { ready: Promise.resolve({ active: { postMessage } }) },
+    });
+    const onMessageReceived = vi.fn();
+    const cleanup = await syncPushSubscription({ onMessageReceived });
+
+    expect(postMessage).toHaveBeenCalledWith({
+      type: "SET_FIREBASE_CONFIG",
+      payload: {
+        apiKey: "api-key",
+        authDomain: "auth.example.com",
+        projectId: "project-id",
+        storageBucket: "bucket",
+        messagingSenderId: "sender-id",
+        appId: "app-id",
+      },
+    });
+    expect(onMessage).toHaveBeenCalledWith(expect.anything(), onMessageReceived);
+    expect(getToken).toHaveBeenCalledWith(expect.anything(), {
+      vapidKey: "vapid-key",
+      serviceWorkerRegistration: await navigator.serviceWorker.ready,
+    });
+    expect(cleanup).toEqual(expect.any(Function));
+    cleanup?.();
+  });
+
+  it("does not register an unchanged or missing token", async () => {
+    localStorage.setItem(PUSH_TOKEN_STORAGE_KEY, "fcm-token");
+    await syncPushSubscription();
+    vi.mocked(getToken).mockResolvedValueOnce("");
+    await syncPushSubscription();
+    expect(subscribePush).not.toHaveBeenCalled();
+    expect(localStorage.getItem(PUSH_TOKEN_STORAGE_KEY)).toBe("fcm-token");
+  });
+
+  it("does not save a token when subscription fails", async () => {
+    vi.mocked(subscribePush).mockRejectedValueOnce(new Error("offline"));
+    await expect(syncPushSubscription()).rejects.toThrow("offline");
+    expect(localStorage.getItem(PUSH_TOKEN_STORAGE_KEY)).toBeNull();
   });
 });
