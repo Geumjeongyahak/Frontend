@@ -9154,6 +9154,33 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-30T19:53:58.654Z"
+        },
+        {
+          "id": "c2ecfb65604beda9959caf8d8f6afb192f803368",
+          "commit": "c2ecfb65604beda9959caf8d8f6afb192f803368",
+          "date": "2026-12-30T19:41:39Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/c2ecfb65604beda9959caf8d8f6afb192f803368.json",
+          "pr": 594,
+          "title": "[P10-39] 모바일 수업 신청의 첫 분반 선택 유지",
+          "originalTitle": "[P10-39] 모바일 수업 신청의 첫 분반 선택 유지",
+          "runId": "52825851688",
+          "measuredAt": "2026-12-30T19:56:27.835Z",
+          "parent": "1749fe82cbe192c06facced25ac455ae2b3d8c54",
+          "changes": {
+            "added": 1,
+            "modified": 4,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 5,
+            "measured": 2,
+            "prTotal": 5
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 5,
+          "metadataCheckedAt": "2026-12-30T20:02:03.068Z"
         }
       ],
       "status": "active",
@@ -9268,14 +9295,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "c2ecfb65604beda9959caf8d8f6afb192f803368",
-      "pr": 594,
-      "date": "2026-12-30T19:41:39Z",
-      "status": "pending",
-      "runId": "52825851688"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "46e4de6c0b0faa26eed712530e63e8cb3b58e6d6",
       "pr": 595,
       "date": "2026-12-30T19:45:02Z",
@@ -9297,6 +9316,22 @@
       "date": "2026-12-30T19:48:25Z",
       "status": "pending",
       "runId": "52826997407"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "68cd3692e8511d40b86d94830a9bd391a4e5d133",
+      "pr": 598,
+      "date": "2026-12-30T19:55:05Z",
+      "status": "pending",
+      "runId": "52828126340"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "89cd34b75dcb004c61f8b35de57841bb78b59de4",
+      "pr": 597,
+      "date": "2026-12-30T19:55:18Z",
+      "status": "pending",
+      "runId": "52828166605"
     }
   ],
   "repository": {
