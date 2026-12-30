@@ -23,24 +23,27 @@ vi.mock("@/hooks/useAuthSession", () => ({
     refreshSession: vi.fn(),
   }),
 }));
-vi.mock("@/api/request/request.api", () => ({
+vi.mock("@fsd/entities/requests/purchase-request", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/requests/purchase-request")>()),
   getPurchaseRequests: api.list,
   getPurchaseRequestDetail: api.detail,
   createPurchaseRequest: api.create,
   reportPurchase: api.report,
-  updatePurchaseItemReceipts: api.update,
-}));
-vi.mock("@fsd/entities/requests/purchase-request", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@fsd/entities/requests/purchase-request")>()),
   uploadPurchaseItemImage: api.upload,
   updatePurchaseItemReceipts: api.update,
 }));
-vi.mock("@/api/file/file.api", () => ({ uploadPurchaseItemImage: api.upload }));
-vi.mock("@/api/vendor/vendor.api", () => ({ getVendors: api.vendors }));
-vi.mock("@/api/classroom/classroom.api", () => ({ getClassrooms: api.classrooms }));
+vi.mock("@fsd/entities/vendor", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/vendor")>()),
+  getVendors: api.vendors,
+}));
+vi.mock("@fsd/entities/organization/classroom", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/classroom")>()),
+  getClassrooms: api.classrooms,
+}));
 vi.mock("react-toastify", () => ({ toast: { success: api.success, error: api.error } }));
-vi.mock("@/pwa/requests/components/MobileRequestShell", () => ({
-  default: ({ action, children }: { action: ReactNode; children: ReactNode }) => (
+vi.mock("@fsd/shared/ui", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/shared/ui")>()),
+  MobileRequestShell: ({ action, children }: { action: ReactNode; children: ReactNode }) => (
     <main>
       {action}
       {children}
