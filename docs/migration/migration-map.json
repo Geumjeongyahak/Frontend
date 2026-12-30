@@ -189,9 +189,19 @@
         "src/entities/organization/classroom",
         "src/entities/organization/department"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/organization/department/api/department.api.ts",
+        "src/entities/organization/department/api/department.dto.ts",
+        "src/entities/organization/department/api/department.queryKeys.ts",
+        "src/entities/organization/department/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P6-24",
+          "reason": "부서 조회·수정과 관리자 키를 부서 Entity에 연결하고 재무 전용 키와 사이트 콘텐츠 키는 유지한다."
+        }
+      ],
       "legacy": [
         "api/user/user.api.ts",
         "components/admin/AdminDashboardPage.tsx",
@@ -247,12 +257,20 @@
         "src/entities/organization/classroom/index.ts",
         "src/entities/organization/classroom/api/classroom.api.ts",
         "src/entities/organization/classroom/api/classroom.dto.ts",
-        "src/entities/organization/classroom/api/classroom.queryKeys.ts"
+        "src/entities/organization/classroom/api/classroom.queryKeys.ts",
+        "src/entities/organization/department/api/department.api.ts",
+        "src/entities/organization/department/api/department.dto.ts",
+        "src/entities/organization/department/api/department.queryKeys.ts",
+        "src/entities/organization/department/index.ts"
       ],
       "decisions": [
         {
           "task": "P3-06",
           "reason": "분반 목록 요청·응답과 캐시 키를 분반 Entity에서 공유한다. 상세 변경과 관리 화면은 기존 경로에 둔다."
+        },
+        {
+          "task": "P6-24",
+          "reason": "부서 조회·수정과 관리자 키를 부서 Entity에 연결하고 재무 전용 키와 사이트 콘텐츠 키는 유지한다."
         }
       ],
       "legacy": [
@@ -926,7 +944,11 @@
         "src/entities/requests/purchase-request/api/request.dto.ts",
         "src/entities/requests/purchase-request/index.ts",
         "src/entities/requests/purchase-request/api/purchaseRequest.queryKeys.ts",
-        "src/entities/requests/purchase-request/model/getPurchaseRequestPermissions.ts"
+        "src/entities/requests/purchase-request/model/getPurchaseRequestPermissions.ts",
+        "src/entities/organization/department/api/department.api.ts",
+        "src/entities/organization/department/api/department.dto.ts",
+        "src/entities/organization/department/api/department.queryKeys.ts",
+        "src/entities/organization/department/index.ts"
       ],
       "decisions": [
         {
@@ -940,6 +962,10 @@
         {
           "task": "P6-15",
           "reason": "구매 조회 키를 일반과 관리자로 나누고 PC 상세의 수정·출력 권한 판정을 분리한다."
+        },
+        {
+          "task": "P6-24",
+          "reason": "부서 조회·수정과 관리자 키를 부서 Entity에 연결하고 재무 전용 키와 사이트 콘텐츠 키는 유지한다."
         }
       ],
       "legacy": [
@@ -1163,9 +1189,19 @@
         "src/entities/organization/classroom",
         "src/entities/organization/department"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/organization/department/api/department.api.ts",
+        "src/entities/organization/department/api/department.dto.ts",
+        "src/entities/organization/department/api/department.queryKeys.ts",
+        "src/entities/organization/department/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P6-24",
+          "reason": "부서 조회·수정과 관리자 키를 부서 Entity에 연결하고 재무 전용 키와 사이트 콘텐츠 키는 유지한다."
+        }
+      ],
       "legacy": [
         "api/comment/comment.api.ts",
         "api/post/post.api.ts",
@@ -1267,9 +1303,19 @@
         "src/entities/organization/classroom",
         "src/entities/organization/department"
       ],
-      "status": "planned",
-      "actual": [],
-      "decisions": [],
+      "status": "in_progress",
+      "actual": [
+        "src/entities/organization/department/api/department.api.ts",
+        "src/entities/organization/department/api/department.dto.ts",
+        "src/entities/organization/department/api/department.queryKeys.ts",
+        "src/entities/organization/department/index.ts"
+      ],
+      "decisions": [
+        {
+          "task": "P6-24",
+          "reason": "부서 조회·수정과 관리자 키를 부서 Entity에 연결하고 재무 전용 키와 사이트 콘텐츠 키는 유지한다."
+        }
+      ],
       "legacy": [
         "api/channel/channel.api.ts",
         "api/comment/comment.api.ts",

@@ -171,7 +171,7 @@
         ]
       },
       {
-        "module": "department",
+        "module": "src/entities/organization/department/api/department.api.ts",
         "functions": ["getDepartments", "getDepartmentDetail"]
       },
       {
@@ -210,7 +210,7 @@
     ],
     "A09": [
       {
-        "module": "department",
+        "module": "src/entities/organization/department/api/department.api.ts",
         "functions": [
           "getDepartments",
           "createDepartment",
@@ -520,7 +520,7 @@
         "functions": ["getClassrooms"]
       },
       {
-        "module": "department",
+        "module": "src/entities/organization/department/api/department.api.ts",
         "functions": ["getDepartments", "getDepartmentDetail"]
       }
     ],
@@ -1218,71 +1218,6 @@
             {
               "method": "DELETE",
               "endpoint": "`/api/v1/channels/${pathParams.channelId}/posts/${pathParams.postId}/comments/${pathParams.commentId}`"
-            }
-          ]
-        }
-      }
-    },
-    "department": {
-      "file": "api/department/department.api.ts",
-      "functions": {
-        "getDepartments": {
-          "line": 13,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "\"/api/v1/departments\""
-            }
-          ]
-        },
-        "createDepartment": {
-          "line": 18,
-          "requests": [
-            {
-              "method": "POST",
-              "endpoint": "\"/api/v1/departments\""
-            }
-          ]
-        },
-        "getDepartmentDetail": {
-          "line": 23,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/departments/${pathParams.id}`"
-            }
-          ]
-        },
-        "updateDepartment": {
-          "line": 30,
-          "requests": [
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/departments/${pathParams.id}`"
-            }
-          ]
-        },
-        "deleteDepartment": {
-          "line": 41,
-          "requests": [
-            {
-              "method": "DELETE",
-              "endpoint": "`/api/v1/departments/${pathParams.id}`"
-            }
-          ]
-        },
-        "updateDepartmentPermissions": {
-          "line": 82,
-          "requests": [
-            {
-              "method": "GET",
-              "endpoint": "`/api/v1/departments/${pathParams.id}`",
-              "via": "getDepartmentDetail"
-            },
-            {
-              "method": "PUT",
-              "endpoint": "`/api/v1/departments/${pathParams.id}`",
-              "via": "updateDepartment"
             }
           ]
         }
@@ -2358,6 +2293,71 @@
         }
       }
     },
+    "src/entities/organization/department/api/department.api.ts": {
+      "file": "src/entities/organization/department/api/department.api.ts",
+      "functions": {
+        "getDepartments": {
+          "line": 13,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "\"/api/v1/departments\""
+            }
+          ]
+        },
+        "createDepartment": {
+          "line": 18,
+          "requests": [
+            {
+              "method": "POST",
+              "endpoint": "\"/api/v1/departments\""
+            }
+          ]
+        },
+        "getDepartmentDetail": {
+          "line": 23,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/departments/${pathParams.id}`"
+            }
+          ]
+        },
+        "updateDepartment": {
+          "line": 30,
+          "requests": [
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/departments/${pathParams.id}`"
+            }
+          ]
+        },
+        "deleteDepartment": {
+          "line": 41,
+          "requests": [
+            {
+              "method": "DELETE",
+              "endpoint": "`/api/v1/departments/${pathParams.id}`"
+            }
+          ]
+        },
+        "updateDepartmentPermissions": {
+          "line": 82,
+          "requests": [
+            {
+              "method": "GET",
+              "endpoint": "`/api/v1/departments/${pathParams.id}`",
+              "via": "getDepartmentDetail"
+            },
+            {
+              "method": "PUT",
+              "endpoint": "`/api/v1/departments/${pathParams.id}`",
+              "via": "updateDepartment"
+            }
+          ]
+        }
+      }
+    },
     "src/entities/organization/student/api/student.api.ts": {
       "file": "src/entities/organization/student/api/student.api.ts",
       "functions": {
@@ -3354,7 +3354,7 @@
         "effects": []
       }
     ],
-    "department.getDepartments": [
+    "src/entities/organization/department/api/department.api.ts.getDepartments": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 567,
@@ -3792,7 +3792,7 @@
         "effects": []
       }
     ],
-    "department.getDepartmentDetail": [
+    "src/entities/organization/department/api/department.api.ts.getDepartmentDetail": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 748,
@@ -4179,7 +4179,7 @@
         "effects": []
       }
     ],
-    "department.createDepartment": [
+    "src/entities/organization/department/api/department.api.ts.createDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1270,
@@ -4188,7 +4188,7 @@
         "effects": []
       }
     ],
-    "department.updateDepartment": [
+    "src/entities/organization/department/api/department.api.ts.updateDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1280,
@@ -4197,7 +4197,7 @@
         "effects": []
       }
     ],
-    "department.deleteDepartment": [
+    "src/entities/organization/department/api/department.api.ts.deleteDepartment": [
       {
         "file": "components/admin/AdminDashboardPage.tsx",
         "line": 1294,
