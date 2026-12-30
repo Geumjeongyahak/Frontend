@@ -46,7 +46,9 @@
         "src/widgets/learning/schedule-summary/ui/WeeklyScheduleCard.tsx",
         "src/widgets/learning/schedule-summary/ui/WeeklySchedulePanel.tsx",
         "src/_pages/public/home/index.ts",
-        "src/_pages/public/home/ui/LoginCard.tsx"
+        "src/_pages/public/home/ui/LoginCard.tsx",
+        "src/_pages/public/home/ui/EventPhotoCard.tsx",
+        "src/_pages/public/home/ui/NoticeCard.tsx"
       ],
       "decisions": [
         {
@@ -72,6 +74,10 @@
         {
           "task": "P9-19",
           "reason": "홈 로그인 카드에서 독립 세션과 로그인·로그아웃 기능을 연결한다."
+        },
+        {
+          "task": "P9-22",
+          "reason": "홈에서 공지와 행사 사진을 조회하고 글과 목록으로 이동한다."
         }
       ],
       "legacy": [

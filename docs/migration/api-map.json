@@ -3099,13 +3099,6 @@
         ]
       },
       {
-        "file": "components/home/EventPhotoCard.tsx",
-        "line": 37,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
         "file": "src/_pages/admin/dashboard/AdminDashboardPage.tsx",
         "line": 249,
         "context": "callback",
@@ -3136,6 +3129,13 @@
       {
         "file": "src/_pages/archive/school-rules/model/SchoolRulesEditor.tsx",
         "line": 91,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/public/home/ui/EventPhotoCard.tsx",
+        "line": 37,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3183,15 +3183,15 @@
         ]
       },
       {
-        "file": "components/home/EventPhotoCard.tsx",
-        "line": 46,
+        "file": "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
+        "line": 194,
         "context": "callback",
         "conditions": [],
         "effects": []
       },
       {
-        "file": "src/_pages/archive/documents/ui/ArchiveDocumentListPage.tsx",
-        "line": 194,
+        "file": "src/_pages/public/home/ui/EventPhotoCard.tsx",
+        "line": 46,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -3680,22 +3680,6 @@
       {
         "file": "src/_pages/archive/meeting-records/ui/MeetingRecordsPage.tsx",
         "line": 54,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      }
-    ],
-    "src/entities/content/post/api/post.api.ts.getPublicPosts": [
-      {
-        "file": "components/home/NoticeCard.tsx",
-        "line": 28,
-        "context": "callback",
-        "conditions": [],
-        "effects": []
-      },
-      {
-        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
-        "line": 248,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5245,6 +5229,22 @@
       {
         "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
         "line": 267,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      }
+    ],
+    "src/entities/content/post/api/post.api.ts.getPublicPosts": [
+      {
+        "file": "src/_pages/public/home/ui/NoticeCard.tsx",
+        "line": 32,
+        "context": "callback",
+        "conditions": [],
+        "effects": []
+      },
+      {
+        "file": "src/_pages/staff/board/ui/BoardListPageClient.tsx",
+        "line": 248,
         "context": "callback",
         "conditions": [],
         "effects": []
