@@ -7885,6 +7885,33 @@
           "metadataPartial": false,
           "prTotal": 4,
           "metadataCheckedAt": "2026-12-30T16:00:31.907Z"
+        },
+        {
+          "id": "7bd9629512702f7788ad4f85d7f772d598d6e767",
+          "commit": "7bd9629512702f7788ad4f85d7f772d598d6e767",
+          "date": "2026-12-30T15:47:43Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/7bd9629512702f7788ad4f85d7f772d598d6e767.json",
+          "pr": 546,
+          "title": "[P9-24] 데스크톱 홈 카드와 보호 이동 조합",
+          "originalTitle": "[P9-24] 데스크톱 홈 카드와 보호 이동 조합",
+          "runId": "52784406538",
+          "measuredAt": "2026-12-30T16:02:22.605Z",
+          "parent": "1cac5aa594c8ae7c55fa04b3f0aceb909d37e8e1",
+          "changes": {
+            "added": 6,
+            "modified": 10,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 16,
+            "measured": 11,
+            "prTotal": 16
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 16,
+          "metadataCheckedAt": "2026-12-30T16:07:24.607Z"
         }
       ],
       "status": "active",
@@ -7999,11 +8026,19 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "7bd9629512702f7788ad4f85d7f772d598d6e767",
-      "pr": 546,
-      "date": "2026-12-30T15:47:43Z",
+      "commit": "07dc8a36ece35bbd82e1b5f3c3655133ffb99250",
+      "pr": 548,
+      "date": "2026-12-30T16:03:59Z",
       "status": "pending",
-      "runId": "52784406538"
+      "runId": "52787327821"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "103aae7e648baffa1c02da21336468a458c15d9c",
+      "pr": 549,
+      "date": "2026-12-30T16:04:53Z",
+      "status": "pending",
+      "runId": "52787496567"
     }
   ],
   "repository": {
