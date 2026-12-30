@@ -6426,6 +6426,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T12:39:53.816Z"
+        },
+        {
+          "id": "8cc76aea2efc8e325f16c1315b5fe3e994849e8e",
+          "commit": "8cc76aea2efc8e325f16c1315b5fe3e994849e8e",
+          "date": "2026-12-30T12:24:35Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/8cc76aea2efc8e325f16c1315b5fe3e994849e8e.json",
+          "pr": 491,
+          "title": "[P8-24] 인증 화면 공통 레이아웃과 입력 UI 이관",
+          "originalTitle": "[P8-24] 인증 화면 공통 레이아웃과 입력 UI 이관",
+          "runId": "52749388361",
+          "measuredAt": "2026-12-30T12:36:31.377Z",
+          "parent": "a0e4ef352e1b4145475e35139aff2a6e5a13d3e1",
+          "changes": {
+            "added": 6,
+            "modified": 12,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 18,
+            "measured": 15,
+            "prTotal": 18
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 18,
+          "metadataCheckedAt": "2026-12-30T12:41:54.125Z"
         }
       ],
       "status": "active",
@@ -6532,14 +6559,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "8cc76aea2efc8e325f16c1315b5fe3e994849e8e",
-      "pr": 491,
-      "date": "2026-12-30T12:24:35Z",
-      "status": "pending",
-      "runId": "52749388361"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "70a34c4c734732312b283dbcf31208b415a641c3",
       "pr": 492,
       "date": "2026-12-30T12:26:51Z",
@@ -6569,6 +6588,14 @@
       "date": "2026-12-30T12:34:09Z",
       "status": "pending",
       "runId": "52750943196"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "7e3c7ec83e9e8c7eea41b7bff5ec789cf9859a36",
+      "pr": 496,
+      "date": "2026-12-30T12:40:46Z",
+      "status": "pending",
+      "runId": "52752010796"
     }
   ],
   "repository": {
