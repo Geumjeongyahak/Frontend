@@ -1,10 +1,60 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import dayjs from "dayjs";
-import Link from "next/link";
 import {
-  IconCalendarMonth,
+  HeaderActionButton,
+  StatePanel,
+  LoadingPanel,
+  LoadingText,
+  StateTitle,
+  StateDescription,
+  PrimaryLink,
+  SummaryPanel,
+  SummaryCard,
+  SummaryLabel,
+  SummaryValue,
+  Panel,
+  PanelTitleRow,
+  PanelTitle,
+  SearchForm,
+  TabRow,
+  ViewModeLabel,
+  SwitchInput,
+  SwitchTrack,
+  SwitchThumb,
+  TabButton,
+  SearchInput,
+  SearchButton,
+  EmptyText,
+  RequestList,
+  PaginationRow,
+  PageArrowButton,
+  PageNumberButton,
+  PageEllipsis,
+  RequestCard,
+  RequestButton,
+  RequestMain,
+  RequestTopRow,
+  RequestDate,
+  RequestTitle,
+  RequestMeta,
+  ChevronWrap,
+  RequestDetail,
+  DetailGrid,
+  DetailField,
+  DetailLabel,
+  DetailValue,
+  DetailStatusText,
+  DetailBlock,
+  DetailBody,
+  DetailMuted,
+  DetailActionRow,
+  DetailLinkButton,
+} from "./classRequests.styles";
+import { ClassRequestComposer } from "./ClassRequestComposer";
+
+import { useEffect, useState, type FormEvent } from "react";
+import dayjs from "dayjs";
+import {
   IconChevronDown,
   IconChevronLeft,
   IconChevronRight,
@@ -15,7 +65,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useRequestAbsence } from "@fsd/features/lesson-requests/request-absence";
 import { useRequestLessonExchange } from "@fsd/features/lesson-requests/request-lesson-exchange";
 import { toast } from "react-toastify";
-import styled from "styled-components";
 import {
   getCurrentUser,
   getAssignmentClassNames,
@@ -24,7 +73,6 @@ import {
   type UserResponseDto,
 } from "@fsd/entities/organization/user";
 import { extractApiErrorMessage } from "@fsd/shared/api";
-import { colors, radii, spacing, typography } from "@fsd/shared/config";
 import { AuthStatusSpinner, MobileRequestShell } from "@fsd/shared/ui";
 
 import {
@@ -40,7 +88,6 @@ import {
 import { RequestStatusBadge, formatRequestStatus } from "@fsd/shared/ui/request-status";
 
 import {
-  openDatePicker,
   formatUtcToKstShortDate,
   getLessonExchangeExpiresDateForApi,
   isValidIsoDate,
@@ -69,15 +116,6 @@ function formatDetailDate(value?: string) {
 
   const parsed = dayjs(value);
   return parsed.isValid() ? parsed.format("YY.MM.DD") : "-";
-}
-
-function formatIsoDateToShort(value?: string) {
-  if (!value) {
-    return "";
-  }
-
-  const parsed = dayjs(value);
-  return parsed.isValid() ? parsed.format("YY.MM.DD") : "";
 }
 
 function buildPageTokens(currentPage: number, totalPages: number) {
@@ -181,9 +219,6 @@ export function MobileClassRequestsPage({
   refreshSession,
   hasStoredToken: getHasStoredToken,
 }: MobileRequestsSessionProps) {
-  const exchangeLessonDateInputRef = useRef<HTMLInputElement>(null);
-  const exchangeExpireDateInputRef = useRef<HTMLInputElement>(null);
-  const absenceLessonDateInputRef = useRef<HTMLInputElement>(null);
   const isAuthenticated = status === "authenticated";
   const hasStoredToken = getHasStoredToken();
   const isAuthPending = status === "loading" || (status === "error" && hasStoredToken);
@@ -558,6 +593,24 @@ export function MobileClassRequestsPage({
     setSearchKeyword(nextKeyword);
   }
 
+  const composerProps = {
+    activeTab,
+    assignmentClassNames,
+    exchangeForm,
+    setExchangeForm,
+    absenceForm,
+    setAbsenceForm,
+    resolvedExchangeClassName,
+    resolvedAbsenceClassName,
+    handleExchangeLessonDateChange,
+    submitExchange,
+    submitAbsence,
+    canSubmitExchange,
+    canSubmitAbsence,
+    exchangePending: exchangeCreateMutation.isPending,
+    absencePending: absenceCreateMutation.isPending,
+  };
+
   return (
     <MobileRequestShell
       backHref="/"
@@ -638,234 +691,7 @@ export function MobileClassRequestsPage({
             </TabRow>
           </Panel>
 
-          {showComposer ? (
-            <ComposerPanel>
-              <PanelTitle>
-                {activeTab === "exchange" ? "새 교환 신청서" : "새 결강 신청서"}
-              </PanelTitle>
-
-              {activeTab === "exchange" ? (
-                <Form onSubmit={submitExchange}>
-                  <FieldGroup>
-                    <FieldLabel htmlFor="mobile-exchange-title">제목</FieldLabel>
-                    <TextInput
-                      id="mobile-exchange-title"
-                      placeholder="예: 7월 둘째 주 수업 교환 요청"
-                      value={exchangeForm.title}
-                      onChange={(event) =>
-                        setExchangeForm((current) => ({ ...current, title: event.target.value }))
-                      }
-                    />
-                  </FieldGroup>
-
-                  <FieldGroup>
-                    <FieldLabel htmlFor="mobile-exchange-class">반 이름</FieldLabel>
-                    {assignmentClassNames.length > 1 ? (
-                      <Select
-                        id="mobile-exchange-class"
-                        value={exchangeForm.className || assignmentClassNames[0] || ""}
-                        onChange={(event) =>
-                          setExchangeForm((current) => ({
-                            ...current,
-                            className: event.target.value,
-                          }))
-                        }
-                      >
-                        {assignmentClassNames.map((name) => (
-                          <option key={name} value={name}>
-                            {name}
-                          </option>
-                        ))}
-                      </Select>
-                    ) : (
-                      <ReadOnlyInput
-                        id="mobile-exchange-class"
-                        value={resolvedExchangeClassName}
-                        readOnly
-                      />
-                    )}
-                  </FieldGroup>
-
-                  <TwoColumn>
-                    <FieldGroup>
-                      <FieldLabel htmlFor="mobile-exchange-lesson-date">수업 일자</FieldLabel>
-                      <DateFieldRow>
-                        <DateDisplayInput
-                          id="mobile-exchange-lesson-date"
-                          type="text"
-                          inputMode="none"
-                          placeholder="선택해 주세요"
-                          value={formatIsoDateToShort(exchangeForm.lessonDate)}
-                          readOnly
-                          onClick={() => openDatePicker(exchangeLessonDateInputRef.current)}
-                        />
-                        <HiddenNativeDateInput
-                          ref={exchangeLessonDateInputRef}
-                          type="date"
-                          value={exchangeForm.lessonDate}
-                          onChange={(event) => handleExchangeLessonDateChange(event.target.value)}
-                          aria-hidden="true"
-                          tabIndex={-1}
-                        />
-                        <DatePickerButton
-                          type="button"
-                          aria-label="수업 일자 달력 열기"
-                          onClick={() => openDatePicker(exchangeLessonDateInputRef.current)}
-                        >
-                          <IconCalendarMonth size={18} stroke={2} />
-                        </DatePickerButton>
-                      </DateFieldRow>
-                    </FieldGroup>
-
-                    <FieldGroup>
-                      <FieldLabel htmlFor="mobile-exchange-expire-date">만료일</FieldLabel>
-                      <DateFieldRow>
-                        <DateDisplayInput
-                          id="mobile-exchange-expire-date"
-                          type="text"
-                          inputMode="none"
-                          placeholder="선택해 주세요"
-                          value={formatIsoDateToShort(exchangeForm.expiresOn)}
-                          readOnly
-                          onClick={() => openDatePicker(exchangeExpireDateInputRef.current)}
-                        />
-                        <HiddenNativeDateInput
-                          ref={exchangeExpireDateInputRef}
-                          type="date"
-                          value={exchangeForm.expiresOn}
-                          max={exchangeForm.lessonDate ? exchangeForm.lessonDate : undefined}
-                          onChange={(event) =>
-                            setExchangeForm((current) => ({
-                              ...current,
-                              expiresOn: event.target.value,
-                            }))
-                          }
-                          aria-hidden="true"
-                          tabIndex={-1}
-                        />
-                        <DatePickerButton
-                          type="button"
-                          aria-label="만료일 달력 열기"
-                          onClick={() => openDatePicker(exchangeExpireDateInputRef.current)}
-                        >
-                          <IconCalendarMonth size={18} stroke={2} />
-                        </DatePickerButton>
-                      </DateFieldRow>
-                    </FieldGroup>
-                  </TwoColumn>
-
-                  <FieldGroup>
-                    <FieldLabel htmlFor="mobile-exchange-content">교환 사유</FieldLabel>
-                    <TextArea
-                      id="mobile-exchange-content"
-                      placeholder="교환 신청 사유와 필요한 전달 사항을 적어 주세요."
-                      value={exchangeForm.content}
-                      onChange={(event) =>
-                        setExchangeForm((current) => ({ ...current, content: event.target.value }))
-                      }
-                    />
-                  </FieldGroup>
-
-                  <PrimaryButton type="submit" disabled={!canSubmitExchange}>
-                    {exchangeCreateMutation.isPending ? "제출 중..." : "교환 신청서 제출"}
-                  </PrimaryButton>
-                </Form>
-              ) : (
-                <Form onSubmit={submitAbsence}>
-                  <FieldGroup>
-                    <FieldLabel htmlFor="mobile-absence-title">제목</FieldLabel>
-                    <TextInput
-                      id="mobile-absence-title"
-                      placeholder="예: 개인 일정으로 인한 결강 신청"
-                      value={absenceForm.title}
-                      onChange={(event) =>
-                        setAbsenceForm((current) => ({ ...current, title: event.target.value }))
-                      }
-                    />
-                  </FieldGroup>
-
-                  <FieldGroup>
-                    <FieldLabel htmlFor="mobile-absence-class">반 이름</FieldLabel>
-                    {assignmentClassNames.length > 1 ? (
-                      <Select
-                        id="mobile-absence-class"
-                        value={absenceForm.className || assignmentClassNames[0] || ""}
-                        onChange={(event) =>
-                          setAbsenceForm((current) => ({
-                            ...current,
-                            className: event.target.value,
-                          }))
-                        }
-                      >
-                        {assignmentClassNames.map((name) => (
-                          <option key={name} value={name}>
-                            {name}
-                          </option>
-                        ))}
-                      </Select>
-                    ) : (
-                      <ReadOnlyInput
-                        id="mobile-absence-class"
-                        value={resolvedAbsenceClassName}
-                        readOnly
-                      />
-                    )}
-                  </FieldGroup>
-
-                  <FieldGroup>
-                    <FieldLabel htmlFor="mobile-absence-lesson-date">수업 일자</FieldLabel>
-                    <DateFieldRow>
-                      <DateDisplayInput
-                        id="mobile-absence-lesson-date"
-                        type="text"
-                        inputMode="none"
-                        placeholder="선택해 주세요"
-                        value={formatIsoDateToShort(absenceForm.lessonDate)}
-                        readOnly
-                        onClick={() => openDatePicker(absenceLessonDateInputRef.current)}
-                      />
-                      <HiddenNativeDateInput
-                        ref={absenceLessonDateInputRef}
-                        type="date"
-                        value={absenceForm.lessonDate}
-                        onChange={(event) =>
-                          setAbsenceForm((current) => ({
-                            ...current,
-                            lessonDate: event.target.value,
-                          }))
-                        }
-                        aria-hidden="true"
-                        tabIndex={-1}
-                      />
-                      <DatePickerButton
-                        type="button"
-                        aria-label="수업 일자 달력 열기"
-                        onClick={() => openDatePicker(absenceLessonDateInputRef.current)}
-                      >
-                        <IconCalendarMonth size={18} stroke={2} />
-                      </DatePickerButton>
-                    </DateFieldRow>
-                  </FieldGroup>
-
-                  <FieldGroup>
-                    <FieldLabel htmlFor="mobile-absence-reason">결강 사유</FieldLabel>
-                    <TextArea
-                      id="mobile-absence-reason"
-                      placeholder="결강이 필요한 이유를 적어 주세요."
-                      value={absenceForm.reason}
-                      onChange={(event) =>
-                        setAbsenceForm((current) => ({ ...current, reason: event.target.value }))
-                      }
-                    />
-                  </FieldGroup>
-
-                  <PrimaryButton type="submit" disabled={!canSubmitAbsence}>
-                    {absenceCreateMutation.isPending ? "제출 중..." : "결강 신청서 제출"}
-                  </PrimaryButton>
-                </Form>
-              )}
-            </ComposerPanel>
-          ) : null}
+          {showComposer ? <ClassRequestComposer {...composerProps} /> : null}
 
           <Panel>
             <PanelTitleRow>
@@ -1063,554 +889,3 @@ export function MobileClassRequestsPage({
     </MobileRequestShell>
   );
 }
-
-const HeaderActionButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 2.5rem;
-  padding: 0 0.95rem;
-  border: 0;
-  border-radius: ${radii.radius999};
-  background: linear-gradient(90deg, #87c25c 0%, #5fc077 100%);
-  color: ${colors.white};
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-
-  &:disabled {
-    opacity: 0.55;
-  }
-`;
-
-const StatePanel = styled.section`
-  display: grid;
-  gap: ${spacing.space12};
-  padding: 1.5rem;
-  border-radius: 1.5rem;
-  background: ${colors.white};
-  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.06);
-`;
-
-const LoadingPanel = styled(StatePanel)`
-  justify-items: center;
-  align-content: center;
-  min-height: 16rem;
-`;
-
-const LoadingText = styled.p`
-  color: #66725f;
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-  line-height: ${typography.lineHeight150};
-`;
-
-const StateTitle = styled.h2`
-  color: ${colors.text};
-  font-size: ${typography.fontSize18};
-  font-weight: 800;
-`;
-
-const StateDescription = styled.p`
-  color: #66725f;
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-`;
-
-const PrimaryLink = styled(Link)`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  padding: 0 ${spacing.space20};
-  border-radius: ${radii.radius999};
-  background: linear-gradient(90deg, #87c25c 0%, #5fc077 100%);
-  color: ${colors.white};
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-  text-decoration: none;
-`;
-
-const SummaryPanel = styled.section`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: ${spacing.space12};
-`;
-
-const SummaryCard = styled.div`
-  display: grid;
-  gap: ${spacing.space8};
-  padding: 1.25rem;
-  border-radius: 1.25rem;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.05);
-`;
-
-const SummaryLabel = styled.span`
-  color: #6b7665;
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-`;
-
-const SummaryValue = styled.strong`
-  color: ${colors.text};
-  font-size: ${typography.fontSize20};
-  font-weight: 800;
-  line-height: 1.2;
-`;
-
-const Panel = styled.section`
-  display: grid;
-  gap: ${spacing.space16};
-  padding: 1.5rem;
-  border-radius: 1.5rem;
-  background: ${colors.white};
-  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.06);
-`;
-
-const ComposerPanel = styled(Panel)`
-  gap: ${spacing.space20};
-`;
-
-const PanelTitleRow = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: ${spacing.space12};
-`;
-
-const PanelTitle = styled.h2`
-  color: ${colors.text};
-  font-size: ${typography.fontSize18};
-  font-weight: 800;
-`;
-
-const SearchForm = styled.form`
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: ${spacing.space8};
-  margin-top: -${spacing.space4};
-`;
-
-const TabRow = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: ${spacing.space12};
-`;
-
-const ViewModeLabel = styled.label`
-  position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: ${spacing.space8};
-  color: #72806a;
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-`;
-
-const SwitchInput = styled.input`
-  position: absolute;
-  opacity: 0;
-
-  &:checked + span {
-    background-color: #eef9e6;
-  }
-
-  &:checked + span span {
-    transform: translateX(1.125rem);
-    background-color: ${colors.point};
-  }
-
-  &:focus-visible + span {
-    outline: 2px solid ${colors.point};
-    outline-offset: 2px;
-  }
-`;
-
-const SwitchTrack = styled.span`
-  position: relative;
-  display: inline-flex;
-  width: 2.625rem;
-  height: 1.5rem;
-  border-radius: ${radii.radius999};
-  background-color: #d9d9d9;
-  transition: background-color 0.2s ease;
-`;
-
-const SwitchThumb = styled.span`
-  position: absolute;
-  top: 0.125rem;
-  left: 0.125rem;
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 50%;
-  background-color: #616161;
-  transition: transform 0.2s ease;
-`;
-
-const TabButton = styled.button<{ $active: boolean }>`
-  min-height: 3rem;
-  border: 1px solid ${({ $active }) => ($active ? colors.point : "#d7ddd3")};
-  border-radius: ${radii.radius15};
-  background: ${({ $active }) => ($active ? colors.pointSoft : colors.white)};
-  color: ${({ $active }) => ($active ? "#4f8f27" : colors.text)};
-  font-size: ${typography.fontSize14};
-  font-weight: 800;
-`;
-
-const Form = styled.form`
-  display: grid;
-  gap: ${spacing.space16};
-`;
-
-const FieldGroup = styled.div`
-  display: grid;
-  gap: ${spacing.space8};
-`;
-
-const FieldLabel = styled.label`
-  color: ${colors.text};
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-`;
-
-const fieldStyle = `
-  width: 100%;
-  min-height: 3rem;
-  padding: 0 1rem;
-  border: 1px solid #d7ddd3;
-  border-radius: ${radii.radius15};
-  background: #fbfcfa;
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  outline: none;
-
-  &:focus {
-    border-color: ${colors.point};
-    box-shadow: 0 0 0 0.1875rem rgba(136, 205, 90, 0.16);
-  }
-`;
-
-const TextInput = styled.input`
-  ${fieldStyle}
-
-  &::placeholder {
-    color: ${colors.placeholder};
-  }
-`;
-
-const SearchInput = styled(TextInput)`
-  min-width: 0;
-`;
-
-const TextArea = styled.textarea`
-  width: 100%;
-  min-height: 8rem;
-  padding: 0.875rem 1rem;
-  border: 1px solid #d7ddd3;
-  border-radius: ${radii.radius15};
-  background: #fbfcfa;
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-  outline: none;
-  resize: vertical;
-
-  &::placeholder {
-    color: ${colors.placeholder};
-  }
-
-  &:focus {
-    border-color: ${colors.point};
-    box-shadow: 0 0 0 0.1875rem rgba(136, 205, 90, 0.16);
-  }
-`;
-
-const Select = styled.select`
-  ${fieldStyle}
-  appearance: none;
-`;
-
-const ReadOnlyInput = styled(TextInput)`
-  color: #61705b;
-`;
-
-const DateInput = styled(TextInput)`
-  cursor: pointer;
-`;
-
-const DateFieldRow = styled.div`
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: ${spacing.space8};
-`;
-
-const DateDisplayInput = styled(TextInput)`
-  cursor: pointer;
-`;
-
-const HiddenNativeDateInput = styled.input`
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  pointer-events: none; /* 마우스: showPicker 흐름 유지 */
-
-  @media (pointer: coarse), (hover: none) {
-    pointer-events: auto; /* 터치: 날짜 input이 탭을 직접 받음 */
-    z-index: 1;
-    font-size: 16px; /* iOS 포커스 시 자동 확대 방지 */
-  }
-`;
-
-const DatePickerButton = styled.button`
-  position: absolute;
-  right: 1rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: ${colors.point};
-  cursor: pointer;
-`;
-
-const TwoColumn = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  @media (max-width: 26rem) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const PrimaryButton = styled.button`
-  min-height: 3.125rem;
-  border: 0;
-  border-radius: ${radii.radius999};
-  background: linear-gradient(90deg, #87c25c 0%, #5fc077 100%);
-  color: ${colors.white};
-  font-size: ${typography.fontSize16};
-  font-weight: 800;
-
-  &:disabled {
-    opacity: 0.55;
-  }
-`;
-
-const SearchButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  min-height: 3rem;
-  border: 0;
-  border-radius: ${radii.radius15};
-  background: linear-gradient(90deg, #87c25c 0%, #5fc077 100%);
-  color: ${colors.white};
-`;
-
-const EmptyText = styled.p`
-  color: #72806a;
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-  text-align: center;
-  padding: ${spacing.space20} 0;
-`;
-
-const RequestList = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-`;
-
-const PaginationRow = styled.nav`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: ${spacing.space8};
-  margin-top: ${spacing.space8};
-`;
-
-const PageArrowButton = styled.button`
-  border: 0;
-  background: transparent;
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-
-  &:disabled {
-    opacity: 0.35;
-  }
-`;
-
-const PageNumberButton = styled.button<{ $active: boolean }>`
-  min-width: 2rem;
-  min-height: 2rem;
-  border: 0;
-  border-radius: 999px;
-  background: ${({ $active }) => ($active ? colors.pointSoft : "transparent")};
-  color: ${({ $active }) => ($active ? "#4f8f27" : colors.text)};
-  font-size: ${typography.fontSize14};
-  font-weight: ${({ $active }) => ($active ? 800 : 600)};
-`;
-
-const PageEllipsis = styled.span`
-  color: #72806a;
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-`;
-
-const RequestCard = styled.article`
-  border: 1px solid #e5e8e1;
-  border-radius: 1.25rem;
-  overflow: hidden;
-  background: #fcfdfb;
-`;
-
-const RequestButton = styled.button<{ $expanded: boolean }>`
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  width: 100%;
-  padding: 1rem 2.75rem 1rem 1rem;
-  border: 0;
-  background: ${({ $expanded }) => ($expanded ? "#f7fbf2" : "transparent")};
-  text-align: left;
-`;
-
-const RequestMain = styled.div`
-  display: grid;
-  gap: ${spacing.space8};
-`;
-
-const RequestTopRow = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: ${spacing.space12};
-`;
-
-const RequestDate = styled.span`
-  color: #80907a;
-  font-size: ${typography.fontSize13};
-  font-weight: 600;
-`;
-
-const RequestTitle = styled.h3`
-  color: ${colors.text};
-  font-size: ${typography.fontSize16};
-  font-weight: 800;
-  line-height: 1.35;
-  word-break: keep-all;
-`;
-
-const RequestMeta = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  color: #6b7665;
-  font-size: ${typography.fontSize13};
-
-  strong {
-    color: #4f8f27;
-  }
-`;
-
-const ChevronWrap = styled.span<{ $expanded: boolean }>`
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #6b7665;
-  transform: rotate(${({ $expanded }) => ($expanded ? "180deg" : "0deg")});
-  transition: transform 0.2s ease;
-`;
-
-const RequestDetail = styled.section`
-  display: grid;
-  gap: ${spacing.space16};
-  padding: 1rem 1rem 1rem;
-  border-top: 1px solid #eef1eb;
-`;
-
-const DetailGrid = styled.div`
-  display: grid;
-  gap: ${spacing.space12};
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-`;
-
-const DetailField = styled.div`
-  display: grid;
-  gap: ${spacing.space4};
-`;
-
-const DetailLabel = styled.span`
-  color: #72806a;
-  font-size: ${typography.fontSize13};
-  font-weight: 700;
-`;
-
-const DetailValue = styled.span`
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-  word-break: keep-all;
-`;
-
-const DetailStatusText = styled.span<{ $status?: string }>`
-  color: ${({ $status }) =>
-    $status === "APPROVED" || $status === "COMPLETED"
-      ? "#4f8f27"
-      : $status === "REJECTED" || $status === "EXPIRED" || $status === "CANCELLED"
-        ? colors.notice
-        : "#7c866f"};
-  font-size: ${typography.fontSize14};
-  font-weight: 700;
-  line-height: ${typography.lineHeight150};
-`;
-
-const DetailBlock = styled.div`
-  display: grid;
-  gap: ${spacing.space8};
-`;
-
-const DetailBody = styled.p`
-  color: ${colors.text};
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-  white-space: pre-wrap;
-`;
-
-const DetailMuted = styled.p`
-  color: #72806a;
-  font-size: ${typography.fontSize14};
-  line-height: ${typography.lineHeight150};
-`;
-
-const DetailActionRow = styled.div`
-  display: flex;
-  justify-content: flex-end;
-`;
-
-const DetailLinkButton = styled(Link)`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.875rem;
-  border-radius: ${radii.radius999};
-  background: linear-gradient(90deg, #87c25c 0%, #5fc077 100%);
-  padding: 0 ${spacing.space20};
-  color: ${colors.white};
-  font-size: ${typography.fontSize14};
-  font-weight: 800;
-  text-decoration: none;
-`;
