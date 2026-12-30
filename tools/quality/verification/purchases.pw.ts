@@ -177,6 +177,16 @@ test("purchase review and confirmation persist vendor balance and history", asyn
     expect([400, 409, 422]).toContain(failedCharge.status);
     expect(await vendorBalance(vendor.id)).toBe(0);
     expect(await vendorBalance(otherVendor.id)).toBe(50);
+    await page.reload({ waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "결제 요청 관리", exact: true }).click();
+    await page.getByRole("button", { name: "거래처별 잔액 확인", exact: true }).click();
+    await expect(
+      balanceRow(vendorName).getByRole("cell", { name: "0원", exact: true }),
+    ).toBeVisible();
+    await expect(
+      balanceRow(otherName).getByRole("cell", { name: "50원", exact: true }),
+    ).toBeVisible();
+    await balances.getByRole("button", { name: "닫기", exact: true }).click();
     await write("POST", "admin/vendors/" + vendor.id + "/charges", admin, {
       amount: 100,
       memo: "검증 초기 잔액",
