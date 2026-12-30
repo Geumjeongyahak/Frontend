@@ -5698,6 +5698,33 @@
           "metadataCheckedAt": "2026-12-30T11:08:25.173Z"
         },
         {
+          "id": "288ca3d9e1e02520af0f76ff24216953b85a8bdf",
+          "commit": "288ca3d9e1e02520af0f76ff24216953b85a8bdf",
+          "date": "2026-12-30T11:00:08Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/288ca3d9e1e02520af0f76ff24216953b85a8bdf.json",
+          "pr": 467,
+          "title": "[P8-04] 교원 계정 관리와 부서·직접 권한 재시도 검증",
+          "originalTitle": "[P8-04] 교원 계정 관리와 부서·직접 권한 재시도 검증",
+          "runId": "52735968721",
+          "measuredAt": "2026-12-30T11:10:30.449Z",
+          "parent": "e05ed9300e56c4ad47322050a0e8502d675a488d",
+          "changes": {
+            "added": 3,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T11:15:32.318Z"
+        },
+        {
           "id": "acbdf56e62d048feebc2d8fa7bce772d7f260621",
           "commit": "acbdf56e62d048feebc2d8fa7bce772d7f260621",
           "date": "2026-12-30T11:00:43Z",
@@ -5707,7 +5734,6 @@
           "originalTitle": "[P8-03] 교원 모집 신청·취소·심사와 실패 처리 검증",
           "runId": "52736072308",
           "measuredAt": "2026-12-30T11:09:57.892Z",
-          "gapBefore": true,
           "parent": "288ca3d9e1e02520af0f76ff24216953b85a8bdf",
           "changes": {
             "added": 2,
@@ -5827,14 +5853,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "288ca3d9e1e02520af0f76ff24216953b85a8bdf",
-      "pr": 467,
-      "date": "2026-12-30T11:00:08Z",
-      "status": "pending",
-      "runId": "52735968721"
     },
     {
       "branch": "migration/fsd",
