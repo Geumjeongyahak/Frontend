@@ -559,7 +559,9 @@
         "src/features/learning/write-class-journal/model/classJournalCreateState.ts",
         "src/_pages/staff/class-journal/index.ts",
         "src/_pages/staff/class-journal/model/mapClassJournalDetailView.ts",
-        "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx"
+        "src/_pages/staff/class-journal/ui/ClassJournalDetailPage.tsx",
+        "src/entities/organization/student/api/student.queryKeys.ts",
+        "src/entities/organization/student/model/resolveClassroomName.ts"
       ],
       "decisions": [
         {
@@ -581,6 +583,10 @@
         {
           "task": "P4-24",
           "reason": "PC 상세 화면과 조회 모델을 Page에 두고 기존 세션을 주입한다."
+        },
+        {
+          "task": "P4-28",
+          "reason": "작성 화면에서 일정의 분반명을 우선하고 학생 목록의 분반명으로 보완한다."
         }
       ],
       "legacy": [
