@@ -32,6 +32,7 @@ test("B01, B02, MENU-lessons and R25: mid-month change and teacher assignment", 
   requireIsolation(Number.isSafeInteger(classroomId));
   const before = "월초과목",
     after = "월말과목";
+  let first = 0;
   for (const [title, startAt, endAt] of [
     [before, "2099-06-01", "2099-06-14"],
     [after, "2099-06-15", "2099-06-30"],
@@ -54,6 +55,7 @@ test("B01, B02, MENU-lessons and R25: mid-month change and teacher assignment", 
     expect(created.status).toBe(201);
     const id = (created.data as { id?: number }).id;
     requireIsolation(Number.isSafeInteger(id));
+    if (title === after && typeof id === "number") first = id;
     const path = "subjects/" + id;
     const assigned = await apiRequest("PATCH", path + "/teacher", { teacherId }, admin);
     expect(assigned.status).toBe(200);
@@ -116,4 +118,85 @@ test("B01, B02, MENU-lessons and R25: mid-month change and teacher assignment", 
   );
   await page.reload();
   await expect(page.getByText("교환", { exact: true }).first()).toBeVisible();
+
+  const target = { startAt: "2099-07-01", endAt: "2099-07-31" };
+  const added = await apiRequest(
+    "POST",
+    "subjects",
+    {
+      classroomId,
+      name: "재시도과목",
+      dayOfWeek: "MONDAY",
+      period: 2,
+      startAt: "2099-06-15",
+      endAt: "2099-06-30",
+      startTime: "20:10:00",
+      endTime: "20:50:00",
+    },
+    admin,
+  );
+  expect(added.status).toBe(201);
+  const second = (added.data as { id: number }).id;
+  requireIsolation(Number.isSafeInteger(second) && Number.isSafeInteger(first) && first > 0);
+  expect(
+    (await apiRequest("PATCH", "subjects/" + second + "/teacher", { teacherId }, admin)).status,
+  ).toBe(200);
+
+  const copy = (subjectIds: number[]) =>
+    apiRequest("POST", "subjects/copy", { ...target, subjectIds }, admin);
+  async function readRows() {
+    const subjects = await apiRequest(
+      "GET",
+      "subjects?classroomId=" + classroomId,
+      undefined,
+      admin,
+    );
+    requireIsolation(subjects.status === 200 && Array.isArray(subjects.data));
+    // The lesson endpoint accepts at most 42 inclusive days.
+    const lessons = [];
+    for (const range of ["from=2099-06-01&to=2099-06-30", "from=2099-07-01&to=2099-07-31"]) {
+      const result = await apiRequest("GET", "lessons?" + range, undefined, teacher);
+      requireIsolation(result.status === 200 && Array.isArray(result.data));
+      lessons.push(...result.data);
+    }
+    return {
+      subjects: subjects.data.sort((a, b) => a.id - b.id),
+      lessons: lessons.sort((a, b) => a.lessonId - b.lessonId),
+    };
+  }
+  const source = await readRows();
+  expect(source.lessons).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ date: "2099-06-15", period: 1, subjectName: after }),
+      expect.objectContaining({ date: "2099-06-15", period: 2, subjectName: "재시도과목" }),
+    ]),
+  );
+  expect((await copy([first])).status).toBe(201);
+  const seeded = await readRows();
+  expect(seeded.lessons.filter((row) => row.date.startsWith("2099-07"))).toHaveLength(4);
+  expect(seeded.lessons.filter((row) => row.date.startsWith("2099-06"))).toEqual(source.lessons);
+  const conflict = await copy([second, first]);
+  expect(conflict.status).toBe(409);
+  expect(conflict.data).toMatchObject({
+    code: "BIZ-05-003",
+    failures: [{ sourceSubjectId: first }],
+  });
+  expect(await readRows()).toEqual(seeded);
+  expect((await copy([second])).status).toBe(201);
+  const retried = await readRows();
+  expect(retried.subjects).toHaveLength(seeded.subjects.length + 1);
+  expect(retried.subjects).toEqual(
+    expect.arrayContaining([
+      ...seeded.subjects,
+      expect.objectContaining({ ...target, period: 2, teacherId }),
+    ]),
+  );
+  expect(retried.lessons).toHaveLength(seeded.lessons.length + 4);
+  expect(retried.lessons).toEqual(expect.arrayContaining(seeded.lessons));
+  expect(
+    retried.lessons
+      .filter((row) => row.date.startsWith("2099-07") && row.period === 2)
+      .map((row) => row.date)
+      .sort(),
+  ).toEqual(["2099-07-06", "2099-07-13", "2099-07-20", "2099-07-27"]);
 });
