@@ -5291,6 +5291,33 @@
           "metadataPartial": false,
           "prTotal": 7,
           "metadataCheckedAt": "2026-12-30T10:01:05.189Z"
+        },
+        {
+          "id": "d3409d17a8c6881277015e8299db401caf8b5879",
+          "commit": "d3409d17a8c6881277015e8299db401caf8b5879",
+          "date": "2026-12-30T09:49:23Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/d3409d17a8c6881277015e8299db401caf8b5879.json",
+          "pr": 447,
+          "title": "[P7-06] 교칙 관리자 저장·교원 조회와 분반별 연락망 검증",
+          "originalTitle": "[P7-06] 교칙 관리자 저장·교원 조회와 분반별 연락망 검증",
+          "runId": "52724672047",
+          "measuredAt": "2026-12-30T09:59:43.464Z",
+          "parent": "1c2588b2c597a2168af8324822a947a0564c8d0f",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T10:04:09.047Z"
         }
       ],
       "status": "active",
@@ -5394,14 +5421,6 @@
       "date": "2026-12-30T09:26:16Z",
       "status": "failed",
       "runId": "52720976318"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "d3409d17a8c6881277015e8299db401caf8b5879",
-      "pr": 447,
-      "date": "2026-12-30T09:49:23Z",
-      "status": "pending",
-      "runId": "52724672047"
     },
     {
       "branch": "migration/fsd",
