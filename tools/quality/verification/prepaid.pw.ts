@@ -1,4 +1,8 @@
 import http from "node:http";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import os from "node:os";
+import nodePath from "node:path";
+import { inflateRawSync } from "node:zlib";
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { apiRequest, login, requireIsolation, verifyStack } from "../browser/isolated-api";
@@ -7,7 +11,7 @@ const site = "http://127.0.0.1:3000";
 const api = "http://127.0.0.1:18080";
 // A synthetic one-pixel PNG, kept entirely in memory.
 const png = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR1cAAAAASUVORK5CYII=",
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=",
   "base64",
 );
 
@@ -70,6 +74,35 @@ function uploadReceipt(token: string): Promise<{ fileId: string; contentType: st
     request.on("error", () => reject(new Error("Isolated receipt upload unavailable")));
     request.end(payload);
   });
+}
+
+// Read the small DOCX archive using its central directory, including deflated entries.
+function docxEntries(bytes: Buffer): Map<string, Buffer> {
+  const end = bytes.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  if (end < 0 || end + 22 > bytes.length) throw new Error("Invalid DOCX ZIP directory");
+  const count = bytes.readUInt16LE(end + 10);
+  let offset = bytes.readUInt32LE(end + 16);
+  const entries = new Map<string, Buffer>();
+  for (let i = 0; i < count; i++) {
+    if (offset + 46 > bytes.length || bytes.readUInt32LE(offset) !== 0x02014b50)
+      throw new Error("Invalid DOCX ZIP entry");
+    const method = bytes.readUInt16LE(offset + 10);
+    const size = bytes.readUInt32LE(offset + 20);
+    const nameLength = bytes.readUInt16LE(offset + 28);
+    const extraLength = bytes.readUInt16LE(offset + 30);
+    const commentLength = bytes.readUInt16LE(offset + 32);
+    const local = bytes.readUInt32LE(offset + 42);
+    const name = bytes.toString("utf8", offset + 46, offset + 46 + nameLength);
+    if (local + 30 > bytes.length || bytes.readUInt32LE(local) !== 0x04034b50)
+      throw new Error("Invalid DOCX local entry");
+    const start = local + 30 + bytes.readUInt16LE(local + 26) + bytes.readUInt16LE(local + 28);
+    if (start + size > bytes.length || ![0, 8].includes(method))
+      throw new Error("Unsupported DOCX ZIP entry");
+    const compressed = bytes.subarray(start, start + size);
+    entries.set(name, method === 8 ? inflateRawSync(compressed) : compressed);
+    offset += 46 + nameLength + extraLength + commentLength;
+  }
+  return entries;
 }
 
 test("prepaid confirmation preserves the expected vendor balance", async ({ browser }) => {
@@ -210,6 +243,27 @@ test("prepaid confirmation preserves the expected vendor balance", async ({ brow
     await page.getByRole("button", { name: "결제 확인", exact: true }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
+    const confirmUrl = api + "/api/v1/" + adminPath + "/confirm";
+    await page.route(
+      confirmUrl,
+      (route) => route.fulfill({ status: 503, json: { message: "합성 확인 실패" } }),
+      { times: 1 },
+    );
+    const failed = page.waitForResponse(
+      (r) => r.request().method() === "PATCH" && r.url() === confirmUrl,
+    );
+    await dialog.getByRole("button", { name: "확인", exact: true }).click();
+    expect((await failed).status()).toBe(503);
+    await expect(dialog).toBeHidden();
+    const retryButton = page.getByRole("button", { name: "결제 확인", exact: true });
+    await expect(retryButton).toBeEnabled();
+    expect((await read<Detail>(adminPath, admin)).status).toBe("PURCHASED");
+    expect((await read<{ balance: number }>(vendorPath, admin)).balance).toBe(100);
+    expect(await read<History[]>(vendorPath + "/histories", admin)).toEqual(initial);
+    expect(writes).toEqual(["confirm"]);
+    writes.length = 0;
+    await retryButton.click();
+    await expect(dialog).toBeVisible();
     const confirmed = page.waitForResponse(
       (r) => r.request().method() === "PATCH" && r.url().endsWith("/" + purchase.id + "/confirm"),
     );
@@ -240,6 +294,64 @@ test("prepaid confirmation preserves the expected vendor balance", async ({ brow
       purchaseRequestId: purchase.id,
     });
     expect(writes).toEqual(["confirm"]);
+    const repeat = await apiRequest("PATCH", adminPath + "/confirm", undefined, admin);
+    expect(repeat.status).toBe(409);
+    expect((await read<{ balance: number }>(vendorPath, admin)).balance).toBe(130);
+    expect(await read<History[]>(vendorPath + "/histories", admin)).toEqual(histories);
+    // Switch to the requester session after the administrator has finished.
+    await page.close();
+    const staff = await context.newPage();
+    await staff.routeWebSocket("**/*", (ws) => ws.close());
+    await staff.addInitScript(
+      ({ site, teacher }) => {
+        if (location.origin === site) localStorage.setItem("geumjeongyahak.accessToken", teacher);
+      },
+      { site, teacher },
+    );
+    await staff.goto(site + "/staff/finance-management/" + purchase.id, {
+      waitUntil: "networkidle",
+    });
+    await expect(staff.getByRole("link", { name: "synthetic.png 다운로드" }).first()).toBeVisible();
+
+    const temp = await mkdtemp(nodePath.join(os.tmpdir(), "isolated-prepaid-docx-"));
+    try {
+      for (const [label, endpoint, filename] of [
+        ["품의서 출력", "proposal-document", "품의서.docx"],
+        ["결의서 출력", "resolution-document", "결의서.docx"],
+      ] as const) {
+        const button = staff.getByRole("button", { name: label, exact: true });
+        await expect(button).toBeEnabled();
+        const responsePromise = staff.waitForResponse(
+          (r) =>
+            r.request().method() === "POST" && r.url().endsWith("/" + purchase.id + "/" + endpoint),
+        );
+        const downloadPromise = staff.waitForEvent("download");
+        await button.click();
+        const response = await responsePromise;
+        expect(response.ok()).toBe(true);
+        expect(response.headers()["content-type"]?.split(";")[0]).toBe(
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        );
+        const download = await downloadPromise;
+        expect(download.suggestedFilename()).toBe(filename);
+        const target = nodePath.join(temp, filename);
+        await download.saveAs(target);
+        const bytes = await readFile(target);
+        expect(bytes.equals(await response.body())).toBe(true);
+        const entries = docxEntries(bytes);
+        expect(entries.has("[Content_Types].xml")).toBe(true);
+        expect(entries.has("word/document.xml")).toBe(true);
+        if (endpoint === "resolution-document") {
+          expect(
+            [...entries].some(
+              ([name, content]) => name.startsWith("word/media/") && content.equals(png),
+            ),
+          ).toBe(true);
+        }
+      }
+    } finally {
+      await rm(temp, { recursive: true, force: true });
+    }
   } finally {
     await context.close();
   }
