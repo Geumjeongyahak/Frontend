@@ -4,10 +4,11 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import {
-  createJournal,
-  updateStudentAttendances,
+  type CreateDailyScheduleJournalRequestDto,
   type UpdateDailyStudentAttendanceItemRequestDto,
 } from "@fsd/entities/learning/daily-schedule";
+import { saveJournal } from "@fsd/features/learning/write-class-journal";
+import { saveAttendances } from "@fsd/features/attendance/record-student-attendance";
 import { extractApiErrorMessage } from "@fsd/shared/api";
 
 export function useJournalSubmission() {
@@ -19,15 +20,12 @@ export function useJournalSubmission() {
       journalBody,
       attendances,
     }: {
-      journalBody: Parameters<typeof createJournal>[0];
+      journalBody: CreateDailyScheduleJournalRequestDto;
       attendances: UpdateDailyStudentAttendanceItemRequestDto[];
     }) => {
-      const journal = await createJournal(journalBody);
-      const dailyScheduleId = journal.dailyScheduleId;
-
-      return typeof dailyScheduleId === "number" && attendances.length > 0
-        ? await updateStudentAttendances({ dailyScheduleId }, { attendances })
-        : journal;
+      const journal = await saveJournal({ body: journalBody });
+      const pending = saveAttendances(journal.dailyScheduleId, attendances);
+      return pending ? await pending : journal;
     },
     onSuccess: async (data) => {
       await queryClient.invalidateQueries({ queryKey: ["daily-schedules", "list"] });

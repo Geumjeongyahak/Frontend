@@ -6,3 +6,4 @@ export {
   type TodayLessonOption,
 } from "./model/classJournalCreateState";
 export { buildLessonJournals } from "./model/buildLessonJournals";
+export { saveJournal } from "./model/useSaveJournal";
