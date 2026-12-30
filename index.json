@@ -7858,6 +7858,33 @@
           "metadataPartial": false,
           "prTotal": 3,
           "metadataCheckedAt": "2026-12-30T15:50:01.749Z"
+        },
+        {
+          "id": "1cac5aa594c8ae7c55fa04b3f0aceb909d37e8e1",
+          "commit": "1cac5aa594c8ae7c55fa04b3f0aceb909d37e8e1",
+          "date": "2026-12-30T15:39:12Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/1cac5aa594c8ae7c55fa04b3f0aceb909d37e8e1.json",
+          "pr": 545,
+          "title": "[P9-36] 관리자 메뉴 복원과 저장 실패 검증",
+          "originalTitle": "[P9-36] 관리자 메뉴 복원과 저장 실패 검증",
+          "runId": "52782875628",
+          "measuredAt": "2026-12-30T15:54:59.805Z",
+          "parent": "95c7b1793a8b57eda8cbdde7fc8106fae378c212",
+          "changes": {
+            "added": 3,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 4,
+            "measured": 0,
+            "prTotal": 4
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 4,
+          "metadataCheckedAt": "2026-12-30T16:00:31.907Z"
         }
       ],
       "status": "active",
@@ -7969,14 +7996,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "1cac5aa594c8ae7c55fa04b3f0aceb909d37e8e1",
-      "pr": 545,
-      "date": "2026-12-30T15:39:12Z",
-      "status": "pending",
-      "runId": "52782875628"
     },
     {
       "branch": "migration/fsd",
