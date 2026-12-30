@@ -2319,11 +2319,14 @@
       "role": "교원",
       "level": "integration",
       "expected": "품목 필수 입력이 없으면 제출을 막는다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 결제 신청 데이터",
-      "input": "기대 결과에 해당하는 실패 또는 경계 조건",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "품목 누락과 수량 0에서 제출 차단을 확인했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P6-14.md",
+        "tools/quality/verification/finance-staff.pw.ts"
+      ]
     },
     {
       "id": "C02-normal",
@@ -3503,11 +3506,14 @@
       "role": "교원",
       "level": "browser",
       "expected": "결제 유형과 품목을 검증하고 신청한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 결제 신청 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "실 결제로 분반과 품목을 입력하고 제출 후 저장된 결제 유형과 수량을 대조했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P6-14.md",
+        "tools/quality/verification/finance-staff.pw.ts"
+      ]
     },
     {
       "id": "R62-route",
@@ -3515,11 +3521,14 @@
       "role": "교원",
       "level": "browser",
       "expected": "page·keyword·paymentType으로 결제 목록을 조회한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 결제 신청 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "제목 검색과 실 결제 필터를 선택하고 두 번째 페이지의 주소와 조회 요청을 대조했다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P6-14.md",
+        "tools/quality/verification/finance-staff.pw.ts"
+      ]
     },
     {
       "id": "R63-route",
@@ -3853,9 +3862,13 @@
       "expected": "requestId에 문자 또는 0을 전달해 잘못된 상세 데이터가 표시되거나 변경 요청이 발생하는지 확인한다.",
       "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 결제 신청 데이터",
-      "input": "잘못된 경로 또는 검색 조건",
-      "commit": "a777fb49479945fdd6085235d6e4c95e0b925dd0",
-      "evidence": ["docs/migration/tasks/P0-05-boundaries.md"]
+      "input": "문자와 0의 상세 주소에서 이전 제목과 변경 버튼이 없고 잘못된 상세 조회와 쓰기 요청도 없었다.",
+      "commit": "c299daaee98edcdae89b255eef54f50a61acf3f9",
+      "evidence": [
+        "docs/migration/tasks/P0-05-boundaries.md",
+        "docs/migration/tasks/P6-14.md",
+        "tools/quality/verification/finance-staff.pw.ts"
+      ]
     },
     {
       "id": "SCHEDULE-COPY-003",
