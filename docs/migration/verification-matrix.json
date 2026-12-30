@@ -1891,11 +1891,11 @@
       "role": "방문자·회원",
       "level": "integration",
       "expected": "홈 요약과 바로가기를 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 홈 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "방문자 공지와 보호 이동, 교원 회의록과 주간 일정·모바일 시간표 및 신청 바로가기 확인",
+      "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+      "evidence": ["docs/migration/tasks/P9-25.md", "tools/quality/verification/home-access.pw.ts"]
     },
     {
       "id": "A01-boundary",
@@ -2696,11 +2696,11 @@
       "role": "회원",
       "level": "integration",
       "expected": "알림 목록 진입 시 읽음 상태와 대상 이동을 확인한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 알림 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "합성 알림 한 건으로 배지와 전체 읽음, 연혁 화면 이동 확인",
+      "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+      "evidence": ["docs/migration/tasks/P9-25.md", "tools/quality/verification/home-access.pw.ts"]
     },
     {
       "id": "E03-boundary",
@@ -2720,11 +2720,11 @@
       "role": "관리자·일반 회원",
       "level": "integration",
       "expected": "관리자 메뉴와 운영 현황을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 관리자 운영 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "관리자 대시보드 대기 요청 요약과 사용자 관리 왕복 및 일반 교원 접근 거절 확인",
+      "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+      "evidence": ["docs/migration/tasks/P9-25.md", "tools/quality/verification/home-access.pw.ts"]
     },
     {
       "id": "E04-boundary",
@@ -3020,11 +3020,11 @@
       "role": "회원",
       "level": "browser",
       "expected": "알림 목록 진입 시 읽음 상태를 갱신한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 알림 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "합성 알림 한 건으로 배지와 전체 읽음, 연혁 화면 이동 확인",
+      "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+      "evidence": ["docs/migration/tasks/P9-25.md", "tools/quality/verification/home-access.pw.ts"]
     },
     {
       "id": "R20-route",
@@ -3631,11 +3631,11 @@
       "role": "관리자",
       "level": "browser",
       "expected": "관리자 메뉴와 운영 현황을 표시한다",
-      "status": "NOT RUN",
+      "status": "PASS",
       "initialState": "격리 환경의 합성 계정과 관리자 운영 데이터",
-      "input": "해당 업무의 정상 입력과 화면 이동",
-      "reason": "격리 환경에서 실행하지 않음",
-      "resumeWhen": "역할별 합성 계정과 초기 데이터를 복원한 후 해당 수준의 검사를 실행한다."
+      "input": "관리자 대시보드 대기 요청 요약과 사용자 관리 왕복 및 일반 교원 접근 거절 확인",
+      "commit": "bc5d95eef581e8a2e7de339a14a2718c4831425e",
+      "evidence": ["docs/migration/tasks/P9-25.md", "tools/quality/verification/home-access.pw.ts"]
     },
     {
       "id": "MENU-users",
