@@ -2051,7 +2051,10 @@
         "src/features/auth/auth-by-email/api/auth.dto.ts",
         "src/features/auth/auth-by-email/index.ts",
         "src/_pages/admin/access-denied/index.ts",
-        "src/_pages/admin/access-denied/ui/AdminAccessDeniedPage.tsx"
+        "src/_pages/admin/access-denied/ui/AdminAccessDeniedPage.tsx",
+        "src/_pages/admin/dashboard/index.ts",
+        "src/_pages/admin/dashboard/model/adminMenu.ts",
+        "src/_pages/admin/dashboard/ui/AdminMainDashboardSection.tsx"
       ],
       "decisions": [
         {
@@ -2069,6 +2072,10 @@
         {
           "task": "P9-03",
           "reason": "접근 거부 안내와 홈 복귀 경로를 분리하고 관리자 로그인 리다이렉트와 권한 판정은 유지한다."
+        },
+        {
+          "task": "P9-05",
+          "reason": "운영 현황 요약과 메뉴 이름·설명·유효성 판정을 관리자 Page로 이관하고 복원 조건과 변경 요청은 기존 조합에서 유지한다."
         }
       ],
       "legacy": [
