@@ -7805,6 +7805,33 @@
           "metadataPartial": false,
           "prTotal": 2,
           "metadataCheckedAt": "2026-12-30T15:46:13.860Z"
+        },
+        {
+          "id": "95c7b1793a8b57eda8cbdde7fc8106fae378c212",
+          "commit": "95c7b1793a8b57eda8cbdde7fc8106fae378c212",
+          "date": "2026-12-30T15:32:17Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/95c7b1793a8b57eda8cbdde7fc8106fae378c212.json",
+          "pr": 544,
+          "title": "[P9-37] 홈 빈 상태와 카드 이동 회귀",
+          "originalTitle": "[P9-37] 홈 빈 상태와 카드 이동 회귀",
+          "runId": "52781630559",
+          "measuredAt": "2026-12-30T15:43:07.645Z",
+          "parent": "ebacbc1b69954f3438c797ce8b94ed3e6d328ba4",
+          "changes": {
+            "added": 2,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 3,
+            "measured": 0,
+            "prTotal": 3
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 3,
+          "metadataCheckedAt": "2026-12-30T15:50:01.749Z"
         }
       ],
       "status": "active",
@@ -7924,14 +7951,6 @@
       "date": "2026-12-30T15:28:32Z",
       "status": "pending",
       "runId": "52780935349"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "95c7b1793a8b57eda8cbdde7fc8106fae378c212",
-      "pr": 544,
-      "date": "2026-12-30T15:32:17Z",
-      "status": "pending",
-      "runId": "52781630559"
     },
     {
       "branch": "migration/fsd",
