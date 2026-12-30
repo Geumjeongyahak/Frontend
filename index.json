@@ -3104,6 +3104,33 @@
           "metadataCheckedAt": "2026-12-30T02:58:26.561Z"
         },
         {
+          "id": "76b7c841aec373d363c10ca1b0efb4f7e11f0d72",
+          "commit": "76b7c841aec373d363c10ca1b0efb4f7e11f0d72",
+          "date": "2026-12-30T02:45:47Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/76b7c841aec373d363c10ca1b0efb4f7e11f0d72.json",
+          "pr": 366,
+          "title": "[P4-12] 출퇴근·일지 오류 유지 결정과 이관 전 근거 기록",
+          "originalTitle": "[P4-12] 출퇴근·일지 오류 유지 결정과 이관 전 근거 기록",
+          "runId": "52665448189",
+          "measuredAt": "2026-12-30T02:56:04.582Z",
+          "parent": "1d5eba91462025380c1d40564bb77c8bc964b147",
+          "changes": {
+            "added": 1,
+            "modified": 1,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 2,
+            "measured": 0,
+            "prTotal": 2
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 2,
+          "metadataCheckedAt": "2026-12-30T03:00:06.840Z"
+        },
+        {
           "id": "667867de023cb2fb68651096d25915fbbe451f9a",
           "commit": "667867de023cb2fb68651096d25915fbbe451f9a",
           "date": "2026-12-30T02:46:12Z",
@@ -3113,7 +3140,6 @@
           "originalTitle": "[P4-10] 일지 작성과 출결의 공통 날짜·전화 표시 함수 이관",
           "runId": "52665508012",
           "measuredAt": "2026-12-30T02:55:26.720Z",
-          "gapBefore": true,
           "parent": "76b7c841aec373d363c10ca1b0efb4f7e11f0d72",
           "changes": {
             "added": 6,
@@ -3217,14 +3243,6 @@
       "date": "2026-12-30T00:07:15Z",
       "status": "failed",
       "runId": "52642804783"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "76b7c841aec373d363c10ca1b0efb4f7e11f0d72",
-      "pr": 366,
-      "date": "2026-12-30T02:45:47Z",
-      "status": "pending",
-      "runId": "52665448189"
     },
     {
       "branch": "migration/fsd",
