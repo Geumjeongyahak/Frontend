@@ -1,5 +1,4 @@
 import type { PurchaseRequestItemDto } from "@/api/request/request.dto";
-import type { UserTeacherAssignmentResponseDto } from "@/api/user/user.dto";
 
 export function buildPurchaseRequestContent(params: {
   classroomName: string;
@@ -19,15 +18,7 @@ export function buildPurchaseRequestContent(params: {
   return `소속: ${params.classroomName}\n신청자: ${params.applicantName}\n\n${itemContent}`;
 }
 
-export function getAssignmentClassNames(assignments?: UserTeacherAssignmentResponseDto[]) {
-  return Array.from(
-    new Set(
-      (assignments ?? [])
-        .map((assignment) => assignment.classroomName?.trim() ?? "")
-        .filter((name) => name.length > 0),
-    ),
-  );
-}
+export { getAssignmentClassNames } from "@fsd/entities/organization/user";
 
 export function formatCompactDateTime(value?: string) {
   if (!value) {
