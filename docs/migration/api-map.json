@@ -4566,56 +4566,6 @@
         ]
       }
     ],
-    "src/entities/organization/user/api/user.api.ts.updateCurrentUser": [
-      {
-        "file": "components/auth/MyPage.tsx",
-        "line": 127,
-        "context": "saveProfile",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 124,
-            "action": "setIsSaving"
-          },
-          {
-            "line": 129,
-            "action": "setIsEditing"
-          },
-          {
-            "line": 131,
-            "action": "catch"
-          },
-          {
-            "line": 134,
-            "action": "setIsSaving"
-          }
-        ]
-      },
-      {
-        "file": "pwa/components/MobileMyPage.tsx",
-        "line": 120,
-        "context": "saveProfile",
-        "conditions": [],
-        "effects": [
-          {
-            "line": 117,
-            "action": "setIsSaving"
-          },
-          {
-            "line": 122,
-            "action": "setIsEditing"
-          },
-          {
-            "line": 124,
-            "action": "catch"
-          },
-          {
-            "line": 127,
-            "action": "setIsSaving"
-          }
-        ]
-      }
-    ],
     "src/features/auth/auth-by-email/api/auth.api.ts.confirmPasswordReset": [
       {
         "file": "components/auth/PasswordResetForm.tsx",
@@ -5126,6 +5076,56 @@
         "context": "callback",
         "conditions": [],
         "effects": []
+      }
+    ],
+    "src/entities/organization/user/api/user.api.ts.updateCurrentUser": [
+      {
+        "file": "src/_pages/account/my-page/ui/DesktopMyPage.tsx",
+        "line": 79,
+        "context": "saveProfile",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 76,
+            "action": "setIsSaving"
+          },
+          {
+            "line": 81,
+            "action": "setIsEditing"
+          },
+          {
+            "line": 83,
+            "action": "catch"
+          },
+          {
+            "line": 86,
+            "action": "setIsSaving"
+          }
+        ]
+      },
+      {
+        "file": "src/_pages/account/my-page/ui/MobileMyPage.tsx",
+        "line": 72,
+        "context": "saveProfile",
+        "conditions": [],
+        "effects": [
+          {
+            "line": 69,
+            "action": "setIsSaving"
+          },
+          {
+            "line": 74,
+            "action": "setIsEditing"
+          },
+          {
+            "line": 76,
+            "action": "catch"
+          },
+          {
+            "line": 79,
+            "action": "setIsSaving"
+          }
+        ]
       }
     ],
     "src/entities/meeting-record/api/meetingRecord.api.ts.createAbsenceReport": [
