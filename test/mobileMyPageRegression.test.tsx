@@ -4,7 +4,7 @@ import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import MobileMyPage from "@/pwa/components/MobileMyPage";
 import { useAuthSession } from "@fsd/_app/session";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 

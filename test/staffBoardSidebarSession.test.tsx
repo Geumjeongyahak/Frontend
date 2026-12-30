@@ -4,7 +4,7 @@ import { cleanup, render, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HttpResponse, http } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 import BoardListPageClient from "@/components/staff/board/BoardListPageClient";
 import BoardDetailPageClient from "@/components/staff/board/BoardDetailPageClient";
 import BoardCreatePageClient from "@/components/staff/board/BoardCreatePageClient";

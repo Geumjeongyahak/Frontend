@@ -7,7 +7,7 @@ import TeacherApplyFormPage from "@/components/apply/TeacherApplyFormPage";
 import TeacherApplyStatusPage from "@/components/apply/TeacherApplyStatusPage";
 import { useAuthSession } from "@fsd/_app/session";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 import { server } from "@/mocks/server";
 
 const navigation = vi.hoisted(() => ({ replace: vi.fn() }));

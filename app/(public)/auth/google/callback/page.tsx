@@ -1,4 +1,4 @@
-import type { GoogleCallbackRedirectQueryParamsDto } from "@/api/auth/auth.dto";
+import type { GoogleCallbackRedirectQueryParamsDto } from "@fsd/features/auth/auth-by-google";
 import { GoogleCallbackPage } from "@fsd/_pages/auth/google-callback";
 
 type PageProps = {

@@ -11,7 +11,7 @@ import MeetingRecordsCard from "@/components/home/MeetingRecordsCard";
 import WeeklySchedulePanel from "@/components/home/WeeklySchedulePanel";
 import { DesktopHomePage } from "@fsd/_pages/public/home";
 import { useAuthSession } from "@fsd/entities/organization/user";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 

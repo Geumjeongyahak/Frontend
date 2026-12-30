@@ -2,7 +2,7 @@
 
 import { MobileExchangeProposalsPage } from "@fsd/_pages/mobile/exchange-proposals";
 import { useAuthSession } from "@fsd/_app/session";
-import { getAccessToken, getRefreshToken } from "@/api/client/tokenStorage";
+import { getAccessToken, getRefreshToken } from "@fsd/shared/api/http";
 
 function hasStoredToken() {
   return Boolean(getAccessToken() || getRefreshToken());

@@ -6,7 +6,7 @@ import {
   clearGoogleOAuthIntent,
   getGoogleOAuthIntent,
   setGoogleOAuthIntent,
-} from "@/api/auth/googleOAuthState";
+} from "@fsd/features/auth/auth-by-google";
 
 describe("googleOAuthState", () => {
   it("stores and reads the OAuth intent", () => {

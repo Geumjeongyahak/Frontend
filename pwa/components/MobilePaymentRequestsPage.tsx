@@ -2,7 +2,7 @@
 
 import { MobilePaymentRequestsPage } from "@fsd/_pages/mobile/payment-requests";
 import { useAuthSession } from "@fsd/_app/session";
-import { getAccessToken, getRefreshToken } from "@/api/client/tokenStorage";
+import { getAccessToken, getRefreshToken } from "@fsd/shared/api/http";
 
 function hasStoredToken() {
   return Boolean(getAccessToken() || getRefreshToken());

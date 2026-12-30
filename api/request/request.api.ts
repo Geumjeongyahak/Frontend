@@ -1,4 +1,5 @@
-import "../client/authClient";
+import { configureAuth } from "@fsd/_app/bootstrap";
+
 import {
   getLessonExchangeRequests as getEntityLessonExchangeRequests,
   createLessonExchangeRequest as createEntityLessonExchangeRequest,
@@ -59,6 +60,8 @@ export {
   updateAdminPurchaseItemReceipts,
   requestReconfirmation,
 } from "@fsd/entities/requests/purchase-request";
+
+configureAuth();
 
 // 수업 교환 요청 목록을 조회하는 요청
 export async function getLessonExchangeRequests(

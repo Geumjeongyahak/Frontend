@@ -10,8 +10,8 @@ import { describe, expect, it } from "vitest";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
 
-import { publicClient } from "@/api/client/publicClient";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { publicClient } from "@fsd/shared/api";
+import { setAccessToken } from "@fsd/shared/api/http";
 
 describe("publicClient", () => {
   it("does not attach an Authorization header automatically", async () => {

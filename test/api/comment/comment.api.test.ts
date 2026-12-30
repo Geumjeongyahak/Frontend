@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { API_BASE_URL, VALID_ACCESS_TOKEN } from "@/mocks/handlers/auth.handlers";
 import { COMMENT_LIST_RESPONSE, COMMENT_RESPONSE } from "@/mocks/handlers/comment.handlers";
 import { server } from "@/mocks/server";
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 
 import { createComment, deleteComment, getComments } from "@/api/comment/comment.api";
 

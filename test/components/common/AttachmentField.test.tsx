@@ -4,7 +4,7 @@ import { HttpResponse, http } from "msw";
 import { afterEach, expect, it, vi } from "vitest";
 import { server } from "@/mocks/server";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
-import { clearTokens, setAccessToken } from "@/api/client/tokenStorage";
+import { clearTokens, setAccessToken } from "@fsd/shared/api/http";
 import { AttachmentDownloadList, AttachmentEditorPanel } from "@/components/common/AttachmentField";
 
 const toastError = vi.hoisted(() => vi.fn());

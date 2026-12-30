@@ -5,8 +5,8 @@ import { afterEach, expect, it, vi } from "vitest";
 import MobileLoginPage from "@/pwa/components/MobileLoginPage";
 import { API_BASE_URL } from "@/mocks/handlers/auth.handlers";
 import { server } from "@/mocks/server";
-import { getAccessToken } from "@/api/client/tokenStorage";
-import { getGoogleOAuthIntent } from "@/api/auth/googleOAuthState";
+import { getAccessToken } from "@fsd/shared/api/http";
+import { getGoogleOAuthIntent } from "@fsd/features/auth/auth-by-google";
 
 const navigation = vi.hoisted(() => ({ replace: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => navigation }));

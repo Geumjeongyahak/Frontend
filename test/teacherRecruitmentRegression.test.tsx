@@ -6,7 +6,7 @@ import { HttpResponse, http } from "msw";
 import { toast } from "react-toastify";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
-import { setAccessToken } from "@/api/client/tokenStorage";
+import { setAccessToken } from "@fsd/shared/api/http";
 import { AdminTeacherApplicationsSection } from "@fsd/widgets/admin/teacher-application-management";
 import TeacherApplyFormPage from "@/components/apply/TeacherApplyFormPage";
 import TeacherApplyStatusPage from "@/components/apply/TeacherApplyStatusPage";

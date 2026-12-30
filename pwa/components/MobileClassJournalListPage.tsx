@@ -1,6 +1,6 @@
 "use client";
 
-import { getAccessToken, getRefreshToken } from "@/api/client/tokenStorage";
+import { getAccessToken, getRefreshToken } from "@fsd/shared/api/http";
 import { useAuthSession } from "@fsd/_app/session";
 import { MobileClassJournalListPage } from "@fsd/_pages/mobile/class-journal";
 

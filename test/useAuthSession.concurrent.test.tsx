@@ -3,7 +3,7 @@ import "./setup";
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
 import { afterEach, expect, it } from "vitest";
-import { setTokens } from "@/api/client/tokenStorage";
+import { setTokens } from "@fsd/shared/api/http";
 import {
   API_BASE_URL,
   VALID_ACCESS_TOKEN,

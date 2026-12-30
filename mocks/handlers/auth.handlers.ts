@@ -3,11 +3,10 @@ import { HttpResponse, http } from "msw";
 import type {
   AuthMessageResponseDto,
   LoginRequestDto,
-  LogoutRequestDto,
-  RefreshTokenRequestDto,
   SignupRequestDto,
-  TokenResponseDto,
-} from "../../api/auth/auth.dto";
+} from "@fsd/features/auth/auth-by-email";
+import type { LogoutRequestDto } from "@fsd/features/auth/sign-out";
+import type { RefreshTokenRequestDto, TokenResponseDto } from "@fsd/entities/organization/user";
 
 export const API_BASE_URL = "http://localhost:8080";
 

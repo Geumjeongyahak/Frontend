@@ -8,7 +8,7 @@ import {
   setTokens,
   getAccessToken,
   getRefreshToken,
-} from "@/api/client/tokenStorage";
+} from "@fsd/shared/api/http";
 import { AppSiteHeader as Header } from "@fsd/_app/navigation";
 import LoginCard from "@/components/home/LoginCard";
 import StaffSidebar from "@fsd/_app/navigation/staff-sidebar";

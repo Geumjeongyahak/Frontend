@@ -4,7 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { HttpResponse, http } from "msw";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import TeacherApplyIntroPage from "@/components/apply/TeacherApplyIntroPage";
-import { clearTokens, getAccessToken, getRefreshToken, setTokens } from "@/api/client/tokenStorage";
+import { clearTokens, getAccessToken, getRefreshToken, setTokens } from "@fsd/shared/api/http";
 import {
   API_BASE_URL,
   EXPIRED_ACCESS_TOKEN,
