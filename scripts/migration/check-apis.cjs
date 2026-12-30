@@ -257,13 +257,24 @@ function callsites(root, modules) {
   )) {
     const sf = parsedSource(file);
     const imports = new Map();
+    const queryHooks = new Map();
     for (const statement of sf.statements) {
       if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier))
         continue;
       if (statement.importClause?.isTypeOnly) continue;
-      const target = resolveSource(root, file, statement.moduleSpecifier.text);
+      const specifier = statement.moduleSpecifier.text;
       const bindings = statement.importClause?.namedBindings;
-      if (!target || !bindings || !ts.isNamedImports(bindings)) continue;
+      if (!bindings || !ts.isNamedImports(bindings)) continue;
+      if (specifier === "@tanstack/react-query") {
+        for (const element of bindings.elements) {
+          const name = (element.propertyName ?? element.name).text;
+          if (!element.isTypeOnly && ["useQuery", "useMutation"].includes(name))
+            queryHooks.set(element.name.text, name);
+        }
+        continue;
+      }
+      const target = resolveSource(root, file, specifier);
+      if (!target) continue;
       for (const element of bindings.elements) {
         if (element.isTypeOnly) continue;
         const name = (element.propertyName ?? element.name).text;
@@ -273,8 +284,28 @@ function callsites(root, modules) {
     }
     if (!imports.size) continue;
     visit(sf, (node) => {
-      if (!ts.isCallExpression(node) || !ts.isIdentifier(node.expression)) return;
-      const key = imports.get(node.expression.text);
+      let key;
+      let callback;
+      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression)) {
+        key = imports.get(node.expression.text);
+      } else if (
+        ts.isPropertyAssignment(node) &&
+        ts.isIdentifier(node.initializer) &&
+        ts.isObjectLiteralExpression(node.parent) &&
+        ts.isCallExpression(node.parent.parent) &&
+        node.parent.parent.arguments[0] === node.parent &&
+        ts.isIdentifier(node.parent.parent.expression)
+      ) {
+        const hook = queryHooks.get(node.parent.parent.expression.text);
+        const property = node.name.getText(sf);
+        if (
+          (hook === "useQuery" && property === "queryFn") ||
+          (hook === "useMutation" && property === "mutationFn")
+        ) {
+          key = imports.get(node.initializer.text);
+          callback = property;
+        }
+      }
       if (!key) return;
       let owner = node.parent;
       const conditions = [];
@@ -288,6 +319,7 @@ function callsites(root, modules) {
         context:
           owner && !ts.isSourceFile(owner) ? (owner.name?.getText(sf) ?? "callback") : "module",
         conditions,
+        ...(callback ? { kind: "reference", callback } : {}),
       };
       if (owner && !ts.isSourceFile(owner)) {
         const effects = [];

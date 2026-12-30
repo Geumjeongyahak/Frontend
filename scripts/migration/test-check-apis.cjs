@@ -174,3 +174,39 @@ test("callsite order does not depend on filesystem enumeration", (t) => {
   t.mock.method(fs, "readdirSync", (...args) => read(...args).reverse());
   assert.deepEqual(callsites(fixture, modules), first);
 });
+
+test("React Query API references retain identity without duplicating calls inside callbacks", (t) => {
+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "fsd-api-reference-"));
+  t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
+  const api = "src/entities/lesson/api/lesson.api.ts";
+  const files = {
+    [api]: "export function load() { return authClient.get('/lesson'); }",
+    "src/entities/lesson/index.ts": "export { load as fetchLesson } from './api/lesson.api';",
+    "src/_pages/home/page.ts": [
+      "import { fetchLesson as load } from '@fsd/entities/lesson';",
+      "import type { fetchLesson as TypeOnly } from '@fsd/entities/lesson';",
+      "import { useQuery as query, useMutation } from '@tanstack/react-query';",
+      "import { useQuery } from 'another-library';",
+      "query({ queryFn: load });",
+      "useMutation({ mutationFn: load });",
+      "query({ queryFn: () => load() });",
+      "useQuery({ queryFn: load });",
+      "other({ queryFn: load });",
+      "type T = typeof TypeOnly;",
+    ].join("\n"),
+  };
+  for (const [file, content] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(fixture, file)), { recursive: true });
+    fs.writeFileSync(path.join(fixture, file), content);
+  }
+  const entries = callsites(fixture, catalog(fixture))[api + ".load"];
+  assert.equal(entries.length, 3);
+  assert.deepEqual(
+    entries.map(({ line, kind, callback }) => [line, kind, callback]),
+    [
+      [5, "reference", "queryFn"],
+      [6, "reference", "mutationFn"],
+      [7, undefined, undefined],
+    ],
+  );
+});
