@@ -7,6 +7,7 @@ import { userQueryKeys } from "@fsd/entities/organization/user";
 import { lessonQueryKeys } from "@fsd/entities/learning/lesson";
 import { subjectQueryKeys } from "@fsd/entities/learning/subject";
 import { classroomQueryKeys } from "@fsd/entities/organization/classroom";
+import { departmentQueryKeys } from "@fsd/entities/organization/department";
 
 export const queryKeys = {
   posts: {
@@ -78,9 +79,8 @@ export const queryKeys = {
     posts: (page = 0, size = 20) => ["admin", "posts", { page, size }] as const,
     postDetail: (channelId: number, postId: number) =>
       ["admin", "posts", "detail", { channelId, postId }] as const,
-    departments: () => ["admin", "departments"] as const,
-    departmentDetail: (departmentId: number) =>
-      ["admin", "departments", "detail", departmentId] as const,
+    departments: departmentQueryKeys.admin.list,
+    departmentDetail: departmentQueryKeys.admin.detail,
     classrooms: classroomQueryKeys.admin.classrooms,
     classroomDetail: classroomQueryKeys.admin.classroomDetail,
     subjects: subjectQueryKeys.admin.subjects,
