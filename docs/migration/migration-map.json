@@ -496,7 +496,9 @@
         "src/entities/organization/student/api/student.api.ts",
         "src/entities/organization/student/index.ts",
         "src/entities/learning/daily-schedule/model/dailyStudentAttendance.ts",
-        "src/entities/organization/student/api/student.queryKeys.ts"
+        "src/entities/organization/student/api/student.queryKeys.ts",
+        "src/features/attendance/record-student-attendance/index.ts",
+        "src/features/attendance/record-student-attendance/ui/MobileStudentAttendanceList.tsx"
       ],
       "decisions": [
         {
@@ -514,6 +516,10 @@
         {
           "task": "P4-21",
           "reason": "출석 대상 조회와 기존 연락망에서 사용하던 학생 캐시 키를 이관했다."
+        },
+        {
+          "task": "P4-27",
+          "reason": "모바일 출석 목록의 읽기와 편집 화면을 같은 Feature에서 제공한다."
         }
       ],
       "legacy": [
