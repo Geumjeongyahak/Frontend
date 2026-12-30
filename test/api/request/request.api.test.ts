@@ -15,15 +15,17 @@ import {
 import { server } from "@/mocks/server";
 import { setAccessToken } from "@fsd/shared/api/http";
 
+import { getAbsenceRequests } from "@fsd/entities/requests/absence-request";
+import {
+  createLessonExchangeRequest,
+  getLessonExchangeRequests,
+} from "@fsd/entities/requests/lesson-exchange";
 import {
   approvePurchaseRequest,
   createAdminPurchaseRequest,
-  createLessonExchangeRequest,
   createPurchaseRequest,
   generateExpenseDocument,
-  getAbsenceRequests,
   getAllPurchaseRequests,
-  getLessonExchangeRequests,
   getPurchaseRequests,
   reportAdminPurchase,
   reportPurchase,
@@ -42,7 +44,7 @@ import {
   generatePurchaseRequestProposalDocument,
   generateAdminPurchaseRequestProposalDocument,
   generatePurchaseRequestResolutionDocument,
-} from "@/api/request/request.api";
+} from "@fsd/entities/requests/purchase-request";
 
 describe("request.api", () => {
   it("returns absence requests with auth header and supports mine filtering", async () => {

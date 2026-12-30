@@ -10,12 +10,13 @@ import {
   getLessonExchangeRequestDetail,
   getLessonExchangeRequests,
   rejectLessonExchangeRequest,
-} from "@/api/request/request.api";
+} from "@fsd/entities/requests/lesson-exchange";
 import type {
   ApproveLessonExchangeRequestDto,
+  LessonExchangeRequestListItemDto,
   LessonExchangeRequestListResponseDto,
-  LessonExchangeRequestResponseDto,
-} from "@/api/request/request.dto";
+  LessonExchangeRequestDetailDto,
+} from "@fsd/entities/requests/lesson-exchange";
 
 describe("legacy lesson exchange contract", () => {
   it("preserves the response and forwards the list filters and request bodies", async () => {
@@ -78,19 +79,19 @@ describe("legacy lesson exchange contract", () => {
     expect(await listResult).toEqual(list);
     const body = { lessonDate: "2026-06-01", title: "교환", content: "사유" };
     const createResult = createLessonExchangeRequest(body);
-    expectTypeOf(createResult).toEqualTypeOf<Promise<LessonExchangeRequestResponseDto>>();
+    expectTypeOf(createResult).toEqualTypeOf<Promise<LessonExchangeRequestDetailDto>>();
     expect(await createResult).toEqual(response);
     const detailResult = getLessonExchangeRequestDetail({ requestId: 12 });
-    expectTypeOf(detailResult).toEqualTypeOf<Promise<LessonExchangeRequestResponseDto>>();
+    expectTypeOf(detailResult).toEqualTypeOf<Promise<LessonExchangeRequestDetailDto>>();
     expect(await detailResult).toEqual(response);
     const approveResult = approveLessonExchangeRequest(
       { requestId: 12 },
       { exchangeWithUserId: 7 },
     );
-    expectTypeOf(approveResult).toEqualTypeOf<Promise<LessonExchangeRequestResponseDto>>();
+    expectTypeOf(approveResult).toEqualTypeOf<Promise<LessonExchangeRequestDetailDto>>();
     expect(await approveResult).toEqual(response);
     const rejectResult = rejectLessonExchangeRequest({ requestId: 12 }, { note: "반려" });
-    expectTypeOf(rejectResult).toEqualTypeOf<Promise<LessonExchangeRequestResponseDto>>();
+    expectTypeOf(rejectResult).toEqualTypeOf<Promise<LessonExchangeRequestDetailDto>>();
     expect(await rejectResult).toEqual(response);
     expect(calls.map(({ method, path, body }) => ({ method, path, body }))).toEqual([
       { method: "GET", path: "/api/v1/lesson-exchange-requests", body: null },
@@ -113,10 +114,14 @@ describe("legacy lesson exchange contract", () => {
   });
 });
 
-it("preserves the required approval body and propagates request failures", async () => {
+it("preserves the approval body and propagates request failures", async () => {
   expectTypeOf<typeof approveLessonExchangeRequest>()
     .parameter(1)
-    .toEqualTypeOf<ApproveLessonExchangeRequestDto>();
+    .toEqualTypeOf<ApproveLessonExchangeRequestDto | undefined>();
+  expectTypeOf<{ exchangeWithUserId: number }>().toMatchTypeOf<ApproveLessonExchangeRequestDto>();
+  expectTypeOf<{ proposalId: number }>().toMatchTypeOf<ApproveLessonExchangeRequestDto>();
+  expectTypeOf<LessonExchangeRequestListItemDto["id"]>().toEqualTypeOf<number | undefined>();
+  expectTypeOf<LessonExchangeRequestDetailDto["approvalAt"]>().toEqualTypeOf<string | undefined>();
   setAccessToken("test-access-token");
   server.use(
     http.get(API_BASE_URL + "/api/v1/lesson-exchange-requests/12", () =>

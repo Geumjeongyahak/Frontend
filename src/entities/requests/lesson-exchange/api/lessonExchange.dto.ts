@@ -58,6 +58,9 @@ export interface LessonExchangeRequestDetailDto {
   title?: string;
   content?: string;
   status?: LessonExchangeRequestStatus;
+  approvalAt?: string;
+  approvalByName?: string;
+  note?: string;
   expiresAt?: string;
   processedAt?: string;
   processedByName?: string;
@@ -67,16 +70,8 @@ export interface LessonExchangeRequestDetailDto {
   createdAt?: string;
 }
 
-export interface LessonExchangeRequestListItemDto {
-  id: number;
-  dailyScheduleId: number;
-  classroomName: string;
-  requestedByName: string;
-  title: string;
-  lessonDate?: string;
-  status: LessonExchangeRequestStatus;
-  createdAt: string;
-}
+// List responses can omit the same fields as the detail response.
+export type LessonExchangeRequestListItemDto = LessonExchangeRequestDetailDto;
 
 export interface LessonExchangeRequestListResponseDto {
   content: LessonExchangeRequestListItemDto[];
