@@ -49,3 +49,4 @@ export type {
 } from "./api/comment.dto";
 export { postQueryKeys } from "./api/post.queryKeys";
 export { commentQueryKeys } from "./api/comment.queryKeys";
+export { handlePostDeleteSuccess } from "./lib/postDeleteCache";

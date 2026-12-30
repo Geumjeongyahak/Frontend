@@ -1426,7 +1426,11 @@
         "src/widgets/content/post-comments/ui/PostComments.tsx",
         "src/features/content/write-post/index.ts",
         "src/features/content/write-post/model/attachmentChanges.ts",
-        "src/features/content/write-post/model/writePost.ts"
+        "src/features/content/write-post/model/writePost.ts",
+        "src/entities/content/post/lib/postDeleteCache.ts",
+        "src/entities/content/channel/config/archiveDocuments.ts",
+        "src/entities/content/channel/config/boardOptions.ts",
+        "src/entities/content/channel/lib/archiveDocumentChannels.ts"
       ],
       "decisions": [
         {
@@ -1444,6 +1448,10 @@
         {
           "task": "P7-16",
           "reason": "화면별 파일 변경과 게시 흐름에서 공통 처리를 재사용하고 업로드 ID 검증과 실패 시 재시도 차이를 보존한다."
+        },
+        {
+          "task": "P7-19",
+          "reason": "자료 채널 판정과 게시 범위는 채널에, 삭제 후 상태 처리는 게시글에 둔다."
         }
       ],
       "legacy": [
@@ -1482,7 +1490,11 @@
         "src/widgets/content/post-comments/ui/PostComments.tsx",
         "src/features/content/write-post/index.ts",
         "src/features/content/write-post/model/attachmentChanges.ts",
-        "src/features/content/write-post/model/writePost.ts"
+        "src/features/content/write-post/model/writePost.ts",
+        "src/entities/content/post/lib/postDeleteCache.ts",
+        "src/entities/content/channel/config/archiveDocuments.ts",
+        "src/entities/content/channel/config/boardOptions.ts",
+        "src/entities/content/channel/lib/archiveDocumentChannels.ts"
       ],
       "decisions": [
         {
@@ -1496,6 +1508,10 @@
         {
           "task": "P7-16",
           "reason": "화면별 파일 변경과 게시 흐름에서 공통 처리를 재사용하고 업로드 ID 검증과 실패 시 재시도 차이를 보존한다."
+        },
+        {
+          "task": "P7-19",
+          "reason": "자료 채널 판정과 게시 범위는 채널에, 삭제 후 상태 처리는 게시글에 둔다."
         }
       ],
       "legacy": [
@@ -1534,7 +1550,11 @@
         "src/widgets/content/post-comments/ui/PostComments.tsx",
         "src/features/content/write-post/index.ts",
         "src/features/content/write-post/model/attachmentChanges.ts",
-        "src/features/content/write-post/model/writePost.ts"
+        "src/features/content/write-post/model/writePost.ts",
+        "src/entities/content/post/lib/postDeleteCache.ts",
+        "src/entities/content/channel/config/archiveDocuments.ts",
+        "src/entities/content/channel/config/boardOptions.ts",
+        "src/entities/content/channel/lib/archiveDocumentChannels.ts"
       ],
       "decisions": [
         {
@@ -1548,6 +1568,10 @@
         {
           "task": "P7-16",
           "reason": "화면별 파일 변경과 게시 흐름에서 공통 처리를 재사용하고 업로드 ID 검증과 실패 시 재시도 차이를 보존한다."
+        },
+        {
+          "task": "P7-19",
+          "reason": "자료 채널 판정과 게시 범위는 채널에, 삭제 후 상태 처리는 게시글에 둔다."
         }
       ],
       "legacy": [
@@ -1673,7 +1697,11 @@
         "src/widgets/content/post-comments/ui/PostComments.tsx",
         "src/features/content/write-post/index.ts",
         "src/features/content/write-post/model/attachmentChanges.ts",
-        "src/features/content/write-post/model/writePost.ts"
+        "src/features/content/write-post/model/writePost.ts",
+        "src/entities/content/post/lib/postDeleteCache.ts",
+        "src/entities/content/channel/config/archiveDocuments.ts",
+        "src/entities/content/channel/config/boardOptions.ts",
+        "src/entities/content/channel/lib/archiveDocumentChannels.ts"
       ],
       "decisions": [
         {
@@ -1691,6 +1719,10 @@
         {
           "task": "P7-16",
           "reason": "화면별 파일 변경과 게시 흐름에서 공통 처리를 재사용하고 업로드 ID 검증과 실패 시 재시도 차이를 보존한다."
+        },
+        {
+          "task": "P7-19",
+          "reason": "자료 채널 판정과 게시 범위는 채널에, 삭제 후 상태 처리는 게시글에 둔다."
         }
       ],
       "legacy": [
