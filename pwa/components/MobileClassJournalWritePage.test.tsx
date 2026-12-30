@@ -29,23 +29,34 @@ vi.mock("@/hooks/useAuthSession", () => ({
 vi.mock("react-toastify", () => ({
   toast: { success: mocks.success, error: mocks.error, info: mocks.info },
 }));
-vi.mock("@/api/dailySchedule/dailySchedule.api", () => ({
+vi.mock("@fsd/entities/learning/daily-schedule", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/learning/daily-schedule")>()),
   createJournal: mocks.createJournal,
   updateJournal: mocks.updateJournal,
   updateStudentAttendances: mocks.updateStudentAttendances,
   checkOutTeacherAttendance: mocks.checkOutTeacherAttendance,
   getDailyScheduleDetailIfExists: mocks.getDailyScheduleDetailIfExists,
 }));
-vi.mock("@/api/lesson/lesson.api", () => ({ getMyLessons: vi.fn() }));
-vi.mock("@/api/subject/subject.api", () => ({ getMyAssignedSubjects: vi.fn() }));
-vi.mock("@/api/student/student.api", () => ({ getStudents: vi.fn() }));
-vi.mock("@/pwa/requests/components/MobileRequestShell", () => ({
-  default: ({ children }: { children: React.ReactNode }) => children,
+vi.mock("@fsd/entities/learning/lesson", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/learning/lesson")>()),
+  getMyLessons: vi.fn(),
+}));
+vi.mock("@fsd/entities/learning/subject", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/learning/subject")>()),
+  getMyAssignedSubjects: vi.fn(),
+}));
+vi.mock("@fsd/entities/organization/student", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/entities/organization/student")>()),
+  getStudents: vi.fn(),
+}));
+vi.mock("@fsd/shared/ui", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fsd/shared/ui")>()),
+  MobileRequestShell: ({ children }: { children: React.ReactNode }) => children,
 }));
 
-import { getMyLessons } from "@/api/lesson/lesson.api";
-import { getMyAssignedSubjects } from "@/api/subject/subject.api";
-import { getStudents } from "@/api/student/student.api";
+import { getMyLessons } from "@fsd/entities/learning/lesson";
+import { getMyAssignedSubjects } from "@fsd/entities/learning/subject";
+import { getStudents } from "@fsd/entities/organization/student";
 
 let root: Root;
 let container: HTMLDivElement;
@@ -398,4 +409,14 @@ describe("mobile journal submission eligibility", () => {
     );
     expect(mocks.createJournal).not.toHaveBeenCalled();
   });
+});
+
+it("stops before checkout when the attendance response is missing", async () => {
+  mocks.updateStudentAttendances.mockResolvedValueOnce(undefined);
+  await renderPage();
+  await enterNote("수업 내용");
+  await clickAction("제출");
+  await vi.waitFor(() => expect(mocks.error).toHaveBeenCalled());
+  expect(mocks.checkOutTeacherAttendance).not.toHaveBeenCalled();
+  expect(mocks.push).not.toHaveBeenCalled();
 });
