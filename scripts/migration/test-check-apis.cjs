@@ -188,7 +188,7 @@ test("React Query API references retain identity without duplicating calls insid
       "import { useQuery as query, useMutation } from '@tanstack/react-query';",
       "import { useQuery } from 'another-library';",
       "query({ queryFn: load });",
-      "useMutation({ mutationFn: load });",
+      "function save() { setOther(); useMutation({ mutationFn: load, onSuccess: () => setSaved() }); }",
       "query({ queryFn: () => load() });",
       "useQuery({ queryFn: load });",
       "other({ queryFn: load });",
@@ -202,6 +202,10 @@ test("React Query API references retain identity without duplicating calls insid
   const entries = callsites(fixture, catalog(fixture))[api + ".load"];
   assert.equal(entries.length, 3);
   assert.deepEqual(
+    entries[1].effects.map((effect) => effect.action),
+    ["setSaved"],
+  );
+  assert.deepEqual(
     entries.map(({ line, kind, callback }) => [line, kind, callback]),
     [
       [5, "reference", "queryFn"],
@@ -209,4 +213,20 @@ test("React Query API references retain identity without duplicating calls insid
       [7, undefined, undefined],
     ],
   );
+});
+
+test("B07 records the five exchange operations once at their transport owner", () => {
+  for (const name of [
+    "getLessonExchangeRequests",
+    "createLessonExchangeRequest",
+    "getLessonExchangeRequestDetail",
+    "approveLessonExchangeRequest",
+    "rejectLessonExchangeRequest",
+  ]) {
+    const owners = expected.businesses.B07.filter((entry) => entry.functions.includes(name));
+    assert.deepEqual(
+      owners.map((entry) => entry.module),
+      ["src/entities/requests/lesson-exchange/api/lessonExchange.api.ts"],
+    );
+  }
 });

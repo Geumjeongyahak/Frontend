@@ -32,7 +32,7 @@ const scopes = {
   B04: ["dailySchedule:getDaily|updateTeacher|checkOut|correctTeacher", "lesson:get"],
   B05: ["dailySchedule:getDaily|updateStudent|AttendanceSheet", "student:get"],
   B06: ["dailySchedule:getDaily|Journal|updateStatus", "lesson:get", "subject:get"],
-  B07: ["lessonExchange:.", "request:LessonExchange", "user:get"],
+  B07: ["lessonExchange:.", "user:get"],
   B08: ["request:Absence", "user:get"],
   C01: ["request:PurchaseRequest|PurchaseItem", "vendor:get", "classroom:get", "department:get"],
   C02: ["request:PurchaseRequest|confirmPurchase|reportAdminPurchase", "vendor:get|charge"],
@@ -323,7 +323,7 @@ function callsites(root, modules) {
       };
       if (owner && !ts.isSourceFile(owner)) {
         const effects = [];
-        visit(owner, (child) => {
+        visit(callback ? node.parent : owner, (child) => {
           if (ts.isCallExpression(child)) {
             const expression = child.expression.getText(sf);
             if (
