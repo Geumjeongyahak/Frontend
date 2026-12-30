@@ -8805,6 +8805,33 @@
           "metadataCheckedAt": "2026-12-30T18:57:27.615Z"
         },
         {
+          "id": "277c044426827368990ce967b2f9b148dff93977",
+          "commit": "277c044426827368990ce967b2f9b148dff93977",
+          "date": "2026-12-30T18:51:41Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/277c044426827368990ce967b2f9b148dff93977.json",
+          "pr": 581,
+          "title": "[P10-28] 홈과 인증 표현 컴포넌트의 공개 API 사용",
+          "originalTitle": "[P10-28] 홈과 인증 표현 컴포넌트의 공개 API 사용",
+          "runId": "52817263799",
+          "measuredAt": "2026-12-30T19:07:21.931Z",
+          "parent": "666f6775bd3b1248a713de917239bbef0ca8bbca",
+          "changes": {
+            "added": 1,
+            "modified": 10,
+            "deleted": 10,
+            "renamed": 0,
+            "total": 21,
+            "measured": 10,
+            "prTotal": 21
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 21,
+          "metadataCheckedAt": "2026-12-30T19:13:06.170Z"
+        },
+        {
           "id": "828d02bafa62faf63996e783c3e99cfcf7d05d59",
           "commit": "828d02bafa62faf63996e783c3e99cfcf7d05d59",
           "date": "2026-12-30T18:52:08Z",
@@ -8814,7 +8841,6 @@
           "originalTitle": "[P10-25] 캐시 키 중앙 재노출을 제거하고 업무별 배열 계약 검증",
           "runId": "52817336591",
           "measuredAt": "2026-12-30T19:05:18.234Z",
-          "gapBefore": true,
           "parent": "277c044426827368990ce967b2f9b148dff93977",
           "changes": {
             "added": 1,
@@ -8945,14 +8971,6 @@
     },
     {
       "branch": "migration/fsd",
-      "commit": "277c044426827368990ce967b2f9b148dff93977",
-      "pr": 581,
-      "date": "2026-12-30T18:51:41Z",
-      "status": "pending",
-      "runId": "52817263799"
-    },
-    {
-      "branch": "migration/fsd",
       "commit": "ec3f19296cbf2cdd86a06447763b2063189ddf0f",
       "pr": 582,
       "date": "2026-12-30T18:56:49Z",
@@ -8982,6 +9000,14 @@
       "date": "2026-12-30T19:08:10Z",
       "status": "pending",
       "runId": "52820101284"
+    },
+    {
+      "branch": "migration/fsd",
+      "commit": "ca4139aa48e327bc89c8cb724570859e7be3d31b",
+      "pr": 586,
+      "date": "2026-12-30T19:10:10Z",
+      "status": "pending",
+      "runId": "52820449966"
     }
   ],
   "repository": {
