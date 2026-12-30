@@ -73,7 +73,9 @@ export interface MigrationData {
 
 export interface InspectorData {
   status: "available" | "unavailable";
+  kind?: "current" | "historical";
   revision?: string;
+  buildRevision?: string;
   screens: {
     id: string;
     title: string;

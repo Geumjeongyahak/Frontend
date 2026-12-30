@@ -1,4 +1,4 @@
-import { readFileSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { resolve, relative, isAbsolute, posix } from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -189,19 +189,54 @@ function functionEvidence(root, revision, tracked) {
   };
 }
 
-export function readInspector(root, revision, supplied) {
+export function readInspector(root, buildRevision, supplied) {
   try {
     const dir = resolve(root, ".quality-results/inspector");
-    const manifest = supplied ?? JSON.parse(readFileSync(resolve(dir, "manifest.json"), "utf8"));
+    if (!sha(buildRevision)) return unavailable();
+    const preferred = resolve(dir, "architecture-manifest.json");
+    const legacy = resolve(dir, "manifest.json");
+    const storedPath = "docs/quality/inspector/";
+    const historical = supplied === undefined && !existsSync(preferred) && !existsSync(legacy);
+    const manifest =
+      supplied ??
+      JSON.parse(
+        historical
+          ? git(root, ["show", buildRevision + ":" + storedPath + "architecture-manifest.json"])
+          : readFileSync(existsSync(preferred) ? preferred : legacy, "utf8"),
+      );
+    const revision = manifest.revision;
     if (
       !sha(revision) ||
       manifest.schemaVersion !== 1 ||
-      manifest.revision !== revision ||
       manifest.publication?.status !== "approved" ||
       !Array.isArray(manifest.screens) ||
       !manifest.screens.length
     )
       return unavailable();
+    if (historical) {
+      if (revision === buildRevision) return unavailable();
+      const firstParents = new Set(
+        git(root, ["rev-list", "--first-parent", buildRevision]).trim().split(/\r?\n/),
+      );
+      if (!firstParents.has(revision)) return unavailable();
+      // PR checkouts can contain their own merge commits. Require the measured
+      // merge on the integration branch's first-parent history as well.
+      const officialParents = new Set(
+        git(root, ["rev-list", "--first-parent", "refs/remotes/origin/migration/fsd"])
+          .trim()
+          .split(/\r?\n/),
+      );
+      if (!officialParents.has(revision)) return unavailable();
+      const [parents, subject] = git(root, ["show", "-s", "--format=%P%n%s", revision])
+        .trim()
+        .split(/\r?\n/);
+      if (
+        !parents ||
+        parents.split(" ").length < 2 ||
+        !/^Merge pull request #\d+ from \S+/.test(subject ?? "")
+      )
+        return unavailable();
+    } else if (revision !== buildRevision) return unavailable();
     const readMap = (name) => {
       try {
         return JSON.parse(git(root, ["show", revision + ":docs/migration/" + name + ".json"]));
@@ -248,10 +283,19 @@ export function readInspector(root, revision, supplied) {
       )
         throw Error();
       seen.add(screen.id);
-      const file = realpathSync(resolve(dir, image.path));
-      const rel = relative(realpathSync(dir), file);
-      if (rel.startsWith("..") || isAbsolute(rel)) throw Error();
-      const png = readFileSync(file);
+      let png;
+      if (historical) {
+        png = execFileSync("git", ["show", buildRevision + ":" + storedPath + image.path], {
+          cwd: root,
+          stdio: ["ignore", "pipe", "ignore"],
+          maxBuffer: 32 * 1024 * 1024,
+        });
+      } else {
+        const file = realpathSync(resolve(dir, image.path));
+        const rel = relative(realpathSync(dir), file);
+        if (rel.startsWith("..") || isAbsolute(rel)) throw Error();
+        png = readFileSync(file);
+      }
       if (
         png.length < 24 ||
         png.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a" ||
@@ -359,7 +403,13 @@ export function readInspector(root, revision, supplied) {
         regions: mapped,
       };
     });
-    return { status: "available", revision, screens };
+    return {
+      status: "available",
+      kind: historical ? "historical" : "current",
+      revision,
+      buildRevision,
+      screens,
+    };
   } catch {
     return unavailable();
   }

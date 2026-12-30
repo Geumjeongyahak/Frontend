@@ -25,6 +25,126 @@ test("missing or unapproved captures never expose image data", () => {
   assert.equal(readInspector("/missing", "b".repeat(40), manifest).status, "unavailable");
 });
 
+test("historical captures require an approved first-parent merge and pinned image", () => {
+  const root = mkdtempSync(join(tmpdir(), "inspector-history-"));
+  const git = (...args) =>
+    execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: "pipe" }).trim();
+  const put = (path, data) => {
+    mkdirSync(join(root, path, ".."), { recursive: true });
+    writeFileSync(join(root, path), data);
+  };
+  try {
+    git("init");
+    git("config", "user.name", "Fixture");
+    git("config", "user.email", "fixture@example.test");
+    put("components/Example.tsx", "export function Example() { return null; }\n");
+    git("add", ".");
+    git("commit", "-m", "base");
+    const base = git("rev-parse", "HEAD");
+    git("checkout", "-b", "fixture-feature");
+    git("commit", "--allow-empty", "-m", "feature");
+    const prHead = git("rev-parse", "HEAD");
+    git("checkout", "--detach", base);
+    git("merge", "--no-ff", "-m", "Merge pull request #1 from fixture", "fixture-feature");
+    const measured = git("rev-parse", "HEAD");
+    git("update-ref", "refs/remotes/origin/migration/fsd", measured);
+    const png = Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aXioAAAAASUVORK5CYII=",
+      "base64",
+    );
+    const manifest = {
+      schemaVersion: 1,
+      revision: measured,
+      publication: { status: "approved" },
+      screens: [
+        {
+          id: "admin",
+          title: "관리자",
+          route: "/admin",
+          role: "admin",
+          state: "copy",
+          viewport: { width: 1, height: 1 },
+          scroll: { x: 0, y: 0 },
+          image: { path: "images/a.png", sha256: createHash("sha256").update(png).digest("hex") },
+          regions: [
+            {
+              id: "copy",
+              label: "복사",
+              box: { x: 0, y: 0, width: 1, height: 1 },
+              source: {
+                path: "components/Example.tsx",
+                startLine: 1,
+                endLine: 1,
+                layer: "legacy",
+                slice: "example",
+                segment: "ui",
+              },
+            },
+          ],
+        },
+      ],
+    };
+    const file = "docs/quality/inspector/architecture-manifest.json";
+    put("docs/quality/inspector/images/a.png", png);
+    put(file, JSON.stringify(manifest));
+    put("components/Example.tsx", "\n\nexport function Example() { return null; }\n");
+    git("add", ".");
+    git("commit", "-m", "store reviewed capture");
+    const build = git("rev-parse", "HEAD");
+    const result = readInspector(root, build);
+    assert.equal(result.status, "available");
+    assert.equal(result.kind, "historical");
+    assert.equal(result.revision, measured);
+    assert.equal(result.buildRevision, build);
+    assert.equal(result.screens[0].regions[0].source.endLine, 1);
+    for (const change of [
+      { revision: prHead },
+      { revision: base },
+      { publication: { status: "pending" } },
+      {
+        screens: [
+          { ...manifest.screens[0], image: { path: "images/a.png", sha256: "0".repeat(64) } },
+        ],
+      },
+    ]) {
+      put(file, JSON.stringify({ ...manifest, ...change }));
+      git("add", ".");
+      git("commit", "-m", "invalid capture");
+      assert.equal(readInspector(root, git("rev-parse", "HEAD")).status, "unavailable");
+    }
+    const tree = git("rev-parse", "HEAD^{tree}");
+    const fakeMerge = git(
+      "commit-tree",
+      tree,
+      "-p",
+      git("rev-parse", "HEAD"),
+      "-p",
+      prHead,
+      "-m",
+      "Merge pull request #999 from fixture",
+    );
+    git("checkout", "--detach", fakeMerge);
+    put(file, JSON.stringify({ ...manifest, revision: fakeMerge }));
+    git("add", file);
+    git("commit", "-m", "unmerged PR preview");
+    assert.equal(readInspector(root, git("rev-parse", "HEAD")).status, "unavailable");
+    const current = git("rev-parse", "HEAD");
+    const local = { ...manifest, revision: current };
+    put(".quality-results/inspector/images/a.png", png);
+    put(".quality-results/inspector/manifest.json", JSON.stringify(local));
+    assert.equal(readInspector(root, current).kind, "current");
+    put(
+      ".quality-results/inspector/architecture-manifest.json",
+      JSON.stringify({ ...local, publication: { status: "pending" } }),
+    );
+    assert.equal(readInspector(root, current).status, "unavailable");
+    put(".quality-results/inspector/architecture-manifest.json", JSON.stringify(local));
+    assert.equal(readInspector(root, current).kind, "current");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("verifies image, revision, source and linked records against a tracked fixture", () => {
   const root = mkdtempSync(join(tmpdir(), "inspector-"));
   const git = (...args) =>
