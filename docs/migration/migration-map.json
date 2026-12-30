@@ -306,12 +306,24 @@
         "src/entities/organization/department/api/department.api.ts",
         "src/entities/organization/department/api/department.dto.ts",
         "src/entities/organization/department/api/department.queryKeys.ts",
-        "src/entities/organization/department/index.ts"
+        "src/entities/organization/department/index.ts",
+        "src/entities/organization/classroom/@x/organization/user.ts",
+        "src/entities/organization/classroom/api/classroom.api.ts",
+        "src/entities/organization/classroom/api/classroom.dto.ts",
+        "src/entities/organization/classroom/api/classroom.queryKeys.ts",
+        "src/entities/organization/classroom/index.ts",
+        "src/entities/organization/classroom/lib/classroomAppearance.ts",
+        "src/entities/organization/classroom/lib/classroomScheduleDisplay.ts",
+        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx"
       ],
       "decisions": [
         {
           "task": "P6-24",
           "reason": "부서 조회·수정과 관리자 키를 부서 Entity에 연결하고 재무 전용 키와 사이트 콘텐츠 키는 유지한다."
+        },
+        {
+          "task": "P8-20",
+          "reason": "분반과 학생의 남은 관리 요청 및 DTO를 기존 Entity로 통합하고 기존 인증 초기화와 조회 키를 유지한다."
         }
       ],
       "legacy": [
@@ -335,7 +347,13 @@
         "src/entities/organization/classroom/api/classroom.queryKeys.ts",
         "src/entities/organization/student/api/student.dto.ts",
         "src/entities/organization/student/api/student.api.ts",
-        "src/entities/organization/student/index.ts"
+        "src/entities/organization/student/index.ts",
+        "src/entities/organization/classroom/@x/organization/user.ts",
+        "src/entities/organization/classroom/lib/classroomAppearance.ts",
+        "src/entities/organization/classroom/lib/classroomScheduleDisplay.ts",
+        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx",
+        "src/entities/organization/student/api/student.queryKeys.ts",
+        "src/entities/organization/student/model/resolveClassroomName.ts"
       ],
       "decisions": [
         {
@@ -345,6 +363,10 @@
         {
           "task": "P4-08",
           "reason": "분반 관리의 학생 목록 조회를 Entity에서 제공한다. 기존 API 경로는 호출자 전환까지 유지한다."
+        },
+        {
+          "task": "P8-20",
+          "reason": "분반과 학생의 남은 관리 요청 및 DTO를 기존 Entity로 통합하고 기존 인증 초기화와 조회 키를 유지한다."
         }
       ],
       "legacy": [
@@ -373,7 +395,11 @@
         "src/entities/organization/department/api/department.api.ts",
         "src/entities/organization/department/api/department.dto.ts",
         "src/entities/organization/department/api/department.queryKeys.ts",
-        "src/entities/organization/department/index.ts"
+        "src/entities/organization/department/index.ts",
+        "src/entities/organization/classroom/@x/organization/user.ts",
+        "src/entities/organization/classroom/lib/classroomAppearance.ts",
+        "src/entities/organization/classroom/lib/classroomScheduleDisplay.ts",
+        "src/entities/organization/classroom/ui/ClassBadgeIcon.tsx"
       ],
       "decisions": [
         {
@@ -383,6 +409,10 @@
         {
           "task": "P6-24",
           "reason": "부서 조회·수정과 관리자 키를 부서 Entity에 연결하고 재무 전용 키와 사이트 콘텐츠 키는 유지한다."
+        },
+        {
+          "task": "P8-20",
+          "reason": "분반과 학생의 남은 관리 요청 및 DTO를 기존 Entity로 통합하고 기존 인증 초기화와 조회 키를 유지한다."
         }
       ],
       "legacy": [
