@@ -54,3 +54,5 @@ export { userQueryKeys } from "./api/user.queryKeys";
 export { getAssignmentClassNames } from "./model/getAssignmentClassNames";
 
 export { getPermissionDescription } from "./lib/permissionDescription";
+export { useAuthSession } from "./model/useAuthSession";
+export type { AuthSessionActions } from "./model/useAuthSession";

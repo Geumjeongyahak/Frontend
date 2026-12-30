@@ -1,6 +1,9 @@
 export {
   authClient,
   clearTokens,
+  AUTH_TOKEN_CHANGE_EVENT,
+  getAccessToken,
+  getRefreshToken,
   setTokens,
   baseURL,
   baseClientConfig,
