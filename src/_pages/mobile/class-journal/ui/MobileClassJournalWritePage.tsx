@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "react-toastify";
@@ -88,9 +88,6 @@ export function MobileClassJournalWritePage({
 }: MobileClassJournalWritePageProps) {
   const router = useRouter();
   const todayIsoDate = useMemo(() => getKstTodayIsoDate(), []);
-  const [lessonNotes, setLessonNotes] = useState(["", "", ""]);
-  const [attendanceEntries, setAttendanceEntries] = useState<MobileStudentAttendanceEntry[]>([]);
-  const [isAttendanceEditing, setIsAttendanceEditing] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
   const isAuthenticated = authStatus === "authenticated";
   const currentUserId = currentUser?.id ?? null;
@@ -157,19 +154,26 @@ export function MobileClassJournalWritePage({
     retry: false,
   });
 
-  useEffect(() => {
-    setLessonNotes(buildInitialLessonNotes(dailyScheduleDetailQuery.data?.lessons));
-  }, [dailyScheduleDetailQuery.data?.lessons]);
+  const lessons = dailyScheduleDetailQuery.data?.lessons;
+  const attendances = dailyScheduleDetailQuery.data?.studentAttendances;
+  const [previousLessons, setPreviousLessons] = useState(lessons);
+  const [lessonNotes, setLessonNotes] = useState(() => buildInitialLessonNotes(lessons));
+  const [roster, setRoster] = useState({ enrolledStudents, attendances });
+  const [attendanceEntries, setAttendanceEntries] = useState<MobileStudentAttendanceEntry[]>(() =>
+    buildInitialAttendanceEntries(enrolledStudents, attendances),
+  );
+  const [isAttendanceEditing, setIsAttendanceEditing] = useState(false);
 
-  useEffect(() => {
-    setAttendanceEntries(
-      buildInitialAttendanceEntries(
-        enrolledStudents,
-        dailyScheduleDetailQuery.data?.studentAttendances,
-      ),
-    );
+  // A roster refresh must not discard unsaved lesson notes, and vice versa.
+  if (lessons !== previousLessons) {
+    setPreviousLessons(lessons);
+    setLessonNotes(buildInitialLessonNotes(lessons));
+  }
+  if (roster.enrolledStudents !== enrolledStudents || roster.attendances !== attendances) {
+    setRoster({ enrolledStudents, attendances });
+    setAttendanceEntries(buildInitialAttendanceEntries(enrolledStudents, attendances));
     setIsAttendanceEditing(false);
-  }, [dailyScheduleDetailQuery.data?.studentAttendances, enrolledStudents]);
+  }
 
   const submitMutation = useJournalSubmission(dailyScheduleDetailQuery.data);
 
