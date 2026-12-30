@@ -159,6 +159,31 @@ test("staff board permissions, publishing, attachment and comments", async ({ br
     ).toContain(comment);
 
     await teacherPage.getByRole("link", { name: "수정", exact: true }).click();
+    const writes: string[] = [];
+    teacherPage.on("request", (r) => {
+      if (["POST", "PUT", "PATCH", "DELETE"].includes(r.method()) && r.url().includes("/posts/"))
+        writes.push(r.method());
+    });
+    await teacherPage.getByRole("button", { name: "synthetic.txt 삭제" }).click();
+    await teacherPage.getByRole("link", { name: "취소", exact: true }).click();
+    await expect(teacherPage.getByLabel("synthetic.txt 다운로드")).toBeVisible();
+    const retained = await read<{ attachments: { originalName: string }[] }>(postPath, teacher);
+    expect(retained.attachments.map((file) => file.originalName)).toContain("synthetic.txt");
+    await teacherPage.goto(
+      site + "/staff/board/new?postId=" + adminPost + "&channelId=" + channelId,
+      { waitUntil: "networkidle" },
+    );
+    await expect(teacherPage.getByRole("textbox", { name: "제목", exact: true })).toHaveValue(
+      adminTitle,
+    );
+    await expect(teacherPage.getByRole("button", { name: "수정 완료" })).toBeDisabled();
+    await expect(
+      teacherPage.getByText("이 게시글을 수정할 권한이 없습니다.", { exact: true }),
+    ).toBeVisible();
+    expect(writes).toEqual([]);
+    await teacherPage.goto(site + "/staff/board/new?postId=" + postId + "&channelId=" + channelId, {
+      waitUntil: "networkidle",
+    });
     const editedTitle = title + "-수정";
     await teacherPage.getByRole("textbox", { name: "제목", exact: true }).fill(editedTitle);
     await teacherPage.getByRole("button", { name: "synthetic.txt 삭제" }).click();
@@ -182,10 +207,44 @@ test("staff board permissions, publishing, attachment and comments", async ({ br
     await guestSession.page.goto(site + "/staff/board?type=NOTICE");
     await guestSession.page.getByRole("textbox", { name: "게시글 검색" }).fill(adminTitle);
     await guestSession.page.getByRole("button", { name: "검색" }).click();
-    await guestSession.page.getByRole("link", { name: adminTitle, exact: true }).click();
+    const noticeLink = guestSession.page.getByRole("link").filter({ hasText: adminTitle });
+    await expect(noticeLink).toHaveAttribute(
+      "href",
+      "/staff/board/" + adminPost + "?channelId=" + channelId + "&public=1",
+    );
+    await noticeLink.click();
     await expect(guestSession.page.getByText(adminTitle, { exact: true })).toBeVisible();
     await expect(guestSession.page.getByRole("link", { name: "수정", exact: true })).toHaveCount(0);
     await expect(guestSession.page.getByPlaceholder("내용", { exact: true })).toHaveCount(0);
+
+    for (let i = 0; i < 10; i++) {
+      await write("POST", "channels/" + channelId + "/posts", admin, {
+        title: "페이지-" + i + "-" + randomUUID(),
+        contentHtml: "<p>합성 공지</p>",
+        status: "PUBLISHED",
+        allowComment: true,
+        isPinned: false,
+      });
+    }
+    const nextPage = guestSession.page.waitForResponse((response) => {
+      const url = new URL(response.url());
+      return (
+        url.origin === api &&
+        url.pathname === "/api/v1/posts" &&
+        url.searchParams.get("channelType") === "NOTICE" &&
+        url.searchParams.get("page") === "1" &&
+        url.searchParams.get("size") === "9" &&
+        response.request().method() === "GET"
+      );
+    });
+    await guestSession.page.goto(site + "/staff/board?type=NOTICE&page=2");
+    const result = await nextPage;
+    expect(result.ok()).toBe(true);
+    const second = (await result.json()) as { content: { title: string }[] };
+    expect(second.content.length).toBeGreaterThan(0);
+    await expect(
+      guestSession.page.getByRole("link").filter({ hasText: second.content[0].title }),
+    ).toBeVisible();
   } finally {
     await Promise.all([
       adminSession.context.close(),
