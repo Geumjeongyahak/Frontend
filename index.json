@@ -6591,6 +6591,33 @@
           "metadataCheckedAt": "2026-12-30T13:01:09.496Z"
         },
         {
+          "id": "82263df1b1710bf03dec760126654270c49a02ff",
+          "commit": "82263df1b1710bf03dec760126654270c49a02ff",
+          "date": "2026-12-30T12:45:08Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/82263df1b1710bf03dec760126654270c49a02ff.json",
+          "pr": 499,
+          "title": "[P8-17] 교원 지원 안내·신청·현황·취소 화면 이관",
+          "originalTitle": "[P8-17] 교원 지원 안내·신청·현황·취소 화면 이관",
+          "runId": "52752725343",
+          "measuredAt": "2026-12-30T12:56:34.443Z",
+          "parent": "9486681971bb8a964e34d39e01cd44a5c5268fe2",
+          "changes": {
+            "added": 9,
+            "modified": 7,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 16,
+            "measured": 12,
+            "prTotal": 16
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 16,
+          "metadataCheckedAt": "2026-12-30T13:02:09.309Z"
+        },
+        {
           "id": "48c95f313272558de544bceda2e6ed9c3c2d421e",
           "commit": "48c95f313272558de544bceda2e6ed9c3c2d421e",
           "date": "2026-12-30T12:46:25Z",
@@ -6600,7 +6627,6 @@
           "originalTitle": "[P8-23] 교원 관리 선택 상태를 대시보드별 Zustand로 격리",
           "runId": "52752932242",
           "measuredAt": "2026-12-30T12:56:22.531Z",
-          "gapBefore": true,
           "parent": "82263df1b1710bf03dec760126654270c49a02ff",
           "changes": {
             "added": 4,
@@ -6728,14 +6754,6 @@
       "date": "2026-12-30T12:31:40Z",
       "status": "failed",
       "runId": "52750538580"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "82263df1b1710bf03dec760126654270c49a02ff",
-      "pr": 499,
-      "date": "2026-12-30T12:45:08Z",
-      "status": "pending",
-      "runId": "52752725343"
     },
     {
       "branch": "migration/fsd",
