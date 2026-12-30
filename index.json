@@ -913,6 +913,33 @@
           "metadataCheckedAt": "2026-12-30T20:44:09.977Z"
         },
         {
+          "id": "829ed472cdad7aa9ebb1592d12ed52c6ead38929",
+          "commit": "829ed472cdad7aa9ebb1592d12ed52c6ead38929",
+          "date": "2026-12-29T19:30:27Z",
+          "file": "branches/50fd16f7d370fa83154a55ef69444f5fc105b936a5f74404370e2167c0bde08e/reports/829ed472cdad7aa9ebb1592d12ed52c6ead38929.json",
+          "pr": 276,
+          "title": "[P0-07-behavior] 동작 오류 네 가지의 주입과 복원 검사 기록",
+          "originalTitle": "[P0-07-behavior] 동작 오류 네 가지의 주입과 복원 검사 기록",
+          "runId": "52596990740",
+          "measuredAt": "2026-12-30T20:37:48.450Z",
+          "parent": "72811a51ed041119f11dbb45469b1e1a50081048",
+          "changes": {
+            "added": 1,
+            "modified": 0,
+            "deleted": 0,
+            "renamed": 0,
+            "total": 1,
+            "measured": 0,
+            "prTotal": 1
+          },
+          "labels": [],
+          "milestone": null,
+          "issues": [],
+          "metadataPartial": false,
+          "prTotal": 1,
+          "metadataCheckedAt": "2026-12-30T20:45:36.964Z"
+        },
+        {
           "id": "673b02b604655a7c550401f83ef65abbcb2e89d3",
           "commit": "673b02b604655a7c550401f83ef65abbcb2e89d3",
           "date": "2026-12-29T19:39:01Z",
@@ -9441,14 +9468,6 @@
       "date": "2026-12-29T19:25:57Z",
       "status": "failed",
       "runId": "52596209550"
-    },
-    {
-      "branch": "migration/fsd",
-      "commit": "829ed472cdad7aa9ebb1592d12ed52c6ead38929",
-      "pr": 276,
-      "date": "2026-12-29T19:30:27Z",
-      "status": "failed",
-      "runId": "52596990740"
     },
     {
       "branch": "migration/fsd",
