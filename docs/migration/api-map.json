@@ -3554,7 +3554,7 @@
       },
       {
         "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
-        "line": 255,
+        "line": 55,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4861,7 +4861,7 @@
       },
       {
         "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
-        "line": 261,
+        "line": 61,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4884,7 +4884,7 @@
       },
       {
         "file": "src/_pages/staff/weekly-schedule/ui/WeeklySchedulePage.tsx",
-        "line": 267,
+        "line": 67,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -4900,7 +4900,7 @@
       },
       {
         "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
-        "line": 528,
+        "line": 162,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5144,7 +5144,7 @@
     "src/entities/learning/event/api/event.api.ts.createEvent": [
       {
         "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
-        "line": 563,
+        "line": 197,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5153,7 +5153,7 @@
     "src/entities/learning/event/api/event.api.ts.updateEvent": [
       {
         "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
-        "line": 590,
+        "line": 224,
         "context": "callback",
         "conditions": [],
         "effects": []
@@ -5162,7 +5162,7 @@
     "src/entities/learning/event/api/event.api.ts.deleteEvent": [
       {
         "file": "src/_pages/staff/calendar/ui/StaffCalendarPage.tsx",
-        "line": 611,
+        "line": 245,
         "context": "callback",
         "conditions": [],
         "effects": []
