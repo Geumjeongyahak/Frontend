@@ -69,6 +69,13 @@ describe("기관 정보 화면", () => {
     );
     mount(Page);
     expect(await screen.findByText(text)).toBeTruthy();
+    expect(
+      screen
+        .getByRole("link", {
+          name: path === "history" ? "연혁" : path === "classes" ? "반 정보" : "부서 정보",
+        })
+        .getAttribute("aria-current"),
+    ).toBe("page");
     expect(screen.queryByRole("button", { name: "수정" })).toBeNull();
   });
 
@@ -178,3 +185,17 @@ describe("기관 정보 화면", () => {
     );
   });
 });
+
+it.each(sections)(
+  "$path 인증 확인 전 관리자 편집을 표시하지 않는다",
+  async ({ path, Page, data, text }) => {
+    session.status = "loading";
+    session.user.role = "ADMIN";
+    server.use(
+      http.get(`${API_BASE_URL}/api/v1/site-contents/${path}`, () => HttpResponse.json(data)),
+    );
+    mount(Page);
+    expect(await screen.findByText(text)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "수정" })).toBeNull();
+  },
+);

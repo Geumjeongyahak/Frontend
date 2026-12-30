@@ -1,4 +1,4 @@
-import { authClient, publicClient } from "@fsd/shared/api";
+import { authClient, publicClient, uploadImage } from "@fsd/shared/api";
 import type {
   SiteContentClassPathParamsDto,
   SiteContentClassesResponseDto,
@@ -114,4 +114,9 @@ export async function updateClassInfo(
 // 관리자 권한으로 반 소개 항목을 삭제하는 요청
 export async function deleteClassInfo(pathParams: SiteContentClassPathParamsDto) {
   await authClient.delete(`/api/v1/site-contents/classes/${pathParams.classInfoId}`);
+}
+
+// 사이트 콘텐츠 이미지를 업로드하는 요청
+export async function uploadSiteContentImage(file: Blob, filename?: string) {
+  return uploadImage("/api/v1/files/images/site-contents", file, filename);
 }
